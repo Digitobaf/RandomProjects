@@ -69,3 +69,7 @@ python tools/simpom/test-pollux-picks.py <app-folder> --report-dir <reports>
 The harness serves temporary loopback HTTP and does not access the user's Firefox profile. Browser tests cover all 127 objects / 4,112 configured pose-view draws at fixed scales, exact original-body seam checks, 2,551 media checksums, catalog/accessibility/responsive behavior, saved custom durations, actual purchase/gulp/steam playback, both fire loops, real decoded TV segment transitions and cancellation. The TV test accelerates audio to 8x, then separately exercises the full shuffle bags via ended events. Runtime requires none of these developer tools. The cloud browser disallows direct file navigation, so tested playback uses equivalent local HTTP; the app retains relative media and classic scripts for local-file use.
 
 Remaining: user-supplied desktop icon and eventual Casey's Room integration. No pending fireplace or TV programme recordings.
+
+## Local music add-on
+
+`SimPom-Local-Music.zip` adds local Build/Buy music separately from the paused visual redesign. Extract into the installed SimPom folder and run `Apply SimPom Music.cmd`; do not replace newer local HTML with the repository copy. The installer selectively updates recognized HTML/player code, backs up those two files, and keeps the installed skin/data/media. See LOCAL-MUSIC.md and MUSIC-SETUP.txt. The music picker lives in Build Mode settings; only Live plays object sounds. No music files or folder permissions are persisted.

@@ -23,3 +23,9 @@ The v7 `SimPom-Picks-and-Audio-Update.zip` adds Pollux’s 32 new picks (127 tot
 SimPom remains standalone; no Casey integration or desktop icon yet. The user will supply the icon later.
 
 Live Mode now starts/resumes and returns from Buy Mode without a separate Start button. Re-clicking an active Live Mode does not reset the timer. Pause/Reset and custom durations remain.
+
+## Local music follow-up
+
+Implemented independently of the paused visual redesign: Build Mode settings include a local music-folder picker. Build/Buy music plays directly from the user's files; object audio plays in Live only. No soundtrack download, copied music, browser music storage or changed save key. The small installer patches recognized installed HTML/player while preserving newer skins and all object data.
+
+The visual redesign remains paused for review. TV contour, original 2x XLR8R, smoothie motor and expanded Cacophonator changes were prepared separately; they are not delivered by this music-only installer.
