@@ -1,4 +1,4 @@
-/* SimPom editable data. */
+/* Reviewed editable SimPom step lists. Timing is authored, not recovered game scripts. */
 window.SIMS_BEHAVIORS = {
   "c2a91fd0": {
     "idle": {
@@ -989,9 +989,13 @@ window.SIMS_BEHAVIORS = {
           "layers": []
         }
       ],
-      "loop": true
+      "loop": true,
+      "sound": {
+        "event": "fireplace_burning_loop",
+        "loop": true
+      }
     },
-    "note": "Ignition effects play once. Active fire is silent pending the user-supplied fire sound; rejected burning-Sim track is not referenced.",
+    "note": "Match and ignition play once, followed by the supplied FIREPLACE LOOP with steady fire animation. No metallic ignition loop or rejected burning-Sim clip.",
     "hint": "Match and ignition once, then a steady fire.",
     "start": {
       "steps": [
@@ -5110,9 +5114,13 @@ window.SIMS_BEHAVIORS = {
           "durationMs": 700
         }
       ],
-      "loop": true
+      "loop": true,
+      "sound": {
+        "event": "tv_action_exp",
+        "loop": true
+      }
     },
-    "note": "Action channel only. Original exported channel images are present, but its programme audio event was unresolved by the export. Power/control sounds remain.",
+    "note": "Action channel only. Original channel/screen masks retained; all supplied programme clips cycle as a shuffled playlist. Power effects once.",
     "hint": "Action channel.",
     "start": {
       "steps": [
@@ -5332,8 +5340,8 @@ window.SIMS_BEHAVIORS = {
     },
     "channel": {
       "name": "Action",
-      "missingSoundEvent": "tv_action_exp",
-      "audioStatus": "awaiting-export"
+      "audioStatus": "supplied",
+      "soundEvent": "tv_action_exp"
     }
   },
   "5fa381c1": {
@@ -5360,9 +5368,13 @@ window.SIMS_BEHAVIORS = {
           "durationMs": 700
         }
       ],
-      "loop": true
+      "loop": true,
+      "sound": {
+        "event": "tv_cartoon_cheap",
+        "loop": true
+      }
     },
-    "note": "Cartoons channel only. Original exported channel images are present, but its programme audio event was unresolved by the export. Power/control sounds remain.",
+    "note": "Cartoons channel only. Original channel/screen masks retained; all supplied programme clips cycle as a shuffled playlist. Power effects once.",
     "hint": "Cartoons channel.",
     "start": {
       "steps": [
@@ -5662,8 +5674,8 @@ window.SIMS_BEHAVIORS = {
     },
     "channel": {
       "name": "Cartoons",
-      "missingSoundEvent": "tv_cartoon_cheap",
-      "audioStatus": "awaiting-export"
+      "audioStatus": "supplied",
+      "soundEvent": "tv_cartoon_cheap"
     }
   },
   "fc8d548b": {
@@ -5690,9 +5702,13 @@ window.SIMS_BEHAVIORS = {
           "durationMs": 700
         }
       ],
-      "loop": true
+      "loop": true,
+      "sound": {
+        "event": "tv_romance_exp",
+        "loop": true
+      }
     },
-    "note": "Romance channel only. Original exported channel images are present, but its programme audio event was unresolved by the export. Power/control sounds remain.",
+    "note": "Romance channel only. Original channel/screen masks retained; all supplied programme clips cycle as a shuffled playlist. Power effects once.",
     "hint": "Romance channel.",
     "start": {
       "steps": [
@@ -5944,8 +5960,8 @@ window.SIMS_BEHAVIORS = {
     },
     "channel": {
       "name": "Romance",
-      "missingSoundEvent": "tv_romance_exp",
-      "audioStatus": "awaiting-export"
+      "audioStatus": "supplied",
+      "soundEvent": "tv_romance_exp"
     }
   },
   "880bb75e": {
@@ -7850,6 +7866,2574 @@ window.SIMS_BEHAVIORS = {
         "event": "bed_get_out",
         "loop": false
       }
+    }
+  },
+  "e5293e72": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Healthy plant only. Watering plays once; no sick/dead plant cycle.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 4560,
+          "layers": [],
+          "sound": {
+            "event": "watering2_water",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 4560,
+          "layers": [],
+          "sound": {
+            "event": "watering2_water",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "c192dacc": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 4,
+          "durationMs": 700,
+          "layers": []
+        },
+        {
+          "state": 5,
+          "durationMs": 700,
+          "layers": []
+        },
+        {
+          "state": 6,
+          "durationMs": 700,
+          "layers": []
+        }
+      ],
+      "loop": true,
+      "sound": {
+        "event": "tv_mystery_mod",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Monochrome TV: mystery/horror programme clips shuffled without immediate repeats, screen images only.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 850,
+          "layers": [],
+          "sound": {
+            "event": "tv_mod_turnon",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 850,
+          "layers": [],
+          "sound": {
+            "event": "tv_mod_turnon",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "channel": {
+      "name": "Mystery",
+      "soundEvent": "tv_mystery_mod",
+      "audioStatus": "supplied"
+    },
+    "stop": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 800,
+          "layers": [],
+          "sound": {
+            "event": "tv_mod_turnoff",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "9fa148dc": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ],
+      "sound": {
+        "event": "foodproc_srun",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "The three graphics are identical. Original body stays fixed; motor sound loops while running.",
+    "hint": "Original game object."
+  },
+  "7b21053a": {
+    "idle": {
+      "state": 5,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 5,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Servo powers up; dock opens then closes once. No duplicated floor/platform layers.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 5,
+          "durationMs": 2540,
+          "layers": [],
+          "sound": {
+            "event": "robot_poweron",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "robot_door_open",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 600,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "robot_door_close",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 5,
+          "durationMs": 400,
+          "layers": []
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 5,
+          "durationMs": 2540,
+          "layers": [],
+          "sound": {
+            "event": "robot_poweron",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "robot_door_open",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 600,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "robot_door_close",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 5,
+          "durationMs": 400,
+          "layers": []
+        }
+      ]
+    },
+    "stop": {
+      "steps": [
+        {
+          "state": 5,
+          "durationMs": 3110,
+          "layers": [],
+          "sound": {
+            "event": "robot_powerdown",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "e542c148": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ],
+      "sound": {
+        "event": "stove_bubble",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original fixed stove body. Ignition once; oven/stove ambience loops. No invented food overlays.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 3370,
+          "layers": [],
+          "sound": {
+            "event": "stove_iron_on",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 3370,
+          "layers": [],
+          "sound": {
+            "event": "stove_iron_on",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "e4440b9b": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Register keys, drawer opens once, then closes. No clerk voice clips.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1090,
+          "layers": [],
+          "sound": {
+            "event": "cashreg_buttonsx",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 1510,
+          "layers": [],
+          "sound": {
+            "event": "cashreg_openx",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 830,
+          "layers": [],
+          "sound": {
+            "event": "cashreg_closex",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1090,
+          "layers": [],
+          "sound": {
+            "event": "cashreg_buttonsx",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 1510,
+          "layers": [],
+          "sound": {
+            "event": "cashreg_openx",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 830,
+          "layers": [],
+          "sound": {
+            "event": "cashreg_closex",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "8a712a85": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original static sprite. The export contains no object animation for this selection.",
+    "hint": "Original game object."
+  },
+  "404ee381": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ],
+      "sound": {
+        "event": "stovehd_fan_loop",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original fixed stove body. Ignition once; oven/stove ambience loops. No invented food overlays.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1150,
+          "layers": [],
+          "sound": {
+            "event": "stove_expensive_gason",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1150,
+          "layers": [],
+          "sound": {
+            "event": "stove_expensive_gason",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "0bfdfb2a": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Fixed original bar sprite; pick up, put down, then one of all four original drinking gulps. Empty graphic is excluded.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 700,
+          "layers": [],
+          "sound": {
+            "event": "counter_get_all",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 650,
+          "layers": [],
+          "sound": {
+            "event": "counter_put_all",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 900,
+          "layers": [],
+          "sound": {
+            "event": "bar_drink_gulp_vox",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 700,
+          "layers": [],
+          "sound": {
+            "event": "counter_get_all",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 650,
+          "layers": [],
+          "sound": {
+            "event": "counter_put_all",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 900,
+          "layers": [],
+          "sound": {
+            "event": "bar_drink_gulp_vox",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "ee8dc760": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Rental booth opens and closes once. No separately overlaid baked door or repeated alternative palette.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 180,
+          "layers": [],
+          "sound": {
+            "event": "shack_window_open",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 4,
+          "durationMs": 900,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 180,
+          "layers": [],
+          "sound": {
+            "event": "door_close",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 1,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 300,
+          "layers": []
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 180,
+          "layers": [],
+          "sound": {
+            "event": "shack_window_open",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 4,
+          "durationMs": 900,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 180,
+          "layers": [],
+          "sound": {
+            "event": "door_close",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 1,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 300,
+          "layers": []
+        }
+      ]
+    }
+  },
+  "0ae5df54": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": [
+        0
+      ]
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            0
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            1
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            2
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            3
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            4
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            5
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            6
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            7
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            8
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            9
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            10
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            11
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": [
+            12
+          ]
+        }
+      ],
+      "loop": true
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Live fish layers 0\u201312 swim; feeding layers 13\u201320 play once on click. Exactly one fish layer per frame. No dead fish.",
+    "hint": "Original game object.",
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 170,
+          "layers": [
+            13
+          ],
+          "sound": {
+            "event": "pond_fish_eat",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 170,
+          "layers": [
+            14
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 170,
+          "layers": [
+            15
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 170,
+          "layers": [
+            16
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 170,
+          "layers": [
+            17
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 170,
+          "layers": [
+            18
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 170,
+          "layers": [
+            19
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 4410,
+          "layers": [
+            20
+          ]
+        }
+      ]
+    }
+  },
+  "b89b2451": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 140,
+          "layers": []
+        },
+        {
+          "state": 1,
+          "durationMs": 140,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 140,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 140,
+          "layers": []
+        },
+        {
+          "state": 4,
+          "durationMs": 140,
+          "layers": []
+        },
+        {
+          "state": 5,
+          "durationMs": 140,
+          "layers": []
+        },
+        {
+          "state": 6,
+          "durationMs": 140,
+          "layers": []
+        },
+        {
+          "state": 7,
+          "durationMs": 140,
+          "layers": []
+        }
+      ],
+      "loop": true
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Eight original mechanical poses loop at a fixed scale. No invented texture or separate body overlay.",
+    "hint": "Original game object."
+  },
+  "5cb56b2d": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 200,
+          "layers": []
+        },
+        {
+          "state": 1,
+          "durationMs": 200,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 200,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 200,
+          "layers": []
+        }
+      ],
+      "loop": true,
+      "sound": {
+        "event": "fountainhd_loop",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Four native fountain water frames; fountain ambience loops. Toss-coin sound plays once on click.",
+    "hint": "Original game object.",
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 200,
+          "layers": [],
+          "sound": {
+            "event": "fountainhd_coin",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 200,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 200,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 200,
+          "layers": []
+        }
+      ],
+      "preserveAmbient": true
+    }
+  },
+  "74e7ffa9": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Rings, pickup, dial, receiver ring, hangup once. Whole native frames replace one another; no doubled receiver/body.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 3,
+          "durationMs": 180,
+          "layers": [],
+          "sound": {
+            "event": "phone_ring_pay",
+            "loop": false
+          }
+        },
+        {
+          "state": 4,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 5,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 4,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 740,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 650,
+          "layers": [],
+          "sound": {
+            "event": "phone1_spickup",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 1200,
+          "layers": [],
+          "sound": {
+            "event": "phone_dial",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 1650,
+          "layers": [],
+          "sound": {
+            "event": "phone_ring_receiver",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 570,
+          "layers": [],
+          "sound": {
+            "event": "phone_hangup",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 3,
+          "durationMs": 180,
+          "layers": [],
+          "sound": {
+            "event": "phone_ring_pay",
+            "loop": false
+          }
+        },
+        {
+          "state": 4,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 5,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 4,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 740,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 650,
+          "layers": [],
+          "sound": {
+            "event": "phone1_spickup",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 1200,
+          "layers": [],
+          "sound": {
+            "event": "phone_dial",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 1650,
+          "layers": [],
+          "sound": {
+            "event": "phone_ring_receiver",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 570,
+          "layers": [],
+          "sound": {
+            "event": "phone_hangup",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "2f86506b": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original static sprite. The export contains no object animation for this selection.",
+    "hint": "Original game object."
+  },
+  "c0e64804": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 2,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Recliner opens once and stays extended while running. Click reclines, then returns.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 350,
+          "layers": [],
+          "sound": {
+            "event": "chair_recline",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 550,
+          "layers": []
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 350,
+          "layers": [],
+          "sound": {
+            "event": "chair_recline",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 550,
+          "layers": []
+        },
+        {
+          "state": 1,
+          "durationMs": 350,
+          "layers": [],
+          "sound": {
+            "event": "chair_recline",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 350,
+          "layers": []
+        }
+      ]
+    },
+    "stop": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 350,
+          "layers": [],
+          "sound": {
+            "event": "chair_recline",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 350,
+          "layers": []
+        }
+      ]
+    }
+  },
+  "bc4b7a23": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Unoccupied made bed stays fixed. Only bed-making sound; no sleeping person.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1430,
+          "layers": [],
+          "sound": {
+            "event": "bed_make",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1430,
+          "layers": [],
+          "sound": {
+            "event": "bed_make",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "56276590": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Fixed original bar sprite; pick up, put down, then one of all four original drinking gulps. Empty graphic is excluded.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 700,
+          "layers": [],
+          "sound": {
+            "event": "counter_get_all",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 650,
+          "layers": [],
+          "sound": {
+            "event": "counter_put_all",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 900,
+          "layers": [],
+          "sound": {
+            "event": "bar_drink_gulp_vox",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 700,
+          "layers": [],
+          "sound": {
+            "event": "counter_get_all",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 650,
+          "layers": [],
+          "sound": {
+            "event": "counter_put_all",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 150,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 900,
+          "layers": [],
+          "sound": {
+            "event": "bar_drink_gulp_vox",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "9b3340b9": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original static sprite. The export contains no object animation for this selection.",
+    "hint": "Original game object."
+  },
+  "1d772052": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ],
+      "sound": {
+        "event": "Camerock_Meda",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original recording booth; intro once, medium instrumental loop, ending once. No arbitrary unnamed graphic cycling.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 3140,
+          "layers": [],
+          "sound": {
+            "event": "Camerock_Intro",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 3140,
+          "layers": [],
+          "sound": {
+            "event": "Camerock_Intro",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "stop": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 4030,
+          "layers": [],
+          "sound": {
+            "event": "Camerock_End",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "50b9bc6d": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original static sprite. The export contains no object animation for this selection.",
+    "hint": "Original game object."
+  },
+  "552a8297": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 200,
+          "layers": [
+            26
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 200,
+          "layers": [
+            27
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 200,
+          "layers": [
+            28
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 200,
+          "layers": [
+            29
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 200,
+          "layers": [
+            30
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 200,
+          "layers": [
+            31
+          ]
+        }
+      ],
+      "loop": true
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original charger body with sparkle-only overlays. Baked bowl, handle and note are never doubled.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 6240,
+          "layers": [],
+          "sound": {
+            "event": "sting_newspell",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 6240,
+          "layers": [],
+          "sound": {
+            "event": "sting_newspell",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "68897ff8": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 220,
+          "layers": [
+            5
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 220,
+          "layers": [
+            6
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 220,
+          "layers": [
+            7
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 220,
+          "layers": [
+            8
+          ]
+        },
+        {
+          "state": 0,
+          "durationMs": 220,
+          "layers": [
+            9
+          ]
+        }
+      ],
+      "loop": true,
+      "sound": {
+        "event": "bakersoven_idle_loop",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original brick oven with smoke-only overlays. Baked door and bowl remain fixed; oven ambience loops.",
+    "hint": "Original game object."
+  },
+  "f0d9ae7f": {
+    "idle": {
+      "state": 3,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 12,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 13,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 14,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 15,
+          "durationMs": 180,
+          "layers": []
+        }
+      ],
+      "loop": true,
+      "sound": {
+        "event": "campfire_loop_med",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Logs light once; medium fire frames and dedicated medium crackle loop. No singing or burning-Sim clips.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 4,
+          "durationMs": 850,
+          "layers": [],
+          "sound": {
+            "event": "campfire_start",
+            "loop": false
+          }
+        },
+        {
+          "state": 5,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 6,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 7,
+          "durationMs": 220,
+          "layers": []
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 4,
+          "durationMs": 850,
+          "layers": [],
+          "sound": {
+            "event": "campfire_start",
+            "loop": false
+          }
+        },
+        {
+          "state": 5,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 6,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 7,
+          "durationMs": 220,
+          "layers": []
+        }
+      ]
+    }
+  },
+  "dec0fdda": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 1,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 4,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 5,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 4,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 190,
+          "layers": []
+        },
+        {
+          "state": 1,
+          "durationMs": 190,
+          "layers": []
+        }
+      ],
+      "loop": true
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Scarecrow dances using the original first six daylight poses. Night palette graphics 6\u201313 are excluded.",
+    "hint": "Original game object."
+  },
+  "e445b4a6": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 3,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Clean native water-fill levels once, then full clean basin. No scum, misaligned overlays or constant filling sound.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 500,
+          "layers": [],
+          "sound": {
+            "event": "tub1_sfaucetsqueak",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 4000,
+          "layers": [],
+          "sound": {
+            "event": "tub1_stubfill",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 4000,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 4000,
+          "layers": []
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 500,
+          "layers": [],
+          "sound": {
+            "event": "tub1_sfaucetsqueak",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 4000,
+          "layers": [],
+          "sound": {
+            "event": "tub1_stubfill",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 4000,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 4000,
+          "layers": []
+        }
+      ]
+    }
+  },
+  "11a92d74": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Toy box opens, original toy-plane sound plays once, then lid closes. Toys are already baked into the frame.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "toybox_open",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 960,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 3960,
+          "layers": [],
+          "sound": {
+            "event": "toybox_plane",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "toybox_close",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 900,
+          "layers": []
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "toybox_open",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 960,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 3960,
+          "layers": [],
+          "sound": {
+            "event": "toybox_plane",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "toybox_close",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 900,
+          "layers": []
+        }
+      ]
+    }
+  },
+  "b499ec29": {
+    "idle": {
+      "state": 1,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 4,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 5,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 6,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 7,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 8,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 9,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 10,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 11,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 12,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 13,
+          "durationMs": 130,
+          "layers": []
+        },
+        {
+          "state": 14,
+          "durationMs": 130,
+          "layers": []
+        }
+      ],
+      "loop": true,
+      "sound": {
+        "event": "trainset_play_large",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Original model-train frames 1\u201314 at one fixed scale; large train loop while running, stop clip once at expiry.",
+    "hint": "Original game object.",
+    "stop": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 3790,
+          "layers": [],
+          "sound": {
+            "event": "trainset_stop_large",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "5cdc712f": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Take book, turn a page, replace book once. Static original shelf sprite.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 750,
+          "layers": [],
+          "sound": {
+            "event": "bookshelf_get_book",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 1800,
+          "layers": [],
+          "sound": {
+            "event": "book_page_turn",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 650,
+          "layers": [],
+          "sound": {
+            "event": "bookshelf_replace_book",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 750,
+          "layers": [],
+          "sound": {
+            "event": "bookshelf_get_book",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 1800,
+          "layers": [],
+          "sound": {
+            "event": "book_page_turn",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 650,
+          "layers": [],
+          "sound": {
+            "event": "bookshelf_replace_book",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "a01e500d": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ],
+      "sound": {
+        "event": "dishw_run_loop",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Dishwasher opens, loads, closes, dial/start once. Only RUN LOOP clip repeats; END clip is reserved for timer expiry.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "dishw_sopen",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 2260,
+          "layers": [],
+          "sound": {
+            "event": "dishw_sload",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "dishw_sclose",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 600,
+          "layers": [],
+          "sound": {
+            "event": "dishw_turndial",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 800,
+          "layers": [],
+          "sound": {
+            "event": "dishw_run_start",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "dishw_sopen",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 2260,
+          "layers": [],
+          "sound": {
+            "event": "dishw_sload",
+            "loop": false
+          }
+        },
+        {
+          "state": 2,
+          "durationMs": 220,
+          "layers": [],
+          "sound": {
+            "event": "dishw_sclose",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 220,
+          "layers": []
+        },
+        {
+          "state": 0,
+          "durationMs": 600,
+          "layers": [],
+          "sound": {
+            "event": "dishw_turndial",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 800,
+          "layers": [],
+          "sound": {
+            "event": "dishw_run_start",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "stop": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1800,
+          "layers": [],
+          "sound": {
+            "event": "dishw_run_end",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "1fac199d": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1000,
+          "layers": []
+        }
+      ]
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Trash-filled drawer opens, receives trash, closes and compacts once. Empty/unfilled alternatives are not looped.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 4,
+          "durationMs": 1330,
+          "layers": [],
+          "sound": {
+            "event": "trashcompact_open",
+            "loop": false
+          }
+        },
+        {
+          "state": 5,
+          "durationMs": 1080,
+          "layers": [],
+          "sound": {
+            "event": "trash_dispose",
+            "loop": false
+          }
+        },
+        {
+          "state": 4,
+          "durationMs": 1650,
+          "layers": [],
+          "sound": {
+            "event": "trashcompact_close",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 6050,
+          "layers": [],
+          "sound": {
+            "event": "trashcompact_beepstart",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 4,
+          "durationMs": 1330,
+          "layers": [],
+          "sound": {
+            "event": "trashcompact_open",
+            "loop": false
+          }
+        },
+        {
+          "state": 5,
+          "durationMs": 1080,
+          "layers": [],
+          "sound": {
+            "event": "trash_dispose",
+            "loop": false
+          }
+        },
+        {
+          "state": 4,
+          "durationMs": 1650,
+          "layers": [],
+          "sound": {
+            "event": "trashcompact_close",
+            "loop": false
+          }
+        },
+        {
+          "state": 0,
+          "durationMs": 6050,
+          "layers": [],
+          "sound": {
+            "event": "trashcompact_beepstart",
+            "loop": false
+          }
+        }
+      ]
+    }
+  },
+  "497a0c3e": {
+    "idle": {
+      "state": 0,
+      "durationMs": 250,
+      "layers": []
+    },
+    "active": {
+      "steps": [
+        {
+          "state": 1,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 2,
+          "durationMs": 180,
+          "layers": []
+        },
+        {
+          "state": 3,
+          "durationMs": 180,
+          "layers": []
+        }
+      ],
+      "loop": true,
+      "sound": {
+        "event": "fireplace_burning_loop",
+        "loop": true
+      }
+    },
+    "render": {
+      "native": true
+    },
+    "note": "Match/ignition once; original fire frames and supplied FIREPLACE LOOP thereafter.",
+    "hint": "Original game object.",
+    "start": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1070,
+          "layers": [],
+          "sound": {
+            "event": "match_strike",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 1410,
+          "layers": [],
+          "sound": {
+            "event": "fireplace_on",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "click": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 1070,
+          "layers": [],
+          "sound": {
+            "event": "match_strike",
+            "loop": false
+          }
+        },
+        {
+          "state": 1,
+          "durationMs": 1410,
+          "layers": [],
+          "sound": {
+            "event": "fireplace_on",
+            "loop": false
+          }
+        }
+      ]
+    },
+    "stop": {
+      "steps": [
+        {
+          "state": 0,
+          "durationMs": 560,
+          "layers": [],
+          "sound": {
+            "event": "fireplace_off",
+            "loop": false
+          }
+        }
+      ]
     }
   }
 };

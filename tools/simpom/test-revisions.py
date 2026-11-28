@@ -18,15 +18,15 @@ with sync_playwright()as p:
  for(const u of Object.values(SIMS_UPSCALES))refs.add(u.file);
  return {ids,missing,refs:[...refs],channels:Object.fromEntries(['1b833d24','5fa381c1','fc8d548b'].map(id=>[id,{...SIMS_BEHAVIORS[id].channel,frames:SIMS_BEHAVIORS[id].active.steps.map(s=>s.state)}])),fire:SIMS_BEHAVIORS['8eaa68ad'].active.sound||null,mudStreamLayers:['start','click'].flatMap(k=>SIMS_BEHAVIORS['52ae7a4e'][k].steps.flatMap(s=>s.layers||[])).filter(n=>n>=18&&n<=20)};
 }''')
- assert len(data['ids'])==95 and not(set(data['ids'])&{'34fe4e17','17fee456','33a951ec','331f2000','3c6b497b'});assert not data['missing'],data['missing'];assert not data['mudStreamLayers'];assert data['fire']is None
+ assert len(data['ids'])==127 and not(set(data['ids'])&{'34fe4e17','17fee456','33a951ec','331f2000','3c6b497b'});assert not data['missing'],data['missing'];assert not data['mudStreamLayers'];assert data['fire']=={'event':'fireplace_burning_loop','loop':True}
  assert data['channels']['1b833d24']['frames']==[1,2,3];assert data['channels']['5fa381c1']['frames']==[10,11,12];assert data['channels']['fc8d548b']['frames']==[7,8,9]
- assert page.locator('.sp-count').inner_text()=='95 picks'
+ assert page.locator('.sp-count').inner_text()=='127 picks'
  # Exact doubled-size original rendering stays selected across power-on and programme changes.
  doubled=[]
  for id in ['d191aff7','d191ff6a','bb626ef3','2a3d8714']:
   select(id);page.click('[data-action=start]');advance(1400);d=page.locator('.sp-canvas').evaluate('e=>({...e.dataset})');assert d['enhanced']=='false' and float(d['scale'])==2,d;doubled.append(id)
- # Fire settles into a visually running but silent active state; rejected audio cannot play.
- select('8eaa68ad');page.evaluate('soundEvents=[]');page.click('[data-action=start]');advance(3000);assert page.locator('.sp-canvas').get_attribute('data-activity')=='active';assert page.locator('audio').count()==0;assert all(e['event']!='fire_burning'for e in page.evaluate('soundEvents'))
+ # Fire settles into steady animation with the supplied loop; ignition does not repeat.
+ select('8eaa68ad');page.evaluate('soundEvents=[]');page.click('[data-action=start]');advance(3000);assert page.locator('.sp-canvas').get_attribute('data-activity')=='active';assert page.locator('audio[loop]').get_attribute('data-event')=='fireplace_burning_loop';assert all(e['event']!='fire_burning'for e in page.evaluate('soundEvents'))
  # Boggs chops once, holds the final sliced-apple and filled pot and loops its real boiling clip.
  select('ad0b9dd6');page.click('[data-action=start]');advance(2000);page.wait_for_function('!!document.querySelector("audio[loop]")?.currentTime');assert page.locator('.sp-canvas').get_attribute('data-layers')=='3';assert page.locator('audio[loop]').get_attribute('data-event')=='stove_bubble';advance(5000);assert page.locator('.sp-canvas').get_attribute('data-layers')=='3'
  # The steamer opens and recloses before its matching audio loops.
@@ -48,5 +48,5 @@ manifest=json.loads((app/'assets/manifest.json').read_text())['assets']
 for src in data['refs']:assert src in manifest,src
 for name,record in manifest.items():
  content=(app/name).read_bytes();assert len(content)==record['bytes']and hashlib.sha256(content).hexdigest()==record['sha256'],name
-report={'version':'pollux-review-v3','objects':95,'removedObjectsAbsent':True,'catalogCount':95,'doubledOriginals':doubled,'channelImages':data['channels'],'pendingAudio':['user-supplied fireplace loop','TV Action programme','TV Cartoons programme','TV Romance programme'],'rejectedFireAudioUnreachable':True,'mudPourStreamOmitted':True,'boggsHoldsChoppedApplesAndFilledPot':True,'boggsBoilingAudioPlaysAndLoops':True,'steamerStaysClosedAndLoopsAudio':True,'playhouseInterior':interior,'poseViewDraws':sum(x['draws']for x in draws),'scaleChanges':0,'mediaChecksums':len(manifest),'allReferencedMediaPresent':True,'customDurationsPersistAfterTimerExpiry':True,'responsiveWidths':[320,480,920],'seamChecks':seamCheck,'pageErrors':errors}
+report={'version':'pollux-picks-v7','objects':127,'removedObjectsAbsent':True,'catalogCount':127,'doubledOriginals':doubled,'channelImages':data['channels'],'pendingAudio':[],'rejectedFireAudioUnreachable':True,'mudPourStreamOmitted':True,'boggsHoldsChoppedApplesAndFilledPot':True,'boggsBoilingAudioPlaysAndLoops':True,'steamerStaysClosedAndLoopsAudio':True,'playhouseInterior':interior,'poseViewDraws':sum(x['draws']for x in draws),'scaleChanges':0,'mediaChecksums':len(manifest),'allReferencedMediaPresent':True,'customDurationsPersistAfterTimerExpiry':True,'responsiveWidths':[320,480,920],'seamChecks':seamCheck,'pageErrors':errors}
 (output/'VERIFICATION-v3.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

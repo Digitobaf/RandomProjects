@@ -1,398 +1,366 @@
 {
-  "version": "live-mode-v6",
-  "drinks": [
-    {
-      "id": "c2a91fd0",
-      "action": "start",
-      "playOrder": [
-        "bar_open",
-        "bar_pourdrink",
-        "bar_glassclink",
-        "bar_close",
-        "bar_drink_gulp_vox"
+  "version": "pollux-picks-audio-v7",
+  "checks": {
+    "VERIFICATION-v3.json": {
+      "version": "pollux-picks-v7",
+      "objects": 127,
+      "removedObjectsAbsent": true,
+      "catalogCount": 127,
+      "doubledOriginals": [
+        "d191aff7",
+        "d191ff6a",
+        "bb626ef3",
+        "2a3d8714"
       ],
-      "gulpFinishes": true,
-      "gulpDurationSec": 0.646984,
-      "startsAfterCloseFinishes": true
+      "channelImages": {
+        "1b833d24": {
+          "name": "Action",
+          "audioStatus": "supplied",
+          "soundEvent": "tv_action_exp",
+          "frames": [
+            1,
+            2,
+            3
+          ]
+        },
+        "5fa381c1": {
+          "name": "Cartoons",
+          "audioStatus": "supplied",
+          "soundEvent": "tv_cartoon_cheap",
+          "frames": [
+            10,
+            11,
+            12
+          ]
+        },
+        "fc8d548b": {
+          "name": "Romance",
+          "audioStatus": "supplied",
+          "soundEvent": "tv_romance_exp",
+          "frames": [
+            7,
+            8,
+            9
+          ]
+        }
+      },
+      "pendingAudio": [],
+      "rejectedFireAudioUnreachable": true,
+      "mudPourStreamOmitted": true,
+      "boggsHoldsChoppedApplesAndFilledPot": true,
+      "boggsBoilingAudioPlaysAndLoops": true,
+      "steamerStaysClosedAndLoopsAudio": true,
+      "playhouseInterior": [
+        {
+          "view": "NE",
+          "changes": 83020,
+          "protectedChanges": 0
+        },
+        {
+          "view": "SE",
+          "changes": 53420,
+          "protectedChanges": 0
+        },
+        {
+          "view": "SW",
+          "changes": 72105,
+          "protectedChanges": 0
+        },
+        {
+          "view": "NW",
+          "changes": 63131,
+          "protectedChanges": 0
+        }
+      ],
+      "poseViewDraws": 4112,
+      "scaleChanges": 0,
+      "mediaChecksums": 2551,
+      "allReferencedMediaPresent": true,
+      "customDurationsPersistAfterTimerExpiry": true,
+      "responsiveWidths": [
+        320,
+        480,
+        920
+      ],
+      "seamChecks": [
+        {
+          "id": "645542df",
+          "view": "NE",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "645542df",
+          "view": "SE",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "645542df",
+          "view": "SW",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "645542df",
+          "view": "NW",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "dbeb6614",
+          "view": "NE",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "dbeb6614",
+          "view": "SE",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "dbeb6614",
+          "view": "SW",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "dbeb6614",
+          "view": "NW",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "42c078b3",
+          "view": "NE",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "42c078b3",
+          "view": "SE",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "42c078b3",
+          "view": "SW",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "42c078b3",
+          "view": "NW",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "eea95801",
+          "view": "NE",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "eea95801",
+          "view": "SE",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "eea95801",
+          "view": "SW",
+          "changedChannels": 0,
+          "maxDifference": 0
+        },
+        {
+          "id": "eea95801",
+          "view": "NW",
+          "changedChannels": 0,
+          "maxDifference": 0
+        }
+      ],
+      "pageErrors": []
     },
-    {
-      "id": "c2a91fd0",
-      "action": "click",
-      "playOrder": [
-        "bar_open",
-        "bar_pourdrink",
-        "bar_glassclink",
-        "bar_close",
-        "bar_drink_gulp_vox"
-      ],
-      "gulpFinishes": true,
-      "gulpDurationSec": 0.728481,
-      "startsAfterCloseFinishes": true
+    "UI-VERIFICATION.json": {
+      "catalogObjects": 127,
+      "allPagesReachable": true,
+      "desktopGrid": "8 by 2",
+      "thumbnailNamesHidden": true,
+      "hoverUsesOriginalNameDescriptionAndPrice": true,
+      "hoverDoesNotSelectOrPlayAudio": true,
+      "previewHoverableAndDismissible": true,
+      "keyboardFocusAndSelection": true,
+      "searchAndEmptyResults": true,
+      "previewClampedToViewport": true,
+      "touchSelectionAndDismissal": true,
+      "pageErrors": []
     },
-    {
-      "id": "da2b8f79",
-      "action": "start",
-      "playOrder": [
-        "bar_open",
-        "bar_pourdrink",
-        "bar_glassclink",
-        "bar_close",
-        "bar_drink_gulp_vox"
-      ],
-      "gulpFinishes": true,
-      "gulpDurationSec": 0.64517,
-      "startsAfterCloseFinishes": true
+    "SELECTION-VERIFICATION.json": {
+      "actualSelectionAudioPlayback": true,
+      "itemStartsOnlyAfterCueEnds": true,
+      "staticIdleDuringCue": true,
+      "rapidSelectionCancelsOldCueAndActivation": true,
+      "resetCancelsPendingActivation": true,
+      "muteSkipsCueAndContinuesSilentActivity": true,
+      "pausedPickDoesNotAutostartTimerOrAnimation": true,
+      "returnFromBackgroundReleasesPendingCue": true,
+      "timerExpiryCancelsUnstartedItem": true,
+      "pageErrors": []
     },
-    {
-      "id": "da2b8f79",
-      "action": "click",
-      "playOrder": [
-        "bar_open",
-        "bar_pourdrink",
-        "bar_glassclink",
-        "bar_close",
-        "bar_drink_gulp_vox"
+    "TIMER-UI-VERIFICATION.json": {
+      "gameStyleGreenClock": true,
+      "liveModeStartsResumesWithoutSeparateStart": true,
+      "clickingActiveLiveDoesNotResetTimer": true,
+      "liveClosesBuyMode": true,
+      "pauseAndResetWork": true,
+      "accessibleStartResumeLabels": true,
+      "customDurationsPersist": true,
+      "phaseSelectionWorks": true,
+      "rotationAndBuyModeToggleWork": true
+    },
+    "PICKS-AUDIO-VERIFICATION.json": {
+      "objects": 127,
+      "newPicks": 32,
+      "fireplaceOriginalIgnitionThenSuppliedLoop": [
+        "8eaa68ad",
+        "497a0c3e"
       ],
-      "gulpFinishes": true,
-      "gulpDurationSec": 0.646984,
-      "startsAfterCloseFinishes": true
+      "channels": [
+        {
+          "object": "1b833d24",
+          "event": "tv_action_exp",
+          "clips": 20,
+          "realSegmentTransition": true,
+          "shufflePassAndBoundary": true,
+          "pauseMuteResetCancel": true
+        },
+        {
+          "object": "5fa381c1",
+          "event": "tv_cartoon_cheap",
+          "clips": 60,
+          "realSegmentTransition": true,
+          "shufflePassAndBoundary": true,
+          "pauseMuteResetCancel": true
+        },
+        {
+          "object": "fc8d548b",
+          "event": "tv_romance_exp",
+          "clips": 18,
+          "realSegmentTransition": true,
+          "shufflePassAndBoundary": true,
+          "pauseMuteResetCancel": true
+        },
+        {
+          "object": "c192dacc",
+          "event": "tv_mystery_mod",
+          "clips": 16,
+          "realSegmentTransition": true,
+          "shufflePassAndBoundary": true,
+          "pauseMuteResetCancel": true
+        }
+      ],
+      "newOneShotInteractionsSettle": true,
+      "pondLiveFishMove": true,
+      "pageErrors": []
+    },
+    "IMPORT-VERIFICATION.json": {
+      "newSpriteViewsCompared": 528,
+      "visibleRGBAEqualsOriginal": true,
+      "suppliedAudioClipsByteCompared": 192,
+      "audioUnmodified": true,
+      "sourceZipSha256": "bc4b36325d79f19879c1d0bed839b53e79ddee5fe54d2ef5d922c669410b3e42"
+    },
+    "VERIFICATION-v4.json": {
+      "version": "drink-steam-book-v4",
+      "drinks": [
+        {
+          "id": "c2a91fd0",
+          "action": "start",
+          "playOrder": [
+            "bar_open",
+            "bar_pourdrink",
+            "bar_glassclink",
+            "bar_close",
+            "bar_drink_gulp_vox"
+          ],
+          "gulpFinishes": true,
+          "gulpDurationSec": 0.728481,
+          "startsAfterCloseFinishes": true
+        },
+        {
+          "id": "c2a91fd0",
+          "action": "click",
+          "playOrder": [
+            "bar_open",
+            "bar_pourdrink",
+            "bar_glassclink",
+            "bar_close",
+            "bar_drink_gulp_vox"
+          ],
+          "gulpFinishes": true,
+          "gulpDurationSec": 0.64517,
+          "startsAfterCloseFinishes": true
+        },
+        {
+          "id": "da2b8f79",
+          "action": "start",
+          "playOrder": [
+            "bar_open",
+            "bar_pourdrink",
+            "bar_glassclink",
+            "bar_close",
+            "bar_drink_gulp_vox"
+          ],
+          "gulpFinishes": true,
+          "gulpDurationSec": 0.745669,
+          "startsAfterCloseFinishes": true
+        },
+        {
+          "id": "da2b8f79",
+          "action": "click",
+          "playOrder": [
+            "bar_open",
+            "bar_pourdrink",
+            "bar_glassclink",
+            "bar_close",
+            "bar_drink_gulp_vox"
+          ],
+          "gulpFinishes": true,
+          "gulpDurationSec": 0.646984,
+          "startsAfterCloseFinishes": true
+        }
+      ],
+      "steamer": {
+        "poses": [
+          "1",
+          "2",
+          "3",
+          "2",
+          "1",
+          "0"
+        ],
+        "steamStartsWithClosedDoors": true,
+        "realLoopPlayback": true,
+        "staysClosedWhileLooping": true
+      },
+      "book": {
+        "usesOriginalFrames": true,
+        "scale": 2,
+        "views": [
+          "SE",
+          "SW",
+          "NW",
+          "NE"
+        ],
+        "AIAtlasAbsent": true
+      },
+      "pageErrors": []
     }
-  ],
-  "steamer": {
-    "poses": [
-      "1",
-      "2",
-      "3",
-      "2",
-      "1",
-      "0"
-    ],
-    "steamStartsWithClosedDoors": true,
-    "realLoopPlayback": true,
-    "staysClosedWhileLooping": true
   },
-  "book": {
-    "usesOriginalFrames": true,
-    "scale": 2,
-    "views": [
-      "SE",
-      "SW",
-      "NW",
-      "NE"
-    ],
-    "AIAtlasAbsent": true
-  },
-  "pageErrors": [],
-  "regression": {
-    "version": "pollux-review-v3",
-    "objects": 95,
-    "removedObjectsAbsent": true,
-    "catalogCount": 95,
-    "doubledOriginals": [
-      "d191aff7",
-      "d191ff6a",
-      "bb626ef3",
-      "2a3d8714"
-    ],
-    "channelImages": {
-      "1b833d24": {
-        "name": "Action",
-        "missingSoundEvent": "tv_action_exp",
-        "audioStatus": "awaiting-export",
-        "frames": [
-          1,
-          2,
-          3
-        ]
-      },
-      "5fa381c1": {
-        "name": "Cartoons",
-        "missingSoundEvent": "tv_cartoon_cheap",
-        "audioStatus": "awaiting-export",
-        "frames": [
-          10,
-          11,
-          12
-        ]
-      },
-      "fc8d548b": {
-        "name": "Romance",
-        "missingSoundEvent": "tv_romance_exp",
-        "audioStatus": "awaiting-export",
-        "frames": [
-          7,
-          8,
-          9
-        ]
-      }
-    },
-    "pendingAudio": [
-      "user-supplied fireplace loop",
-      "TV Action programme",
-      "TV Cartoons programme",
-      "TV Romance programme"
-    ],
-    "rejectedFireAudioUnreachable": true,
-    "mudPourStreamOmitted": true,
-    "boggsHoldsChoppedApplesAndFilledPot": true,
-    "boggsBoilingAudioPlaysAndLoops": true,
-    "steamerStaysClosedAndLoopsAudio": true,
-    "playhouseInterior": [
-      {
-        "view": "NE",
-        "changes": 83020,
-        "protectedChanges": 0
-      },
-      {
-        "view": "SE",
-        "changes": 53420,
-        "protectedChanges": 0
-      },
-      {
-        "view": "SW",
-        "changes": 72105,
-        "protectedChanges": 0
-      },
-      {
-        "view": "NW",
-        "changes": 63131,
-        "protectedChanges": 0
-      }
-    ],
-    "poseViewDraws": 2920,
-    "scaleChanges": 0,
-    "mediaChecksums": 1902,
-    "allReferencedMediaPresent": true,
-    "customDurationsPersistAfterTimerExpiry": true,
-    "responsiveWidths": [
-      320,
-      480,
-      920
-    ],
-    "seamChecks": [
-      {
-        "id": "645542df",
-        "view": "NE",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "645542df",
-        "view": "SE",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "645542df",
-        "view": "SW",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "645542df",
-        "view": "NW",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "dbeb6614",
-        "view": "NE",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "dbeb6614",
-        "view": "SE",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "dbeb6614",
-        "view": "SW",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "dbeb6614",
-        "view": "NW",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "42c078b3",
-        "view": "NE",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "42c078b3",
-        "view": "SE",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "42c078b3",
-        "view": "SW",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "42c078b3",
-        "view": "NW",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "eea95801",
-        "view": "NE",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "eea95801",
-        "view": "SE",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "eea95801",
-        "view": "SW",
-        "changedChannels": 0,
-        "maxDifference": 0
-      },
-      {
-        "id": "eea95801",
-        "view": "NW",
-        "changedChannels": 0,
-        "maxDifference": 0
-      }
-    ],
-    "pageErrors": []
-  },
-  "existingV3SeamFixesPreserved": true,
-  "caseysRoomModified": false,
-  "allCurrentMediaChecksumsVerified": 1903,
-  "gameUI": {
-    "catalogObjects": 95,
-    "allPagesReachable": true,
-    "desktopGrid": "8 by 2",
-    "thumbnailNamesHidden": true,
-    "hoverUsesOriginalNameDescriptionAndPrice": true,
-    "hoverDoesNotSelectOrPlayAudio": true,
-    "previewHoverableAndDismissible": true,
-    "keyboardFocusAndSelection": true,
-    "searchAndEmptyResults": true,
-    "previewClampedToViewport": true,
-    "touchSelectionAndDismissal": true,
-    "pageErrors": []
-  },
-  "selectionCue": {
-    "actualSelectionAudioPlayback": true,
-    "itemStartsOnlyAfterCueEnds": true,
-    "staticIdleDuringCue": true,
-    "rapidSelectionCancelsOldCueAndActivation": true,
-    "resetCancelsPendingActivation": true,
-    "muteSkipsCueAndContinuesSilentActivity": true,
-    "pausedPickDoesNotAutostartTimerOrAnimation": true,
-    "returnFromBackgroundReleasesPendingCue": true,
-    "timerExpiryCancelsUnstartedItem": true,
-    "pageErrors": []
-  },
-  "timerUI": {
-    "gameStyleGreenClock": true,
-    "liveModeStartsResumesWithoutSeparateStart": true,
-    "clickingActiveLiveDoesNotResetTimer": true,
-    "liveClosesBuyMode": true,
-    "pauseAndResetWork": true,
-    "accessibleStartResumeLabels": true,
-    "customDurationsPersist": true,
-    "phaseSelectionWorks": true,
-    "rotationAndBuyModeToggleWork": true
-  },
-  "currentGameplayRegression": {
-    "version": "drink-steam-book-v4",
-    "drinks": [
-      {
-        "id": "c2a91fd0",
-        "action": "start",
-        "playOrder": [
-          "bar_open",
-          "bar_pourdrink",
-          "bar_glassclink",
-          "bar_close",
-          "bar_drink_gulp_vox"
-        ],
-        "gulpFinishes": true,
-        "gulpDurationSec": 0.646984,
-        "startsAfterCloseFinishes": true
-      },
-      {
-        "id": "c2a91fd0",
-        "action": "click",
-        "playOrder": [
-          "bar_open",
-          "bar_pourdrink",
-          "bar_glassclink",
-          "bar_close",
-          "bar_drink_gulp_vox"
-        ],
-        "gulpFinishes": true,
-        "gulpDurationSec": 0.745669,
-        "startsAfterCloseFinishes": true
-      },
-      {
-        "id": "da2b8f79",
-        "action": "start",
-        "playOrder": [
-          "bar_open",
-          "bar_pourdrink",
-          "bar_glassclink",
-          "bar_close",
-          "bar_drink_gulp_vox"
-        ],
-        "gulpFinishes": true,
-        "gulpDurationSec": 0.745669,
-        "startsAfterCloseFinishes": true
-      },
-      {
-        "id": "da2b8f79",
-        "action": "click",
-        "playOrder": [
-          "bar_open",
-          "bar_pourdrink",
-          "bar_glassclink",
-          "bar_close",
-          "bar_drink_gulp_vox"
-        ],
-        "gulpFinishes": true,
-        "gulpDurationSec": 0.745669,
-        "startsAfterCloseFinishes": true
-      }
-    ],
-    "steamer": {
-      "poses": [
-        "1",
-        "2",
-        "3",
-        "2",
-        "1",
-        "0"
-      ],
-      "steamStartsWithClosedDoors": true,
-      "realLoopPlayback": true,
-      "staysClosedWhileLooping": true
-    },
-    "book": {
-      "usesOriginalFrames": true,
-      "scale": 2,
-      "views": [
-        "SE",
-        "SW",
-        "NW",
-        "NE"
-      ],
-      "AIAtlasAbsent": true
-    },
-    "pageErrors": []
-  }
+  "configuredPoseViewDraws": 4112,
+  "referencedMedia": 2551,
+  "visualReview": "Original source state/layer sheets and rendered SE contact sheets for all 32 new picks reviewed.",
+  "mediaPolicy": "528 new sprite views compared to original visible RGBA; 192 supplied clip references byte-compared.",
+  "caseyPackager": "Passed without changing Casey source, launcher or save storage."
 }

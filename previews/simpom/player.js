@@ -38,11 +38,17 @@ function sound(spec,defaultChannel='effect',keepExisting=false){
  if(keepExisting&&channels.get(name)?.dataset.event===e.event&&channels.get(name)?.dataset.object===object().id)return;
  stopChannel(name);if(!state.sound||document.hidden)return;
  const s=object().sounds[e.event];if(!s?.clips.length)return;
- const clip=s.clips[Math.floor(Math.random()*s.clips.length)],a=new Audio(clip.file);a.loop=e.loop??s.loop===true;a.dataset.gain=String(e.gain??1);a.volume=Math.max(0,Math.min(1,state.volume*(e.gain??1)));
- a.hidden=true;a.dataset.event=e.event;a.dataset.channel=name;a.dataset.object=object().id;root.append(a);channels.set(name,a);
+ const continuous=e.loop??s.loop===true,playlist=continuous&&s.kind==='tv-station';let queue=[],last=-1;
+ // A station is a programme made of segments, not a short sample repeated forever.
+ // Shuffle each complete pass; keep its boundary from repeating the previous clip.
+ const nextClip=()=>{if(!queue.length){queue=s.clips.map((_,i)=>i);for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}if(queue.length>1&&queue.at(-1)===last)[queue[0],queue[queue.length-1]]=[queue.at(-1),queue[0]];}last=queue.pop();return s.clips[last];};
+ const clip=playlist?nextClip():s.clips[Math.floor(Math.random()*s.clips.length)],a=new Audio(clip.file);a.loop=continuous&&!playlist;a.dataset.gain=String(e.gain??1);a.volume=Math.max(0,Math.min(1,state.volume*(e.gain??1)));
+ a.hidden=true;a.dataset.event=e.event;a.dataset.channel=name;a.dataset.object=object().id;a.dataset.playlist=String(playlist);a.dataset.clipTitle=clip.title||'';root.append(a);channels.set(name,a);
  const clear=()=>{if(channels.get(name)===a){channels.delete(name);a.remove();}};
- a.addEventListener('ended',clear);a.addEventListener('error',()=>{if(channels.get(name)===a){clear();say('A sound could not load. Keep the assets folder beside SimPom.');}});
- a.play().catch(error=>{if(channels.get(name)===a&&error.name!=='AbortError'){clear();say('Sound is blocked. Turn Sound off, then on to try again.');}});
+ const play=()=>a.play().catch(error=>{if(channels.get(name)===a&&error.name!=='AbortError'){clear();say('Sound is blocked. Turn Sound off, then on to try again.');}});
+ a.addEventListener('ended',()=>{if(channels.get(name)!==a)return;if(!playlist){clear();return;}if(!state.sound||document.hidden||a.dataset.object!==object().id){clear();return;}const clip=nextClip();a.dataset.clipTitle=clip.title||'';a.src=clip.file;play();});
+ a.addEventListener('error',()=>{if(channels.get(name)===a){clear();say('A sound could not load. Keep the assets folder beside SimPom.');}});
+ play();
 }
 const canvas=q('.sp-canvas');
 const renderer=SimPomRenderer.create({canvas,objects,behaviors,upscales,motion,onError:say,onReady:id=>{
