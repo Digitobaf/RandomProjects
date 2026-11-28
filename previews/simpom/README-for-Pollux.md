@@ -1,75 +1,40 @@
-# SimPom — Pollux picks and audio update (v7)
+# SimPom v9 — glossy artwork UI, local music and object fixes
 
-127 objects: the existing 95 plus 32 newly supplied picks. The five previously removed objects stay removed. This is still the standalone SimPom widget, not a Casey's Room integration.
+127 objects. Standalone widget, still separate from Casey's Room. The current UI implements the approved glossy blue/cream style with real controls over generated artwork skins. Live (people) starts/resumes; Buy (chair) opens the image catalog; Build (house) opens all settings. No separate Start button. Durations is a Build shortcut. Pause/Reset remain. The timer keeps counting in Buy/Build while object audio is suppressed.
 
-## Install / shared layout
+## Install and reconcile
 
-Close SimPom. Extract `SimPom-Picks-and-Audio-Update.zip` into the existing SimPom folder containing `SimPom.html`, replace included files, retain the existing `assets/` tree, and reopen the same `SimPom.html`. This is an update requiring the previous working media set; it is not a complete fresh-install bundle. The baseline is the current v6 Live Mode build. Earlier installations should apply the already-delivered Game UI update first.
+Use `SimPom-UI-Music-Update.zip`: extract beside the existing SimPom.html, keep assets, run Apply SimPom Update.cmd, reopen the same HTML. This kit requires the v7 media and contains only matching small runtime code plus 95 new media files: 90 lossless booth recordings, three UI art assets and two original font files extracted from the previous stylesheet. It never re-exports the old picks/audio bundle. Runtime lives under updates/simpom-v9 until the installer validates it and the installed files. It then backs up code in _simpom-backups and installs the complete matching runtime. Unknown newer player/object/behavior code stops before writes. Extra old media remains untouched. No private files, save exports, launcher, origin or storage keys change.
 
-```text
-SimPom.html                 Widget markup and script order
-style.css                   Sims-style blue console, green timer and Buy Mode
-player.js                   Timer, activity sequencing, mixer and TV playlists
-render-model.js             Shared native source compositor
-rendering.js                Complete-object composition followed by one display scale
-motion-masks.js             Compiled per-view movement/foreground and fixed fit bounds
-objects.js                  Sprites/layers/audio and exact game names/descriptions/prices
-behaviors.js                Editable per-object start/active/click/stop step lists
-upscales.js                 24 retained enhanced sets; no newly AI-generated frames
-assets/manifest.json         All currently referenced immutable media checksums
-assets/images/<hash>.*       Existing media plus new lossless original sprites/layers
-assets/audio/<hash>.*        Existing media plus supplied original game recordings
-OBJECT-NOTES.md             All 127 object behaviors and selected audio events
-PICKS-AND-AUDIO-v7.md        New picks, audio changes and source provenance
-SYNC-v7.json                Version, counts, source hash and baseline
-VERIFICATION.json           Browser, media and playback results
-```
+## Current layout
 
-Never overwrite hash-named media in place. New content gets a new SHA-256-based filename and manifest entry. Ship changed code and new media only. Old unused assets may remain installed. Reconcile any newer local edits before replacing code. Do not replace Casey's Room HTML/helper, private profiles, launcher, ROMs, or saves with this standalone package.
+SimPom.html — DOM/script order and three functional modes.
+style.css — artwork-backed responsive layout; external original fonts.
+player.js — timer, selection cue, mode mixer, TV/recording playlists, views/zoom.
+catalog-music.js / .css — local-folder playback and settings controls.
+objects.js — source sprites, descriptions/prices and selected sound metadata.
+behaviors.js — editable per-object recipes, 2x/native/stable rendering rules.
+render-model.js / rendering.js — original-source compositor and fixed bodies.
+motion-masks.js — compiled frame/view masks and fixed fit bounds.
+upscales.js — 24 retained enhanced sets; no new object-frame AI redraws.
+assets/manifest.json — current immutable media paths, bytes and SHA-256.
+assets/images, audio, fonts — content-hash media, never overwritten in place.
+SYNC-v9.json, VERIFICATION.json, OBJECT-NOTES.md — handoff and test results.
 
-## Preserved UI and storage
+Always share the small changed code and only new media. The installed version is authoritative; reconcile newer local changes. Never distribute private profiles, keys, ROMs, saves or backups. Keep using the same file path/browser for this standalone app, or the same origin when served. The storage key is sims-pomodoro-mockup:v3. Reload restores a paused timer and preferences.
 
-Live Mode (people icon) starts/resumes and closes Buy Mode; pressing it while running does not restart the timer or object. Pause/Reset and editable focus/break/long-break durations remain. Buy Mode has 16 image-only slots per desktop page, search, paging and hover/focus details. No categories or names beneath thumbnails. The purchase cue finishes before a running item activates; while paused a pick waits for Live Mode. Sound/volume and cue cancellation remain intact.
+## Music and modes
 
-The storage key stays `sims-pomodoro-mockup:v3`. Reload restores a paused timer. Keep the same path/browser when opening the standalone file, or the same origin if serving it. No API, model, network service, Node helper or Start AIM launcher is required by SimPom.
+The music folder picker is in Build. It uses the browser's local directory input and current-track File URL; no upload, data embedding, copied library, IndexedDB or stored permission. Selecting the parent Music folder filters Build/Buy subfolders. Direct/custom folders use supported MP3/OGG/WAV/M4A/AAC/FLAC/Opus files. Shuffle avoids immediate repeats. Sound/Volume affect both modes; hidden pages pause audio. Old URLs are revoked on track changes, folder replacement and closing. Reopening requires reselecting the folder. See LOCAL-MUSIC.md. Only Live plays object audio, including click effects; Buy keeps its selection cue. New picks wait for Live after purchase. Mode switching preserves the timer deadline and resumes ambience without replaying ignition effects.
 
-## Supplied audio
+## Object fixes
 
-Both fireplaces use `fireplace_burning_loop`, the original `FIREPLACE_LOOP.wav`, only after one-shot match/ignition. Never substitute `fire_burning` / `clown_fire_burn_sfx`; that rejected burning-Sim clip stays unreachable.
+All four TV screens use vector contours at 4x composition resolution, avoiding enlarged pixel-mask stairs. Their bodies stay fixed; channel artwork/audio stays selected as before. XLR8R uses its native sprite capped at 2x. Fruitally Perfect reuses that motor loop. Cacophonator has 15 coherent programmes: rock and male/female pop/ballads in three intensities. Each has genre introduction, matching intro, A/B/C performance, outro and producer feedback; programmes shuffle. Clicking plays one of four jingles. 93 original sound variants are reachable; seven denied-interaction voices are excluded. New FLAC files were decoded back to exact original PCM and compared. The TV playlist still shuffles its distinct original segments. Sound specs remain data-driven. Recipe timings can be edited in behaviors.js.
 
-| Object | Channel | Event | Distinct clips |
-| --- | --- | --- | --- |
-| Wall-Mounted TV | Action | `tv_action_exp` | 20 |
-| Trottco 27 Color Television B94U | Cartoons | `tv_cartoon_cheap` | 60 |
-| Soma Plasma TV | Romance | `tv_romance_exp` | 18 |
-| Monochrome TV (new) | Mystery/horror | `tv_mystery_mod` | 16 |
+Zoom/view controls work; zoom never enlarges beyond the object's fit/native cap. Default zoom is 1, so original-at-2x requests are exact. Frame fit never changes during animation. Body/animation masks need rebuilding after geometry or frame choices change, not for timing/audio-only edits. Build settings retain enhanced/sharp preferences.
 
-The export contains duplicate copies of some recordings; data removes byte-identical duplicates. Entries with `kind:'tv-station'` and a looping sound spec use a shuffled bag: one clip at a time, next clip on the real `ended` event, every distinct segment before reshuffling, no immediate repeat across bag boundaries. Audio's native `loop` is false for station playlists. Ordinary ambience still uses native looping. Pause, Reset, mute, backgrounding or changing items stops the current channel and invalidates later segment callbacks. Power/switch sounds remain one-shots.
+## Validation
 
-## Editable recipes / sprites
+Tests use a temporary loopback server and generated music fixtures, never the user's Firefox profile. No developer tools are runtime dependencies. Current checks: test-buy-mode.py, test-local-music.py, test-ui-v9.py, test-tv-edges.py, test-food-processor.py, test-recording-variety.py and test-revisions.py under tools/simpom. They cover modes/settings, local playback/privacy, original 2x sizing, TV cabinet stability/animation in all views, coherent recording stages, real FLAC playback, all configured pose/view renders, media checksums, saved durations, selection sequencing and narrow screens. The installer is tested against exact v7 code with deliberately older CSS, repeat install, corrupted media, unknown code and rollback on a simulated copy failure.
 
-`window.SIMS_BEHAVIORS = {guid: recipe}` remains plain JSON-compatible data. Each step has `state`, `layers` and positive `durationMs`; optional `sound:{event,loop?,channel?,gain?}` controls effects. `start` enters `active`; active loops only with `loop:true`, otherwise holds its last pose. Click returns to active while running, or its explicit `returnAppearance` / prior paused appearance. Stop runs on expiry, not Pause/Reset.
-
-Timing is authored preview behavior, not recovered Sims BHAV scripts. Review each object's graphics: numbered states can be unrelated stages, empty, damaged, occupied or day/night alternatives. Dynamic layers are often already baked into the full sprite; do not redraw them blindly. New picks use complete original native sprites, except reviewed single-layer effects such as live pond fish, charger sparkles and oven smoke. No frame-by-frame AI redraws. Static-only picks stay static rather than inventing movement or playing unrelated shared-IFF voices.
-
-`allowedViews` limits rotation. New selections default SE when available; Poseidon remains NE/NW only. Normal fit bounds are fixed across frames, preventing frame-by-frame zooming. Motion/foreground masks rebuild after changing graphic/layer choices or geometry; timing/audio-only edits do not need a rebuild. Existing original-at-2x items, protected Playhouse interior, mud-stream omission, closed-door steam, four gulp variants, bed restrictions and other accepted animation fixes remain intact.
-
-## Developer checks
-
-Run against a complete extracted app, including previous media:
-
-```text
-python tools/simpom/build-motion.py <app-folder> --report-dir <reports>
-python tools/simpom/test-revisions.py <app-folder> --report-dir <reports>
-python tools/simpom/test-buy-mode.py <app-folder> --report-dir <reports>
-python tools/simpom/test-drink-steam-book.py <app-folder> --report-dir <reports>
-python tools/simpom/test-pollux-picks.py <app-folder> --report-dir <reports>
-```
-
-The harness serves temporary loopback HTTP and does not access the user's Firefox profile. Browser tests cover all 127 objects / 4,112 configured pose-view draws at fixed scales, exact original-body seam checks, 2,551 media checksums, catalog/accessibility/responsive behavior, saved custom durations, actual purchase/gulp/steam playback, both fire loops, real decoded TV segment transitions and cancellation. The TV test accelerates audio to 8x, then separately exercises the full shuffle bags via ended events. Runtime requires none of these developer tools. The cloud browser disallows direct file navigation, so tested playback uses equivalent local HTTP; the app retains relative media and classic scripts for local-file use.
-
-Remaining: user-supplied desktop icon and eventual Casey's Room integration. No pending fireplace or TV programme recordings.
-
-## Local music add-on
-
-`SimPom-Local-Music.zip` adds local Build/Buy music separately from the paused visual redesign. Extract into the installed SimPom folder and run `Apply SimPom Music.cmd`; do not replace newer local HTML with the repository copy. The installer selectively updates recognized HTML/player code, backs up those two files, and keeps the installed skin/data/media. See LOCAL-MUSIC.md and MUSIC-SETUP.txt. The music picker lives in Build Mode settings; only Live plays object sounds. No music files or folder permissions are persisted.
+Pending after this release: user-supplied desktop icon and eventual Casey integration. Current requested UI/music/object changes are implemented.

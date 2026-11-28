@@ -1,6 +1,253 @@
 {
-  "version": "pollux-picks-audio-v7",
+  "version": "artwork-ui-v9",
   "checks": {
+    "LOCAL-MUSIC-VERIFICATION.json": {
+      "localFolderPlayback": true,
+      "musicPickerInBuildSettings": true,
+      "buildAndBuyBothPlayMusic": true,
+      "parentMusicFolderFiltersBuildBuy": true,
+      "shuffledTracksNoImmediateRepeat": true,
+      "oneActiveBlobUrl": true,
+      "liveModeStopsMusicAndStartsObject": true,
+      "catalogStopsObjectAndResumesMusic": true,
+      "changedPickWaitsForLive": true,
+      "countdownNotResetByModes": true,
+      "muteVolumeVisibilityWork": true,
+      "folderReplacementAndCloseRevokeUrls": true,
+      "noExternalRequests": true,
+      "noMusicInStorageOrIndexedDB": true,
+      "sourceMusicFilesUnchanged": true,
+      "reopenRequiresFolderSelection": true,
+      "timerPreferencesPreserved": true,
+      "responsiveWidths": [
+        320,
+        480,
+        1000
+      ],
+      "pageErrors": []
+    },
+    "UI-V9-VERIFICATION.json": {
+      "artworkBackedChrome": true,
+      "externalOriginalFont": true,
+      "liveBuyBuildAreDistinct": true,
+      "allSettingsInBuild": true,
+      "durationShortcutOpensBuild": true,
+      "noSeparateStart": true,
+      "sixteenImageOnlyCatalogSlots": true,
+      "rotationAndZoomWork": true,
+      "responsiveWidths": [
+        320,
+        390,
+        560,
+        760,
+        920,
+        1240
+      ],
+      "settingsModeRestoresAfterReload": true,
+      "pageErrors": []
+    },
+    "UI-VERIFICATION.json": {
+      "catalogObjects": 127,
+      "allPagesReachable": true,
+      "desktopGrid": "8 by 2",
+      "thumbnailNamesHidden": true,
+      "hoverUsesOriginalNameDescriptionAndPrice": true,
+      "hoverDoesNotSelectOrPlayAudio": true,
+      "previewHoverableAndDismissible": true,
+      "keyboardFocusAndSelection": true,
+      "searchAndEmptyResults": true,
+      "previewClampedToViewport": true,
+      "touchSelectionAndDismissal": true,
+      "pageErrors": []
+    },
+    "SELECTION-VERIFICATION.json": {
+      "actualSelectionAudioPlayback": true,
+      "itemStartsOnlyAfterCueEnds": true,
+      "staticIdleDuringCue": true,
+      "rapidSelectionCancelsOldCueAndActivation": true,
+      "resetCancelsPendingActivation": true,
+      "muteSkipsCueAndContinuesSilentActivity": true,
+      "pausedPickDoesNotAutostartTimerOrAnimation": true,
+      "returnFromBackgroundReleasesPendingCue": true,
+      "timerExpiryCancelsUnstartedItem": true,
+      "pageErrors": []
+    },
+    "TIMER-UI-VERIFICATION.json": {
+      "liveModeStartsResumesWithoutSeparateStart": true,
+      "clickingActiveLiveDoesNotResetTimer": true,
+      "liveClosesBuyMode": true,
+      "pauseAndResetWork": true,
+      "accessibleStartResumeLabels": true,
+      "customDurationsPersist": true,
+      "phaseSelectionWorks": true,
+      "rotationAndBuyModeToggleWork": true,
+      "gameStyleCreamClock": true
+    },
+    "TV-EDGES-VERIFICATION.json": {
+      "checks": [
+        {
+          "id": "1b833d24",
+          "view": "NE",
+          "bodyChanges": 0,
+          "screenChanges": 0,
+          "vectorContour": false
+        },
+        {
+          "id": "1b833d24",
+          "view": "SE",
+          "bodyChanges": 0,
+          "screenChanges": 123884,
+          "vectorContour": true
+        },
+        {
+          "id": "1b833d24",
+          "view": "SW",
+          "bodyChanges": 0,
+          "screenChanges": 124420,
+          "vectorContour": true
+        },
+        {
+          "id": "1b833d24",
+          "view": "NW",
+          "bodyChanges": 0,
+          "screenChanges": 0,
+          "vectorContour": false
+        },
+        {
+          "id": "5fa381c1",
+          "view": "NE",
+          "bodyChanges": 0,
+          "screenChanges": 0,
+          "vectorContour": false
+        },
+        {
+          "id": "5fa381c1",
+          "view": "SE",
+          "bodyChanges": 0,
+          "screenChanges": 48109,
+          "vectorContour": true
+        },
+        {
+          "id": "5fa381c1",
+          "view": "SW",
+          "bodyChanges": 0,
+          "screenChanges": 48319,
+          "vectorContour": true
+        },
+        {
+          "id": "5fa381c1",
+          "view": "NW",
+          "bodyChanges": 0,
+          "screenChanges": 0,
+          "vectorContour": false
+        },
+        {
+          "id": "fc8d548b",
+          "view": "NE",
+          "bodyChanges": 0,
+          "screenChanges": 0,
+          "vectorContour": false
+        },
+        {
+          "id": "fc8d548b",
+          "view": "SE",
+          "bodyChanges": 0,
+          "screenChanges": 96792,
+          "vectorContour": true
+        },
+        {
+          "id": "fc8d548b",
+          "view": "SW",
+          "bodyChanges": 0,
+          "screenChanges": 96942,
+          "vectorContour": true
+        },
+        {
+          "id": "fc8d548b",
+          "view": "NW",
+          "bodyChanges": 0,
+          "screenChanges": 0,
+          "vectorContour": false
+        },
+        {
+          "id": "c192dacc",
+          "view": "NE",
+          "bodyChanges": 0,
+          "screenChanges": 0,
+          "vectorContour": false
+        },
+        {
+          "id": "c192dacc",
+          "view": "SE",
+          "bodyChanges": 0,
+          "screenChanges": 7440,
+          "vectorContour": true
+        },
+        {
+          "id": "c192dacc",
+          "view": "SW",
+          "bodyChanges": 0,
+          "screenChanges": 7125,
+          "vectorContour": true
+        },
+        {
+          "id": "c192dacc",
+          "view": "NW",
+          "bodyChanges": 0,
+          "screenChanges": 0,
+          "vectorContour": false
+        }
+      ],
+      "pageErrors": []
+    },
+    "FOOD-PROCESSOR-VERIFICATION.json": {
+      "originalFoodProcessorAt2xAllViews": [
+        {
+          "view": "SE",
+          "scale": "2.00000000",
+          "enhanced": "false"
+        },
+        {
+          "view": "SW",
+          "scale": "2.00000000",
+          "enhanced": "false"
+        },
+        {
+          "view": "NW",
+          "scale": "2.00000000",
+          "enhanced": "false"
+        },
+        {
+          "view": "NE",
+          "scale": "2.00000000",
+          "enhanced": "false"
+        }
+      ],
+      "smoothieMotorMatchesProcessor": true,
+      "smoothieAnimationStatesSeen": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "motorContinuesAcrossGraphicLoops": true,
+      "pauseStopsMotor": true,
+      "pageErrors": []
+    },
+    "RECORDING-VERIFICATION.json": {
+      "programmes": 15,
+      "clips": 89,
+      "reachable": 89,
+      "stagesChecked": 112,
+      "jingleVariants": 4,
+      "realFLACPlaybackAndSegmentTransition": true,
+      "coherentIntroPerformanceOutroFeedbackOrder": true,
+      "pausedAndResetAudioStops": true,
+      "clickJingleThenReturnToRecording": true,
+      "pageErrors": []
+    },
     "VERIFICATION-v3.json": {
       "version": "pollux-picks-v7",
       "objects": 127,
@@ -74,7 +321,7 @@
       ],
       "poseViewDraws": 4112,
       "scaleChanges": 0,
-      "mediaChecksums": 2551,
+      "mediaChecksums": 2646,
       "allReferencedMediaPresent": true,
       "customDurationsPersistAfterTimerExpiry": true,
       "responsiveWidths": [
@@ -182,185 +429,17 @@
       ],
       "pageErrors": []
     },
-    "UI-VERIFICATION.json": {
-      "catalogObjects": 127,
-      "allPagesReachable": true,
-      "desktopGrid": "8 by 2",
-      "thumbnailNamesHidden": true,
-      "hoverUsesOriginalNameDescriptionAndPrice": true,
-      "hoverDoesNotSelectOrPlayAudio": true,
-      "previewHoverableAndDismissible": true,
-      "keyboardFocusAndSelection": true,
-      "searchAndEmptyResults": true,
-      "previewClampedToViewport": true,
-      "touchSelectionAndDismissal": true,
-      "pageErrors": []
-    },
-    "SELECTION-VERIFICATION.json": {
-      "actualSelectionAudioPlayback": true,
-      "itemStartsOnlyAfterCueEnds": true,
-      "staticIdleDuringCue": true,
-      "rapidSelectionCancelsOldCueAndActivation": true,
-      "resetCancelsPendingActivation": true,
-      "muteSkipsCueAndContinuesSilentActivity": true,
-      "pausedPickDoesNotAutostartTimerOrAnimation": true,
-      "returnFromBackgroundReleasesPendingCue": true,
-      "timerExpiryCancelsUnstartedItem": true,
-      "pageErrors": []
-    },
-    "TIMER-UI-VERIFICATION.json": {
-      "gameStyleGreenClock": true,
-      "liveModeStartsResumesWithoutSeparateStart": true,
-      "clickingActiveLiveDoesNotResetTimer": true,
-      "liveClosesBuyMode": true,
-      "pauseAndResetWork": true,
-      "accessibleStartResumeLabels": true,
-      "customDurationsPersist": true,
-      "phaseSelectionWorks": true,
-      "rotationAndBuyModeToggleWork": true
-    },
-    "PICKS-AUDIO-VERIFICATION.json": {
-      "objects": 127,
-      "newPicks": 32,
-      "fireplaceOriginalIgnitionThenSuppliedLoop": [
-        "8eaa68ad",
-        "497a0c3e"
-      ],
-      "channels": [
-        {
-          "object": "1b833d24",
-          "event": "tv_action_exp",
-          "clips": 20,
-          "realSegmentTransition": true,
-          "shufflePassAndBoundary": true,
-          "pauseMuteResetCancel": true
-        },
-        {
-          "object": "5fa381c1",
-          "event": "tv_cartoon_cheap",
-          "clips": 60,
-          "realSegmentTransition": true,
-          "shufflePassAndBoundary": true,
-          "pauseMuteResetCancel": true
-        },
-        {
-          "object": "fc8d548b",
-          "event": "tv_romance_exp",
-          "clips": 18,
-          "realSegmentTransition": true,
-          "shufflePassAndBoundary": true,
-          "pauseMuteResetCancel": true
-        },
-        {
-          "object": "c192dacc",
-          "event": "tv_mystery_mod",
-          "clips": 16,
-          "realSegmentTransition": true,
-          "shufflePassAndBoundary": true,
-          "pauseMuteResetCancel": true
-        }
-      ],
-      "newOneShotInteractionsSettle": true,
-      "pondLiveFishMove": true,
-      "pageErrors": []
-    },
-    "IMPORT-VERIFICATION.json": {
-      "newSpriteViewsCompared": 528,
-      "visibleRGBAEqualsOriginal": true,
-      "suppliedAudioClipsByteCompared": 192,
-      "audioUnmodified": true,
-      "sourceZipSha256": "bc4b36325d79f19879c1d0bed839b53e79ddee5fe54d2ef5d922c669410b3e42"
-    },
-    "VERIFICATION-v4.json": {
-      "version": "drink-steam-book-v4",
-      "drinks": [
-        {
-          "id": "c2a91fd0",
-          "action": "start",
-          "playOrder": [
-            "bar_open",
-            "bar_pourdrink",
-            "bar_glassclink",
-            "bar_close",
-            "bar_drink_gulp_vox"
-          ],
-          "gulpFinishes": true,
-          "gulpDurationSec": 0.728481,
-          "startsAfterCloseFinishes": true
-        },
-        {
-          "id": "c2a91fd0",
-          "action": "click",
-          "playOrder": [
-            "bar_open",
-            "bar_pourdrink",
-            "bar_glassclink",
-            "bar_close",
-            "bar_drink_gulp_vox"
-          ],
-          "gulpFinishes": true,
-          "gulpDurationSec": 0.64517,
-          "startsAfterCloseFinishes": true
-        },
-        {
-          "id": "da2b8f79",
-          "action": "start",
-          "playOrder": [
-            "bar_open",
-            "bar_pourdrink",
-            "bar_glassclink",
-            "bar_close",
-            "bar_drink_gulp_vox"
-          ],
-          "gulpFinishes": true,
-          "gulpDurationSec": 0.745669,
-          "startsAfterCloseFinishes": true
-        },
-        {
-          "id": "da2b8f79",
-          "action": "click",
-          "playOrder": [
-            "bar_open",
-            "bar_pourdrink",
-            "bar_glassclink",
-            "bar_close",
-            "bar_drink_gulp_vox"
-          ],
-          "gulpFinishes": true,
-          "gulpDurationSec": 0.646984,
-          "startsAfterCloseFinishes": true
-        }
-      ],
-      "steamer": {
-        "poses": [
-          "1",
-          "2",
-          "3",
-          "2",
-          "1",
-          "0"
-        ],
-        "steamStartsWithClosedDoors": true,
-        "realLoopPlayback": true,
-        "staysClosedWhileLooping": true
-      },
-      "book": {
-        "usesOriginalFrames": true,
-        "scale": 2,
-        "views": [
-          "SE",
-          "SW",
-          "NW",
-          "NE"
-        ],
-        "AIAtlasAbsent": true
-      },
-      "pageErrors": []
+    "INSTALL-VERIFICATION.json": {
+      "oldStylesheetMismatchRepaired": true,
+      "matchingRuntimeInstalled": true,
+      "originalCodeBackedUp": true,
+      "unknownNewerCodePreserved": true,
+      "corruptMediaStopsBeforeCodeChanges": true,
+      "copyFailureRollsBackCode": true,
+      "idempotent": true
     }
   },
-  "configuredPoseViewDraws": 4112,
-  "referencedMedia": 2551,
-  "visualReview": "Original source state/layer sheets and rendered SE contact sheets for all 32 new picks reviewed.",
-  "mediaPolicy": "528 new sprite views compared to original visible RGBA; 192 supplied clip references byte-compared.",
-  "caseyPackager": "Passed without changing Casey source, launcher or save storage."
+  "boothAudioPCMVerified": 90,
+  "boothOriginalPCMUnchanged": true,
+  "visualReview": "Actual Live, Buy and Build browser renders inspected. Glossy artwork assets used behind real controls."
 }

@@ -4394,9 +4394,13 @@ window.SIMS_BEHAVIORS = {
           "layers": []
         }
       ],
-      "loop": true
+      "loop": true,
+      "sound": {
+        "event": "foodproc_srun",
+        "loop": true
+      }
     },
-    "note": "Smoothie machine graphic sequence, no matching machine sound in export.",
+    "note": "Existing six-frame smoothie sequence, now with the XLR8R motor sound looping while the timer runs.",
     "hint": "Rotate to see the other sides."
   },
   "1772dd4f": {
@@ -5336,7 +5340,8 @@ window.SIMS_BEHAVIORS = {
           ]
         ],
         "NW": []
-      }
+      },
+      "smoothScreen": true
     },
     "channel": {
       "name": "Action",
@@ -5670,7 +5675,8 @@ window.SIMS_BEHAVIORS = {
           ]
         ],
         "NW": []
-      }
+      },
+      "smoothScreen": true
     },
     "channel": {
       "name": "Cartoons",
@@ -5956,7 +5962,8 @@ window.SIMS_BEHAVIORS = {
           ]
         ],
         "NW": []
-      }
+      },
+      "smoothScreen": true
     },
     "channel": {
       "name": "Romance",
@@ -7946,7 +7953,173 @@ window.SIMS_BEHAVIORS = {
       }
     },
     "render": {
-      "native": true
+      "stable": true,
+      "base": {
+        "state": 0,
+        "durationMs": 250,
+        "layers": []
+      },
+      "smoothScreen": true,
+      "nativeRegions": {
+        "NE": [],
+        "SE": [
+          [
+            30,
+            36
+          ],
+          [
+            43,
+            29
+          ],
+          [
+            45,
+            31
+          ],
+          [
+            45,
+            42
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            42,
+            46
+          ],
+          [
+            34,
+            50
+          ],
+          [
+            31,
+            50
+          ],
+          [
+            30,
+            49
+          ]
+        ],
+        "SW": [
+          [
+            10,
+            30
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            24,
+            36
+          ],
+          [
+            25,
+            37
+          ],
+          [
+            25,
+            50
+          ],
+          [
+            22,
+            50
+          ],
+          [
+            14,
+            46
+          ],
+          [
+            11,
+            43
+          ],
+          [
+            10,
+            41
+          ]
+        ],
+        "NW": []
+      },
+      "regions": {
+        "NE": [],
+        "SE": [
+          [
+            30,
+            36
+          ],
+          [
+            43,
+            29
+          ],
+          [
+            45,
+            31
+          ],
+          [
+            45,
+            42
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            42,
+            46
+          ],
+          [
+            34,
+            50
+          ],
+          [
+            31,
+            50
+          ],
+          [
+            30,
+            49
+          ]
+        ],
+        "SW": [
+          [
+            10,
+            30
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            24,
+            36
+          ],
+          [
+            25,
+            37
+          ],
+          [
+            25,
+            50
+          ],
+          [
+            22,
+            50
+          ],
+          [
+            14,
+            46
+          ],
+          [
+            11,
+            43
+          ],
+          [
+            10,
+            41
+          ]
+        ],
+        "NW": []
+      }
     },
     "note": "Monochrome TV: mystery/horror programme clips shuffled without immediate repeats, screen images only.",
     "hint": "Original game object.",
@@ -8015,9 +8188,10 @@ window.SIMS_BEHAVIORS = {
       }
     },
     "render": {
-      "native": true
+      "native": true,
+      "nativeScale": 2
     },
-    "note": "The three graphics are identical. Original body stays fixed; motor sound loops while running.",
+    "note": "Original native food processor capped at 2x, with its motor sound looping while running.",
     "hint": "Original game object."
   },
   "7b21053a": {
@@ -9326,25 +9500,21 @@ window.SIMS_BEHAVIORS = {
         }
       ],
       "sound": {
-        "event": "Camerock_Meda",
+        "event": "recording_programmes",
         "loop": true
       }
     },
     "render": {
       "native": true
     },
-    "note": "Original recording booth; intro once, medium instrumental loop, ending once. No arbitrary unnamed graphic cycling.",
-    "hint": "Original game object.",
+    "note": "15 coherent recording programmes: rock, male/female pop and ballads in three intensities. Each plays genre introduction, matching music intro, A/B/C performance, outro, then producer feedback. Programmes shuffle; click plays one of four jingles. 93 original sound variations, lossless audio.",
+    "hint": "Click for one of the recording jingles.",
     "start": {
       "steps": [
         {
           "state": 1,
-          "durationMs": 3140,
           "layers": [],
-          "sound": {
-            "event": "Camerock_Intro",
-            "loop": false
-          }
+          "durationMs": 120
         }
       ]
     },
@@ -9352,25 +9522,21 @@ window.SIMS_BEHAVIORS = {
       "steps": [
         {
           "state": 1,
-          "durationMs": 3140,
           "layers": [],
-          "sound": {
-            "event": "Camerock_Intro",
-            "loop": false
-          }
+          "durationMs": 8330
         }
-      ]
+      ],
+      "sound": {
+        "event": "recording_jingles",
+        "loop": false
+      }
     },
     "stop": {
       "steps": [
         {
           "state": 0,
-          "durationMs": 4030,
           "layers": [],
-          "sound": {
-            "event": "Camerock_End",
-            "loop": false
-          }
+          "durationMs": 300
         }
       ]
     }

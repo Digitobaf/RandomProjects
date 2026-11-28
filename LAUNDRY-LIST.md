@@ -24,8 +24,12 @@ SimPom remains standalone; no Casey integration or desktop icon yet. The user wi
 
 Live Mode now starts/resumes and returns from Buy Mode without a separate Start button. Re-clicking an active Live Mode does not reset the timer. Pause/Reset and custom durations remain.
 
-## Local music follow-up
+## Current combined SimPom update
 
-Implemented independently of the paused visual redesign: Build Mode settings include a local music-folder picker. Build/Buy music plays directly from the user's files; object audio plays in Live only. No soundtrack download, copied music, browser music storage or changed save key. The small installer patches recognized installed HTML/player while preserving newer skins and all object data.
+The approved artwork UI, Live/Buy/Build modes, local Build/Buy music with settings in Build, TV screen-edge smoothing, original 2x XLR8R, smoothie motor and expanded Cacophonator are implemented together in SimPom-UI-Music-Update.zip. All 127 objects and prior fixes remain. Use Apply SimPom Update.cmd so matching UI files install together with backups. The user's music stays in its folder and is reselected each session. Only the desktop icon and future Casey integration remain pending.
+## Current combined SimPom update
 
-The visual redesign remains paused for review. TV contour, original 2x XLR8R, smoothie motor and expanded Cacophonator changes were prepared separately; they are not delivered by this music-only installer.
+The approved artwork UI, Live/Buy/Build modes, local Build/Buy music with settings in Build, TV screen-edge smoothing, original 2x XLR8R, smoothie motor and expanded Cacophonator are implemented together in SimPom-UI-Music-Update.zip. All 127 objects and prior fixes remain. Use Apply SimPom Update.cmd so matching UI files install together with backups. The user's music stays in its folder and is reselected each session. Only the desktop icon and future Casey integration remain pending.
+## Current combined SimPom update
+
+The approved artwork UI, Live/Buy/Build modes, local Build/Buy music with settings in Build, TV screen-edge smoothing, original 2x XLR8R, smoothie motor and expanded Cacophonator are implemented together in SimPom-UI-Music-Update.zip. All 127 objects and prior fixes remain. Use Apply SimPom Update.cmd so matching UI files install together with backups. The user's music stays in its folder and is reselected each session. Only the desktop icon and future Casey integration remain pending.

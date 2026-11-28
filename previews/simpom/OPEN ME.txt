@@ -1,18 +1,37 @@
-SIMPOM — NEW PICKS AND AUDIO UPDATE (v7)
+SIMPOM — GLOSSY UI, LOCAL MUSIC AND OBJECT FIXES (v9)
 
+INSTALL
 1. Close SimPom.
-2. Extract into your EXISTING SimPom folder containing SimPom.html.
-3. Replace included files, keep all existing assets, and reopen SimPom.html.
+2. Extract this ZIP into your EXISTING SimPom folder containing SimPom.html.
+3. Double-click Apply SimPom Update.cmd and wait for Done.
+4. Reopen the SAME SimPom.html.
 
-127 picks (32 new), original game sounds and applicable animations.
-The fireplace now crackles continuously after lighting.
-The TVs play their selected programmes, with multiple rotating sound clips.
-Previous item fixes, Live Mode controls and your custom timer durations remain.
+Keep your existing assets. This is an update, not a fresh full install.
+The installer uses the Node.js already on your PC. It checks the media,
+backs up your previous code under _simpom-backups, and installs matching
+HTML, stylesheet, player and data together. Unrecognized newer code stops
+the install before your app code changes. No Casey launcher changes.
 
-The people icon starts/resumes the timer. Buy Mode selects an object.
-Hover a thumbnail for the original name, price and description.
+MODES
+People = Live: start/resume timer and object sounds.
+Chair = Buy: choose objects; hover for the original name and description.
+House = Build: music folder, durations, volume and sprite settings.
+Durations is also a shortcut to Build. Pause and Reset remain separate.
+The timer keeps counting while you browse. Object sounds play only in Live.
 
-This is a changed-files update; previous media is required.
-It remains separate from Casey's Room. No Start AIM launcher is needed.
-Do not erase the existing SimPom folder or its assets.
-See README-for-Pollux.md for the shared editing workflow.
+MUSIC
+In Build, click Music folder... and choose your local Sims Music folder.
+If it contains Build and Buy subfolders, only those tracks are used.
+You can also select Build, Buy or a custom music folder directly.
+Tracks shuffle while Buy/Build is open. Music stops when you enter Live.
+Files stay where they are: no upload, copy or browser music storage.
+Choose the folder again each time you reopen SimPom.
+
+INCLUDED
+Glossy blue artwork UI with Live/Buy/Build and the cream timer.
+Smoother TV screen edges; all selected channels/sounds retained.
+Original XLR8R at 2x, plus its motor on Fruitally Perfect.
+Cacophonator: 15 varied recording programmes, 93 sound variations including
+four click jingles. New clips are compressed losslessly.
+All 127 picks and earlier fixes remain. Your timer preferences stay.
+See README-for-Pollux.md for the shared asset/code workflow.

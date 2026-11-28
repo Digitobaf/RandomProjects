@@ -34,16 +34,26 @@ function create({canvas,objects,behaviors,upscales,motion,onError=()=>{},onReady
   // Clearing and re-drawing a clipped edge on the scaled display canvas creates
   // double antialiasing coverage and visible dark seams, even on identical pixels.
   const ctx=stageCtx,rule=behaviors[o.id],m=motion[o.id]||{},c=o.canvas[v],current=native(o,s,v);if(!current)return null;
-  const factor=rule.render?.stable&&options.enhanced&&upscales[o.id]?4:1;
+  const factor=rule.render?.smoothScreen||(rule.render?.stable&&options.enhanced&&upscales[o.id])?4:1;
   if(stage.width!==c.width*factor||stage.height!==c.height*factor){stage.width=c.width*factor;stage.height=c.height*factor;}
   ctx.setTransform(factor,0,0,factor,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   if(rule.render?.stable){
    const b=R.baseSpec(rule,s),base=native(o,b,v);if(!base)return false;
    const bodyKey=o.id+':'+v+':'+R.specKey(b)+':'+options.enhanced;let master=masterCache.get(bodyKey);
    if(!master){master=(options.enhanced?enhanced(o,b,v,base):null)||base;masterCache.set(bodyKey,master);}
-   ctx.drawImage(master,0,0,c.width,c.height);nativeUnderlay(ctx,o,s,v,current);
-   if(m.masks?.[v]?.length&&(!rule.render.transientOnly||options.activity==='click')){
-    ctx.save();ctx.clip(path(o,v,'masks'));ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(current,0,0,c.width,c.height);ctx.restore();
+   ctx.drawImage(master,0,0,c.width,c.height);
+   if(rule.render.smoothScreen){
+    // Keep the original vector screen contour at 4x resolution. Compiled
+    // one-pixel mask runs turn a diagonal glass edge into enlarged stairs.
+    // Draw opaque programme pixels over the fixed body in one clipped pass;
+    // clearing an antialiased edge first would leave a dark seam.
+    const points=rule.render.nativeRegions?.[v];
+    if(points?.length){ctx.save();ctx.clip(R.polygon(points));ctx.drawImage(current,0,0,c.width,c.height);ctx.restore();}
+   }else{
+    nativeUnderlay(ctx,o,s,v,current);
+    if(m.masks?.[v]?.length&&(!rule.render.transientOnly||options.activity==='click')){
+     ctx.save();ctx.clip(path(o,v,'masks'));ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(current,0,0,c.width,c.height);ctx.restore();
+    }
    }
    R.paintFill(ctx,o,s,v,rule,m,base);R.drawLight(ctx,o,s,v,rule,m,base);
    if(m.foreground?.[v]?.length){ctx.save();ctx.clip(path(o,v,'foreground'));ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(base,0,0,c.width,c.height);ctx.restore();}
@@ -59,13 +69,14 @@ function create({canvas,objects,behaviors,upscales,motion,onError=()=>{},onReady
   const maxW=Math.max(...all.map(b=>b.width)),maxH=Math.max(...all.map(b=>b.height)),pivot={x:b.x+b.width/2,y:b.y+b.height/2};
   let scale=Math.min((w-42)/maxW,(h-28)/maxH);
   if(Number.isFinite(rule.render?.nativeScale))scale=Math.min(scale,rule.render.nativeScale);
+  scale*=Math.max(.4,Math.min(1,options.zoom??1));
   // Only explicitly declared oversized transient effects (the gnome explosion)
   // may temporarily change fit. Normal animation never recomputes object scale.
   if(options.fit==='transient'){
    const f=m.frameBounds?.[v]?.[R.specKey(s)+':'+(s.appearance||'')];if(f){const ex=Math.max(Math.abs(f.x-pivot.x),Math.abs(f.x+f.width-pivot.x)),ey=Math.max(Math.abs(f.y-pivot.y),Math.abs(f.y+f.height-pivot.y));scale=Math.min(scale,(w/2-8)/ex,(h/2-8)/ey);}
   }
   const angle=s.rotationValue??s.rotation??0,water=s.waterValue??(typeof s.water==='number'?s.water:0),a=s.appearance||'';
-  const key=[o.id,v,R.specKey(s),s.light,a,Math.round(water*200),Math.round(angle*100),w,h,dpr,options.enhanced,options.sharp,options.activity,options.running,options.fit].join(':');if(key===drawKey)return;
+  const key=[o.id,v,R.specKey(s),s.light,a,Math.round(water*200),Math.round(angle*100),w,h,dpr,options.enhanced,options.sharp,options.zoom,options.activity,options.running,options.fit].join(':');if(key===drawKey)return;
   if(o.id!==lastDrawnId){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);canvas.dataset.pending='true';}
   const source=native(o,s,v);if(!source)return;
   const originalBase=rule.render?.stable?native(o,R.baseSpec(rule,s),v):source;if(!originalBase)return;

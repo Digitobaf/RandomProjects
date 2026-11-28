@@ -2,7 +2,7 @@
 'use strict';
 const objects=window.SIMS_OBJECTS,behaviors=window.SIMS_BEHAVIORS,upscales=window.SIMS_UPSCALES||{},motion=window.SIMPOM_MOTION||{},R=window.SimPomRaster,views=R.views;
 const root=document.querySelector('#sims-pomodoro-preview'),q=s=>root.querySelector(s),storageKey='sims-pomodoro-mockup:v3';
-let state={objectId:'98e0f8bd',view:1,viewDefaultVersion:2,focus:25,break:15,long:30,every:4,done:0,mode:'focus',remaining:1500000,endAt:0,running:false,sound:true,volume:.5,enhanced:true,sharp:false,catalogOpen:true,settingsOpen:false};
+let state={objectId:'98e0f8bd',view:1,viewDefaultVersion:2,focus:25,break:15,long:30,every:4,done:0,mode:'focus',remaining:1500000,endAt:0,running:false,sound:true,volume:.5,enhanced:true,sharp:false,zoom:1,catalogOpen:true,settingsOpen:false};
 let run=null,pausedRun=null,heldFrame=null,previewReturn=null,needsActivation=false,page=0,query='',previewedId='',selectionPending=false,selectionTicket=0,selectionTimer=0;const channels=new Map();
 const object=()=>objects.find(o=>o.id===state.objectId)||objects[0],behavior=()=>behaviors[object().id],duration=()=>Math.round(state[state.mode]*60000),remaining=()=>state.running?Math.max(0,state.endAt-Date.now()):state.remaining;
 const say=text=>q('.sp-announcement').textContent=text;
@@ -15,6 +15,7 @@ try{
  if(!R.objectViews(object()).includes(views[state.view]))state.view=R.defaultView(object());
  if(['focus','break','long'].includes(saved.mode))state.mode=saved.mode;
  for(const k of['sound','enhanced','sharp','catalogOpen','settingsOpen'])if(typeof saved[k]==='boolean')state[k]=saved[k];
+ if(Number.isFinite(saved.zoom)&&saved.zoom>=.4&&saved.zoom<=1)state.zoom=saved.zoom;
  if(Number.isFinite(saved.volume)&&saved.volume>=0&&saved.volume<=1)state.volume=saved.volume;
  if(Number.isInteger(saved.every)&&saved.every>=1&&saved.every<=12)state.every=saved.every;
  if(Number.isInteger(saved.done)&&saved.done>=0)state.done=saved.done;
@@ -38,15 +39,28 @@ function sound(spec,defaultChannel='effect',keepExisting=false){
  if(keepExisting&&channels.get(name)?.dataset.event===e.event&&channels.get(name)?.dataset.object===object().id)return;
  stopChannel(name);if(!state.sound||document.hidden||isNonLiveMode())return;
  const s=object().sounds[e.event];if(!s?.clips.length)return;
- const continuous=e.loop??s.loop===true,playlist=continuous&&s.kind==='tv-station';let queue=[],last=-1;
- // A station is a programme made of segments, not a short sample repeated forever.
- // Shuffle each complete pass; keep its boundary from repeating the previous clip.
- const nextClip=()=>{if(!queue.length){queue=s.clips.map((_,i)=>i);for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}if(queue.length>1&&queue.at(-1)===last)[queue[0],queue[queue.length-1]]=[queue.at(-1),queue[0]];}last=queue.pop();return s.clips[last];};
+ const continuous=e.loop??s.loop===true,playlist=continuous&&['tv-station','programmes'].includes(s.kind);
+ let queue=[],last=-1,programmeQueue=[],lastProgramme=-1,programmeLabel='';
+ const shuffled=values=>{for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]];}return values;};
+ // TV segments shuffle freely. Authored recordings keep their intro, A/B/C,
+ // outro and feedback together, then move to a different performance.
+ const nextClip=()=>{
+  if(!queue.length){
+   if(s.kind==='programmes'&&s.programmes?.length){
+    if(!programmeQueue.length){programmeQueue=shuffled(s.programmes.map((_,i)=>i));if(programmeQueue.length>1&&programmeQueue.at(-1)===lastProgramme)[programmeQueue[0],programmeQueue[programmeQueue.length-1]]=[programmeQueue.at(-1),programmeQueue[0]];}
+    lastProgramme=programmeQueue.pop();const programme=s.programmes[lastProgramme];programmeLabel=programme.label;
+    queue=programme.stages.map(choices=>choices[Math.floor(Math.random()*choices.length)]).reverse();
+   }else{
+    queue=shuffled(s.clips.map((_,i)=>i));if(queue.length>1&&queue.at(-1)===last)[queue[0],queue[queue.length-1]]=[queue.at(-1),queue[0]];
+   }
+  }
+  last=queue.pop();return s.clips[last];
+ };
  const clip=playlist?nextClip():s.clips[Math.floor(Math.random()*s.clips.length)],a=new Audio(clip.file);a.loop=continuous&&!playlist;a.dataset.gain=String(e.gain??1);a.volume=Math.max(0,Math.min(1,state.volume*(e.gain??1)));
- a.hidden=true;a.dataset.event=e.event;a.dataset.channel=name;a.dataset.object=object().id;a.dataset.playlist=String(playlist);a.dataset.clipTitle=clip.title||'';root.append(a);channels.set(name,a);
+ a.hidden=true;a.dataset.event=e.event;a.dataset.channel=name;a.dataset.object=object().id;a.dataset.playlist=String(playlist);a.dataset.clipTitle=clip.title||'';a.dataset.programme=programmeLabel;root.append(a);channels.set(name,a);
  const clear=()=>{if(channels.get(name)===a){channels.delete(name);a.remove();}};
  const play=()=>a.play().catch(error=>{if(channels.get(name)===a&&error.name!=='AbortError'){clear();say('Sound is blocked. Turn Sound off, then on to try again.');}});
- a.addEventListener('ended',()=>{if(channels.get(name)!==a)return;if(!playlist){clear();return;}if(!state.sound||document.hidden||isNonLiveMode()||a.dataset.object!==object().id){clear();return;}const clip=nextClip();a.dataset.clipTitle=clip.title||'';a.src=clip.file;play();});
+ a.addEventListener('ended',()=>{if(channels.get(name)!==a)return;if(!playlist){clear();return;}if(!state.sound||document.hidden||isNonLiveMode()||a.dataset.object!==object().id){clear();return;}const clip=nextClip();a.dataset.clipTitle=clip.title||'';a.dataset.programme=programmeLabel;a.src=clip.file;play();});
  a.addEventListener('error',()=>{if(channels.get(name)===a){clear();say('A sound could not load. Keep the assets folder beside SimPom.');}});
  play();
 }
@@ -139,7 +153,7 @@ function frame(now=performance.now()){
 }
 function draw(){
  const s=frame(),activity=run?.kind||(pausedRun?'paused':'idle'),fit=run?.sequence.fit;
- renderer.draw(object(),s,views[state.view],{enhanced:state.enhanced,sharp:state.sharp,activity,running:state.running,fit});
+ renderer.draw(object(),s,views[state.view],{enhanced:state.enhanced,sharp:state.sharp,zoom:state.zoom,activity,running:state.running,fit});
 }
 function resetActivity({clearHeld=true}={}){silence();run=null;pausedRun=null;previewReturn=null;needsActivation=false;if(clearHeld)heldFrame=null;renderer.invalidate();}
 function renderClock(){
@@ -152,7 +166,7 @@ function render(){
  q('[data-action=start]').disabled=!renderer.ready||selectionPending;q('[data-action=start]').setAttribute('aria-pressed',String(state.running&&!isNonLiveMode()));q('.sp-sprite-button').disabled=!renderer.ready||selectionPending;const startLabel=!state.running&&(pausedRun||state.remaining<duration())?'Resume':'Start';q('.sp-start-label').textContent=startLabel;const liveLabel=state.running?'Live Mode: timer running':'Live Mode: '+startLabel+' timer';q('[data-action=start]').setAttribute('aria-label',liveLabel);q('[data-action=start]').title=liveLabel;q('[data-action=pause]').disabled=!state.running;
  q('.sp-phase').value=state.mode;q('.sp-sound-button').textContent='Sound: '+(state.sound?'on':'off');q('.sp-sound-button').setAttribute('aria-pressed',String(state.sound));q('.sp-count').textContent=objects.length+' picks';q('.sp-session').textContent='Session '+(state.done%state.every+1)+' of '+state.every;
  for(const input of root.querySelectorAll('[data-duration]'))if(document.activeElement!==input)input.value=state[input.dataset.duration];q('.sp-cycles').value=state.every;q('.sp-volume').value=state.volume;q('.sp-enhanced').checked=state.enhanced;q('.sp-sharp').checked=state.sharp;
- for(const b of root.querySelectorAll('.sp-tile'))b.setAttribute('aria-pressed',String(b.dataset.object===o.id));if(!state.catalogOpen)hideObjectPreview();renderClock();draw();positionObjectPreview();syncModeAudio();
+ for(const b of root.querySelectorAll('.sp-tile'))b.setAttribute('aria-pressed',String(b.dataset.object===o.id));if(!state.catalogOpen)hideObjectPreview();q('[data-action=zoom-in]').disabled=state.zoom>=1;q('[data-action=zoom-out]').disabled=state.zoom<=.4;renderClock();draw();positionObjectPreview();syncModeAudio();
 }
 function hideObjectPreview(){
  q('.sp-object-preview').hidden=true;previewedId='';for(const tile of root.querySelectorAll('.sp-tile[aria-describedby]'))tile.removeAttribute('aria-describedby');
@@ -192,7 +206,7 @@ function catalog(){
 function select(id){
  if(id===state.objectId&&!state.running&&!run){state.view=R.defaultView(object());silence();playSelectionSound();renderer.invalidate();render();persist();return;}
  const wasRunning=state.running;resetActivity();state.objectId=id;state.view=R.defaultView(object());needsActivation=wasRunning;
- playSelectionSound();renderer.prepare(object());render();say(behavior().hint||'Press Start to activate this object.');persist();
+ playSelectionSound();renderer.prepare(object());render();say(behavior().hint||'Press Live Mode to activate this object.');persist();
 }
 function start(){
  if(!renderer.ready||selectionPending)return;
@@ -216,7 +230,7 @@ function finish(){
  resetActivity();state.running=false;state.endAt=0;
  if(state.mode==='focus'){state.done++;state.mode=state.done%state.every===0?'long':'break';}else state.mode='focus';state.remaining=duration();
  if(hadActivation&&behavior().stop)enter('stop');else if(hadActivation&&behavior().endAppearance)heldFrame=decorate(behavior().endAppearance,null);
- render();say((state.mode==='focus'?'Focus':state.mode==='long'?'Long break':'Break')+' is ready. Start when you’re ready.');persist();
+ render();say((state.mode==='focus'?'Focus':state.mode==='long'?'Long break':'Break')+' is ready. Press Live Mode when you’re ready.');persist();
 }
 function turn(direction){
  const allowed=R.objectViews(object()),at=allowed.indexOf(views[state.view]),next=allowed[(Math.max(0,at)+direction+allowed.length)%allowed.length];state.view=views.indexOf(next);renderer.invalidate();
@@ -225,10 +239,11 @@ root.onclick=event=>{
  const action=event.target.closest('[data-action]')?.dataset.action;if(!action)return;
  if(action==='start')start();
  if(action==='pause'&&state.running)pause();
- if(action==='reset'){state.running=false;state.endAt=0;state.remaining=duration();resetActivity();say('Ready. Press Start.');}
+ if(action==='reset'){state.running=false;state.endAt=0;state.remaining=duration();resetActivity();say('Ready. Press Live Mode.');}
  if(action==='catalog'){state.catalogOpen=!state.catalogOpen;if(state.catalogOpen)state.settingsOpen=false;}
- if(action==='settings'){state.settingsOpen=!state.settingsOpen;if(state.settingsOpen)state.catalogOpen=false;}
- if(action==='left'||action==='right')turn(action==='left'?-1:1);
+ if(action==='settings'||action==='durations'){state.settingsOpen=!state.settingsOpen;if(state.settingsOpen)state.catalogOpen=false;}
+ if(['left','right','view-left','view-right'].includes(action))turn(action==='left'||action==='view-left'?-1:1);
+ if(action==='zoom-in'||action==='zoom-out'){state.zoom=Math.max(.4,Math.min(1,Math.round((state.zoom+(action==='zoom-in'?.1:-.1))*10)/10));renderer.invalidate();}
  if(action==='prev'||action==='next'){page+=action==='next'?1:-1;catalog();}
  if(action==='sound'){
   state.sound=!state.sound;silence();if(state.sound&&run){sound(run.sequence.sound,'ambient');sound(run.sequence.steps[run.index].sound);}activateSelectedObject();
@@ -238,7 +253,7 @@ root.onclick=event=>{
 q('.sp-sprite-button').onclick=()=>{
  if(!renderer.ready||selectionPending)return;
  if(behavior().click){previewReturn={held:heldFrame?{...heldFrame}:null,pausedRun};enter('click');say(behavior().hint||'Object interaction.');}
- else say(state.running?'This object is running.':'Press Start to activate this object.');renderer.invalidate();draw();
+ else say(state.running?'This object is running.':'Press Live Mode to activate this object.');renderer.invalidate();draw();
 };
 q('.sp-search').oninput=event=>{query=event.target.value;page=0;catalog();};
 q('.sp-catalog').addEventListener('pointerover',event=>{if(event.pointerType==='touch')return;const tile=event.target.closest('.sp-tile');if(tile)showObjectPreview(tile);});
@@ -262,6 +277,6 @@ document.addEventListener('visibilitychange',()=>{
  if(state.running){if(remaining()<=0)finish();else{const activated=activateSelectedObject();frame();if(run&&!activated){sound(run.sequence.sound,'ambient');const current=run.sequence.steps[run.index];if(!run.sequence.sound)sound(current.sound);}}}render();
 });
 window.addEventListener('pagehide',()=>{persist();silence();catalogMusic?.dispose();});new ResizeObserver(()=>{renderer.invalidate();draw();}).observe(q('.sp-object'));
-catalog();render();renderer.prepare(object());say(behavior().hint||'Press Start to activate this object.');
+catalog();render();renderer.prepare(object());say(behavior().hint||'Press Live Mode to activate this object.');
 let lastSave=0;setInterval(()=>{if(state.running&&remaining()<=0)finish();draw();renderClock();if(state.running&&Date.now()-lastSave>5000){lastSave=Date.now();persist();}},40);
 })();
