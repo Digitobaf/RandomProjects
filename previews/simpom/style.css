@@ -132,3 +132,12 @@ body>main{max-width:920px}#sims-pomodoro-preview .sp-layout{grid-template-column
 
 #sims-pomodoro-preview .sp-bottom-row .sp-mode-status{min-height:0;margin:0;font-size:11px;white-space:nowrap}
 #sims-pomodoro-preview .sp-announcement{margin:14px auto 0}
+
+/* Live Mode replaces the separate Play/Start button. */
+#sims-pomodoro-preview .sp-panel{margin-top:36px;padding-top:35px}
+#sims-pomodoro-preview .sp-live-mode{position:absolute;left:13px;top:-30px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;padding:6px;border:2px solid #c3eaf9;border-radius:50%;background:radial-gradient(circle at 38% 30%,#194897,#050e59 72%);box-shadow:0 0 0 3px #146da2,inset 1px 1px 0 #edf5ff;color:#fff}
+#sims-pomodoro-preview .sp-live-mode svg{display:block;width:36px;height:36px;fill:currentColor}
+#sims-pomodoro-preview .sp-live-mode[aria-pressed=true]{outline:2px solid #50eaff;outline-offset:3px;background:radial-gradient(circle at 38% 30%,#1768b7,#070c60 72%)}
+#sims-pomodoro-preview .sp-panel>.sp-buy{left:75px;top:-23px}
+#sims-pomodoro-preview.sp-catalog-hidden .sp-layout{grid-template-columns:minmax(0,420px)}
+#sims-pomodoro-preview.sp-catalog-hidden .sp-panel::after{display:none}

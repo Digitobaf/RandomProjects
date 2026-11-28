@@ -124,7 +124,7 @@ function renderClock(){
 function render(){
  const o=object();q('.sp-object-caption').textContent=o.label+'  '+views[state.view];q('.sp-selected-name').textContent=o.label;q('.sp-selected-name').style.maxWidth='255px';
  q('.sp-catalog').hidden=!state.catalogOpen;q('.sp-settings').hidden=!state.settingsOpen;root.classList.toggle('sp-catalog-hidden',!state.catalogOpen);q('.sp-buy').setAttribute('aria-expanded',String(state.catalogOpen));q('[data-action=settings]').setAttribute('aria-expanded',String(state.settingsOpen));q('.sp-disclosure-mark').textContent=state.settingsOpen?'▾':'▸';
- q('[data-action=start]').disabled=state.running||!renderer.ready||selectionPending;q('.sp-sprite-button').disabled=!renderer.ready||selectionPending;const startLabel=!state.running&&(pausedRun||state.remaining<duration())?'Resume':'Start';q('.sp-start-label').textContent=startLabel;q('[data-action=start]').setAttribute('aria-label',startLabel+' timer');q('[data-action=start]').title=startLabel+' timer';q('[data-action=pause]').disabled=!state.running;
+ q('[data-action=start]').disabled=!renderer.ready||selectionPending;q('[data-action=start]').setAttribute('aria-pressed',String(state.running));q('.sp-sprite-button').disabled=!renderer.ready||selectionPending;const startLabel=!state.running&&(pausedRun||state.remaining<duration())?'Resume':'Start';q('.sp-start-label').textContent=startLabel;const liveLabel=state.running?'Live Mode: timer running':'Live Mode: '+startLabel+' timer';q('[data-action=start]').setAttribute('aria-label',liveLabel);q('[data-action=start]').title=liveLabel;q('[data-action=pause]').disabled=!state.running;
  q('.sp-phase').value=state.mode;q('.sp-sound-button').textContent='Sound: '+(state.sound?'on':'off');q('.sp-sound-button').setAttribute('aria-pressed',String(state.sound));q('.sp-count').textContent=objects.length+' picks';q('.sp-session').textContent='Session '+(state.done%state.every+1)+' of '+state.every;
  for(const input of root.querySelectorAll('[data-duration]'))if(document.activeElement!==input)input.value=state[input.dataset.duration];q('.sp-cycles').value=state.every;q('.sp-volume').value=state.volume;q('.sp-enhanced').checked=state.enhanced;q('.sp-sharp').checked=state.sharp;
  for(const b of root.querySelectorAll('.sp-tile'))b.setAttribute('aria-pressed',String(b.dataset.object===o.id));if(!state.catalogOpen)hideObjectPreview();renderClock();draw();positionObjectPreview();
@@ -170,7 +170,8 @@ function select(id){
  playSelectionSound();renderer.prepare(object());render();say(behavior().hint||'Press Start to activate this object.');persist();
 }
 function start(){
- if(!renderer.ready||state.running||selectionPending)return;
+ if(!renderer.ready||selectionPending)return;
+ state.catalogOpen=false;hideObjectPreview();if(state.running)return;
  const saved=pausedRun;const hasPausedTimer=!!saved;const now=performance.now();
  if(!hasPausedTimer)resetActivity();else{silence();run=null;heldFrame=null;pausedRun=null;previewReturn=null;}
  if(state.remaining<=0)state.remaining=duration();state.running=true;state.endAt=Date.now()+state.remaining;

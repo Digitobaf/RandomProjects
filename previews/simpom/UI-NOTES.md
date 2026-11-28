@@ -1,16 +1,20 @@
-# SimPom — game UI v5
+# SimPom — game UI v6 — Live Mode
 
-The timer is a Sims-style curved blue console with a green countdown and icon controls for Play, Pause and Reset. The existing game rotation arrows and Buy Mode chair icon remain. Focus/break/long-break choices, custom durations, volume and session count still work; there are no decorative speed buttons that alter the timer.
+The timer is a Sims-style curved blue console with a green countdown and a Live Mode button to start/resume, plus Pause and Reset controls. The existing game rotation arrows and Buy Mode chair icon remain. Focus/break/long-break choices, custom durations, volume and session count still work; there are no decorative speed buttons that alter the timer.
 
 Buy Mode now shows sixteen image-only picks per page, eight columns by two rows on desktop. Very narrow screens reflow to four by four. All 95 picks remain available through paging and search. Names are not printed beneath thumbnails or in the catalog footer.
 
 Hovering an item opens a navy game-style panel with its original picture, full name, Simoleon price and original game description. All descriptions/prices come from the user's original picks export. No catalog text or stats were invented. Keyboard focus reveals the same information; Escape dismisses it without clearing a search. The panel stays inside the viewport and can be hovered/scrolled. Touch selection and outside-tap dismissal also work.
 
-The supplied purchase MP3 plays when a catalog item is selected. While it plays, the chosen object stays on its idle appearance. With a running timer, activation starts only once both the purchase cue has ended and images are ready. While paused, the cue plays on selection and the object continues waiting for Start. Reselecting an active item starts that item's activity again after the cue.
+The supplied purchase MP3 plays when a catalog item is selected. While it plays, the chosen object stays on its idle appearance. With a running timer, activation starts only once both the purchase cue has ended and images are ready. While paused, the cue plays on selection and the object continues waiting for Live Mode. Reselecting an active item starts that item's activity again after the cue.
 
 The cue uses the existing Sound switch and Volume control. Sound off skips the cue and its delay. Rapid picks cancel the old cue and activation; Reset/Pause, timer expiry and page changes cannot leave an old purchase callback starting the wrong item. A failed or blocked cue releases the controls instead of leaving the widget stuck. Hovering, searching, paging and opening Buy Mode do not play the purchase sound.
 
 No item animation recipes, sprite media, gains or original activity sounds were changed in this UI update. The previous drink gulps, closed-door steam and native cooking book remain. Pending fire and TV programme tracks remain pending the user's files.
+
+## Live Mode
+
+The people icon is now the timer's start/resume control; there is no separate Start/Play button. Live Mode closes the catalog and starts/resumes the countdown. Pressing it while already running just returns from Buy Mode without restarting the timer. Its lit ring indicates a running timer. Buy Mode opens the catalog while the existing wall-clock timer continues. Pause and Reset retain their existing behavior.
 
 ## Install
 

@@ -8,6 +8,7 @@ with sync_playwright()as p:
  page.add_init_script('''window.audioLog=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){const event=this.dataset.event;audioLog.push({type:'play',event,loop:this.loop,at:performance.now(),graphic:document.querySelector('.sp-canvas')?.dataset.graphic});this.addEventListener('ended',()=>audioLog.push({type:'ended',event,at:performance.now(),duration:this.duration}),{once:true});return play.call(this);};''')
  page.goto(url+'/SimPom.html');page.wait_for_function('!document.querySelector("[data-action=start]").disabled')
  def select(id):
+  if not page.locator('.sp-catalog').is_visible():page.click('[data-action=catalog]')
   page.click('[data-action=reset]');name=page.evaluate('id=>SIMS_OBJECTS.find(o=>o.id===id).name',id);page.fill('.sp-search',name);page.locator('[data-object="'+id+'"]').click();page.wait_for_function('id=>document.querySelector(".sp-canvas").dataset.object===id&&!document.querySelector("[data-action=start]").disabled',arg=id)
  for id in ['c2a91fd0','da2b8f79']:
   select(id)

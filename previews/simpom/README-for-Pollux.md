@@ -1,6 +1,6 @@
-# SimPom — game UI v5
+# SimPom — game UI v6 — Live Mode
 
-Standalone widget, 95 selected objects. Current UI: curved blue timer console, green clock, image-only Buy Mode, original hover details and a purchase cue before item activation. See UI-NOTES.md. The earlier gulp/steam/book changes remain. The 18 latest requests are recorded in `ANIMATION-FIXES.md`. This package merges the uploaded Pollux data with the previous working player/renderer rather than replacing Casey's Room or restoring the earlier broken overlays.
+Standalone widget, 95 selected objects. Current UI: curved blue timer console, green clock with Live Mode start/resume, image-only Buy Mode, original hover details and a purchase cue before item activation. See UI-NOTES.md. The earlier gulp/steam/book changes remain. The 18 latest requests are recorded in `ANIMATION-FIXES.md`. This package merges the uploaded Pollux data with the previous working player/renderer rather than replacing Casey's Room or restoring the earlier broken overlays.
 
 ## Install and files
 
@@ -72,3 +72,7 @@ Current targeted browser check: `python tools/simpom/test-drink-steam-book.py <c
 ## Current game UI
 
 See UI-NOTES.md for the layout, hover panel and selection-audio sequencing. Run `tools/simpom/test-buy-mode.py` against a complete extracted app to check the new console, catalog, keyboard/touch behavior and real MP3 sequencing. Update the HTML, stylesheet and player together; preserve the original item recipes and immutable media.
+
+## Live Mode control
+
+The people button is the sole `data-action="start"` control. It starts/resumes and closes the catalog. When already running, pressing it closes Buy Mode without restarting the clock or activity. `aria-pressed` reflects the running timer; `aria-label`/title describe Start, Resume or Running. The separate transport Start button has been removed; Pause and Reset remain. UI tests and older gameplay-test selectors keep the same action binding.

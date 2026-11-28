@@ -1,5 +1,5 @@
 {
-  "version": "game-ui-v5",
+  "version": "live-mode-v6",
   "drinks": [
     {
       "id": "c2a91fd0",
@@ -300,7 +300,10 @@
   },
   "timerUI": {
     "gameStyleGreenClock": true,
-    "iconPlayPauseResetWork": true,
+    "liveModeStartsResumesWithoutSeparateStart": true,
+    "clickingActiveLiveDoesNotResetTimer": true,
+    "liveClosesBuyMode": true,
+    "pauseAndResetWork": true,
     "accessibleStartResumeLabels": true,
     "customDurationsPersist": true,
     "phaseSelectionWorks": true,
@@ -320,7 +323,7 @@
           "bar_drink_gulp_vox"
         ],
         "gulpFinishes": true,
-        "gulpDurationSec": 0.64517,
+        "gulpDurationSec": 0.646984,
         "startsAfterCloseFinishes": true
       },
       {
@@ -348,7 +351,7 @@
           "bar_drink_gulp_vox"
         ],
         "gulpFinishes": true,
-        "gulpDurationSec": 0.728481,
+        "gulpDurationSec": 0.745669,
         "startsAfterCloseFinishes": true
       },
       {
@@ -362,7 +365,7 @@
           "bar_drink_gulp_vox"
         ],
         "gulpFinishes": true,
-        "gulpDurationSec": 0.728481,
+        "gulpDurationSec": 0.745669,
         "startsAfterCloseFinishes": true
       }
     ],
