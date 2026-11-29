@@ -1,0 +1,5 @@
+/* The approved native UI, hosted as a transparent Casey desktop widget. */
+html,body{background:transparent!important;min-height:0;overflow:hidden}
+body>main{margin:0!important;padding:0;width:300px}
+#sims-pomodoro-preview{background:transparent}
+.sp-object,.sp-sprite-button,.sp-canvas{background:transparent}

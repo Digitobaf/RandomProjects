@@ -10,7 +10,7 @@ No outstanding items from the current Abby/Mercer and laptop-sticker list. Imple
 - Both respond to meaningful details in explanations and complaints. No rigid sentence quota; fuller replies have more output headroom without making every answer long.
 - The Nickelodeon sticker stays in monitor mode and is hidden in laptop mode. The installer also accepts an already-installed sticker fix.
 
-The combined installer patches the installed HTML/helper selectively and creates backups. Private profiles, key/model configuration, launcher, browser origin, chats/history and saves are retained. SimPom remains a separate standalone mockup.
+The combined installer patches the installed HTML/helper selectively and creates backups. Private profiles, key/model configuration, launcher, browser origin, chats/history and saves are retained. SimPom is now also integrated into Casey; the standalone copy is retained.
 
 ## SimPom — current status
 
@@ -20,7 +20,7 @@ The game UI update added the game-style timer console, picture-only catalog, ori
 
 The v7 `SimPom-Picks-and-Audio-Update.zip` adds Pollux’s 32 new picks (127 total), the supplied fireplace crackle loop after one-shot ignition, and the specified TV programmes. The new Monochrome TV uses Mystery/horror. Channel clips play as shuffled playlists, with byte-identical export duplicates removed. New objects use reviewed native sprite states/layers and appropriate sound sequences. No fireplace or TV channel audio remains pending.
 
-SimPom remains standalone; Casey integration is pending. The user has supplied the Tremendous Tomatoes icon: original transparent PNG selected, to use Casey’s existing 32×32 desktop image box. See previews/simpom-casey/DESKTOP-ICON.json.
+SimPom’s standalone version is complete; its approved v17 widget is now integrated into Casey. The user has supplied the Tremendous Tomatoes icon: original transparent PNG selected, to use Casey’s existing 32×32 desktop image box. See previews/simpom-casey/DESKTOP-ICON.json.
 
 Live Mode now starts/resumes and returns from Buy Mode without a separate Start button. Re-clicking an active Live Mode does not reset the timer. Pause/Reset and custom durations remain.
 
@@ -30,4 +30,4 @@ The approved original-game console, attached catalog/settings, catalog side arro
 
 The Tremendous Tomatoes desktop icon is selected and staged in `previews/simpom-casey/`, using the same 32×32 image box as Casey’s other desktop icons. All four supplied directions are identical.
 
-Remaining: integrate SimPom into Casey with desktop/taskbar controls, using the user’s current installed Casey HTML, manifest and TamaScape file to retain local changes. These current files have been requested; the latest standalone SimPom source is already available.
+Casey integration is complete in `Caseys-Room-SimPom-Integration.zip`: transparent compact widget, tomato icon at the standard desktop icon size, taskbar minimize/restore, context-menu close, draggable console and attached right panels. The installer patches the currently installed HTML, preserves the supplied Fridge Poetry edit and reuses standalone media locally. Timer continues silently while minimized; closing saves a paused state. No items remain on the tracked request list; installation on the user’s PC is the next step.

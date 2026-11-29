@@ -1,0 +1,76 @@
+{
+  "uploadedFiles": {
+    "Caseys-Room-with-Mood-Ring.html": "ae90e94d552af6081f6c754123670a364d508270cd628330c9b8edcb5b885b4c",
+    "assets/manifest.json": "13c0c5f3e292dfbad0ef568e38542b5d7ed00898f922966d4d2bdb28f5f8c5c8",
+    "assets/apps/tamascape.html": "fde4274a4c2b34a400d8de1e3e8a0573a39419f67eff45bdc514a47cd44f436e"
+  },
+  "integration": {
+    "transparentBodyAndCanvas": true,
+    "standard32pxDesktopIcon": true,
+    "compact300pxClosedWidth": true,
+    "attachedEqualHeightDocks": true,
+    "catalogSidePagingAndHover": true,
+    "desktopAboveDockReceivesClicks": true,
+    "localMusicPausesAndResumesWithTaskbar": true,
+    "minimizedTimerContinues": true,
+    "consoleDraggingWorks": true,
+    "contextCloseAndDesktopReopen": true,
+    "preferencesPreservedOnClose": true,
+    "musicFolderReleasedOnClose": true,
+    "unrelatedStoragePreserved": true,
+    "narrowAndShortDesktopClamping": true,
+    "cssMimeAndFlacRanges": true,
+    "assetTraversalBlocked": true,
+    "pageErrors": []
+  },
+  "installer": {
+    "uploadedAndNewerLocalHtmlPreserved": true,
+    "payloadCorruptionRefused": true,
+    "newerRuntimeRefused": true,
+    "copyFailureRollsBackCode": true,
+    "localSimPomMediaCopiedAndVerified": 2697,
+    "allCaseyMediaVerified": 3029,
+    "manifestHasNoLocalSourcePaths": true,
+    "tamascapeUnchanged": true,
+    "privateFixturesUnchanged": true,
+    "priorCodeBackedUp": true,
+    "repeatWithoutSourceIsIdempotent": true
+  },
+  "standaloneSourceCommit": "9d9b884bb7b59baf597029fc3f942511d428eeeb",
+  "iconSourceCommit": "da3aab2",
+  "mainHtmlUnder4MiB": true,
+  "installedIntegration": {
+    "transparentBodyAndCanvas": true,
+    "standard32pxDesktopIcon": true,
+    "compact300pxClosedWidth": true,
+    "attachedEqualHeightDocks": true,
+    "catalogSidePagingAndHover": true,
+    "desktopAboveDockReceivesClicks": true,
+    "localMusicPausesAndResumesWithTaskbar": true,
+    "minimizedTimerContinues": true,
+    "consoleDraggingWorks": true,
+    "contextCloseAndDesktopReopen": true,
+    "preferencesPreservedOnClose": true,
+    "musicFolderReleasedOnClose": true,
+    "unrelatedStoragePreserved": true,
+    "narrowAndShortDesktopClamping": true,
+    "monitorAndLaptopDragging": true,
+    "cssMimeAndFlacRanges": true,
+    "assetTraversalBlocked": true,
+    "pageErrors": []
+  },
+  "uploadedHtmlOutsideInsertionByteIdentical": true,
+  "tamascapeByteIdentical": true,
+  "caseyPackager": {
+    "allMediaVerified": 3029,
+    "mainHtmlBytes": 2246371,
+    "matchingRuntimeIncluded": 14,
+    "dedicatedLocalReuseKitDelivered": true
+  },
+  "package": {
+    "bytes": 463309,
+    "sha256": "cd6e89d953747da04370cec10e543027b035c6843ac3af4429489434a78d75cb",
+    "newMedia": 1,
+    "locallyReusedMedia": 2697
+  }
+}

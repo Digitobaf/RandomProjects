@@ -1,3 +1,9 @@
+# Current Casey integration (v17 UI)
+
+The approved original-game UI now also runs as a transparent Casey widget. Its integrated runtime is `assets/apps/simpom/`, with host-only CSS/bridge files and audio visibility hooks. The latest supplied Casey HTML includes the desktop/taskbar integration block. The original standalone app under `previews/simpom/` remains independent. See `SIMPOM-INTEGRATION.md` and `previews/simpom-casey/VERIFICATION.json`. The supplied tomato desktop icon is selected; no icon remains pending.
+
+The notes below describe the earlier standalone v9 release; current layout and install instructions are in `COMPACT-UI.md` and the integration handoff.
+
 # SimPom v9 — glossy artwork UI, local music and object fixes
 
 127 objects. Standalone widget, still separate from Casey's Room. The current UI implements the approved glossy blue/cream style with real controls over generated artwork skins. Live (people) starts/resumes; Buy (chair) opens the image catalog; Build (house) opens all settings. No separate Start button. Durations is a Build shortcut. Pause/Reset remain. The timer keeps counting in Buy/Build while object audio is suppressed.
@@ -37,4 +43,4 @@ Zoom/view controls work; zoom never enlarges beyond the object's fit/native cap.
 
 Tests use a temporary loopback server and generated music fixtures, never the user's Firefox profile. No developer tools are runtime dependencies. Current checks: test-buy-mode.py, test-local-music.py, test-ui-v9.py, test-tv-edges.py, test-food-processor.py, test-recording-variety.py and test-revisions.py under tools/simpom. They cover modes/settings, local playback/privacy, original 2x sizing, TV cabinet stability/animation in all views, coherent recording stages, real FLAC playback, all configured pose/view renders, media checksums, saved durations, selection sequencing and narrow screens. The installer is tested against exact v7 code with deliberately older CSS, repeat install, corrupted media, unknown code and rollback on a simulated copy failure.
 
-Pending after this release: user-supplied desktop icon and eventual Casey integration. Current requested UI/music/object changes are implemented.
+These earlier pending items are now complete: the supplied tomato icon and v17 Casey integration.

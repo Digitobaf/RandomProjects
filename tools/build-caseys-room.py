@@ -5,7 +5,8 @@ from pathlib import Path
 import argparse,hashlib,json,subprocess,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 RUNTIME=['package.json','package-lock.json','server.mjs','asset-server.mjs','launch.mjs','profile.mjs','character-voice.mjs','smileys.mjs','gemini-connection.mjs','model.mjs','setup-key.mjs','chat-scroll.mjs','classic-text.mjs','quick-lookup.mjs','.gitignore','.env.example','abby-profile.example.txt','mercer-profile.example.txt']
-CODE=['Caseys-Room-with-Mood-Ring.html','Start AIM.cmd','Set Gemini Key.cmd','Edit Abby.cmd','Edit Mercer.cmd','AIM setup.txt','ASSET-WORKFLOW.md','assets/runtime/asset-loader.js','assets/apps/tamascape.html','assets/manifest.json']+['aim-local/'+n for n in RUNTIME]
+SIMPOM_CODE=['assets/apps/simpom/'+n for n in ['SimPom.html','style.css','catalog-music.css','catalog-music.js','game-panel-controls.js','player.js','objects.js','behaviors.js','render-model.js','rendering.js','motion-masks.js','upscales.js','casey-widget.css','casey-widget.js']]
+CODE=['Caseys-Room-with-Mood-Ring.html','Start AIM.cmd','Set Gemini Key.cmd','Edit Abby.cmd','Edit Mercer.cmd','AIM setup.txt','ASSET-WORKFLOW.md','assets/runtime/asset-loader.js','assets/apps/tamascape.html','assets/manifest.json']+['aim-local/'+n for n in RUNTIME]+SIMPOM_CODE
 MIGRATION=['Split Media.cmd','tools/split-casey-assets.mjs','assets/runtime/asset-loader.js','aim-local/asset-server.mjs','ASSET-WORKFLOW.md']
 def digest(p):
  with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
