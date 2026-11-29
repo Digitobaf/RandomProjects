@@ -18422,6 +18422,12 @@
       "sha256": "0788f3fb8a14522c5b5ef5d8f756e8e46762252aa8df8af1c7508cec23c6c7e1"
     },
     {
+      "path": "assets/tamascape/images/1d6944af22148d4273d93abd.svg",
+      "bytes": 1651897,
+      "sha256": "1d6944af22148d4273d93abd8d32aa739cf712e16afd8b262c9fb18d4d643cae",
+      "mime": "image/svg+xml"
+    },
+    {
       "path": "assets/tamascape/images/359a953d2ea928cd88d75c24.svg",
       "mime": "image/svg+xml",
       "bytes": 1750003,
@@ -18444,6 +18450,12 @@
       "mime": "image/webp",
       "bytes": 456802,
       "sha256": "3ec5a7c776de29e431461ccb1d6fd558760bbf4925ef179a51eff93986ec1742"
+    },
+    {
+      "path": "assets/tamascape/images/45f75565802ab57600726597.webp",
+      "bytes": 2185104,
+      "sha256": "45f75565802ab5760072659732c6c40a5f8a0913bcb60779dbecb4d9b3b7cbd4",
+      "mime": "image/webp"
     },
     {
       "path": "assets/tamascape/images/4b78951fb53a3144185840f6.svg",

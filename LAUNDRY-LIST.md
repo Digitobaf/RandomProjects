@@ -31,3 +31,7 @@ The approved original-game console, attached catalog/settings, catalog side arro
 The Tremendous Tomatoes desktop icon is selected and staged in `previews/simpom-casey/`, using the same 32×32 image box as Casey’s other desktop icons. All four supplied directions are identical.
 
 Casey integration is complete in `Caseys-Room-SimPom-Integration.zip`: transparent compact widget, tomato icon at the standard desktop icon size, taskbar minimize/restore, context-menu close, draggable console and attached right panels. The installer patches the currently installed HTML, preserves the supplied Fridge Poetry edit and reuses standalone media locally. Timer continues silently while minimized; closing saves a paused state. No items remain on the tracked request list; installation on the user’s PC is the next step.
+
+## Tama — teal glitter and moonlit bedroom
+
+The supplied teal glitter shell is added as the seventh skin, with the bead chain removed and the metal ring retained. Moonlit bedroom is added as the fifth scene, using the supplied artwork without image changes (lossless format conversion only). It is static and silent for now; Pollux will add its animation. The four existing animations, all earlier config entries, sound levels and saved preferences are retained. The dedicated `Caseys-Room-Tama-Moonlit.zip` installer patches the actual installed TamaScape with backups and preserves later Pollux animation assignments on repeat. No SimPom or main Casey changes.
