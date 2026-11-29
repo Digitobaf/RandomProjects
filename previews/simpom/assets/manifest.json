@@ -1,5 +1,5 @@
 {
-  "schema": "simpom-picks/15",
+  "schema": "simpom-picks/16",
   "sourceSha256": "7d1b9cccf75650cdd96a61f30db1f6792faecf642b1cddf1cf2f72bb7fdb741a",
   "assets": {
     "assets/audio/009572a436b42581315e0e72.wav": {
@@ -11100,6 +11100,14 @@
     "assets/images/4040777fd5f09cce46387e61.png": {
       "sha256": "4040777fd5f09cce46387e61361faa1b8ee0e1380b726e67bd884bbd9f83f4f8",
       "bytes": 2530
+    },
+    "assets/images/9cc5f24544bb627f16669d1c.png": {
+      "sha256": "9cc5f24544bb627f16669d1c265308ae387bf99f0afc1baa5aa39fce53736ace",
+      "bytes": 2104
+    },
+    "assets/images/2d91a180f1279539535042f6.png": {
+      "sha256": "2d91a180f1279539535042f6d8f09a2463515a51ccb0f055d6dbdae1ecfdb432",
+      "bytes": 2023
     }
   },
   "upscaledObjects": 24,

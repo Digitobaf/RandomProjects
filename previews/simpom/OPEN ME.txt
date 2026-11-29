@@ -1,12 +1,12 @@
-SIMPOM — NATIVE GAME CONSOLE
+SIMPOM — PIXEL AND CATALOG FIX
 
 1. Close SimPom.
-2. Extract into your EXISTING standalone SimPom folder with SimPom.html and assets. Keep existing assets.
-3. Run Apply SimPom Native Console.cmd. Wait for Done.
+2. Extract into your existing standalone SimPom folder, keeping all assets.
+3. Run Apply SimPom Pixel Fix.cmd. Wait for Done.
 4. Reopen the same SimPom.html.
 
-Uses the actual game console, mode/button sprites and selection arcs from Pollux's pack. The C marker moves under the active mode. The native connector fixes the camera/three-dot corner in both Buy and Build. No screenshot console cutout remains.
+The console now uses native pixel dimensions for sharp original game artwork. The connector and panels use one continuous native band. Catalog paging arrows are on the left and right; the counter underneath is removed.
 
-Live or Play starts/resumes; Pause pauses; +/− adjusts volume; arrows rotate. Reset remains in Build. Timer settings, object animation/audio and local music are retained.
+Catalog search is now in Build, alongside the timer/music/display settings. Live/Play/Pause, volume +/−, rotation and Reset still work. Reset remains in Build. Click Buy/Live or press Escape to close the catalog.
 
-Requires the prior Game Panels update (v14). Unknown newer code is refused; backups are under _simpom-backups. Only changed code and 25 small game-art assets are included. No Start AIM or Casey helper changes.
+Requires the prior Native Console update (v15). Unknown newer code is refused; backups are under _simpom-backups. Your saved settings and media are retained. No Start AIM or Casey helper changes.

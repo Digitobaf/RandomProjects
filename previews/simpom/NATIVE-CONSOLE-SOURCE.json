@@ -161,7 +161,7 @@
       220,
       183
     ],
-    "displayScale": 1.3636363636363635,
+    "displayScale": 1,
     "spritePositions": {
       "people": {
         "x": 11,
@@ -338,7 +338,7 @@
       ]
     ],
     "panelPosition": [
-      216,
+      221,
       82
     ],
     "sourcePositionMethod": "Sprite matching against supplied game screenshot; original art unchanged",
@@ -346,6 +346,18 @@
       169,
       82,
       52,
+      100
+    ],
+    "consoleOrigin": [
+      40,
+      0
+    ],
+    "containerSize": [
+      221,
+      183
+    ],
+    "panelSize": [
+      420,
       100
     ]
   },
@@ -356,5 +368,45 @@
       1
     ]
   },
-  "artwork": "All native source PNGs; HelpButton only has its gray transparency key removed. No screenshot console/circle crops are active."
+  "artwork": "All native source PNGs; HelpButton only has its gray transparency key removed. No screenshot console/circle crops are active.",
+  "pixelPolicy": "Native sprite dimensions and integer origins; PanelBack starts immediately after the 52px BackPatch connector, using its source pixels without stretching.",
+  "buttonFrameCrops": {
+    "source": "Shared/Sys/WinBtn.png",
+    "frameSize": [
+      65,
+      33
+    ],
+    "frames": {
+      "normal": "assets/images/9cc5f24544bb627f16669d1c.png",
+      "pressed": "assets/images/2d91a180f1279539535042f6.png",
+      "hover": "assets/images/9cc5f24544bb627f16669d1c.png",
+      "disabled": "assets/images/9cc5f24544bb627f16669d1c.png"
+    },
+    "rectangles": [
+      [
+        0,
+        0,
+        65,
+        33
+      ],
+      [
+        65,
+        0,
+        130,
+        33
+      ],
+      [
+        130,
+        0,
+        195,
+        33
+      ],
+      [
+        195,
+        0,
+        260,
+        33
+      ]
+    ]
+  }
 }

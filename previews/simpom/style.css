@@ -122,55 +122,55 @@
 #sims-pomodoro-preview .sp-settings .sp-local-music-choose:active{background-position:33.333333% 0}
 
 /* Native game console: original UniversalBack, patches and control sprite sheets. */
-.sp-panel{width:300px;height:249.545455px;background:none;image-rendering:pixelated}
+.sp-panel{width:220px;height:183px;background:none;image-rendering:pixelated}
 .sp-panel::before{inset:0;background:url(assets/images/62a2d13a6ec5d46559fa4303.png) 0 0/100% 100% no-repeat;clip-path:none;image-rendering:pixelated}
 .sp-panel::after{content:'';position:absolute;z-index:2;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated}
 .sp-native-extras{display:contents;pointer-events:none}.sp-native-extra{position:absolute;z-index:1;display:block;background-size:400% 100%;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none}
 .sp-mode-art{background-size:400% 100%;background-repeat:no-repeat;background-position:0 0;border-radius:0;image-rendering:pixelated}
 .sp-live-mode,.sp-buy,.sp-build{z-index:3;padding:0;border:0;box-shadow:none!important;background:none;border-radius:50%;image-rendering:pixelated}
-#sims-pomodoro-preview[data-mode="live"] .sp-panel::after{left:10.909091px;top:40.909091px;width:290.454545px;height:208.636364px;background-image:url(assets/images/8f9ed53c6edf74903257d1f1.png)}
-#sims-pomodoro-preview[data-mode="buy"] .sp-panel::after{left:88.636364px;top:46.363636px;width:212.727273px;height:201.818182px;background-image:url(assets/images/863ed1c9b5407e48a8f669cd.png)}
-#sims-pomodoro-preview[data-mode="build"] .sp-panel::after{left:155.454545px;top:68.181818px;width:145.909091px;height:180.000000px;background-image:url(assets/images/641966096058ee520a1619c0.png)}
-.sp-live-mode{left:15.000000px;top:6.818182px;width:68.181818px;height:68.181818px}
+#sims-pomodoro-preview[data-mode="live"] .sp-panel::after{left:8px;top:30px;width:213px;height:153px;background-image:url(assets/images/8f9ed53c6edf74903257d1f1.png)}
+#sims-pomodoro-preview[data-mode="buy"] .sp-panel::after{left:65px;top:34px;width:156px;height:148px;background-image:url(assets/images/863ed1c9b5407e48a8f669cd.png)}
+#sims-pomodoro-preview[data-mode="build"] .sp-panel::after{left:114px;top:50px;width:107px;height:132px;background-image:url(assets/images/641966096058ee520a1619c0.png)}
+.sp-live-mode{left:11px;top:5px;width:50px;height:50px}
 .sp-live-art{background-image:url(assets/images/98af4314e448779029cf2533.png);background-position:0 0}
 #sims-pomodoro-preview[data-mode="live"] .sp-live-art{background-position:33.333333% 0}
 .sp-live-mode:hover .sp-live-art{background-position:66.666667% 0}
-.sp-buy{left:95.454545px;top:25.909091px;width:61.363636px;height:64.090909px}
+.sp-buy{left:70px;top:19px;width:45px;height:47px}
 .sp-buy-art{background-image:url(assets/images/3941949fd9f20fa7f749f1f2.png);background-position:0 0}
 #sims-pomodoro-preview[data-mode="buy"] .sp-buy-art{background-position:33.333333% 0}
 .sp-buy:hover .sp-buy-art{background-position:66.666667% 0}
-.sp-build{left:160.909091px;top:60.000000px;width:53.181818px;height:53.181818px}
+.sp-build{left:118px;top:44px;width:39px;height:39px}
 .sp-build-art{background-image:url(assets/images/bf74d017b90d251747b1990f.png);background-position:0 0}
 #sims-pomodoro-preview[data-mode="build"] .sp-build-art{background-position:33.333333% 0}
 .sp-build:hover .sp-build-art{background-position:66.666667% 0}
-.sp-pad-button[data-action="volume-up"]{left:36.818182px;top:141.818182px;width:36.818182px;height:36.818182px;background-image:url(assets/images/01376c391effd7442965dcd3.png)!important;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;opacity:1;image-rendering:pixelated}
-.sp-pad-button[data-action="volume-down"]{left:36.818182px;top:201.818182px;width:36.818182px;height:36.818182px;background-image:url(assets/images/7e174dc6301806fc5275a8f3.png)!important;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;opacity:1;image-rendering:pixelated}
-.sp-pad-button[data-action="view-left"]{left:13.636364px;top:171.818182px;width:36.818182px;height:36.818182px;background-image:url(assets/images/60575e37e6902a60e2c18db6.png)!important;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;opacity:1;image-rendering:pixelated}
-.sp-pad-button[data-action="view-right"]{left:60.000000px;top:171.818182px;width:36.818182px;height:36.818182px;background-image:url(assets/images/96799c4720a3486419aeb287.png)!important;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;opacity:1;image-rendering:pixelated}
+.sp-pad-button[data-action="volume-up"]{left:27px;top:104px;width:27px;height:27px;background-image:url(assets/images/01376c391effd7442965dcd3.png)!important;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;opacity:1;image-rendering:pixelated}
+.sp-pad-button[data-action="volume-down"]{left:27px;top:148px;width:27px;height:27px;background-image:url(assets/images/7e174dc6301806fc5275a8f3.png)!important;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;opacity:1;image-rendering:pixelated}
+.sp-pad-button[data-action="view-left"]{left:10px;top:126px;width:27px;height:27px;background-image:url(assets/images/60575e37e6902a60e2c18db6.png)!important;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;opacity:1;image-rendering:pixelated}
+.sp-pad-button[data-action="view-right"]{left:44px;top:126px;width:27px;height:27px;background-image:url(assets/images/96799c4720a3486419aeb287.png)!important;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;opacity:1;image-rendering:pixelated}
 .sp-pad-button:hover{background-position:66.666667% 0}.sp-pad-button:active{background-position:33.333333% 0}.sp-pad-button:disabled{background-position:100% 0}
 .sp-pad-button{z-index:3}.sp-view-pad{display:contents}
-.sp-native-camera{left:240.000000px;top:128.181818px;width:39.545455px;height:39.545455px;background-image:url(assets/images/1425f635072f20e1552c45e3.png);background-position:0.000000% 0}
-.sp-native-options{left:264.545455px;top:169.090909px;width:31.363636px;height:31.363636px;background-image:url(assets/images/4766b5f1d6cb335cfddd0a5e.png);background-position:0.000000% 0}
-.sp-native-level2{left:10.909091px;top:107.727273px;width:30.000000px;height:20.454545px;background-image:url(assets/images/a2d90dc47b59aec3dac58223.png);background-position:0.000000% 0}
-.sp-native-level1{left:10.909091px;top:126.818182px;width:28.636364px;height:15.000000px;background-image:url(assets/images/590db711e316e47dafbb9b37.png);background-position:33.333333% 0}
-.sp-native-wallOff{left:46.363636px;top:109.090909px;width:30.000000px;height:20.454545px;background-image:url(assets/images/80387760ac0fdc709e273b17.png);background-position:0.000000% 0}
-.sp-native-wallCut{left:77.727273px;top:109.090909px;width:28.636364px;height:28.636364px;background-image:url(assets/images/bb77391e6b37ecb0c8acd49a.png);background-position:0.000000% 0}
-.sp-native-wallOn{left:109.090909px;top:115.909091px;width:28.636364px;height:28.636364px;background-image:url(assets/images/e11b3678dab614b337ffc3d0.png);background-position:33.333333% 0}
-.sp-native-roof{left:140.454545px;top:125.454545px;width:30.000000px;height:25.909091px;background-image:url(assets/images/e94d18ccc081cc2705af76e0.png);background-position:0.000000% 0}
-.sp-native-fast{left:167.727273px;top:182.727273px;width:27.272727px;height:20.454545px;background-image:url(assets/images/b1fb279fa73c96ddcc9133bd.png);background-position:0.000000% 0}
-.sp-native-fastest{left:199.090909px;top:182.727273px;width:43.636364px;height:20.454545px;background-image:url(assets/images/5da08ce1b823ca8d28ec4ebd.png);background-position:0.000000% 0}
-.sp-native-help{left:9.545455px;top:227.727273px;width:13.636364px;height:20.454545px;background-image:url(assets/images/b047fdb7279c744860f279fa.png);background-position:0.000000% 0}
-.sp-clock{left:117.272727px;top:163.636364px;width:105.000000px;height:16.363636px;font-size:13.636364px;line-height:16.363636px;background:none;clip-path:none;color:#51d27c;z-index:3}
-.sp-console-mode::before{display:none}.sp-console-mode>label{left:124.090909px;top:223.636364px;width:64.090909px;height:21.818182px;z-index:3}
-.sp-phase{font-size:12.272727272727272px;line-height:21.818181818181817px;color:#51d27c;background:none}
-.sp-session{left:211.363636px;top:226.363636px;width:43.636364px;height:16.363636px;right:auto;font-size:12.272727px;color:#51d27c;z-index:3}
-.sp-actions .sp-pause{left:118.636364px;top:182.727273px;width:20.454545px;height:20.454545px;background:url(assets/images/6212842183a51789c05ac450.png) 0 0/400% 200% no-repeat;opacity:1;z-index:3;image-rendering:pixelated}
+.sp-native-camera{left:176px;top:94px;width:29px;height:29px;background-image:url(assets/images/1425f635072f20e1552c45e3.png);background-position:0.000000% 0}
+.sp-native-options{left:194px;top:124px;width:23px;height:23px;background-image:url(assets/images/4766b5f1d6cb335cfddd0a5e.png);background-position:0.000000% 0}
+.sp-native-level2{left:8px;top:79px;width:22px;height:15px;background-image:url(assets/images/a2d90dc47b59aec3dac58223.png);background-position:0.000000% 0}
+.sp-native-level1{left:8px;top:93px;width:21px;height:11px;background-image:url(assets/images/590db711e316e47dafbb9b37.png);background-position:33.333333% 0}
+.sp-native-wallOff{left:34px;top:80px;width:22px;height:15px;background-image:url(assets/images/80387760ac0fdc709e273b17.png);background-position:0.000000% 0}
+.sp-native-wallCut{left:57px;top:80px;width:21px;height:21px;background-image:url(assets/images/bb77391e6b37ecb0c8acd49a.png);background-position:0.000000% 0}
+.sp-native-wallOn{left:80px;top:85px;width:21px;height:21px;background-image:url(assets/images/e11b3678dab614b337ffc3d0.png);background-position:33.333333% 0}
+.sp-native-roof{left:103px;top:92px;width:22px;height:19px;background-image:url(assets/images/e94d18ccc081cc2705af76e0.png);background-position:0.000000% 0}
+.sp-native-fast{left:123px;top:134px;width:20px;height:15px;background-image:url(assets/images/b1fb279fa73c96ddcc9133bd.png);background-position:0.000000% 0}
+.sp-native-fastest{left:146px;top:134px;width:32px;height:15px;background-image:url(assets/images/5da08ce1b823ca8d28ec4ebd.png);background-position:0.000000% 0}
+.sp-native-help{left:7px;top:167px;width:10px;height:15px;background-image:url(assets/images/b047fdb7279c744860f279fa.png);background-position:0.000000% 0}
+.sp-clock{left:86px;top:120px;width:77px;height:12px;font-size:10px;line-height:12px;background:none;clip-path:none;color:#51d27c;z-index:3}
+.sp-console-mode::before{display:none}.sp-console-mode>label{left:91px;top:164px;width:47px;height:16px;z-index:3}
+.sp-phase{font-size:9px;line-height:16px;color:#51d27c;background:none}
+.sp-session{left:155px;top:166px;width:32px;height:12px;right:auto;font-size:9px;color:#51d27c;z-index:3}
+.sp-actions .sp-pause{left:87px;top:134px;width:15px;height:15px;background:url(assets/images/6212842183a51789c05ac450.png) 0 0/400% 200% no-repeat;opacity:1;z-index:3;image-rendering:pixelated}
 .sp-actions .sp-pause:disabled{opacity:1;background-position:0 100%}.sp-actions .sp-pause:not(:disabled):hover{background-position:66.666667% 0}
-.sp-actions .sp-transport-play{left:145.909091px;top:182.727273px;width:15.000000px;height:20.454545px;background:url(assets/images/784f812e71fde48c5a2c54ce.png) 0 0/400% 100% no-repeat;z-index:3;image-rendering:pixelated}
+.sp-actions .sp-transport-play{left:107px;top:134px;width:11px;height:15px;background:url(assets/images/784f812e71fde48c5a2c54ce.png) 0 0/400% 100% no-repeat;z-index:3;image-rendering:pixelated}
 .sp-actions:has(.sp-pause:enabled) .sp-transport-play{background-position:33.333333% 0}.sp-transport-play:hover{background-position:66.666667% 0}
-.sp-catalog,.sp-settings{left:294.545455px;height:136.363636px;bottom:0}
-.sp-catalog::before,.sp-settings::before{left:0;width:420px;height:136.363636px;clip-path:none;background-size:100% 100%}
-.sp-settings>.sp-preview-options{top:98px}
+.sp-catalog,.sp-settings{left:216px;height:100px;bottom:0}
+.sp-catalog::before,.sp-settings::before{left:0;width:308px;height:100px;clip-path:none;background-size:100% 100%}
+.sp-settings>.sp-preview-options{top:72px}
 
 #sims-pomodoro-preview[data-mode="live"] .sp-live-art{background-image:url(assets/images/98af4314e448779029cf2533.png);background-size:400% 100%}
 
@@ -180,10 +180,63 @@
 
 .sp-native-camera,.sp-native-options{z-index:3}
 
-.sp-native-connector{position:absolute;z-index:-2;pointer-events:none;left:230.454545px;top:111.818182px;width:70.909091px;height:136.363636px;background:url(assets/images/4040777fd5f09cce46387e61.png) 0 0/100% 100% no-repeat;image-rendering:pixelated}
-.sp-catalog,.sp-settings{bottom:1.3636363636363635px}
+.sp-native-connector{position:absolute;z-index:-2;pointer-events:none;left:169px;top:82px;width:52px;height:100px;background:url(assets/images/4040777fd5f09cce46387e61.png) 0 0/100% 100% no-repeat;image-rendering:pixelated}
+.sp-catalog,.sp-settings{bottom:1px}
 #sims-pomodoro-preview[data-mode=live] .sp-native-connector{display:none}
 
 .sp-actions .sp-pause:disabled{background-position:33.333333% 100%}.sp-actions .sp-transport-play{background-position:33.333333% 0}
-.sp-settings>.sp-preview-options{top:100px}
-.sp-build-footer .sp-button{height:18px;min-height:18px!important;line-height:15px;padding-top:0;padding-bottom:0}
+.sp-settings>.sp-preview-options{top:73px}
+.sp-build-footer .sp-button{height:13px;min-height:13px!important;line-height:11px;padding-top:0;padding-bottom:0}
+
+/* Pixel-exact console and the continuous, unscaled native band. */
+.sp-panel{width:221px;height:183px;margin:0 0 0 40px}
+.sp-panel::before{inset:auto;left:0;top:0;width:220px;height:183px;background-size:220px 183px}
+.sp-catalog,.sp-settings{left:261px;width:420px;height:100px;bottom:1px;padding:0;overflow:visible}
+.sp-catalog::before,.sp-settings::before{left:0;top:0;width:420px;height:100px;clip-path:none;background-size:804px 100px;background-position:0 0;image-rendering:pixelated}
+.sp-catalog::after,.sp-settings::after{content:'';position:absolute;right:0;top:0;width:3px;height:100px;background:url(assets/images/c99a18ff47f77470df0b9c24.png) right top/804px 100px no-repeat;pointer-events:none;image-rendering:pixelated}
+/* The source BackPatch ends at native x=221; PanelBack starts at that exact edge. */
+.sp-native-connector{left:169px;top:82px;width:52px;height:100px;background-size:52px 100px}
+.sp-catalog-grid{left:23px;right:auto;top:4px;width:374px;height:92px;grid-template-columns:repeat(8,45px);grid-template-rows:repeat(2,45px);gap:2px}
+.sp-pages{display:contents}
+.sp-pages .sp-button{position:absolute;top:4px;width:19px;min-width:19px;height:92px;min-height:92px;border:0;padding:0;background:none;box-shadow:none}
+.sp-pages [data-action=prev]{left:0;right:auto}.sp-pages [data-action=next]{left:auto;right:0}
+.sp-pages .sp-button::before{left:5px;top:22px;width:9px;height:49px;background-size:36px 49px;image-rendering:pixelated}
+.sp-pages .sp-button:hover::before{background-position:-18px 0}.sp-pages .sp-button:active::before{background-position:-9px 0}.sp-pages .sp-button:disabled::before{background-position:-27px 0}
+/* Timer, music and display controls share the native 100px settings band. */
+.sp-settings>.sp-dock-heading,.sp-settings>.sp-preview-options,.sp-settings>.sp-build-footer,.sp-settings>.sp-music-section{display:contents;position:static;border:0}
+.sp-settings .sp-close{position:absolute;right:1px;top:2px;width:16px;height:16px}
+.sp-settings>.sp-duration-grid{display:contents;position:static}
+.sp-settings .sp-duration-grid label{position:absolute;left:12px;display:grid;grid-template-columns:52px 16px 82px;align-items:center;width:150px;height:24px;font-size:9px;line-height:12px}
+.sp-duration-grid label:nth-child(1){top:0}.sp-duration-grid label:nth-child(2){top:25px}.sp-duration-grid label:nth-child(3){top:50px}
+.sp-settings .sp-duration-grid input,.sp-settings .sp-cycles{height:24px;font-size:13px;padding:0 14px 0 4px}
+.sp-settings .sp-number-wrap{height:24px}.sp-step{right:0;width:12px;height:12px;background-size:24px 24px}.sp-step-up{top:0}.sp-step-down{bottom:0}
+.sp-settings>.sp-cycle-label{left:12px;top:75px;height:24px;gap:4px;font-size:9px;line-height:12px}
+.sp-cycle-label .sp-number-wrap{width:40px;height:24px}
+.sp-settings .sp-music-body{position:absolute;left:180px;top:0;right:auto;width:150px;height:33px}
+.sp-music-section h2{display:none}
+#sims-pomodoro-preview .sp-settings .sp-local-music{height:33px;gap:4px;margin:0;align-items:center}
+#sims-pomodoro-preview .sp-settings .sp-local-music-choose{width:89px;height:33px;min-width:89px;min-height:33px!important;font-size:9px;line-height:31px;padding:0 20px;border:solid transparent;border-width:0 20px;box-sizing:border-box;background:none;border-image:url(assets/images/9cc5f24544bb627f16669d1c.png) 0 20 fill stretch}
+#sims-pomodoro-preview .sp-settings .sp-local-music-choose:hover{border-image-source:url(assets/images/9cc5f24544bb627f16669d1c.png)}
+#sims-pomodoro-preview .sp-settings .sp-local-music-choose:active{border-image-source:url(assets/images/2d91a180f1279539535042f6.png)}
+#sims-pomodoro-preview .sp-settings .sp-local-music-status{width:57px;max-width:57px;white-space:normal;max-height:30px;font-size:8px;line-height:10px}
+.sp-settings>.sp-search{position:absolute;left:180px;right:auto;top:36px;width:150px;height:19px;margin:0;padding:1px 4px;font-size:9px}
+.sp-settings .sp-music-toggle{left:180px;top:58px;height:21px;font-size:9px;line-height:12px;gap:4px;white-space:nowrap}
+.sp-settings input[type=checkbox]{width:20px;height:21px;background-size:120px 21px}
+.sp-settings>.sp-preview-options label{position:absolute;align-items:center;gap:4px;margin:0;white-space:normal;line-height:11px}
+.sp-settings .sp-preview-options label:nth-child(1){left:180px;top:84px;width:102px;height:12px;font-size:9px;white-space:nowrap}
+.sp-settings .sp-preview-options label:nth-child(2){left:342px;top:2px;width:60px;height:22px;font-size:8px}
+.sp-settings .sp-preview-options label:nth-child(3){left:342px;top:27px;width:60px;height:21px;font-size:8px}
+.sp-settings .sp-volume{width:70px;height:12px}
+.sp-volume::-webkit-slider-runnable-track{height:12px;box-sizing:border-box;border:solid transparent;border-width:0 5px;background:none;border-image:url(assets/images/e409c2a660d77562cd38acdc.png) 0 5 fill stretch}
+.sp-volume::-moz-range-track{height:12px;box-sizing:border-box;border:solid transparent;border-width:0 5px;background:none;border-image:url(assets/images/e409c2a660d77562cd38acdc.png) 0 5 fill stretch}
+.sp-volume::-webkit-slider-thumb{width:13px;height:12px;margin-top:0;background-size:13px 12px}
+.sp-volume::-moz-range-thumb{width:13px;height:12px;background-size:13px 12px}
+.sp-settings .sp-sound-button{position:absolute;left:288px;top:84px;width:42px;height:12px;font-size:8px;line-height:12px}
+.sp-settings .sp-build-footer .sp-reset{position:absolute;left:342px;top:49px;width:65px;height:14px;min-height:14px!important;padding:0;border:0;background:none;box-shadow:none;color:#f5f4ec;font-size:9px;line-height:14px;text-decoration:underline}
+.sp-settings .sp-build-footer [data-action=settings]{position:absolute;left:342px;top:66px;width:65px;height:33px;min-width:65px;min-height:33px!important;line-height:31px;padding:0 10px;border:0;background:url(assets/images/9cc5f24544bb627f16669d1c.png) 0 0/65px 33px no-repeat;font-size:10px}
+.sp-settings .sp-build-footer [data-action=settings]:hover{background-image:url(assets/images/9cc5f24544bb627f16669d1c.png)}
+.sp-settings .sp-build-footer [data-action=settings]:active{background-image:url(assets/images/2d91a180f1279539535042f6.png)}
+.sp-settings>.sp-error{left:12px;right:90px;bottom:1px;font-size:9px;z-index:9}
+@media(max-width:800px){.sp-catalog,.sp-settings{width:420px}}
+#sims-pomodoro-preview .sp-settings .sp-local-music-choose{padding:0}
+.sp-settings .sp-cycles{width:100%}
