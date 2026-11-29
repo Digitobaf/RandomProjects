@@ -14,7 +14,7 @@ Current integration uses the approved original-game v17 UI, including native con
 
 Double-click the desktop icon to open. Drag unoccupied console artwork to move it. Taskbar click minimizes/restores; right-click the widget or taskbar button for Minimize/Close. A clipped host bounds the interactive area without adding window chrome. Position uses `caseysSimPom:window:v1`; timer preferences keep `sims-pomodoro-mockup:v3`. The integrated app uses Casey's existing localhost origin; a standalone file-origin preference store is separate.
 
-Minimizing pauses all audio and retains the timer deadline. Restoring resumes appropriate mode audio. Closing saves a paused timer, stops audio, releases local music File URLs and destroys the iframe. Music files are not copied, uploaded or persisted; reselect their folder after closing. Unrelated localStorage/IndexedDB and other apps are untouched.
+Minimizing pauses all audio and retains the timer deadline. Restoring resumes appropriate mode audio. Closing saves a paused timer, stops audio, releases local music resources and destroys the iframe. Music files are not copied or uploaded. The local helper now remembers the chosen folder path and restores its playlist on reopen. Unrelated localStorage/IndexedDB and other apps are untouched.
 
 ## Delivery and validation
 
@@ -33,3 +33,13 @@ The new sprite offset is CSS only; source pixels, canvas size and native size ca
 ## Native reset button
 
 The smaller fast-forward arrow at native (123,134), 20×15px, now invokes the existing `data-action=reset` path through a real button created by `game-panel-controls.js`. It restores the active phase to its configured duration and pauses, preserving phase/cycle preferences and completion count. The larger arrow retains next-music-track behavior. `Apply SimPom Reset Button.cmd` patches only the installed control helper and host CSS; no player code, main HTML, manifest or Tama files are written.
+
+## Remembered music folder
+
+The latest local helper remembers the selected music directory in private `aim-local/.aim-runtime/simpom-music.json`. Only `{version:1,folder:<absolute path>}` is stored. Do not distribute this file or the rest of `.aim-runtime`. Music remains in its original folder; none is copied into assets, browser storage or delivery packages. The existing Windows Music button now opens a native folder picker through Casey’s helper, once per folder choice.
+
+`aim-local/simpom-music.mjs` serves authenticated same-origin library/folder requests and streams only opaque-ID audio entries inside the selected directory. It supports ranges and all existing music formats; symlink escapes and arbitrary file paths are rejected. `server.mjs` has three small integration insertions. The original asset routes, session/origin restrictions and chat implementation are retained. `tools/build-caseys-room.py` includes the new runtime module for future packages.
+
+The integrated catalog music module automatically restores the folder on widget reopen, page reload and helper restart, retains the shuffled next-track behavior and respects the original mode/visibility/volume settings. Browser autoplay restrictions can still require one Music click to start playback; no folder reselection is needed. The older file-input path remains a session-only fallback outside the authenticated Casey helper.
+
+Install `Caseys-Room-SimPom-Remember-Music.zip`: close Start AIM, extract into the permanent folder, run `Apply SimPom Remember Music.cmd`, restart Start AIM and reload Firefox, then choose the folder once in Build. The selective installer backs up code, preserves newer unrelated server edits and private state, refuses unknown playlist code, and rolls back failed writes. It does not touch Tama, main HTML, shared manifest, player/object logic or console controls.

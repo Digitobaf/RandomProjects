@@ -45,3 +45,7 @@ Pollux reports that the moonlit bedroom is now animated with breathing and movin
 ## SimPom smaller-arrow reset
 
 The smaller fast-forward button now resets the active timer phase to its configured duration and leaves it paused. Completion count and phase/cycle settings are retained. The larger arrow remains the next music track control. The code-only update patches two SimPom files and leaves all main HTML, shared manifest, player/object logic and Tama files intact.
+
+## SimPom remembered music folder
+
+The selected folder is now remembered through the local Casey helper, including after widget close, page reload and helper restart. Music stays at its original location; only a directory path is saved in private `.aim-runtime` state. The small update installs one helper module, recognized playlist code and three server insertions, preserving newer unrelated chat edits and private files. Folder selection is needed once after installing/restarting. Next track, Reset, mode audio separation and timer continuity are retained. Pollux’s Tama files remain untouched and still await receipt for repository reconciliation.

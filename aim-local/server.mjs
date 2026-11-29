@@ -1,5 +1,6 @@
 import * as CharacterVoice from './character-voice.mjs';
 import { serveAsset } from './asset-server.mjs';
+import {createSimPomMusic} from './simpom-music.mjs';
 import http from 'node:http';
 import { timingSafeEqual,createHash } from 'node:crypto';
 import { stat,open } from 'node:fs/promises';
@@ -76,6 +77,7 @@ export function replyTypingDelay(text,elapsedMs=0){return Math.max(0,Math.min(65
 export function createAIMServer({token,responder,htmlPath,port=PORT,appId='',typingDelay=replyTypingDelay,onDiagnostic=()=>{},responders=null}){
  if(!/^[a-f0-9]{64}$/.test(token))throw new Error('Invalid local session');
  let active=0;const cache=new Map(),pending=new Set();const expected=Buffer.from(token);
+ const simPomMusic=htmlPath?createSimPomMusic({htmlPath,token}):null;
  return http.createServer(async(req,res)=>{
   const host=req.headers.host;if(host!==`127.0.0.1:${port}`){json(res,403,{error:{code:'HOST',message:'Local requests only.'}});return;}
   const origin=req.headers.origin,allowed=!origin||origin==='null'||origin===`http://127.0.0.1:${port}`;
@@ -90,6 +92,7 @@ export function createAIMServer({token,responder,htmlPath,port=PORT,appId='',typ
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':info.size+bootstrap.length,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});res.write(head.subarray(0,at));res.write(bootstrap);res.write(head.subarray(at));const body=createReadStream(htmlPath,{start:head.length});res.once('close',()=>body.destroy());body.on('error',()=>res.destroy()).pipe(res);
    }catch{if(!res.headersSent)json(res,404,{error:{code:'FILE',message:'Casey’s Room HTML could not be opened. Extract the full ZIP first.'}});else res.destroy();}return;}
   if(htmlPath&&await serveAsset(req,res,htmlPath))return;
+  if(simPomMusic&&await simPomMusic(req,res))return;
   const supplied=Buffer.from(String(req.headers.authorization||'').replace(/^Bearer /,''));if(supplied.length!==expected.length||!timingSafeEqual(supplied,expected)){json(res,401,{error:{code:'SESSION',message:'Open Start AIM.cmd to reconnect your AI buddies.'}});return;}
   if(req.method==='GET'&&req.url==='/api/health'){json(res,200,{ready:true,browserSession:true,appId,revision:AIM_REVISION});return;}
   if(req.method!=='POST'||req.url!=='/api/chat'){json(res,404,{error:{code:'NOT_FOUND',message:'Not found.'}});return;}
