@@ -1,10 +1,10 @@
-SIMPOM UI FIX — SOURCE BUTTONS AND MATCHING DOCKS
+SIMPOM — ACTUAL SCREENSHOT CONSOLE
 
 1. Close SimPom.
-2. Extract into the EXISTING standalone SimPom folder, with SimPom.html and assets. Keep existing files/assets.
-3. Run Apply SimPom UI Fix.cmd. Wait for Done.
+2. Extract into your EXISTING standalone SimPom folder with SimPom.html and assets. Keep all assets.
+3. Run Apply SimPom Screenshot Console.cmd. Wait for Done.
 4. Reopen the same SimPom.html.
 
-This fixes the v10 compact console: original screenshot button crops, centered mode buttons, neutral Buy when unselected, equal-height Buy/Build docks, curved join, and no strip protruding below or left.
+Uses the supplied original console image with transparent clickable areas. No regenerated shell. Live or Play starts/resumes; Pause pauses; +/− adjusts volume; arrows rotate. Reset is in Build settings. Both right panels match, with no Buy/Build heading labels.
 
-Timer settings, objects, sounds and local music behavior are retained. No Start AIM change. Unknown newer code is refused; old code is backed up under _simpom-backups.
+Upgrades the prior source-buttons UI fix (v11). Unreleased intermediate experiments are not required. Unknown newer code is refused before replacement; backups are under _simpom-backups. Saved timer preferences, objects, sounds and local music behavior are retained.

@@ -1,17 +1,13 @@
-# SimPom compact console v11
+# SimPom screenshot console v13
 
-Approved game-style console: close-set Live/Buy/Build icons, volume +/−, rotation arrows, black clock with green digits, pause/reset and phase/session readout. The closed widget is 300 CSS pixels wide, at most about 530 high; original 2× sprite caps remain.
+The user-supplied original Sims 1 screenshot is the visible console skin. It is cropped at source coordinates (0,104,510,528). Only photographed background above the original UI silhouette is made transparent; RGB values of all 170437 retained pixels match the supplied JPEG. No generated replacement shell is used. Floor, wall, camera, more and transport artwork remain as in the image.
 
-Buy and Build extend to the right as a low strip with a shared base; only one opens at a time. Build contains editable durations/session interval, local music folder and playback toggle, volume and display options. Catalog thumbnails are image-only; hover/focus displays the original description above the catalog where space permits.
+The 510×424 source crop displays at 300px wide. Transparent hit areas are positioned by the same scale from original source button coordinates; they do not redraw the diamond or change its spacing. Mode-state color variants are crops from the same screenshot. The inactive Buy frame remains blue; only the needed glyph/ring colors change.
 
-Music stays on the PC and is selected again after reopening; nothing is uploaded/copied into browser storage. Volume controls update all playing channels. Turning catalog music off does not mute object sounds in Live. The timer deadline continues while browsing settings/catalog.
+Live people or original Play triangle starts/resumes. Original red Pause pauses. +/− adjusts volume; original curved arrows rotate. Reset is in Build settings to preserve the original transport artwork. Floor/wall and unused fast-forward graphics are retained artwork.
 
-Keep the existing assets folder and storage key `sims-pomodoro-mockup:v3`. No Casey HTML/server/origin/profile/ROM/save changes. Object behaviors, sounds, TV screen rendering and original sprites are unchanged.
+Buy and Build open to the right as equal 138px strips scaled to the original console band. Both visible mode headings are removed. Original hover descriptions appear above the catalog. Build edits durations/session interval, local music and display/audio preferences. Timer continues through mode changes. No music files are copied or uploaded.
 
-Delivery is code plus ten source-crop PNGs; 2657 media files referenced. Apply SimPom UI Fix.cmd validates the known v10/v11 runtime and all media, then backs up replaced code under _simpom-backups. Unknown newer local code stops the installer before code replacement. It recognizes the official v9 update, not the separate exploratory preview folder.
+Keep origin and `sims-pomodoro-mockup:v3` storage key. No Casey helper, profile, ROM or save changes. The 127 object behavior files, original audio and rendering data are unchanged.
 
-## Source-button and dock fix
-
-The four diamond buttons and three mode icons are crops from the supplied game screenshot; see BUTTON-SOURCE.json for crop centers/radii and source SHA. Only the selected-state colors of mode glyphs/rings are recolored. No generated button artwork is shipped. Every mode button is centered on its mounting curve measured from the immutable shell. Buy and Build both use a 158px dock aligned to the visible shell base. A clipped background follows the shell silhouette at the join. The old shared base strip was removed.
-
-Install over the official v10 compact console using Apply SimPom UI Fix.cmd. Keep all existing media. This changes no object behaviors, timing, audio files, profiles, origin or storage keys. Ten small source-crop PNGs are added; no full media bundle.
+Install over official v11 using Apply SimPom Screenshot Console.cmd. This is changed code and two new media files (source photo crop and corrected neutral Buy crop), with 2659 assets referenced. Unknown newer local code is refused; replaced code is backed up under _simpom-backups.
