@@ -1,56 +1,7 @@
 {
-  "sourceSha256": "2212a02efa67069477e6fb43cd10c13cc9bb297f7c94de0632441df627a83655",
-  "sourcePixelsRetainedForAllFourDiamondButtons": true,
-  "sourceCrops": {
-    "volume-up": "assets/images/300f692080cd2b6fe0de2027.png",
-    "view-left": "assets/images/a249bb9cba1743e015defa17.png",
-    "view-right": "assets/images/8bcdc90a962a323de2f1fb45.png",
-    "volume-down": "assets/images/b8d3b36e811f32c92bcc30d5.png"
-  },
-  "modeCrops": {
-    "Live": [
-      85,
-      170,
-      61
-    ],
-    "Buy": [
-      214,
-      198,
-      57
-    ],
-    "Build": [
-      326,
-      245,
-      47
-    ]
-  },
-  "modeMountCenters": {
-    "Live": [
-      54.5,
-      43.9
-    ],
-    "Buy": [
-      127.4,
-      60.2
-    ],
-    "Build": [
-      195.1,
-      77.0
-    ]
-  },
-  "highlightChanges": "Only cyan/neutral glyph and ring pixels recolored; no shape regeneration",
-  "notUsed": "Generated or hand-drawn replacement buttons",
-  "consoleImage": "assets/images/3a27e524edcdaad089f4329b.png",
-  "consoleCrop": [
-    0,
-    104,
-    510,
-    528
-  ],
-  "consoleSourcePixelCount": 170437,
-  "consoleScale": 0.5882352941176471,
-  "consoleMethod": "Original screenshot skin and transparent clickable regions; background outside UI made transparent only",
-  "hitCoordinates": "Original source centers; see UI source CSS",
-  "resetLocation": "Build settings",
-  "diamondCenter": "Unmodified original screenshot; hit areas positioned by source coordinates"
+  "currentConsole": "Native extracted game assets",
+  "sourceMetadata": "NATIVE-CONSOLE-SOURCE.json",
+  "referenceScreenshotSha256": "2212a02efa67069477e6fb43cd10c13cc9bb297f7c94de0632441df627a83655",
+  "referenceScreenshotUse": "Registration of native sprite coordinates only; no screenshot cutout used in the console",
+  "selectionIndicator": "Original per-mode LivePatch/BuyPatch/BuildPatch C marker"
 }
