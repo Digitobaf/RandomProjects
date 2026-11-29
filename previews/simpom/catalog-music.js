@@ -5,12 +5,12 @@ function create({root,getState,announce=()=>{}}){
  const settings=root.querySelector('.sp-settings');
  settings.setAttribute('aria-label','Build Mode settings');
  const box=document.createElement('div');box.className='sp-local-music';
- const button=document.createElement('button');button.type='button';button.className='sp-local-music-choose';button.textContent='Music folder…';button.title='Choose your local Sims Build/Buy music folder';
- const status=document.createElement('span');status.className='sp-local-music-status';status.textContent='No music selected';status.setAttribute('role','status');
+ const button=document.createElement('button');button.type='button';button.className='sp-local-music-choose';button.textContent='Choose folder…';button.title='Choose your local Sims Build/Buy music folder';
+ const status=document.createElement('span');status.className='sp-local-music-status';status.textContent='No folder selected';status.setAttribute('role','status');
  const input=document.createElement('input');input.type='file';input.multiple=true;input.accept='audio/*';input.setAttribute('webkitdirectory','');input.hidden=true;input.setAttribute('aria-label','Choose local catalog music folder');
- box.append(button,status,input);settings.prepend(box);
+ box.append(button,status,input);(settings.querySelector('.sp-music-body')||settings).append(box);
  let tracks=[],queue=[],last=-1,audio=null,url='',attempt=0,blocked=false,needsGesture=false;
- const allowed=()=>(getState().catalogOpen||getState().settingsOpen)&&getState().sound&&!document.hidden;
+ const allowed=()=>(getState().catalogOpen||getState().settingsOpen)&&getState().musicEnabled!==false&&getState().sound&&!document.hidden;
  function pause(){attempt++;if(audio)audio.pause();}
  function release(){pause();if(audio){const node=audio;audio=null;node.removeAttribute('src');node.load();node.remove();}if(url){URL.revokeObjectURL(url);url='';}}
  function next(){
@@ -44,7 +44,7 @@ function create({root,getState,announce=()=>{}}){
   release();tracks=(buildBuy.length?buildBuy:files).sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name));queue=[];last=-1;blocked=false;needsGesture=false;input.value='';
   status.textContent=tracks.length+(tracks.length===1?' track':' tracks');sync();announce('Local catalog music is ready. Files stay on your PC; choose the folder again after reopening SimPom.');
  };
- function dispose(){release();tracks=[];queue=[];input.value='';status.textContent='No music selected';}
+ function dispose(){release();tracks=[];queue=[];input.value='';status.textContent='No folder selected';}
  return{sync,pause,dispose};
 }
 window.SimPomCatalogMusic={create};

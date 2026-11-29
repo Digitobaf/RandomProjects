@@ -5,3 +5,5 @@
 #sims-pomodoro-preview .sp-local-music-status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
 #sims-pomodoro-preview .sp-local-music input[hidden]{display:none!important}
 @media(max-width:420px){#sims-pomodoro-preview .sp-local-music-status{max-width:70px}}
+
+#sims-pomodoro-preview .sp-local-music{margin:3px 0 6px;font-size:12px}#sims-pomodoro-preview .sp-local-music-choose{min-height:25px;background:linear-gradient(#3d599a,#19377a);border:1px outset #99aaca;border-radius:4px;padding:2px 8px}#sims-pomodoro-preview .sp-local-music-status{font-size:11px;max-width:250px}
