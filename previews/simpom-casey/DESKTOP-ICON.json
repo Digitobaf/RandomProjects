@@ -1,0 +1,19 @@
+{
+  "source": "Tremendous Tomatoes [89834c78] large.zip",
+  "selectedFile": "Tremendous Tomatoes [89834c78] NE large.png",
+  "note": "All four supplied directions are byte-identical. Preserve the original transparent PNG.",
+  "path": "assets/images/13248a018e89ed4c982fcdff.png",
+  "sha256": "13248a018e89ed4c982fcdff4c9500f55d26a00925ea5e012afb7b235ceead88",
+  "bytes": 2116,
+  "sourceSize": [
+    35,
+    37
+  ],
+  "desktopLabel": "SimPom",
+  "desktopImageBox": [
+    32,
+    32
+  ],
+  "objectFit": "contain",
+  "integration": "Use the existing Casey .icon class, whose image box is 32x32. Do not enlarge the source or change other desktop icons. Register this media in the installed Casey manifest during integration."
+}

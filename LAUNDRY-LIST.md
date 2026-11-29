@@ -20,16 +20,14 @@ The game UI update added the game-style timer console, picture-only catalog, ori
 
 The v7 `SimPom-Picks-and-Audio-Update.zip` adds Pollux’s 32 new picks (127 total), the supplied fireplace crackle loop after one-shot ignition, and the specified TV programmes. The new Monochrome TV uses Mystery/horror. Channel clips play as shuffled playlists, with byte-identical export duplicates removed. New objects use reviewed native sprite states/layers and appropriate sound sequences. No fireplace or TV channel audio remains pending.
 
-SimPom remains standalone; no Casey integration or desktop icon yet. The user will supply the icon later.
+SimPom remains standalone; Casey integration is pending. The user has supplied the Tremendous Tomatoes icon: original transparent PNG selected, to use Casey’s existing 32×32 desktop image box. See previews/simpom-casey/DESKTOP-ICON.json.
 
 Live Mode now starts/resumes and returns from Buy Mode without a separate Start button. Re-clicking an active Live Mode does not reset the timer. Pause/Reset and custom durations remain.
 
-## Current combined SimPom update
+## Current SimPom handoff
 
-The approved artwork UI, Live/Buy/Build modes, local Build/Buy music with settings in Build, TV screen-edge smoothing, original 2x XLR8R, smoothie motor and expanded Cacophonator are implemented together in SimPom-UI-Music-Update.zip. All 127 objects and prior fixes remain. Use Apply SimPom Update.cmd so matching UI files install together with backups. The user's music stays in its folder and is reselected each session. Only the desktop icon and future Casey integration remain pending.
-## Current combined SimPom update
+The approved original-game console, attached catalog/settings, catalog side arrows and settings border insets are complete through v17. All 127 objects and prior fixes remain. Local Build/Buy music stays in its folder and is reselected each session.
 
-The approved artwork UI, Live/Buy/Build modes, local Build/Buy music with settings in Build, TV screen-edge smoothing, original 2x XLR8R, smoothie motor and expanded Cacophonator are implemented together in SimPom-UI-Music-Update.zip. All 127 objects and prior fixes remain. Use Apply SimPom Update.cmd so matching UI files install together with backups. The user's music stays in its folder and is reselected each session. Only the desktop icon and future Casey integration remain pending.
-## Current combined SimPom update
+The Tremendous Tomatoes desktop icon is selected and staged in `previews/simpom-casey/`, using the same 32×32 image box as Casey’s other desktop icons. All four supplied directions are identical.
 
-The approved artwork UI, Live/Buy/Build modes, local Build/Buy music with settings in Build, TV screen-edge smoothing, original 2x XLR8R, smoothie motor and expanded Cacophonator are implemented together in SimPom-UI-Music-Update.zip. All 127 objects and prior fixes remain. Use Apply SimPom Update.cmd so matching UI files install together with backups. The user's music stays in its folder and is reselected each session. Only the desktop icon and future Casey integration remain pending.
+Remaining: integrate SimPom into Casey with desktop/taskbar controls, using the user’s current installed Casey HTML, manifest and TamaScape file to retain local changes. These current files have been requested; the latest standalone SimPom source is already available.
