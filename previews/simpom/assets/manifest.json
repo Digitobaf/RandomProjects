@@ -1,5 +1,5 @@
 {
-  "schema": "simpom-picks/10",
+  "schema": "simpom-picks/11",
   "sourceSha256": "7d1b9cccf75650cdd96a61f30db1f6792faecf642b1cddf1cf2f72bb7fdb741a",
   "assets": {
     "assets/audio/009572a436b42581315e0e72.wav": {
@@ -10908,6 +10908,46 @@
     "assets/images/6e4d9be1b01e34c913180fd5.png": {
       "sha256": "6e4d9be1b01e34c913180fd586467092ad0cac5d59396bb2fc3ba4d63e9f9525",
       "bytes": 1759614
+    },
+    "assets/images/300f692080cd2b6fe0de2027.png": {
+      "sha256": "300f692080cd2b6fe0de202727cb096c35e2e1a7ae975a6456f637325872725a",
+      "bytes": 9330
+    },
+    "assets/images/a249bb9cba1743e015defa17.png": {
+      "sha256": "a249bb9cba1743e015defa1710baa064e577bc268c2922ad974173bb5d4ec730",
+      "bytes": 9215
+    },
+    "assets/images/8bcdc90a962a323de2f1fb45.png": {
+      "sha256": "8bcdc90a962a323de2f1fb45f7012ed27223f71c8dc47860eaa0501bfc152057",
+      "bytes": 9254
+    },
+    "assets/images/b8d3b36e811f32c92bcc30d5.png": {
+      "sha256": "b8d3b36e811f32c92bcc30d516910a8018c7f908a30c72d09b35809d36a8a5a0",
+      "bytes": 8906
+    },
+    "assets/images/53cd34436e7bfeb02730cbe6.png": {
+      "sha256": "53cd34436e7bfeb02730cbe60a66a36fc1e3589d2c2ef59eeeec1cd75e1b9c39",
+      "bytes": 28575
+    },
+    "assets/images/eb18d50c831efa7130962521.png": {
+      "sha256": "eb18d50c831efa7130962521ece6246b6cd4665347bbf86ff695942788501a98",
+      "bytes": 27109
+    },
+    "assets/images/c6e35fbfd25bc83a8bbdcf9d.png": {
+      "sha256": "c6e35fbfd25bc83a8bbdcf9d66cf283adb006e5537ed6cd2b555f37d5a0da460",
+      "bytes": 26289
+    },
+    "assets/images/bc14a9096b4309c8eb636866.png": {
+      "sha256": "bc14a9096b4309c8eb636866abd32df932afe3d54eb7ba410aa367aa32104b05",
+      "bytes": 27730
+    },
+    "assets/images/6cd0db9e12a927a36bb7a9a8.png": {
+      "sha256": "6cd0db9e12a927a36bb7a9a801908bd5340f9c2ba4835c9bccf23faa0c1b1b78",
+      "bytes": 19384
+    },
+    "assets/images/943ba2ffd22364e135d9a093.png": {
+      "sha256": "943ba2ffd22364e135d9a09358e2b4b8665a4e8f59e37f692c014763d810ffe2",
+      "bytes": 18435
     }
   },
   "upscaledObjects": 24,

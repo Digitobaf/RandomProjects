@@ -12,5 +12,31 @@
 .sp-catalog,.sp-settings{border:0;border-radius:0 7px 7px 0;box-shadow:inset 0 2px 1px #8494c8,inset -2px 0 1px #172465;background:linear-gradient(#303b84,#131d65)}
 .sp-settings{height:176px}.sp-settings>.sp-dock-heading{font-size:13px;top:4px}.sp-settings>.sp-duration-grid{top:25px}.sp-settings>.sp-cycle-label{top:64px}.sp-settings>.sp-music-section{top:88px}.sp-settings>.sp-preview-options{top:134px}.sp-settings>.sp-build-footer{bottom:5px}
 .sp-catalog{height:158px;padding:0 10px 0 31px}.sp-catalog-heading{position:absolute;left:31px;right:8px;top:6px;height:24px;margin:0;font-size:12px}.sp-search{position:absolute;left:106px;right:35px;top:7px;width:calc(100% - 141px);height:22px;margin:0;font-size:10px}.sp-catalog-grid{position:absolute;left:31px;right:10px;top:35px;height:88px;aspect-ratio:auto}.sp-pages{position:absolute;left:31px;bottom:11px;margin:0;font-size:10px;gap:9px}.sp-pages .sp-button{min-height:20px;height:20px;font-size:18px}.sp-catalog-footer{bottom:13px;right:11px;font-size:9px}.sp-tile{border-radius:1px}
-.sp-layout:has(.sp-catalog:not([hidden]))::after,.sp-layout:has(.sp-settings:not([hidden]))::after{content:'';position:absolute;left:18px;bottom:0;width:640px;height:10px;background:linear-gradient(#205b88,#10205c);border-bottom:2px solid #071333;border-radius:0 0 7px 9px;z-index:6;pointer-events:none}
-.sp-settings{height:182px}.sp-settings>.sp-build-footer{bottom:12px}.sp-layout:has(.sp-catalog:not([hidden]))::after,.sp-layout:has(.sp-settings:not([hidden]))::after{height:7px}
+
+.sp-settings{height:182px}.sp-settings>.sp-build-footer{bottom:12px}
+
+/* Equal docks joined to the shell silhouette; no shared strip below/left. */
+.sp-catalog,.sp-settings{height:158px;bottom:6px;background:none;box-shadow:none;border:0;border-radius:0;isolation:isolate}
+.sp-catalog::before,.sp-settings::before{content:'';position:absolute;left:-70px;top:0;width:470px;height:158px;background:linear-gradient(#303b84,#131d65);box-shadow:inset 0 2px 1px #8494c8,inset -2px 0 1px #172465,inset 0 -2px 1px #152454;border-radius:0 7px 7px 0;pointer-events:none;z-index:-1;clip-path:polygon(56.53px 0px,55.08px 4px,57.14px 8px,60.65px 12px,63.95px 16px,66.84px 20px,69.52px 24px,71.79px 28px,73.85px 32px,75.71px 36px,77.56px 40px,79.01px 44px,80.45px 48px,81.69px 52px,82.72px 56px,83.54px 60px,84.57px 64px,85.19px 68px,85.81px 72px,86.23px 76px,86.43px 80px,86.64px 84px,86.64px 88px,86.64px 92px,86.64px 96px,86.64px 100px,86.64px 104px,86.64px 108px,86.64px 112px,86.64px 116px,86.64px 120px,86.64px 124px,86.64px 128px,86.64px 132px,86.64px 136px,86.43px 140px,85.40px 144px,83.54px 148px,80.45px 152px,74.68px 156px,470px 158px,470px 0px)}
+.sp-settings>.sp-dock-heading{top:3px;height:17px;font-size:12px}.sp-settings .sp-close{width:18px;height:18px;font-size:17px;line-height:15px}
+.sp-settings>.sp-duration-grid{top:23px;font-size:10px;line-height:11px}.sp-settings .sp-duration-grid input{height:19px;font-size:13px;padding:0 5px}
+.sp-settings>.sp-cycle-label{top:57px;height:18px;font-size:10px}.sp-settings .sp-cycles{height:18px;font-size:12px;padding:0 5px}
+.sp-settings>.sp-music-section{top:79px;height:35px;padding-top:2px}.sp-music-section h2{top:2px;font-size:10px;line-height:19px}.sp-music-body{top:2px}.sp-music-section .sp-local-music{min-height:19px}.sp-music-section .sp-local-music-choose{min-height:19px!important;height:19px;font-size:10px;padding:0 4px}.sp-music-section .sp-local-music-status{font-size:9px}.sp-music-toggle{top:23px;font-size:9px;line-height:12px}
+.sp-settings>.sp-preview-options{top:117px;font-size:9px;line-height:13px;gap:3px 7px}.sp-settings .sp-volume{height:13px;margin:0}.sp-settings>.sp-build-footer{bottom:6px;font-size:9px;height:18px}.sp-build-footer .sp-button{height:18px;min-height:18px;font-size:10px;line-height:15px;padding:0 11px}.sp-settings>.sp-error{bottom:37px;background:#131d65;z-index:2}
+
+
+/* Buttons cropped from the supplied original screenshot. */
+.sp-pad-button[data-action="volume-up"]{background-image:url(assets/images/300f692080cd2b6fe0de2027.png)}
+.sp-pad-button[data-action="view-left"]{background-image:url(assets/images/a249bb9cba1743e015defa17.png)}
+.sp-pad-button[data-action="view-right"]{background-image:url(assets/images/8bcdc90a962a323de2f1fb45.png)}
+.sp-pad-button[data-action="volume-down"]{background-image:url(assets/images/b8d3b36e811f32c92bcc30d5.png)}
+.sp-live-art{background-image:url(assets/images/53cd34436e7bfeb02730cbe6.png)}
+#sims-pomodoro-preview[data-mode="live"] .sp-live-art{background-image:url(assets/images/eb18d50c831efa7130962521.png)}
+.sp-buy-art{background-image:url(assets/images/c6e35fbfd25bc83a8bbdcf9d.png)}
+#sims-pomodoro-preview[data-mode="buy"] .sp-buy-art{background-image:url(assets/images/bc14a9096b4309c8eb636866.png)}
+.sp-build-art{background-image:url(assets/images/6cd0db9e12a927a36bb7a9a8.png)}
+#sims-pomodoro-preview[data-mode="build"] .sp-build-art{background-image:url(assets/images/943ba2ffd22364e135d9a093.png)}
+.sp-mode-art{background-size:100% 100%;background-position:center;border-radius:50%}.sp-live-mode,.sp-buy,.sp-build{box-shadow:none!important}
+.sp-live-mode{left:16.5px;top:5.9px;width:76px;height:76px}.sp-buy{left:91.4px;top:24.2px;width:72px;height:72px}.sp-build{left:162.6px;top:44.5px;width:65px;height:65px}
+.sp-view-pad{left:23px;top:130px;width:78px;height:78px;grid-template:repeat(3,26px)/repeat(3,26px)}
+.sp-pad-button{width:31px;height:31px;background-color:transparent;background-size:100% 100%;background-position:center;border:0;border-radius:50%;box-shadow:none;font-size:0;padding:0}.sp-pad-button .sp-game-icon{display:none}
