@@ -69,13 +69,13 @@ SIM POM: APPROVED AND WORKING INSIDE CASEY
 The approved v17 UI is integrated as a transparent, frameless desktop widget. The red tomato icon uses Casey's standard 32x32 image box. Double-click it to open. A taskbar button minimizes/restores; right-click the console or taskbar button for Minimize/Close. Drag unoccupied console artwork to move it. It works in desktop, monitor and laptop modes.
 
 Keep the approved compact layout:
-- Closed widget width is 300px. Console artwork is the actual original game asset at native 220x183 pixels, inside a 221px-wide container.
+- The object stage remains 300px wide but is shifted 40px right; closed visible bounds are 340px wide. The console can sit flush against the desktop left edge. Console artwork is the actual original game asset at native 220x183 pixels, inside a 221px-wide container.
 - The active Live/Buy/Build mode alone gets the original C selection patch/highlight.
-- Buy and Build open to the RIGHT, visibly attached to the console. Both panels are 420x100. Total open width is 681px. Only scale down when needed to fit the desktop.
+- Buy and Build open to the RIGHT, visibly attached to the console. Both panels are 420x100. Total open width is now 641px. Only scale down when needed to fit the desktop.
 - Keep the original connector/ring shapes, native sprite positions and continuous panel join. Do not reintroduce screenshot cutouts, recreated glossy blobs, fractional internal enlargement or large negative space.
 - The catalog has 16 image-only tiles, 8x2, with an original tall paging arrow on EACH SIDE. Names/descriptions/prices appear on hover. No category controls, Buy/Build title labels or paging footer.
 - Build holds timer settings, Reset, catalog search, local music selection, volume and display preferences. Controls and the close icon have spacing inside the border.
-- Live/Play starts or resumes; Pause pauses. Plus/minus control VOLUME. Curved arrows rotate the object. The extra floor/wall/speed artwork does not imply new functional controls.
+- Live/Play starts or resumes; Pause pauses. Plus/minus control VOLUME. Curved arrows rotate the object. The large fast-forward arrow now skips the next selected Build/Buy music track. The remaining floor/wall/speed artwork is decorative.
 
 All 127 picks and approved object/audio fixes remain. Preserve original/native size caps, corrected TV contours and programmes, fireplace sequences, steamer closure/steam, drink effects, cooking book, XLR8R, food processor and Cacophonator programme variety. Do not substitute older player/rendering/behavior files from prototypes.
 
@@ -159,3 +159,7 @@ Further implementation notes in the repository:
 - tools/tama-moonlit/VERIFICATION.json
 
 The next assigned creative work is Pollux's moonlit-bedroom animation. The SimPom integration is installed and confirmed working; retain its approved appearance and behavior unless the user requests another change.
+
+NEWER INSTALLED TAMA — SYNC PENDING
+
+Pollux reported installing the moonlit-bedroom animation and snore/AC loop at 9:06 PM Manila on Nov 29. The installed app is newer than the repository Tama source. Do not deploy the older static Tama file from the repo over it. Actual updated tamascape.html, manifest.json and audio/6086b1c29b8150edec94aff9.ogg are still needed to mirror those edits into Git. See tools/tama-moonlit/POLLUX-SYNC-PENDING.json for the supplied hashes. references:343 records the original split migration and should remain unchanged; the current media array is authoritative for inventory/checksums.

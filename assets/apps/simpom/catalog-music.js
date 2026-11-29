@@ -9,6 +9,9 @@ function create({root,getState,isVisible=()=>!document.hidden,announce=()=>{}}){
  const status=document.createElement('span');status.className='sp-local-music-status';status.textContent='No folder selected';status.setAttribute('role','status');
  const input=document.createElement('input');input.type='file';input.multiple=true;input.accept='audio/*';input.setAttribute('webkitdirectory','');input.hidden=true;input.setAttribute('aria-label','Choose local catalog music folder');
  box.append(button,status,input);(settings.querySelector('.sp-music-body')||settings).append(box);
+ // SimPom next track v1: replace decorative fast-forward art with a real control.
+ root.querySelector('.sp-native-fastest')?.remove();
+ const nextButton=document.createElement('button');nextButton.type='button';nextButton.className='sp-native-next-track';nextButton.setAttribute('aria-label','Next music track');nextButton.title='Next Build/Buy music track';nextButton.disabled=true;root.querySelector('.sp-actions').append(nextButton);
  let tracks=[],queue=[],last=-1,audio=null,url='',attempt=0,blocked=false,needsGesture=false;
  const allowed=()=>(getState().catalogOpen||getState().settingsOpen)&&getState().musicEnabled!==false&&getState().sound&&isVisible();
  function pause(){attempt++;if(audio)audio.pause();}
@@ -19,6 +22,7 @@ function create({root,getState,isVisible=()=>!document.hidden,announce=()=>{}}){
   last=queue.pop();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(tracks[last]);audio.src=url;audio.dataset.track=tracks[last].name;blocked=false;sync();
  }
  function sync(){
+  nextButton.disabled=!tracks.length||!allowed();
   if(audio)audio.volume=getState().volume;
   if(!allowed()){if(audio&&!audio.paused)pause();return;}
   if(!tracks.length)return;
@@ -44,7 +48,8 @@ function create({root,getState,isVisible=()=>!document.hidden,announce=()=>{}}){
   release();tracks=(buildBuy.length?buildBuy:files).sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name));queue=[];last=-1;blocked=false;needsGesture=false;input.value='';
   status.textContent=tracks.length+(tracks.length===1?' track':' tracks');sync();announce('Local catalog music is ready. Files stay on your PC; choose the folder again after reopening SimPom.');
  };
- function dispose(){release();tracks=[];queue=[];input.value='';status.textContent='No folder selected';}
+ nextButton.onclick=()=>{if(!tracks.length||!allowed())return;pause();needsGesture=false;status.textContent=tracks.length+(tracks.length===1?' track':' tracks');if(!audio){sync();return;}next();announce('Next music track: '+tracks[last].name);};
+ function dispose(){release();tracks=[];queue=[];input.value='';nextButton.disabled=true;status.textContent='No folder selected';}
  return{sync,pause,dispose};
 }
 window.SimPomCatalogMusic={create};

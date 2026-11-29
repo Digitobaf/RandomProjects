@@ -1,6 +1,6 @@
 # SimPom in Casey's Room
 
-Current integration uses the approved original-game v17 UI, including native console pixels, C mode markers, equal 100px attached Buy/Build bands, catalog side arrows and settings border insets. The widget is transparent. The supplied tomato uses the existing 32×32 desktop icon image box. Its closed width is 300px; the open dock extends to 681px. It only scales down if the full widget cannot fit the desktop.
+Current integration uses the approved original-game v17 UI, including native console pixels, C mode markers, equal 100px attached Buy/Build bands, catalog side arrows and settings border insets. The widget is transparent. The supplied tomato uses the existing 32×32 desktop icon image box. The object stage remains 300px wide and is offset 40px right. The console has no left inset and can sit flush against the screen edge. Its closed visible bounds are 340px wide; the open dock extends to 641px. It only scales down if the full widget cannot fit the desktop.
 
 ## Sources and boundaries
 
@@ -23,3 +23,9 @@ Deliver `previews/Caseys-Room-SimPom-Integration.zip`, built with `python tools/
 Close Start AIM, extract into the existing Casey folder, run `Apply SimPom to Casey.cmd`, choose the existing standalone SimPom.html, wait for Done, restart Start AIM and reload the usual Firefox origin. Installer validates all payload/source media before replacing code, merges the actual installed manifest, inserts into the actual installed HTML, selectively adds CSS/FLAC support and creates backups. Unknown runtime conflicts stop; failed code copying restores prior code; repeat installs are safe. Private files and the standalone app are retained.
 
 `tools/simpom-casey/test-integration.py` runs the actual public asset handler and checks desktop/taskbar behavior, transparency, original dock geometry, click-through area, local music suspension, timer continuity, dragging, close/reopen, storage, screen bounds, CSS/FLAC responses and traversal protection. `test-installer.py` checks corruption, unknown newer code, preservation of unrelated newer HTML edits, rollback, backups, private sentinel files and idempotence. Reports are under `previews/simpom-casey/VERIFICATION.json`.
+
+## Console placement and next-track update
+
+`Apply SimPom Console Update.cmd` selectively patches the current host startup line, visibility bounds, host CSS and local music module. It retains newer unrelated HTML edits and every existing media-manifest entry, including Pollux’s reported moonlit-bedroom OGG. It never writes TamaScape or object/player code. The original large fast-forward art is replaced at runtime with an accessible next-track button using the same native sprite. It advances the chosen Build/Buy music playlist by mouse or keyboard, preserves shuffle/no immediate repeats and does not reset the timer. It is disabled in Live and without playable folder music.
+
+The new sprite offset is CSS only; source pixels, canvas size and native size caps do not change. The host measures the object and console as separate boxes, and requests a fresh measurement on load so reopening at the edge remains flush.

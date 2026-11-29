@@ -35,3 +35,9 @@ Casey integration is complete in `Caseys-Room-SimPom-Integration.zip`: transpare
 ## Tama — teal glitter and moonlit bedroom
 
 The supplied teal glitter shell is added as the seventh skin, with the bead chain removed and the metal ring retained. Moonlit bedroom is added as the fifth scene, using the supplied artwork without image changes (lossless format conversion only). It is static and silent for now; Pollux will add its animation. The four existing animations, all earlier config entries, sound levels and saved preferences are retained. The dedicated `Caseys-Room-Tama-Moonlit.zip` installer patches the actual installed TamaScape with backups and preserves later Pollux animation assignments on repeat. No SimPom or main Casey changes.
+
+## Latest SimPom console update and Pollux sync
+
+The sprite is shifted 40px right at unchanged scale, and the console can reach the left edge. Buy/Build remain attached. The large fast-forward arrow now skips the selected Build/Buy music track without resetting the timer. The code-only update preserves the actual installed manifest and does not write TamaScape.
+
+Pollux reports that the moonlit bedroom is now animated with breathing and moving stars, plus the new snore/AC OGG. The installed copy wins over the repository’s older static version. Actual updated `assets/apps/tamascape.html`, `assets/manifest.json` and `assets/tamascape/audio/6086b1c29b8150edec94aff9.ogg` are pending receipt for reconciliation. The historical `references: 343` count can remain unchanged.
