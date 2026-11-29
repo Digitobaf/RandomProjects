@@ -9,3 +9,7 @@ Catalog: 8×2 native 45px tiles. Original 9×49 arrows sit on the left and right
 Build: timer, music and display controls use a compact three-column layout. Catalog search is in Build and keeps filtering the catalog when you reopen Buy. Number spinner, checkbox, slider grip and button-edge assets use their native dimensions. Music chooser uses original button end caps; Done uses a native 65×33 button frame. Reset remains in Build. No fields or saved preferences were removed.
 
 Apply SimPom Pixel Fix.cmd upgrades official v15 Native Console. It validates all installed media and recognized code, refuses unknown newer local edits, backs up replaced code and is repeatable. Only changed code and two small source-cropped button frames are shipped. Object behaviors, rendering, audio, private files, ROMs, saves, origin and `sims-pomodoro-mockup:v3` are unchanged.
+
+## Settings border insets v17
+
+The existing 420×100 dock and connector are retained. Settings controls now leave 6px at the top and bottom. The close button is inset 6px on both axes, with room beside Enhanced. Number fields are 22px tall; native spinner pixels are cropped by one row per arrow instead of rescaled. Music and Done retain their native 33px height. No playback or settings logic changes. Apply SimPom Settings Inset.cmd installs the small code-only update over v16.

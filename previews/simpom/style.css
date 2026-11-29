@@ -240,3 +240,20 @@
 @media(max-width:800px){.sp-catalog,.sp-settings{width:420px}}
 #sims-pomodoro-preview .sp-settings .sp-local-music-choose{padding:0}
 .sp-settings .sp-cycles{width:100%}
+
+/* Keep settings clear of the native band edges without changing the dock. */
+.sp-settings .sp-close{right:6px;top:6px;z-index:5}
+.sp-settings .sp-duration-grid label{height:22px}
+.sp-duration-grid label:nth-child(1){top:6px}.sp-duration-grid label:nth-child(2){top:28px}.sp-duration-grid label:nth-child(3){top:50px}
+.sp-settings .sp-duration-grid input,.sp-settings .sp-cycles,.sp-settings .sp-number-wrap{height:22px}
+.sp-settings .sp-step{height:11px;background-size:24px 24px}
+.sp-settings .sp-step-down{background-position-y:-12px}
+.sp-settings>.sp-cycle-label{top:72px;height:22px}
+.sp-settings .sp-music-body{top:6px}
+.sp-settings>.sp-search{top:41px;height:17px}
+.sp-settings .sp-music-toggle{top:60px}
+.sp-settings .sp-preview-options label:nth-child(1),.sp-settings .sp-sound-button{top:82px}
+.sp-settings .sp-preview-options label:nth-child(2){left:334px;top:6px;width:58px}
+.sp-settings .sp-preview-options label:nth-child(3){left:334px;top:30px;width:58px}
+.sp-settings .sp-build-footer .sp-reset{left:338px;top:50px}
+.sp-settings .sp-build-footer [data-action=settings]{left:338px;top:61px}
