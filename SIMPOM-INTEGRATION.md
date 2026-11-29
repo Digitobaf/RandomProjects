@@ -29,3 +29,7 @@ Close Start AIM, extract into the existing Casey folder, run `Apply SimPom to Ca
 `Apply SimPom Console Update.cmd` selectively patches the current host startup line, visibility bounds, host CSS and local music module. It retains newer unrelated HTML edits and every existing media-manifest entry, including Pollux’s reported moonlit-bedroom OGG. It never writes TamaScape or object/player code. The original large fast-forward art is replaced at runtime with an accessible next-track button using the same native sprite. It advances the chosen Build/Buy music playlist by mouse or keyboard, preserves shuffle/no immediate repeats and does not reset the timer. It is disabled in Live and without playable folder music.
 
 The new sprite offset is CSS only; source pixels, canvas size and native size caps do not change. The host measures the object and console as separate boxes, and requests a fresh measurement on load so reopening at the edge remains flush.
+
+## Native reset button
+
+The smaller fast-forward arrow at native (123,134), 20×15px, now invokes the existing `data-action=reset` path through a real button created by `game-panel-controls.js`. It restores the active phase to its configured duration and pauses, preserving phase/cycle preferences and completion count. The larger arrow retains next-music-track behavior. `Apply SimPom Reset Button.cmd` patches only the installed control helper and host CSS; no player code, main HTML, manifest or Tama files are written.

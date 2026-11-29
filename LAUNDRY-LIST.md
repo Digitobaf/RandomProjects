@@ -41,3 +41,7 @@ The supplied teal glitter shell is added as the seventh skin, with the bead chai
 The sprite is shifted 40px right at unchanged scale, and the console can reach the left edge. Buy/Build remain attached. The large fast-forward arrow now skips the selected Build/Buy music track without resetting the timer. The code-only update preserves the actual installed manifest and does not write TamaScape.
 
 Pollux reports that the moonlit bedroom is now animated with breathing and moving stars, plus the new snore/AC OGG. The installed copy wins over the repository’s older static version. Actual updated `assets/apps/tamascape.html`, `assets/manifest.json` and `assets/tamascape/audio/6086b1c29b8150edec94aff9.ogg` are pending receipt for reconciliation. The historical `references: 343` count can remain unchanged.
+
+## SimPom smaller-arrow reset
+
+The smaller fast-forward button now resets the active timer phase to its configured duration and leaves it paused. Completion count and phase/cycle settings are retained. The larger arrow remains the next music track control. The code-only update patches two SimPom files and leaves all main HTML, shared manifest, player/object logic and Tama files intact.

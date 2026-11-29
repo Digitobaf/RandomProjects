@@ -75,7 +75,7 @@ Keep the approved compact layout:
 - Keep the original connector/ring shapes, native sprite positions and continuous panel join. Do not reintroduce screenshot cutouts, recreated glossy blobs, fractional internal enlargement or large negative space.
 - The catalog has 16 image-only tiles, 8x2, with an original tall paging arrow on EACH SIDE. Names/descriptions/prices appear on hover. No category controls, Buy/Build title labels or paging footer.
 - Build holds timer settings, Reset, catalog search, local music selection, volume and display preferences. Controls and the close icon have spacing inside the border.
-- Live/Play starts or resumes; Pause pauses. Plus/minus control VOLUME. Curved arrows rotate the object. The large fast-forward arrow now skips the next selected Build/Buy music track. The remaining floor/wall/speed artwork is decorative.
+- Live/Play starts or resumes; Pause pauses. Plus/minus control VOLUME. Curved arrows rotate the object. The large fast-forward arrow now skips the next selected Build/Buy music track. The smaller fast-forward arrow now resets the current phase to its configured duration and pauses it, using the existing Reset action. The remaining floor/wall artwork is decorative.
 
 All 127 picks and approved object/audio fixes remain. Preserve original/native size caps, corrected TV contours and programmes, fireplace sequences, steamer closure/steam, drink effects, cooking book, XLR8R, food processor and Cacophonator programme variety. Do not substitute older player/rendering/behavior files from prototypes.
 
