@@ -11,3 +11,11 @@ Buy and Build open to the right as equal 138px strips scaled to the original con
 Keep origin and `sims-pomodoro-mockup:v3` storage key. No Casey helper, profile, ROM or save changes. The 127 object behavior files, original audio and rendering data are unchanged.
 
 Install over official v11 using Apply SimPom Screenshot Console.cmd. This is changed code and two new media files (source photo crop and corrected neutral Buy crop), with 2659 assets referenced. Unknown newer local code is refused; replaced code is backed up under _simpom-backups.
+
+## Original game panels (v14)
+
+Catalog and Build now use Pollux's extracted PanelBack.png, PopupInfo.png, ThumbTemplate.png, WinBtn.png, CloseBox.png, optcheckbox.png, SPINBTNS.png and paging/slider art. See GAME-UI-SOURCE.json for original filenames, hashes and the two rectangular slider crops. Thumbnail states are native 45×45 frames, including selected/hover combinations. Both right docks remain 138px high and are 420px wide to fit eight original-size tiles. No categories or visible mode headings were added.
+
+Game-style number steppers dispatch the existing number-field change events; bounds and save behavior remain in player.js. The new game-panel-controls.js only mounts those controls. Native inputs remain keyboard/screen-reader accessible. Music and object playback code are unchanged.
+
+Apply SimPom Game Panels.cmd upgrades official v13. It validates source runtime and all 2670 assets, refuses unknown newer edits (including an unknown game-panel-controls.js), backs up replaced files, and installs only changed code plus eleven small game-art assets. The accepted screenshot console remains.

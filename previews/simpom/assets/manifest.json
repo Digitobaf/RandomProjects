@@ -1,5 +1,5 @@
 {
-  "schema": "simpom-picks/13",
+  "schema": "simpom-picks/14",
   "sourceSha256": "7d1b9cccf75650cdd96a61f30db1f6792faecf642b1cddf1cf2f72bb7fdb741a",
   "assets": {
     "assets/audio/009572a436b42581315e0e72.wav": {
@@ -10956,6 +10956,50 @@
     "assets/images/3a27e524edcdaad089f4329b.png": {
       "sha256": "3a27e524edcdaad089f4329b0bee6e1f532b2b2899e69cf76c9d6190c529f8ed",
       "bytes": 348873
+    },
+    "assets/images/c99a18ff47f77470df0b9c24.png": {
+      "sha256": "c99a18ff47f77470df0b9c240bfd303eca66275c49329dfaf3d0b52a9972b374",
+      "bytes": 15858
+    },
+    "assets/images/0043ddb9e8dec3919c0a58d0.png": {
+      "sha256": "0043ddb9e8dec3919c0a58d0e35eea477637931b072432ed103828d843965927",
+      "bytes": 1362
+    },
+    "assets/images/b375d3b45cf994b36bc9af75.png": {
+      "sha256": "b375d3b45cf994b36bc9af7538600050782337bcf73b95b059211530e476ede7",
+      "bytes": 901
+    },
+    "assets/images/f32f5805ad142b60ef82ca80.png": {
+      "sha256": "f32f5805ad142b60ef82ca8032a78d924f3e16061cc5e9dade1df01616b17f9a",
+      "bytes": 3038
+    },
+    "assets/images/155c186d893c9ee4f09f086c.png": {
+      "sha256": "155c186d893c9ee4f09f086c3e96ff6c16f2ceb9840dcaab774d7937528b99da",
+      "bytes": 339
+    },
+    "assets/images/a21683505d1e2bf8d6788759.png": {
+      "sha256": "a21683505d1e2bf8d6788759fbb2a1316dd41fcd461f5c395d10a41f11f89960",
+      "bytes": 1440
+    },
+    "assets/images/045e362153b38f7b2afa0fab.png": {
+      "sha256": "045e362153b38f7b2afa0fabceaf8dd9f8523965bff04cf20a1dfddb5ca0f480",
+      "bytes": 921
+    },
+    "assets/images/c1a95e6eeea354228a679da3.png": {
+      "sha256": "c1a95e6eeea354228a679da39817be798e937761ba5e3e02da7b5071c0f36055",
+      "bytes": 899
+    },
+    "assets/images/c53dbefc98cab5832331f14a.png": {
+      "sha256": "c53dbefc98cab5832331f14ae5a6e5dda21967bfbbf16e35f1b94ea2a0c08c2a",
+      "bytes": 882
+    },
+    "assets/images/e409c2a660d77562cd38acdc.png": {
+      "sha256": "e409c2a660d77562cd38acdc55f0c152a85d6f24e884d9c07c240a5383ce4cc5",
+      "bytes": 537
+    },
+    "assets/images/ef01dde540be8811fb8f3df9.png": {
+      "sha256": "ef01dde540be8811fb8f3df97223e8d3bda69910cc0a0423f5e291c66f579d0c",
+      "bytes": 220
     }
   },
   "upscaledObjects": 24,
