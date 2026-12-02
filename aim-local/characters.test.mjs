@@ -5,6 +5,23 @@ import os from 'node:os';
 import path from 'node:path';
 import {createAIMServer,createGeminiResponder,MERCER_CHARACTER} from './server.mjs';
 import {createProfileLoader} from './profile.mjs';
+import {DIRECT_REACTIONS} from '../tools/aim-direct-reactions.mjs';
+
+test('both friends receive the direct-reaction correction after private profile examples without altering history',async()=>{
+ const requests=[],profile='PRIVATE BIO REMAINS. Sample reply: That\'s honestly such a good idea.';
+ const history=[{role:'model',text:"That's honestly really impressive."},{role:'user',text:'Tell me what you think of the album.'}];
+ const client={models:{generateContent:async args=>{requests.push(args);return{text:'I like the second track. The chorus stays with me.'};}}};
+ for(const character of [undefined,MERCER_CHARACTER])await createGeminiResponder({client,profile,character})(history);
+ assert.equal(requests.length,2);
+ for(const request of requests){
+  const prompt=request.config.systemInstruction;
+  assert(prompt.includes(DIRECT_REACTIONS));assert(prompt.indexOf(DIRECT_REACTIONS)>prompt.indexOf(profile));
+  assert.equal(request.contents[0].parts[0].text,history[0].text);
+  assert.equal(request.contents[1].parts[0].text,history[1].text);
+ }
+ assert(requests[0].config.systemInstruction.includes("Abby's voice:"));
+ assert(requests[1].config.systemInstruction.includes("Mercer's delivery:"));
+});
 
 test('characters load independent permanent notes, current contexts and common chat features',async()=>{
  const dir=await mkdtemp(path.join(os.tmpdir(),'aim-characters-'));
