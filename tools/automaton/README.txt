@@ -16,7 +16,7 @@ Drag the coin to the slot in the ball, or click/keyboard-activate the coin.
 Clicking the ball also asks directly. Drag the tent to move it. Right-click
 for Minimize and Close. Hidden widgets pause; reduced motion uses stills.
 
-The installer adds two app files, seven PNGs, one MP3, and a short link/script
+The installer adds two app files, eight PNGs, one MP3, and a short link/script
 registration to the HTML currently installed on this PC. Every original
 HTML byte is retained, including Crystal Ball and newer local edits.
 New media records are merged into the installed manifest. No whole
@@ -33,7 +33,7 @@ still sprite frames; no cutscene speech is included. Keep the supplied
 tent PNG unchanged; its black canvas is keyed out only when drawing.
 The interior is backed by matching purple cloth. The AI-upscaled glass,
 mist, text and hit area share one circle; the dotted focus ring is removed.
-The muted brass pedestal follows the lower hemisphere with a curved
-contact edge and soft shadow; no straight band cuts across the glass.
+The approved bronze pedestal is raised around the unchanged glass,
+with its front seat rim visible and its full body in front of the counter.
 Denser flowing mist and larger sparkles stay within the glass; effects
 soften behind answers and fade above the rim.

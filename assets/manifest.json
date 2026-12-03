@@ -18720,6 +18720,12 @@
       "mime": "image/png",
       "sha256": "cc58384c72f798c0a92098df3eac5348ea83246635419faeb6737dc3c341d6a5",
       "bytes": 1056608
+    },
+    {
+      "path": "assets/images/5eec85fbc8e57804d65802a7.png",
+      "mime": "image/png",
+      "sha256": "5eec85fbc8e57804d65802a71ff4fec72454f60023b87bc7e0d11119655e6ef0",
+      "bytes": 1067524
     }
   ],
   "apps": [
