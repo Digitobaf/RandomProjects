@@ -58,6 +58,8 @@ window.CaseyAutomatonBooth={install(h){
   ctx.restore();
   if(base?.complete&&base.naturalWidth){const b=MEDIA.base_box,s=MEDIA.base_source;ctx.drawImage(base,s.x,s.y,s.width,s.height,b.x,b.y,b.width,b.height);}
   if(ball?.complete&&ball.naturalWidth){const b=MEDIA.ball_box,source=MEDIA.ball_source;ctx.save();ctx.beginPath();ctx.arc(b.x+b.size/2,b.y+b.size/2,b.size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(ball,source.x,source.y,source.width,source.height,b.x,b.y,b.size,b.size);ctx.restore();}
+  // The front lip overlaps the glass so the sphere sits inside the gold cradle.
+  if(base?.complete&&base.naturalWidth){const b=MEDIA.base_box,s=MEDIA.base_source;ctx.save();ctx.beginPath();ctx.rect(b.x,b.y+b.height*.38,b.width,b.height*.62);ctx.clip();ctx.drawImage(base,s.x,s.y,s.width,s.height,b.x,b.y,b.width,b.height);ctx.restore();}
   if(tentRaster)ctx.drawImage(tentRaster,0,0,W,H);
   if(coins?.complete&&coins.naturalWidth){const c=MEDIA.coin;tokenCtx.clearRect(0,0,100,100);tokenCtx.drawImage(coins,(coinIndex%c.columns)*c.width,Math.floor(coinIndex/c.columns)*c.height,c.width,c.height,0,0,100,100);}
   root.dataset.headFrame=String(headIndex);root.dataset.coinFrame=String(coinIndex);root.dataset.headAngle=String(headAngle);
@@ -180,7 +182,7 @@ function createAutomatonEffects(canvas){
  const resolution=144,TAU=Math.PI*2;let seed=4271;
  function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
  // A volume of separate stars: no shared ring, orbit, or closed trail.
- const points=Array.from({length:520},()=>{const angle=rand()*TAU,radius=Math.sqrt(rand())*.94;return{x:Math.cos(angle)*radius,y:Math.sin(angle)*radius,depth:rand(),phase:rand()*TAU,period:1.3+rand()*2.9,large:rand()>.8,r:.45+rand()*.65,bright:.68+rand()*.32};});
+ const points=Array.from({length:160},()=>{const angle=rand()*TAU,radius=Math.sqrt(rand())*.94;return{x:Math.cos(angle)*radius,y:Math.sin(angle)*radius,depth:rand(),phase:rand()*TAU,period:1.3+rand()*2.9,large:rand()>.88,r:.45+rand()*.65,bright:.68+rand()*.32};});
  function hash(x,y,z){return noiseGrid[((x&31)<<10)|((y&31)<<5)|(z&31)];}
  function mix(a,b,t){return a+(b-a)*t;}
  function noise(x,y,z){const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z);x-=ix;y-=iy;z-=iz;const sx=x*x*(3-2*x),sy=y*y*(3-2*y),sz=z*z*(3-2*z);return mix(mix(mix(hash(ix,iy,iz),hash(ix+1,iy,iz),sx),mix(hash(ix,iy+1,iz),hash(ix+1,iy+1,iz),sx),sy),mix(mix(hash(ix,iy,iz+1),hash(ix+1,iy,iz+1),sx),mix(hash(ix,iy+1,iz+1),hash(ix+1,iy+1,iz+1),sx),sy),sz);}
@@ -199,42 +201,42 @@ function createAutomatonEffects(canvas){
   cloudTiles=Array.from({length:4},(_,k)=>{
    const tile=document.createElement('canvas');tile.width=tile.height=72;const tc=tile.getContext('2d'),image=tc.createImageData(72,72),pixels=image.data;
    for(let y=0;y<72;y++)for(let x=0;x<72;x++){
-    const u=(x+.5)/36-1,v=(y+.5)/36-1,n=noise(u*2.2+7,v*2.2+9,k*3.7),detail=noise(u*6+3,v*6+8,k*3.7+1),edge=Math.max(0,1-Math.hypot(u,v)),density=Math.max(0,(n*.76+detail*.24-.25)*1.7),a=Math.pow(edge,.8)*density,i=(y*72+x)*4;
-    pixels[i]=k%2?198:169;pixels[i+1]=k%2?181:200;pixels[i+2]=255;pixels[i+3]=Math.round(a*210);
+    const u=(x+.5)/36-1,v=(y+.5)/36-1,n=noise(u*2.2+7,v*2.2+9,k*3.7),detail=noise(u*6+3,v*6+8,k*3.7+1),edge=Math.max(0,1-Math.hypot(u,v)),density=Math.max(0,(n*.76+detail*.24-.25)*2.2),a=Math.pow(edge,.8)*density,i=(y*72+x)*4;
+    pixels[i]=k%2?224:202;pixels[i+1]=k%2?205:222;pixels[i+2]=255;pixels[i+3]=Math.round(Math.min(1,a)*250);
    }
    tc.putImageData(image,0,0);return tile;
   });lastCloud=-Infinity;
  }
  function updateCloud(){
   if(time-lastCloud<1/12)return;lastCloud=time;const c=resolution/2,r=resolution*.48;cloudCtx.clearRect(0,0,resolution,resolution);
-  for(let i=0;i<12;i++){
-   const life=15+(i%3)*1.3,u=(time/life+i/12)%1,envelope=Math.pow(Math.sin(Math.PI*u),1.1),radius=.87*Math.pow(1-u,.8),angle=i*2.39996+time*.12+u*3.5;
+  for(let i=0;i<16;i++){
+   const life=9+(i%3)*1.1,u=(time/life+i/16)%1,envelope=Math.pow(Math.sin(Math.PI*u),1.1),radius=.87*Math.pow(1-u,.8),angle=i*2.39996+time*.12+u*3.5;
    const x=c+Math.cos(angle)*radius*r,y=c+Math.sin(angle)*radius*r*.86,size=resolution*(.27+.22*envelope),blend=(Math.sin(time*.29+i)+1)/2;
    cloudCtx.save();cloudCtx.translate(x,y);cloudCtx.rotate(angle+Math.PI/2+Math.sin(time*.18+i)*.3);cloudCtx.scale(1.65,.72+.15*Math.sin(time*.23+i));
-   cloudCtx.globalAlpha=envelope*.78*(1-blend);cloudCtx.drawImage(cloudTiles[i%4],-size/2,-size/2,size,size);
-   cloudCtx.globalAlpha=envelope*.78*blend;cloudCtx.drawImage(cloudTiles[(i+1)%4],-size/2,-size/2,size,size);cloudCtx.restore();
+   cloudCtx.globalAlpha=envelope*.98*(1-blend);cloudCtx.drawImage(cloudTiles[i%4],-size/2,-size/2,size,size);
+   cloudCtx.globalAlpha=envelope*.98*blend;cloudCtx.drawImage(cloudTiles[(i+1)%4],-size/2,-size/2,size,size);cloudCtx.restore();
   }
   // A smaller passing wisp crosses the center so the flow never settles into a hollow horseshoe.
-  const size=resolution*.62;cloudCtx.save();cloudCtx.translate(c+Math.sin(time*.17)*r*.14,c+Math.cos(time*.13)*r*.12);cloudCtx.rotate(time*.16);cloudCtx.globalAlpha=.35;cloudCtx.drawImage(cloudTiles[2],-size/2,-size/2,size,size);cloudCtx.restore();
+  const size=resolution*.62;cloudCtx.save();cloudCtx.translate(c+Math.sin(time*.17)*r*.14,c+Math.cos(time*.13)*r*.12);cloudCtx.rotate(time*.16);cloudCtx.globalAlpha=.58;cloudCtx.drawImage(cloudTiles[2],-size/2,-size/2,size,size);cloudCtx.restore();
  }
  function makeSpark(){spark=document.createElement('canvas');spark.width=spark.height=32;const s=spark.getContext('2d'),c=16;const glow=s.createRadialGradient(c,c,0,c,c,13);glow.addColorStop(0,'#c9edff8c');glow.addColorStop(.35,'#93d5ff26');glow.addColorStop(1,'#93d5ff00');s.fillStyle=glow;s.fillRect(0,0,32,32);s.lineWidth=1.1;s.strokeStyle='#f6ffff';s.beginPath();s.moveTo(2,c);s.lineTo(30,c);s.moveTo(c,2);s.lineTo(c,30);s.stroke();s.lineWidth=.65;s.strokeStyle='#c4eaff';s.beginPath();s.moveTo(10,10);s.lineTo(22,22);s.moveTo(10,22);s.lineTo(22,10);s.stroke();s.fillStyle='#fff';s.fillRect(15,15,2,2);}
  function sparkle(x,y,size,alpha){ctx.globalAlpha=alpha;ctx.drawImage(spark,x-size,y-size,size*2,size*2);}
  function draw(){
   if(!ctx||!width)return;const c=width/2,r=width*.48,reading=phase==='writing'||phase==='revealed';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,width);ctx.save();ctx.beginPath();ctx.arc(c,c,r,0,TAU);ctx.clip();updateCloud();
   ctx.save();ctx.translate(c+Math.sin(time*.035)*r*.025,c+Math.cos(time*.03)*r*.025);ctx.rotate(Math.sin(time*.025)*.055);ctx.globalAlpha=reading?.12:.28;ctx.drawImage(galaxy,-r,-r,r*2,r*2);ctx.restore();
-  ctx.globalAlpha=phase==='thinking'?.83:reading?.32:.6;ctx.imageSmoothingEnabled=true;ctx.drawImage(cloud,0,0,width,width);
+  ctx.globalAlpha=phase==='thinking'?1:reading?.62:.9;ctx.imageSmoothingEnabled=true;ctx.drawImage(cloud,0,0,width,width);
   for(const p of points){
    const drift=.018+p.depth*.045,x=c+(p.x+Math.sin(time*(.045+p.depth*.035)+p.phase)*drift)*r,y=c+(p.y+Math.cos(time*(.04+p.depth*.028)+p.phase*1.7)*drift)*r;
-   const tw=.25+.75*Math.pow((Math.sin(time*TAU/p.period+p.phase)+1)/2,3),alpha=(.36+tw*.64)*p.bright*(reading?.42:.92),size=p.r*width/320;
-   ctx.globalAlpha=alpha;ctx.fillStyle='#f3fdff';ctx.fillRect(x-size/2,y-size/2,size,size);if(p.large&&tw>.3)sparkle(x,y,(2.1+tw*3.1)*width/320,alpha);
+   const tw=.25+.75*Math.pow((Math.sin(time*TAU/p.period+p.phase)+1)/2,3),alpha=(.18+tw*.82)*p.bright*(reading?.68:1)*(reading&&Math.abs(p.x)<.65&&Math.abs(p.y)<.45?.45:1),size=Math.max(.65,p.r*width/180);
+   ctx.globalAlpha=alpha;ctx.fillStyle='#f3fdff';ctx.fillRect(x-size/2,y-size/2,size,size);if(p.large&&tw>.3)sparkle(x,y,(3+tw*4.5)*width/180,alpha);
   }
   // Brief curling sprays travel inward with the mist, then dissolve. Each has its own lifetime.
   for(let i=0;i<4;i++){
    const age=(time/(12+i*1.7)+i*.273)%1;
    for(let j=35;j>=0;j--){
     const u=age-j*.0045;if(u<=0)continue;const radius=.93*Math.pow(1-u,.72),angle=i*2.39996+time*.12+u*3.5,jitter=.012+j*.00045;
-    const x=c+(Math.cos(angle)*radius+Math.sin(i*41+j*7)*jitter)*r,y=c+(Math.sin(angle)*radius*.86+Math.cos(i*31+j*9)*jitter)*r,fade=Math.sin(Math.PI*u)*(1-j/36)*(reading?.2:.78),size=(.5+(j%3)*.17)*width/320;
-    ctx.globalAlpha=fade;ctx.fillStyle='#e8f6ff';ctx.fillRect(x,y,size,size);if(j===0)sparkle(x,y,4*width/320,fade);else if(j%9===0)sparkle(x,y,2.5*width/320,fade*.7);
+    const x=c+(Math.cos(angle)*radius+Math.sin(i*41+j*7)*jitter)*r,y=c+(Math.sin(angle)*radius*.86+Math.cos(i*31+j*9)*jitter)*r,fade=Math.sin(Math.PI*u)*(1-j/36)*(reading?.4:.95),size=(.5+(j%3)*.17)*width/180;
+    ctx.globalAlpha=fade;ctx.fillStyle='#e8f6ff';ctx.fillRect(x,y,size,size);if(j===0)sparkle(x,y,5.5*width/180,fade);else if(j%9===0)sparkle(x,y,3*width/180,fade*.7);
    }
   }
   ctx.restore();ctx.globalAlpha=1;canvas.dataset.frame=String(Math.floor(time*30));

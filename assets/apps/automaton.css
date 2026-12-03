@@ -162,3 +162,6 @@ View raw file
 #caseyAutomaton .automaton-coin-slot{opacity:0;background:transparent;box-shadow:none}
 #caseyAutomaton[data-coin-dragging] .automaton-coin-slot{opacity:1;outline:1px dotted #ffe5aa;outline-offset:3px}
 #caseyAutomaton:has(.automaton-hit:focus-visible) .automaton-coin-slot{opacity:1;outline:none;background:#e6c77688;box-shadow:0 0 3px #f6dfa688}
+
+/* Automaton foreground cradle and stronger interior effects v1 */
+#caseyAutomaton .automaton-sky{mask-image:linear-gradient(to bottom,#000 91%,transparent 94%)}

@@ -50,13 +50,13 @@
     },
     {
       "path": "assets/apps/automaton.js",
-      "sha256": "84ce6e1afc360b617cde3165631e287d9a86e42dd1a9422143b08250dee0479d",
-      "bytes": 40522
+      "sha256": "ad29338aa406cee8dcacd15ac95b74c7a7fb706f1963f25979effc0d70b88a2f",
+      "bytes": 40936
     },
     {
       "path": "assets/apps/automaton.css",
-      "sha256": "15b91fc5ae21c7b939d2a489276bc58d801f6950ba2270942e067a8ad479fe8b",
-      "bytes": 11201
+      "sha256": "4046331979c3bc1393a859d66c23fd794e6eaf701c73170cdd8defdd989690d0",
+      "bytes": 11364
     }
   ],
   "shared": [
