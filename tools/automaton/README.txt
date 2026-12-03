@@ -10,11 +10,13 @@ controls, position, storage and behavior. Both can be open at once.
 Automaton uses the approved transparent tent preview: silent, random,
 stepped head/jaw/blink movements; a spinning idle coin that stops when
 grabbed; and the full round globe with inset handwritten responses.
+The desktop/taskbar icon is the gold coin. Dropping it into the slot plays
+the supplied clink exactly once, when it begins slipping into the globe.
 Drag the coin to the slot in the ball, or click/keyboard-activate the coin.
 Clicking the ball also asks directly. Drag the tent to move it. Right-click
 for Minimize and Close. Hidden widgets pause; reduced motion uses stills.
 
-The installer adds two app files, five PNGs, and a short link/script
+The installer adds two app files, five PNGs, one MP3, and a short link/script
 registration to the HTML currently installed on this PC. Every original
 HTML byte is retained, including Crystal Ball and newer local edits.
 New media records are merged into the installed manifest. No whole

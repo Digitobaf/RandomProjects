@@ -153,3 +153,6 @@ View raw file
 #caseyAutomaton .automaton-context-menu button{display:block;width:100%;padding:5px 20px 5px 12px;border:0;text-align:left;background:transparent;color:inherit;font:inherit;cursor:default}
 #caseyAutomaton .automaton-context-menu button:hover,#caseyAutomaton .automaton-context-menu button:focus-visible{background:#000080;color:#fff;outline:0}
 @media(prefers-reduced-motion:reduce){#caseyAutomaton .automaton-coin{filter:none}}
+
+/* Automaton full-resolution rendering v1 */
+#caseyAutomaton canvas,#caseyAutomaton img{image-rendering:auto}

@@ -50,7 +50,8 @@
   },
   "assetAndPackageVerification": "python tools/build-caseys-room.py --base f47a6893ea8bc38a2463692bbd9bab38ab9101ae passed. Generic ZIPs restored; only dedicated installer delivered.",
   "delivery": {
-    "bytes": 1550568,
-    "sha256": "2766343fc49c72f494665f758b99553eea3028b1d0e20b73a5847b1f5448ded3"
-  }
+    "bytes": 1583993,
+    "sha256": "9f28a47455f85c9156d02d212cb4e1031b0dc992de7e7eb659e7ac2fca7d9787"
+  },
+  "displayIconAndSoundCorrection": "See tools/automaton-render-fix/VERIFICATION.json for the subsequent rendering regression checks, coin icon and supplied drop clink."
 }

@@ -2,7 +2,7 @@
 /* Original Aladdin video frames; random silent automaton idles and a spinning token. */
 (()=>{
 'use strict';
-const MEDIA={"width":1254,"height":1254,"scene":{"x":384,"y":430,"width":486,"height":735,"sourceX":104,"sourceY":127,"sourceWidth":162,"sourceHeight":245},"head":{"x":104,"y":127,"width":162,"height":155,"columns":4,"count":12},"coin":{"width":100,"height":100,"columns":6,"count":24},"sourceVideoSha256":"ddff8a406f330ac3aa45edb1d6e3ac14bf202c1aa0121b5fd209023d43062ea2","poseSeconds":[38,39.1,39.4,28,27.8,30,35,36.2,37.1,29.2,29.6,38.6],"coinSeconds":[47,48],"poster":"/assets/images/6388d85c8317b29ebc41dd8b.png","head_atlas":"/assets/images/1bbf5717e6ccf6cc4ea74713.png","coin_atlas":"/assets/images/1689902430add245cc369787.png","tent":"/assets/images/a391d19fe91253ca172fe930.png","icon":"/assets/images/1b6de9d9d92f2bb62cfd8531.png"};
+const MEDIA={"width":1254,"height":1254,"scene":{"x":384,"y":430,"width":486,"height":735,"sourceX":104,"sourceY":127,"sourceWidth":162,"sourceHeight":245},"head":{"x":104,"y":127,"width":162,"height":155,"columns":4,"count":12},"coin":{"width":100,"height":100,"columns":6,"count":24},"sourceVideoSha256":"ddff8a406f330ac3aa45edb1d6e3ac14bf202c1aa0121b5fd209023d43062ea2","poseSeconds":[38,39.1,39.4,28,27.8,30,35,36.2,37.1,29.2,29.6,38.6],"coinSeconds":[47,48],"poster":"/assets/images/6388d85c8317b29ebc41dd8b.png","head_atlas":"/assets/images/1bbf5717e6ccf6cc4ea74713.png","coin_atlas":"/assets/images/1689902430add245cc369787.png","tent":"/assets/images/a391d19fe91253ca172fe930.png","icon":"/assets/images/091c5acc048aaf0994372c5e.png","coin_sound":"/assets/audio/9dcad5b56c5b692efbe69a3a.mp3"};
 window.CaseyAutomatonBooth={install(h){
  const {root,art,globe,answer,hit,screen,reduced}=h;if(root.dataset.fortuneBooth)return;
  root.dataset.fortuneBooth='1';root.dataset.coinState='idle';root.dataset.headFrame='0';root.dataset.coinFrame='0';
@@ -61,10 +61,10 @@ window.CaseyAutomatonBooth={install(h){
   tent.onload=()=>{
    // Preserve the supplied RGB artwork and key only its black canvas when drawing.
    tentRaster=document.createElement('canvas');tentRaster.width=tent.naturalWidth;tentRaster.height=tent.naturalHeight;const tc=tentRaster.getContext('2d',{willReadFrequently:true});tc.drawImage(tent,0,0);const data=tc.getImageData(0,0,tentRaster.width,tentRaster.height);
-   for(let i=0;i<data.data.length;i+=4){const value=Math.max(data.data[i],data.data[i+1],data.data[i+2]);data.data[i+3]=Math.min(255,Math.max(0,(value-3)*17));}tc.putImageData(data,0,0);root.dataset.tentReady='true';paint();
+   for(let i=0;i<data.data.length;i+=4){const value=Math.max(data.data[i],data.data[i+1],data.data[i+2]);data.data[i+3]=Math.round(data.data[i+3]*Math.min(255,Math.max(0,(value-3)*17))/255);}tc.putImageData(data,0,0);root.dataset.tentReady='true';paint();
   };
   const fail=()=>{h.hint.textContent='The booth artwork could not load. Keep its new images in the assets folder.';};head.onerror=fail;coins.onerror=fail;
-  head.src=MEDIA.head_atlas;coins.src=MEDIA.coin_atlas;tent.src=MEDIA.icon;
+  head.src=MEDIA.head_atlas;coins.src=MEDIA.coin_atlas;tent.src=MEDIA.tent;
  }
  function nextSequence(now){
   const choices=[[0,6,1,2,6,0],[0,10,3,4,10,0],[0,5,8,5,0],[0,9,11,9,0]];
@@ -84,23 +84,29 @@ window.CaseyAutomatonBooth={install(h){
  }
  function sync(){
   clearTimeout(timer);timer=0;coin.disabled=busy()||depositing;
-  if(!active()){hideMenu();drag=null;root.removeAttribute('data-coin-dragging');if(depositing)stopDeposit();return;}
+  if(!active()){stopCoinSound();hideMenu();drag=null;root.removeAttribute('data-coin-dragging');if(depositing)stopDeposit();return;}
   load();if(!art.getAttribute('src'))art.src=MEDIA.poster;resize();
   if(reduced.matches){headIndex=0;headAngle=0;coinIndex=0;paint();}
   else tick();
   const text=answer.dataset.answer;hit.title=text?text+' — touch the glass to ask again.':'Touch the glass to ask, or drop a coin into its slot.';
  }
+ /* Automaton coin-drop sound v1 */
+ let coinSound=null;
+ function prepareCoinSound(){if(coinSound)return;coinSound=new Audio(MEDIA.coin_sound);coinSound.preload='auto';coinSound.volume=.65;coinSound.loop=false;coinSound.hidden=true;coinSound.dataset.event='automaton_coin_drop';root.append(coinSound);coinSound.load();}
+ function playCoinSound(){if(!active())return;prepareCoinSound();try{coinSound.currentTime=0;const playing=coinSound.play();if(playing?.catch)playing.catch(()=>{});}catch(_){} }
+ function stopCoinSound(){if(!coinSound)return;coinSound.pause();try{coinSound.currentTime=0;}catch(_){} }
  function deposit(){
   if(!active()||busy()||depositing||!coins?.complete||!coins.naturalWidth)return;
   drag=null;root.removeAttribute('data-coin-dragging');depositing=true;coin.disabled=true;hit.disabled=true;coin.hidden=true;root.dataset.coinState='inserting';
   const from={x:coinX,y:coinY},end=slotPoint(),size=coinSize(),started=performance.now(),duration=reduced.matches?0:650;
+  prepareCoinSound();let coinClinkPlayed=false;const coinClink=()=>{if(!coinClinkPlayed){coinClinkPlayed=true;playCoinSound();}};
   function finish(){stopDeposit();root.dataset.coinState='idle';h.ask();coin.disabled=true;}
-  if(!duration){finish();return;}
+  if(!duration){coinClink();finish();return;}
   function draw(now){
    depositFrame=0;if(!active()){stopDeposit();return;}
    const t=Math.min(1,(now-started)/duration),align=Math.min(1,t/.42),drop=Math.max(0,(t-.42)/.58),x=from.x+(end.x-from.x)*align,y=from.y+(end.y-size*.48-from.y)*align+drop*size*1.1;
    const dpr=falling.width/root.clientWidth;fallCtx.setTransform(dpr,0,0,dpr,0,0);fallCtx.clearRect(0,0,root.clientWidth,root.clientHeight);fallCtx.save();
-   if(t>=.42){fallCtx.beginPath();fallCtx.rect(0,0,root.clientWidth,end.y);fallCtx.clip();}
+   if(t>=.42){coinClink();fallCtx.beginPath();fallCtx.rect(0,0,root.clientWidth,end.y);fallCtx.clip();}
    const c=MEDIA.coin;fallCtx.drawImage(coins,0,0,c.width,c.height,x-size/2,y-size/2,size,size);fallCtx.restore();
    if(t<1)depositFrame=requestAnimationFrame(draw);else finish();
   }
@@ -123,7 +129,7 @@ window.CaseyAutomatonBooth={install(h){
  art.addEventListener('load',()=>{root.dataset.boothReady='true';resize();});
  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['hidden','data-phase']});
  document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',sync);new ResizeObserver(resize).observe(root);
- window.addEventListener('pagehide',()=>{clearTimeout(timer);stopDeposit();});
+ window.addEventListener('pagehide',()=>{clearTimeout(timer);stopDeposit();stopCoinSound();});
  root.dataset.boothReady='false';returnCoin();
 }};
 })();

@@ -17,7 +17,7 @@ export function install(root,{failAfterWrites=Infinity}={}){
  const htmlPath=path.join(root,'Caseys-Room-with-Mood-Ring.html'),html=patchHtml(fs.readFileSync(htmlPath,'utf8'));writes.set(htmlPath,Buffer.from(html));
  const manifestPath=path.join(root,'assets/manifest.json'),manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));if(!Array.isArray(manifest.assets))throw Error('The installed media manifest was not recognized. No files changed.');
  for(const f of config.files){
-  if(!/^assets\/images\/[a-f0-9]{24}\.png$/.test(f.path)&&!['assets/apps/automaton.js','assets/apps/automaton.css'].includes(f.path))throw Error('Invalid update path. No files changed.');
+  if(!/^assets\/(?:images\/[a-f0-9]{24}\.png|audio\/[a-f0-9]{24}\.mp3)$/.test(f.path)&&!['assets/apps/automaton.js','assets/apps/automaton.css'].includes(f.path))throw Error('Invalid update path. No files changed.');
   const b=fs.readFileSync(path.join(payload,f.path));if(hash(b)!==f.sha256||b.length!==f.bytes)throw Error('Incomplete update download. No files changed.');
   const target=path.join(root,f.path);if(fs.existsSync(target)){if(hash(fs.readFileSync(target))!==f.sha256)throw Error('Different Automaton code or media already exists. No files changed.');}else writes.set(target,b);
   if(f.mime){const entries=manifest.assets.filter(a=>a.path===f.path);if(entries.length>1||entries.some(a=>a.sha256!==f.sha256||a.bytes!==f.bytes))throw Error('Conflicting media record. No files changed.');if(!entries.length)manifest.assets.push(f);}
