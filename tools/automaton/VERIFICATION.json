@@ -50,9 +50,10 @@
   },
   "assetAndPackageVerification": "python tools/build-caseys-room.py --base f47a6893ea8bc38a2463692bbd9bab38ab9101ae passed. Generic ZIPs restored; only dedicated installer delivered.",
   "delivery": {
-    "bytes": 2996718,
-    "sha256": "6c715e5b5083f3bbb4128c85ba3f1cf531372804aa6574222a610fd237507b11"
+    "bytes": 3957915,
+    "sha256": "fd9e1e5abe3cefb39ba592bbd019e884abfece49e658664e5cbcbcc78d5bbb3a"
   },
   "displayIconAndSoundCorrection": "See tools/automaton-render-fix/VERIFICATION.json for the subsequent rendering regression checks, coin icon and supplied drop clink.",
-  "clothAndAiGlassUpdate": "See tools/automaton-interior/VERIFICATION.json for cloth opacity, actual rendered-circle registration, focus-ring removal and integration checks."
+  "clothAndAiGlassUpdate": "See tools/automaton-interior/VERIFICATION.json for cloth opacity, actual rendered-circle registration, focus-ring removal and integration checks.",
+  "goldBaseRestoration": "See tools/automaton-base/VERIFICATION.json for restored pedestal checks; approved glass, geometry and CSS unchanged."
 }

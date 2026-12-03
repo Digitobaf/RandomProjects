@@ -2,7 +2,7 @@
 /* Original Aladdin video frames; random silent automaton idles and a spinning token. */
 (()=>{
 'use strict';
-const MEDIA={"width":1254,"height":1254,"scene":{"x":384,"y":430,"width":486,"height":735,"sourceX":104,"sourceY":127,"sourceWidth":162,"sourceHeight":245},"head":{"x":104,"y":127,"width":162,"height":155,"columns":4,"count":12},"coin":{"width":100,"height":100,"columns":6,"count":24},"sourceVideoSha256":"ddff8a406f330ac3aa45edb1d6e3ac14bf202c1aa0121b5fd209023d43062ea2","poseSeconds":[38,39.1,39.4,28,27.8,30,35,36.2,37.1,29.2,29.6,38.6],"coinSeconds":[47,48],"poster":"/assets/images/6388d85c8317b29ebc41dd8b.png","head_atlas":"/assets/images/1bbf5717e6ccf6cc4ea74713.png","coin_atlas":"/assets/images/1689902430add245cc369787.png","tent":"/assets/images/a391d19fe91253ca172fe930.png","icon":"/assets/images/091c5acc048aaf0994372c5e.png","coin_sound":"/assets/audio/9dcad5b56c5b692efbe69a3a.mp3","ball":"/assets/images/13a5db74ed87d109b59b8388.png","ball_box":{"x":495,"y":895,"size":258},"ball_source":{"x":65,"y":65,"width":1114,"height":1131},"ball_slot":{"x":0.509,"y":0.2}};
+const MEDIA={"width":1254,"height":1254,"scene":{"x":384,"y":430,"width":486,"height":735,"sourceX":104,"sourceY":127,"sourceWidth":162,"sourceHeight":245},"head":{"x":104,"y":127,"width":162,"height":155,"columns":4,"count":12},"coin":{"width":100,"height":100,"columns":6,"count":24},"sourceVideoSha256":"ddff8a406f330ac3aa45edb1d6e3ac14bf202c1aa0121b5fd209023d43062ea2","poseSeconds":[38,39.1,39.4,28,27.8,30,35,36.2,37.1,29.2,29.6,38.6],"coinSeconds":[47,48],"poster":"/assets/images/6388d85c8317b29ebc41dd8b.png","head_atlas":"/assets/images/1bbf5717e6ccf6cc4ea74713.png","coin_atlas":"/assets/images/1689902430add245cc369787.png","tent":"/assets/images/a391d19fe91253ca172fe930.png","icon":"/assets/images/091c5acc048aaf0994372c5e.png","coin_sound":"/assets/audio/9dcad5b56c5b692efbe69a3a.mp3","ball":"/assets/images/13a5db74ed87d109b59b8388.png","ball_box":{"x":495,"y":895,"size":258},"ball_source":{"x":65,"y":65,"width":1114,"height":1131},"ball_slot":{"x":0.509,"y":0.2},"ball_base":"/assets/images/cc58384c72f798c0a92098df.png","base_box":{"x":507,"y":1116,"width":234,"height":58},"base_source":{"x":230,"y":179,"width":1707,"height":400}};
 window.CaseyAutomatonBooth={install(h){
  const {root,art,globe,answer,hit,screen,reduced}=h;if(root.dataset.fortuneBooth)return;
  root.dataset.fortuneBooth='1';root.dataset.coinState='idle';root.dataset.headFrame='0';root.dataset.coinFrame='0';
@@ -24,7 +24,7 @@ window.CaseyAutomatonBooth={install(h){
  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))hideMenu();});
  menu.addEventListener('keydown',e=>{e.stopPropagation();const items=[...menu.querySelectorAll('button')],at=items.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();hideMenu();hit.focus({preventScroll:true});}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();items[(at+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();}});
  const tokenCtx=token.getContext('2d'),ctx=canvas.getContext('2d'),fallCtx=falling.getContext('2d');
- let head=null,coins=null,tent=null,tentRaster=null,ball=null,clothBacking=null,loading=false,timer=0,depositFrame=0,drag=null,depositing=false,coinX=0,coinY=0,coinIndex=0,headIndex=0,headAngle=0,headDue=0,coinDue=0,sequence=[],step=0,sway=0,ignoreClickUntil=0;
+ let head=null,coins=null,tent=null,tentRaster=null,ball=null,base=null,clothBacking=null,loading=false,timer=0,depositFrame=0,drag=null,depositing=false,coinX=0,coinY=0,coinIndex=0,headIndex=0,headAngle=0,headDue=0,coinDue=0,sequence=[],step=0,sway=0,ignoreClickUntil=0;
  const W=MEDIA.width,H=MEDIA.height,headSpec=MEDIA.head;
  const glassBox=MEDIA.ball_box;
  for(const node of [globe,hit]){node.style.left=(glassBox.x/W*100)+'%';node.style.top=(glassBox.y/H*100)+'%';node.style.width=(glassBox.size/W*100)+'%';}
@@ -56,6 +56,7 @@ window.CaseyAutomatonBooth={install(h){
    ctx.drawImage(head,(headIndex%r.columns)*r.width,Math.floor(headIndex/r.columns)*r.height,r.width,r.height,-r.width*scale/2,-r.height*scale*.8,r.width*scale,r.height*scale);ctx.restore();
   }
   ctx.restore();
+  if(base?.complete&&base.naturalWidth){const b=MEDIA.base_box,s=MEDIA.base_source;ctx.drawImage(base,s.x,s.y,s.width,s.height,b.x,b.y,b.width,b.height);}
   if(ball?.complete&&ball.naturalWidth){const b=MEDIA.ball_box,source=MEDIA.ball_source;ctx.save();ctx.beginPath();ctx.arc(b.x+b.size/2,b.y+b.size/2,b.size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(ball,source.x,source.y,source.width,source.height,b.x,b.y,b.size,b.size);ctx.restore();}
   if(tentRaster)ctx.drawImage(tentRaster,0,0,W,H);
   if(coins?.complete&&coins.naturalWidth){const c=MEDIA.coin;tokenCtx.clearRect(0,0,100,100);tokenCtx.drawImage(coins,(coinIndex%c.columns)*c.width,Math.floor(coinIndex/c.columns)*c.height,c.width,c.height,0,0,100,100);}
@@ -63,7 +64,7 @@ window.CaseyAutomatonBooth={install(h){
  }
  function load(){
   if(loading)return;loading=true;
-  head=new Image();coins=new Image();tent=new Image();ball=new Image();head.onload=paint;coins.onload=paint;ball.onload=()=>{root.dataset.ballReady="true";paint();};
+  head=new Image();coins=new Image();tent=new Image();ball=new Image();base=new Image();base.onload=()=>{root.dataset.baseReady="true";paint();};head.onload=paint;coins.onload=paint;ball.onload=()=>{root.dataset.ballReady="true";paint();};
   tent.onload=()=>{
    // Preserve the supplied RGB artwork and key only its black canvas when drawing.
    tentRaster=document.createElement('canvas');tentRaster.width=tent.naturalWidth;tentRaster.height=tent.naturalHeight;const tc=tentRaster.getContext('2d',{willReadFrequently:true});tc.drawImage(tent,0,0);const data=tc.getImageData(0,0,tentRaster.width,tentRaster.height);
@@ -73,8 +74,8 @@ window.CaseyAutomatonBooth={install(h){
    const cc=clothBacking.getContext('2d');cc.fillStyle=cc.createPattern(tile,'repeat');cc.fillRect(0,0,795,755);const shade=cc.createLinearGradient(0,0,0,755);shade.addColorStop(0,'#10051e66');shade.addColorStop(1,'#10051e22');cc.fillStyle=shade;cc.fillRect(0,0,795,755);
    root.dataset.tentReady='true';paint();
   };
-  const fail=()=>{h.hint.textContent='The booth artwork could not load. Keep its new images in the assets folder.';};head.onerror=fail;coins.onerror=fail;tent.onerror=fail;ball.onerror=fail;
-  head.src=MEDIA.head_atlas;coins.src=MEDIA.coin_atlas;tent.src=MEDIA.tent;ball.src=MEDIA.ball;
+  const fail=()=>{h.hint.textContent='The booth artwork could not load. Keep its new images in the assets folder.';};head.onerror=fail;coins.onerror=fail;tent.onerror=fail;ball.onerror=fail;base.onerror=fail;
+  head.src=MEDIA.head_atlas;coins.src=MEDIA.coin_atlas;tent.src=MEDIA.tent;ball.src=MEDIA.ball;base.src=MEDIA.ball_base;
  }
  function nextSequence(now){
   const choices=[[0,6,1,2,6,0],[0,10,3,4,10,0],[0,5,8,5,0],[0,9,11,9,0]];
