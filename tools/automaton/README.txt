@@ -16,7 +16,7 @@ Drag the coin to the slot in the ball, or click/keyboard-activate the coin.
 Clicking the ball also asks directly. Drag the tent to move it. Right-click
 for Minimize and Close. Hidden widgets pause; reduced motion uses stills.
 
-The installer adds two app files, five PNGs, one MP3, and a short link/script
+The installer adds two app files, six PNGs, one MP3, and a short link/script
 registration to the HTML currently installed on this PC. Every original
 HTML byte is retained, including Crystal Ball and newer local edits.
 New media records are merged into the installed manifest. No whole
@@ -31,3 +31,5 @@ caseysRoomCrystalBall:v1. Shared immutable font/lettering/reveal assets
 are reused without modifying them. The supplied video contributes only
 still sprite frames; no cutscene speech is included. Keep the supplied
 tent PNG unchanged; its black canvas is keyed out only when drawing.
+The interior is backed by matching purple cloth. The AI-upscaled glass,
+mist, text and hit area share one circle; the dotted focus ring is removed.

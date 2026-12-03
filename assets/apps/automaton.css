@@ -156,3 +156,9 @@ View raw file
 
 /* Automaton full-resolution rendering v1 */
 #caseyAutomaton canvas,#caseyAutomaton img{image-rendering:auto}
+
+/* Automaton cloth interior and centered glass v1 */
+#caseyAutomaton .automaton-hit:focus,#caseyAutomaton .automaton-hit:focus-visible{outline:0;outline-offset:0}
+#caseyAutomaton .automaton-coin-slot{opacity:0;background:transparent;box-shadow:none}
+#caseyAutomaton[data-coin-dragging] .automaton-coin-slot{opacity:1;outline:1px dotted #ffe5aa;outline-offset:3px}
+#caseyAutomaton:has(.automaton-hit:focus-visible) .automaton-coin-slot{opacity:1;outline:none;background:#e6c77688;box-shadow:0 0 3px #f6dfa688}

@@ -18708,6 +18708,12 @@
       "mime": "audio/mpeg",
       "sha256": "9dcad5b56c5b692efbe69a3ac014505264a3f056eab41990f347299d8f751d18",
       "bytes": 32876
+    },
+    {
+      "path": "assets/images/13a5db74ed87d109b59b8388.png",
+      "mime": "image/png",
+      "sha256": "13a5db74ed87d109b59b8388693f242b7cc671144a616c61e262f31b8003f1f2",
+      "bytes": 1569394
     }
   ],
   "apps": [

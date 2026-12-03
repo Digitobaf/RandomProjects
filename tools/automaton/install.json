@@ -37,14 +37,20 @@
       "bytes": 32876
     },
     {
+      "path": "assets/images/13a5db74ed87d109b59b8388.png",
+      "mime": "image/png",
+      "sha256": "13a5db74ed87d109b59b8388693f242b7cc671144a616c61e262f31b8003f1f2",
+      "bytes": 1569394
+    },
+    {
       "path": "assets/apps/automaton.js",
-      "sha256": "6fcd0d897e48d3d22d7c31fc27f29a9afd99c734c8fb786a240ca20fbbb5a84d",
-      "bytes": 38434
+      "sha256": "9ef23e19cedf483ed08267bda6070b5368b1260e0d44901a56541a7ac7c5d623",
+      "bytes": 40070
     },
     {
       "path": "assets/apps/automaton.css",
-      "sha256": "a81a50032710ba93b51042b6740f5a628b22043ff11f3d84000d2f733b84bfe5",
-      "bytes": 10691
+      "sha256": "15b91fc5ae21c7b939d2a489276bc58d801f6950ba2270942e067a8ad479fe8b",
+      "bytes": 11201
     }
   ],
   "shared": [
