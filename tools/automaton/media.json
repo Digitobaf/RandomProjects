@@ -1,0 +1,84 @@
+{
+  "width": 1254,
+  "height": 1254,
+  "scene": {
+    "x": 384,
+    "y": 430,
+    "width": 486,
+    "height": 735,
+    "sourceX": 104,
+    "sourceY": 127,
+    "sourceWidth": 162,
+    "sourceHeight": 245
+  },
+  "head": {
+    "x": 104,
+    "y": 127,
+    "width": 162,
+    "height": 155,
+    "columns": 4,
+    "count": 12
+  },
+  "coin": {
+    "width": 100,
+    "height": 100,
+    "columns": 6,
+    "count": 24
+  },
+  "sourceVideoSha256": "ddff8a406f330ac3aa45edb1d6e3ac14bf202c1aa0121b5fd209023d43062ea2",
+  "poseSeconds": [
+    38,
+    39.1,
+    39.4,
+    28,
+    27.8,
+    30,
+    35,
+    36.2,
+    37.1,
+    29.2,
+    29.6,
+    38.6
+  ],
+  "coinSeconds": [
+    47,
+    48
+  ],
+  "poster": "/assets/images/6388d85c8317b29ebc41dd8b.png",
+  "head_atlas": "/assets/images/1bbf5717e6ccf6cc4ea74713.png",
+  "coin_atlas": "/assets/images/1689902430add245cc369787.png",
+  "tent": "/assets/images/a391d19fe91253ca172fe930.png",
+  "media": [
+    {
+      "path": "assets/images/6388d85c8317b29ebc41dd8b.png",
+      "mime": "image/png",
+      "sha256": "6388d85c8317b29ebc41dd8bea9ba244c77127bd5308423684f44a018d6b79d8",
+      "bytes": 181178
+    },
+    {
+      "path": "assets/images/1bbf5717e6ccf6cc4ea74713.png",
+      "mime": "image/png",
+      "sha256": "1bbf5717e6ccf6cc4ea74713610114be537b86c385478d4ef49c78b251d12858",
+      "bytes": 239973
+    },
+    {
+      "path": "assets/images/1689902430add245cc369787.png",
+      "mime": "image/png",
+      "sha256": "1689902430add245cc369787bf31aac1ce697cf09b2e25ac83edbf343cea3949",
+      "bytes": 211550
+    },
+    {
+      "path": "assets/images/a391d19fe91253ca172fe930.png",
+      "mime": "image/png",
+      "sha256": "a391d19fe91253ca172fe930cc141c5567d7baf400bf8aec9a4e8d8e167f7f03",
+      "bytes": 942890
+    },
+    {
+      "path": "assets/images/1b6de9d9d92f2bb62cfd8531.png",
+      "mime": "image/png",
+      "bytes": 6499,
+      "sha256": "1b6de9d9d92f2bb62cfd8531b6440db633ae1779b44393e3c281e3babb34f037"
+    }
+  ],
+  "icon": "/assets/images/1b6de9d9d92f2bb62cfd8531.png"
+}

@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "path": "assets/images/6388d85c8317b29ebc41dd8b.png",
+      "mime": "image/png",
+      "sha256": "6388d85c8317b29ebc41dd8bea9ba244c77127bd5308423684f44a018d6b79d8",
+      "bytes": 181178
+    },
+    {
+      "path": "assets/images/1bbf5717e6ccf6cc4ea74713.png",
+      "mime": "image/png",
+      "sha256": "1bbf5717e6ccf6cc4ea74713610114be537b86c385478d4ef49c78b251d12858",
+      "bytes": 239973
+    },
+    {
+      "path": "assets/images/1689902430add245cc369787.png",
+      "mime": "image/png",
+      "sha256": "1689902430add245cc369787bf31aac1ce697cf09b2e25ac83edbf343cea3949",
+      "bytes": 211550
+    },
+    {
+      "path": "assets/images/a391d19fe91253ca172fe930.png",
+      "mime": "image/png",
+      "sha256": "a391d19fe91253ca172fe930cc141c5567d7baf400bf8aec9a4e8d8e167f7f03",
+      "bytes": 942890
+    },
+    {
+      "path": "assets/images/1b6de9d9d92f2bb62cfd8531.png",
+      "mime": "image/png",
+      "bytes": 6499,
+      "sha256": "1b6de9d9d92f2bb62cfd8531b6440db633ae1779b44393e3c281e3babb34f037"
+    },
+    {
+      "path": "assets/apps/automaton.js",
+      "sha256": "58e793acfa29e2dd7ec325ebbc987522a89656cd3803661bcb4e95687ac9b392",
+      "bytes": 37553
+    },
+    {
+      "path": "assets/apps/automaton.css",
+      "sha256": "e9a939707d0b045a5e5e62755542f858a6f76e9ca4c0f246ef7969a6499168a7",
+      "bytes": 10580
+    }
+  ],
+  "shared": [
+    {
+      "path": "assets/fonts/ba2f562b0e610d7dd684d865.woff",
+      "sha256": "ba2f562b0e610d7dd684d865581b7c9e9658ae9663786c1785c7aa34b7f0c551",
+      "bytes": 36892
+    },
+    {
+      "path": "assets/data/5f17fc239faddaf4a809aacb.gz",
+      "sha256": "5f17fc239faddaf4a809aacb6ddf8250315abf67e090cb0fe335ed9ad3eaba9b",
+      "bytes": 309242
+    },
+    {
+      "path": "assets/audio/59b834072203fbcac7cb06a7.mp3",
+      "sha256": "59b834072203fbcac7cb06a7cafd74bfdb93a8cdfcb065c7e00870c851c12533",
+      "bytes": 96000
+    }
+  ]
+}

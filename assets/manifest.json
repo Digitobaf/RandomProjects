@@ -2,8 +2,8 @@
   "format": "caseys-assets-v1",
   "sourceHtmlSha256": "c0867e83a2a3f3d6227c1af07bc77c305f2196e3322bcc74c34168ae2daf6b77",
   "sourceHtmlBytes": 113531298,
-  "htmlSha256": "0cb9ad23bad903efca91f8d53372cd1042bf78f05e39a2151da2f1e079bfa01e",
-  "htmlBytes": 2246080,
+  "htmlSha256": "64f2c8a9a214506e2f1c2fa059f7a3535ea11c1b5e5ef753240c6927d70cecc3",
+  "htmlBytes": 2246318,
   "references": 343,
   "assets": [
     {
@@ -18666,6 +18666,36 @@
       "mime": "image/png",
       "sha256": "ff01cc3832e7f591071c937ecfd1caac96feb5cabdc900421f6c7c3bf1895899",
       "bytes": 3780
+    },
+    {
+      "path": "assets/images/6388d85c8317b29ebc41dd8b.png",
+      "mime": "image/png",
+      "sha256": "6388d85c8317b29ebc41dd8bea9ba244c77127bd5308423684f44a018d6b79d8",
+      "bytes": 181178
+    },
+    {
+      "path": "assets/images/1bbf5717e6ccf6cc4ea74713.png",
+      "mime": "image/png",
+      "sha256": "1bbf5717e6ccf6cc4ea74713610114be537b86c385478d4ef49c78b251d12858",
+      "bytes": 239973
+    },
+    {
+      "path": "assets/images/1689902430add245cc369787.png",
+      "mime": "image/png",
+      "sha256": "1689902430add245cc369787bf31aac1ce697cf09b2e25ac83edbf343cea3949",
+      "bytes": 211550
+    },
+    {
+      "path": "assets/images/a391d19fe91253ca172fe930.png",
+      "mime": "image/png",
+      "sha256": "a391d19fe91253ca172fe930cc141c5567d7baf400bf8aec9a4e8d8e167f7f03",
+      "bytes": 942890
+    },
+    {
+      "path": "assets/images/1b6de9d9d92f2bb62cfd8531.png",
+      "mime": "image/png",
+      "bytes": 6499,
+      "sha256": "1b6de9d9d92f2bb62cfd8531b6440db633ae1779b44393e3c281e3babb34f037"
     }
   ],
   "apps": [
@@ -18683,6 +18713,8 @@
     "assets/apps/simpom/rendering.js",
     "assets/apps/simpom/style.css",
     "assets/apps/simpom/upscales.js",
-    "assets/apps/tamascape.html"
+    "assets/apps/tamascape.html",
+    "assets/apps/automaton.js",
+    "assets/apps/automaton.css"
   ]
 }

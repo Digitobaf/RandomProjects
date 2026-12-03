@@ -92,3 +92,9 @@ For the initial integration, deliver `Caseys-Room-SimPom-Integration.zip` and ru
 ## Remembered SimPom music directory
 
 SimPom’s local helper now remembers the user-selected music directory in `aim-local/.aim-runtime/simpom-music.json` and streams only indexed audio from that directory. Keep this private local state out of packages and Git, together with session.json. The files remain at the user’s chosen location. The runtime is `aim-local/simpom-music.mjs`, registered through three selective server insertions; include it in future helper code packages. Use the dedicated remembered-music installer for existing PCs and restart Start AIM afterward. Main HTML, Tama and the shared media manifest are unchanged by this feature.
+
+## Automaton is separate from Crystal Ball
+
+Automaton lives in `assets/apps/automaton.js` and `automaton.css`. It has its own desktop icon, Start entry, task button, window IDs/classes and `caseysRoomAutomaton:v1` position key. Crystal Ball keeps its original code, artwork, controls and `caseysRoomCrystalBall:v1` key. Both programs can run together. The shared immutable lettering, font and reveal sound are reused without modification.
+
+For existing PCs, extract `Caseys-Room-Automaton.zip`, run `Add Automaton to Casey.cmd`, and reload Casey. The installer adds only a link/script registration to the actual installed HTML, new app files and missing images; it merges media records into the installed manifest. It retains every original HTML byte, including newer local apps, and backs up actual changed files. Do not replace the user's HTML/server with a whole-code export for this addition. Automaton's transparent tent, silent mechanical idle, spinning coin and inset readings belong to this program only; window controls are in its right-click menu.

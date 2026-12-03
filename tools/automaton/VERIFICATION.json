@@ -1,0 +1,56 @@
+{
+  "baseCommit": "f47a6893ea8bc38a2463692bbd9bab38ab9101ae",
+  "scope": "New independent Automaton program. Original Crystal Ball and every existing HTML byte retained; one link/script registration added.",
+  "storageKeys": {
+    "automaton": "caseysRoomAutomaton:v1",
+    "crystalBallUnchanged": "caseysRoomCrystalBall:v1"
+  },
+  "browser": {
+    "bothProgramsOpenTogether": true,
+    "distinctIconsAndStartEntries": true,
+    "iconSizeMatchesDesktop": true,
+    "independentReadingsAndSvgMaskIds": true,
+    "crystalControlsAndAppearanceRetained": true,
+    "independentPositionStorage": true,
+    "rightClickOnlyAutomatonControls": true,
+    "randomSilentIdlePoses": [
+      "0",
+      "5",
+      "8"
+    ],
+    "spinningCoinStopsWhenHeld": true,
+    "slotDropAndKeyboardCoinWork": true,
+    "allAnswerLayoutsInset": {
+      "count": 20,
+      "minimumRadialMargin": 0.3173101977865983
+    },
+    "minimizedAnimationPauses": true,
+    "reducedMotionUsesStillPoses": true,
+    "transparentCanvasCorners": [
+      0,
+      0,
+      0
+    ],
+    "responsiveFitsScreen": true,
+    "pageErrors": [],
+    "missingAssets": []
+  },
+  "installer": {
+    "packagedInstallPassed": true,
+    "everyOriginalHtmlBytePreserved": true,
+    "crystalBallCodeAndStylesUnchanged": true,
+    "newerHtmlAndManifestEntriesPreserved": true,
+    "tavilyTamaSimPomProfilesAndHistoryUnchanged": true,
+    "sharedAssetsUnchanged": true,
+    "payloadCorruptionRefused": true,
+    "missingSharedAssetRefused": true,
+    "newerAutomatonRefused": true,
+    "failedWritesRolledBack": true,
+    "idempotent": true
+  },
+  "assetAndPackageVerification": "python tools/build-caseys-room.py --base f47a6893ea8bc38a2463692bbd9bab38ab9101ae passed. Generic ZIPs restored; only dedicated installer delivered.",
+  "delivery": {
+    "bytes": 1550568,
+    "sha256": "2766343fc49c72f494665f758b99553eea3028b1d0e20b73a5847b1f5448ded3"
+  }
+}
