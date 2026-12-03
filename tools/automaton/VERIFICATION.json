@@ -50,11 +50,12 @@
   },
   "assetAndPackageVerification": "python tools/build-caseys-room.py --base f47a6893ea8bc38a2463692bbd9bab38ab9101ae passed. Generic ZIPs restored; only dedicated installer delivered.",
   "delivery": {
-    "bytes": 3958127,
-    "sha256": "30facac89a6e50d7e5a98f3ce2124ad2b4617a10b2bb57052a5f1fd083c3e14a"
+    "bytes": 3958289,
+    "sha256": "7608bccdab46939585797b682c065cb48140caaa473a2bc618a3936f25f744e7"
   },
   "displayIconAndSoundCorrection": "See tools/automaton-render-fix/VERIFICATION.json for the subsequent rendering regression checks, coin icon and supplied drop clink.",
   "clothAndAiGlassUpdate": "See tools/automaton-interior/VERIFICATION.json for cloth opacity, actual rendered-circle registration, focus-ring removal and integration checks.",
   "goldBaseRestoration": "See tools/automaton-base/VERIFICATION.json for restored pedestal checks; approved glass, geometry and CSS unchanged.",
-  "foregroundBaseAndMagic": "See tools/automaton-effects/VERIFICATION.json for foreground lip occlusion, smoke/sparkle visibility, motion and installer checks."
+  "foregroundBaseAndMagic": "See tools/automaton-effects/VERIFICATION.json for foreground lip occlusion, smoke/sparkle visibility, motion and installer checks.",
+  "curvedMutedBrassCradle": "See tools/automaton-cradle/VERIFICATION.json for curved contact profile, muted material, unchanged magic and installer checks."
 }

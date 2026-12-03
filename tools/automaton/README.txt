@@ -33,6 +33,7 @@ still sprite frames; no cutscene speech is included. Keep the supplied
 tent PNG unchanged; its black canvas is keyed out only when drawing.
 The interior is backed by matching purple cloth. The AI-upscaled glass,
 mist, text and hit area share one circle; the dotted focus ring is removed.
-The gold pedestal wraps around the glass: its front lip overlaps the sphere.
+The muted brass pedestal follows the lower hemisphere with a curved
+contact edge and soft shadow; no straight band cuts across the glass.
 Denser flowing mist and larger sparkles stay within the glass; effects
 soften behind answers and fade above the rim.

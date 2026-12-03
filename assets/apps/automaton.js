@@ -56,10 +56,10 @@ window.CaseyAutomatonBooth={install(h){
    ctx.drawImage(head,(headIndex%r.columns)*r.width,Math.floor(headIndex/r.columns)*r.height,r.width,r.height,-r.width*scale/2,-r.height*scale*.8,r.width*scale,r.height*scale);ctx.restore();
   }
   ctx.restore();
-  if(base?.complete&&base.naturalWidth){const b=MEDIA.base_box,s=MEDIA.base_source;ctx.drawImage(base,s.x,s.y,s.width,s.height,b.x,b.y,b.width,b.height);}
+  if(base?.complete&&base.naturalWidth){const b=MEDIA.base_box,s=MEDIA.base_source;ctx.save();ctx.filter="saturate(.45) brightness(.72)";ctx.drawImage(base,s.x,s.y,s.width,s.height,b.x,b.y,b.width,b.height);ctx.restore();}
   if(ball?.complete&&ball.naturalWidth){const b=MEDIA.ball_box,source=MEDIA.ball_source;ctx.save();ctx.beginPath();ctx.arc(b.x+b.size/2,b.y+b.size/2,b.size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(ball,source.x,source.y,source.width,source.height,b.x,b.y,b.size,b.size);ctx.restore();}
-  // The front lip overlaps the glass so the sphere sits inside the gold cradle.
-  if(base?.complete&&base.naturalWidth){const b=MEDIA.base_box,s=MEDIA.base_source;ctx.save();ctx.beginPath();ctx.rect(b.x,b.y+b.height*.38,b.width,b.height*.62);ctx.clip();ctx.drawImage(base,s.x,s.y,s.width,s.height,b.x,b.y,b.width,b.height);ctx.restore();}
+  // A curved contact edge follows the lower hemisphere, leaving the glass round.
+  if(base?.complete&&base.naturalWidth){const b=MEDIA.base_box,s=MEDIA.base_source,g=MEDIA.ball_box,r=g.size/2,cx=g.x+r,cy=g.y+r-5;ctx.save();ctx.beginPath();ctx.moveTo(cx-r,cy);ctx.arc(cx,cy,r,Math.PI,0,true);ctx.lineTo(cx+r,b.y+b.height);ctx.lineTo(cx-r,b.y+b.height);ctx.closePath();ctx.clip();ctx.filter="saturate(.45) brightness(.72)";ctx.drawImage(base,s.x,s.y,s.width,s.height,b.x,b.y,b.width,b.height);ctx.filter="none";ctx.beginPath();ctx.arc(cx,cy,r,Math.PI,0,true);ctx.strokeStyle="#24142b38";ctx.lineWidth=2;ctx.stroke();ctx.restore();}
   if(tentRaster)ctx.drawImage(tentRaster,0,0,W,H);
   if(coins?.complete&&coins.naturalWidth){const c=MEDIA.coin;tokenCtx.clearRect(0,0,100,100);tokenCtx.drawImage(coins,(coinIndex%c.columns)*c.width,Math.floor(coinIndex/c.columns)*c.height,c.width,c.height,0,0,100,100);}
   root.dataset.headFrame=String(headIndex);root.dataset.coinFrame=String(coinIndex);root.dataset.headAngle=String(headAngle);
