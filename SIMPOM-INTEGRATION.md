@@ -51,3 +51,5 @@ Install `Caseys-Room-SimPom-Remember-Music.zip`: close Start AIM, extract into t
 Hidden visuals are skipped while the sequence clock continues to process current sound transitions. Active media and playlist end handlers are independent of host/document visibility. Restoring does not replay or duplicate audio. Closing still stops audio and destroys the iframe; no helper restart or folder reselection is needed. The main HTML, window host, standalone preview, other apps, helper, profiles and private remembered-folder state are not changed.
 
 The dedicated installer backs up changed files, preserves newer unrelated local edits and manifest records, rejects unknown layouts/corrupt payloads before mutation, rolls back failed writes and is idempotent. `tools/simpom-background-audio/` contains the installer and lifecycle/media regression checks.
+
+The wall loop was subsequently replaced with the user’s 11.5-second `squeak-clip-loop.wav`. `Replace SimPom Wall Loop.cmd` patches only that object’s sound definition and merges one hashed WAV record; it retains the prior background-audio behavior and all animation code.
