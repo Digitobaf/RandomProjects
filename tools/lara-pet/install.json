@@ -1,0 +1,526 @@
+{
+  "files": [
+    {
+      "path": "assets/apps/lara-pet.js",
+      "bytes": 25648,
+      "sha256": "534d85fa52020db5f882558f8487909b4973b3b5305cfec40e97a05210119155"
+    },
+    {
+      "path": "assets/apps/lara-pet.css",
+      "bytes": 1988,
+      "sha256": "41515c0846deffdf6a38dd9b11c6b72a334e80765344ea39d09d0bd6a26ca66a"
+    },
+    {
+      "path": "assets/apps/lara-manifest.json",
+      "bytes": 114596,
+      "sha256": "bf2d1c06b3d58b650c6912b8f30d38e6e437b8e977adc5d0f0d3135e4a38301d"
+    }
+  ],
+  "media": [
+    {
+      "source": "lara-pet/sheets/back_hop.png",
+      "path": "assets/lara/images/e3a318bbce42838b4c38bc71.png",
+      "sha256": "e3a318bbce42838b4c38bc713b10fe88e9335f37ed6beb2b1f732aa7c4a8ba7a",
+      "bytes": 65007,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/backflip.png",
+      "path": "assets/lara/images/a6f6e2e073b88011e9b8a2f5.png",
+      "sha256": "a6f6e2e073b88011e9b8a2f5d08cf220444fc44fc531e266987e2cab189a0380",
+      "bytes": 162911,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/crawl.png",
+      "path": "assets/lara/images/1cf8416b99cf56f3ca9a0f35.png",
+      "sha256": "1cf8416b99cf56f3ca9a0f35e8efaa05282560212d950615ac71277e34c99980",
+      "bytes": 112832,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/crawl_back.png",
+      "path": "assets/lara/images/c2c1a021bcf4e398f299d3cd.png",
+      "sha256": "c2c1a021bcf4e398f299d3cdc175457923d7a449ba3951eea712f08dd8a63048",
+      "bytes": 194348,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/crawl_forward.png",
+      "path": "assets/lara/images/6c76e9df65d6a8bbd901bcfe.png",
+      "sha256": "6c76e9df65d6a8bbd901bcfe1de3efe75c9db41b1f750bd6f7ba8a01cc7b668f",
+      "bytes": 132536,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/crawl_turn_left.png",
+      "path": "assets/lara/images/4e041c630a1b9f482e582c9c.png",
+      "sha256": "4e041c630a1b9f482e582c9c15eb779da27cdea2ac0af0c1debb374116194b66",
+      "bytes": 57954,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/crawl_turn_right.png",
+      "path": "assets/lara/images/e69d30697062f82420c69f4c.png",
+      "sha256": "e69d30697062f82420c69f4c215dde087fe51f88a3d6befe05cad8899309373b",
+      "bytes": 63999,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/crouch.png",
+      "path": "assets/lara/images/e4eb4dbbe7ceaeafd34b21a9.png",
+      "sha256": "e4eb4dbbe7ceaeafd34b21a9a48098f5c913085bf1d6979442609e74b4306a26",
+      "bytes": 152003,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/crouch_roll.png",
+      "path": "assets/lara/images/a14a1c89605e8e6f94319cee.png",
+      "sha256": "a14a1c89605e8e6f94319cee739ce28368c51b1dcdf0cec47428e8e36f3b7b02",
+      "bytes": 84509,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/fall_land.png",
+      "path": "assets/lara/images/f16052c54e97a3aa929a6e1e.png",
+      "sha256": "f16052c54e97a3aa929a6e1ef529a3ec43345f80bb937e86ff08d5bfb5458d29",
+      "bytes": 126282,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/grab_ledge.png",
+      "path": "assets/lara/images/92d5081d40d0d2d460a0e112.png",
+      "sha256": "92d5081d40d0d2d460a0e11297054ea32bc126fa37bea6d5a47faac8ecde4f5b",
+      "bytes": 29251,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/handstand.png",
+      "path": "assets/lara/images/8bec6a6309199d76d2c8625b.png",
+      "sha256": "8bec6a6309199d76d2c8625be142c023b9c7f5f563fbd8b2f0383e778e29e1f1",
+      "bytes": 447008,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/hang.png",
+      "path": "assets/lara/images/e1be47412b569ac94fe5932f.png",
+      "sha256": "e1be47412b569ac94fe5932f13e5fef3d11c0b4363eae638937a6d781729f2f2",
+      "bytes": 6031,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/idle.png",
+      "path": "assets/lara/images/19136bcb7690da410c21e6c4.png",
+      "sha256": "19136bcb7690da410c21e6c475ba62c5e27069c2719d474529ce38d659cc8ed0",
+      "bytes": 60841,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/jump_forward.png",
+      "path": "assets/lara/images/434ec9b31c468f7f85c1a027.png",
+      "sha256": "434ec9b31c468f7f85c1a027b9e3f79ec8920a49f12303af81e0f94f6cd07552",
+      "bytes": 163843,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/jump_left.png",
+      "path": "assets/lara/images/d39c6589cad8a225b992f62b.png",
+      "sha256": "d39c6589cad8a225b992f62b0c466f038cea5bc71894ffbc9db6a132b1f3e6d8",
+      "bytes": 168189,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/jump_right.png",
+      "path": "assets/lara/images/6973d98eb909fd071b267f0f.png",
+      "sha256": "6973d98eb909fd071b267f0f5d0217e4b6c270ba3875dfb9ac8e34f97edd4dd1",
+      "bytes": 163309,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/jump_up.png",
+      "path": "assets/lara/images/afdac1cd411e4119a7eb1124.png",
+      "sha256": "afdac1cd411e4119a7eb1124d667376f175fdc9d58ce456d03f207b2aaee60e5",
+      "bytes": 92711,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/ladder_down.png",
+      "path": "assets/lara/images/7b2be5d19aa41dd671d29798.png",
+      "sha256": "7b2be5d19aa41dd671d297984f68e96a0b6c0bfd7a8fdfe5839bcb2bb0cf126a",
+      "bytes": 239869,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/ladder_idle.png",
+      "path": "assets/lara/images/d2826a2833294a77007e8adc.png",
+      "sha256": "d2826a2833294a77007e8adccad1ddfd40221c5252f146bd12038612c6023dcd",
+      "bytes": 70508,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/ladder_left.png",
+      "path": "assets/lara/images/f52729b87e0d69e11caad798.png",
+      "sha256": "f52729b87e0d69e11caad798cf0c83b7ef7267f47639525ced00cc36e69a024a",
+      "bytes": 94795,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/ladder_mount.png",
+      "path": "assets/lara/images/dbb041e450251375d5e1d9f9.png",
+      "sha256": "dbb041e450251375d5e1d9f991e0e742c6e0ec770b9fc0ea44ae07e14d3e8a35",
+      "bytes": 272154,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/ladder_right.png",
+      "path": "assets/lara/images/ef4c0810cfb25721368b6ee3.png",
+      "sha256": "ef4c0810cfb25721368b6ee3c5e984b6bb0ccb1ed9f3f3aa41684d071556d31b",
+      "bytes": 94806,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/ladder_top.png",
+      "path": "assets/lara/images/c5bbd3729492286644f82445.png",
+      "sha256": "c5bbd3729492286644f8244517ca10b64c4f1fafaa0915bc58c39799aaef198d",
+      "bytes": 191757,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/ladder_up.png",
+      "path": "assets/lara/images/146f738ee65fb80b6a1563df.png",
+      "sha256": "146f738ee65fb80b6a1563dfc67d2ced72b5defbd0f2e7707b7e90e4312b5ea7",
+      "bytes": 236507,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/monkey_hang.png",
+      "path": "assets/lara/images/df6364e1c9be1d584a2a2bae.png",
+      "sha256": "df6364e1c9be1d584a2a2bae76f9a359b72212462c7058edd14e6ccecd220675",
+      "bytes": 475788,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/monkey_shimmy_left.png",
+      "path": "assets/lara/images/23833aa3947767fe516df6d7.png",
+      "sha256": "23833aa3947767fe516df6d7db476eeba8c2257fa62a30c399f36d148a284fc5",
+      "bytes": 103415,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/monkey_shimmy_right.png",
+      "path": "assets/lara/images/70d16b7ea8d74b1747970f78.png",
+      "sha256": "70d16b7ea8d74b1747970f78d984dcb95f5f56660a977f6da504b9b0448f28f7",
+      "bytes": 106069,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/monkey_swing.png",
+      "path": "assets/lara/images/b95b11b5c00dba0a2601177d.png",
+      "sha256": "b95b11b5c00dba0a2601177dbb324bbbff1fd7cdaa60b0c0f5925e33972ce9fd",
+      "bytes": 172880,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/pickup.png",
+      "path": "assets/lara/images/80547a534c000345932baaf6.png",
+      "sha256": "80547a534c000345932baaf6c1eeca9d52acf2595b018fe041c739d1d739a18d",
+      "bytes": 132990,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/pistols_aim.png",
+      "path": "assets/lara/images/fdb7b0db8a19e3e2e1b0b1a4.png",
+      "sha256": "fdb7b0db8a19e3e2e1b0b1a4e4f12fcbcd213f0d8692fa28de63645314cdddc9",
+      "bytes": 6627,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/pistols_draw.png",
+      "path": "assets/lara/images/7ba95360fc0075cec6e45ec1.png",
+      "sha256": "7ba95360fc0075cec6e45ec11a6e13a22ea6b048972d4c2cd516f59664befd94",
+      "bytes": 21404,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/pistols_fire.png",
+      "path": "assets/lara/images/c78a32f2161dc0002fad1de0.png",
+      "sha256": "c78a32f2161dc0002fad1de0f0930e439423779030361f1d6601616895e275dd",
+      "bytes": 13182,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/pistols_holster.png",
+      "path": "assets/lara/images/5f5e5db83b79bb79d51e86ae.png",
+      "sha256": "5f5e5db83b79bb79d51e86aee489f07dff13216b82b1fabe7fce4c1ba08c3a77",
+      "bytes": 21355,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/pull_block.png",
+      "path": "assets/lara/images/d2edbd267d85794dd4c8fb70.png",
+      "sha256": "d2edbd267d85794dd4c8fb702e8ac51a1db8cf9487874f55f65274dac0b511aa",
+      "bytes": 551683,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/pull_up.png",
+      "path": "assets/lara/images/14dcc6ae9e1a9404ab6bb37d.png",
+      "sha256": "14dcc6ae9e1a9404ab6bb37dd87bfab41544e583ec540a48817fb21f28c6633e",
+      "bytes": 178188,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/push_block.png",
+      "path": "assets/lara/images/34654f8ac13b6407976dc8e2.png",
+      "sha256": "34654f8ac13b6407976dc8e23974db20aa11fae969025be67c875ce61f1a34d1",
+      "bytes": 536169,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/roll.png",
+      "path": "assets/lara/images/7b039e90f7382b88e186b43f.png",
+      "sha256": "7b039e90f7382b88e186b43fac3d9d67dbc85a19991cbcd22b766eb8659eb505",
+      "bytes": 76939,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/run.png",
+      "path": "assets/lara/images/353f48a6981ae79e3d6966e6.png",
+      "sha256": "353f48a6981ae79e3d6966e65d7e5d2c77767769b469f3bd7360b9496c2bbfab",
+      "bytes": 125374,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/shimmy_left.png",
+      "path": "assets/lara/images/7798f8f7da105bfdc0b067e2.png",
+      "sha256": "7798f8f7da105bfdc0b067e244f09baf110b313fd9c77334dfb0ecdc1e9992ea",
+      "bytes": 71143,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/shimmy_right.png",
+      "path": "assets/lara/images/f9ffe7a1d72aff8f86041280.png",
+      "sha256": "f9ffe7a1d72aff8f860412809d5847860b332caf9ba21adb16e7785fb233164a",
+      "bytes": 74127,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/sidestep_left.png",
+      "path": "assets/lara/images/696f6b0a6891a831b25d3699.png",
+      "sha256": "696f6b0a6891a831b25d36994ad06b992b8778090c87829348e0a928760cea13",
+      "bytes": 61205,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/sidestep_right.png",
+      "path": "assets/lara/images/c4605acb4052f54995183729.png",
+      "sha256": "c4605acb4052f54995183729d9fefd381838158ad4bf2ff39140d13b409e79ea",
+      "bytes": 63462,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/sprint.png",
+      "path": "assets/lara/images/437cd3e0b666c940e88ea585.png",
+      "sha256": "437cd3e0b666c940e88ea585a2e7e8d738372a4daabd04bd309894eb1839cf81",
+      "bytes": 158822,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/sprint_roll.png",
+      "path": "assets/lara/images/b031cd8a6bf5e42ae2efb51a.png",
+      "sha256": "b031cd8a6bf5e42ae2efb51af54f75d4e4dd42616bea87062e17c31cb2957821",
+      "bytes": 118453,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/swan_dive.png",
+      "path": "assets/lara/images/886ca1d6786b6be74dfeb2e1.png",
+      "sha256": "886ca1d6786b6be74dfeb2e1c8bc810f7dd8a62bb01c234a03482b42389b680b",
+      "bytes": 197019,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/turn_around.png",
+      "path": "assets/lara/images/d954114e9bec168374897b1d.png",
+      "sha256": "d954114e9bec168374897b1db487360cc0fe51756d14ef2acb93192efc9b408b",
+      "bytes": 103258,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/turn_on_spot.png",
+      "path": "assets/lara/images/0c26311276594ccfb468ad1c.png",
+      "sha256": "0c26311276594ccfb468ad1c7045a6c826c11d7fea1a74c84983d4d6d7abb5af",
+      "bytes": 48770,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/walk.png",
+      "path": "assets/lara/images/5c5e0b168c150cc880521cfe.png",
+      "sha256": "5c5e0b168c150cc880521cfe10d7cb95cf3bbbf86f8240e8c1b6ab6fc10e210c",
+      "bytes": 162837,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sheets/walk_back.png",
+      "path": "assets/lara/images/548bc0910e4c6dd40dc0db9a.png",
+      "sha256": "548bc0910e4c6dd40dc0db9aed2e295c1090f899591aa827390ba348e0248423",
+      "bytes": 186610,
+      "mime": "image/png"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/000_LARA_FEET.mp3",
+      "path": "assets/lara/audio/63ed171208a07a9b797dd897.mp3",
+      "sha256": "63ed171208a07a9b797dd8974d8af9734a773df936735542f2343e0fdceb79ef",
+      "bytes": 1139,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/001_LARA_FEET.mp3",
+      "path": "assets/lara/audio/c7acc08eb2de5a0b2af820f4.mp3",
+      "sha256": "c7acc08eb2de5a0b2af820f49f101fd71f3517fed33ed24d73ad17ce6757cde8",
+      "bytes": 1191,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/002_LARA_FEET.mp3",
+      "path": "assets/lara/audio/165122c9ea6c936b4dec9ae1.mp3",
+      "sha256": "165122c9ea6c936b4dec9ae1be4f854fa3f2f45a5e1ad75fd6387a10f8cd6665",
+      "bytes": 1139,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/003_LARA_FEET.mp3",
+      "path": "assets/lara/audio/e8f2ca529604d3c8f15a010c.mp3",
+      "sha256": "e8f2ca529604d3c8f15a010c9a0cae2f536aaf7ae403b8e3e6d1d252f5f0abdd",
+      "bytes": 1139,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/006_LARA_SLIPPING.mp3",
+      "path": "assets/lara/audio/1f856caa891f61079c499a0d.mp3",
+      "sha256": "1f856caa891f61079c499a0de010e15b5f05c09096861eebd7fdb6d3c628b43d",
+      "bytes": 6339,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/007_LARA_LAND.mp3",
+      "path": "assets/lara/audio/29c8119213d5a5dab89f63bf.mp3",
+      "sha256": "29c8119213d5a5dab89f63bf2096030de3d311b0b72869a718a7f7ec7e324c81",
+      "bytes": 1867,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/009_LARA_DRAW.mp3",
+      "path": "assets/lara/audio/c514a788bba51a71e9e82496.mp3",
+      "sha256": "c514a788bba51a71e9e8249604f048b6f3b923f0475fbaeb709d14a4704b60a0",
+      "bytes": 3533,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/010_LARA_HOLSTER.mp3",
+      "path": "assets/lara/audio/b65ac7aea3ee5e6b04577d8d.mp3",
+      "sha256": "b65ac7aea3ee5e6b04577d8dededc43d0d62a54a20b330efff0b9952278f8dd5",
+      "bytes": 2912,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/011_LARA_FIRE.mp3",
+      "path": "assets/lara/audio/8a696c99cd2d3073024f17e2.mp3",
+      "sha256": "8a696c99cd2d3073024f17e26d57fead2f515a9b97897c70c151879724c19ced",
+      "bytes": 3556,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/028_LARA_KNEES_SHUFFLE.mp3",
+      "path": "assets/lara/audio/e6072c6d5b9a337237bc26e8.mp3",
+      "sha256": "e6072c6d5b9a337237bc26e8c0610749ca5aea17a5d96a9f364f3655bde98bd0",
+      "bytes": 4986,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/029_LARA_KNEES_SHUFFLE.mp3",
+      "path": "assets/lara/audio/bd2e8861b155cdf1a0497d2e.mp3",
+      "sha256": "bd2e8861b155cdf1a0497d2e3d1389fa592eb30f7fe0d474fe30232a1780c41e",
+      "bytes": 3740,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/031_LARA_CLIMB3.mp3",
+      "path": "assets/lara/audio/917f7a170679950c7942d3fc.mp3",
+      "sha256": "917f7a170679950c7942d3fc0f4c1fa3eea53c4eddf443f61140ad43e036e2a8",
+      "bytes": 3088,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/032_LARA_JUMP.mp3",
+      "path": "assets/lara/audio/92a96fe562bb478add658553.mp3",
+      "sha256": "92a96fe562bb478add658553e8f1f548323c769b1ffbd0b0fb53e08c9ebd094d",
+      "bytes": 1866,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/036_LARA_ROLL.mp3",
+      "path": "assets/lara/audio/bbcab045bffab3455fda8e32.mp3",
+      "sha256": "bbcab045bffab3455fda8e326fe9e66a24334c8f069e5f919194d7e59d2b1375",
+      "bytes": 4597,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/048_LARA_BLOCK_PUSH1.mp3",
+      "path": "assets/lara/audio/9a476ed6a73f08e118a58e34.mp3",
+      "sha256": "9a476ed6a73f08e118a58e346121c618a00ea6074fc45182451cbf09df49162f",
+      "bytes": 2180,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/049_LARA_BLOCK_PUSH2.mp3",
+      "path": "assets/lara/audio/1764031cfde02cc999e494d7.mp3",
+      "sha256": "1764031cfde02cc999e494d7ff6050fbf56bfc71362b44ca3cfb81bbf6270587",
+      "bytes": 3193,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/050_LARA_BLOCK_PUSH2.mp3",
+      "path": "assets/lara/audio/54777016526d68fb8b1d9ec9.mp3",
+      "sha256": "54777016526d68fb8b1d9ec91f3c97a85a6b63b53519b695eec87c618e10de0b",
+      "bytes": 3088,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/052_LARA_BLKPULL.mp3",
+      "path": "assets/lara/audio/bdd2a8c772abae72ab38be75.mp3",
+      "sha256": "bdd2a8c772abae72ab38be752c8364511d15ab68fd62da6ea082da35443c4be5",
+      "bytes": 2179,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/053_LARA_BLKPULL.mp3",
+      "path": "assets/lara/audio/bbd7a2c5362ea0dd635a54a6.mp3",
+      "sha256": "bbd7a2c5362ea0dd635a54a62e034f5a7d868d46df8826f08b5a11b79e90d56a",
+      "bytes": 3478,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/056_LARA_GRABHAND.mp3",
+      "path": "assets/lara/audio/fea57c6f220dab52fbb2bb58.mp3",
+      "sha256": "fea57c6f220dab52fbb2bb5846956853955ce18e8232e324f02e1e2b11080770",
+      "bytes": 1087,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/057_LARA_GRABBODY.mp3",
+      "path": "assets/lara/audio/9dddcd4fbbd00a8d2bd27c8f.mp3",
+      "sha256": "9dddcd4fbbd00a8d2bd27c8f6b4135aeac9b0c07a2b8ff6e6fc9a12e829eac4f",
+      "bytes": 2075,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "lara-pet/sounds/mp3/090_LARA_CLIMB_WALLS_NOISE.mp3",
+      "path": "assets/lara/audio/8289e8c36a35842fa295caab.mp3",
+      "sha256": "8289e8c36a35842fa295caab35cbc1cc52c06d3b7d1592f8eb40fb193af9c894",
+      "bytes": 1971,
+      "mime": "audio/mpeg"
+    }
+  ],
+  "loaderSha256": "bbbf2f8170a2eac5be12f1579a07d85cda7b7f0c3dce645c5123af3922e279be"
+}

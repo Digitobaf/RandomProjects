@@ -18,3 +18,7 @@
  const proto=window.BaseAudioContext?.prototype;
  if(proto){const native=proto.decodeAudioData;proto.decodeAudioData=function(input,success,failure){const url=reference(input);if(!url)return native.apply(this,arguments);return arrayBuffer(url).then(bytes=>native.call(this,bytes)).then(buffer=>{if(typeof success==='function')success(buffer);return buffer;},error=>{if(typeof failure==='function'){failure(error);return;}throw error;});};}
 })();
+
+/* BEGIN CASEY LARA MODULE LOADER v1 */
+(()=>{function load(){if(window!==window.top||!document.getElementById('screen')||document.getElementById('caseyLaraModule'))return;const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/apps/lara-pet.css';css.id='caseyLaraStyles';document.head.append(css);const script=document.createElement('script');script.src='/assets/apps/lara-pet.js';script.id='caseyLaraModule';document.head.append(script);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();})();
+/* END CASEY LARA MODULE LOADER v1 */

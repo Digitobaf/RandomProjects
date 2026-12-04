@@ -18757,6 +18757,9 @@
     "assets/apps/simpom/upscales.js",
     "assets/apps/tamascape.html",
     "assets/apps/automaton.js",
-    "assets/apps/automaton.css"
+    "assets/apps/automaton.css",
+    "assets/apps/lara-pet.js",
+    "assets/apps/lara-pet.css",
+    "assets/apps/lara-manifest.json"
   ]
 }

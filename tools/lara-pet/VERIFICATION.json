@@ -1,0 +1,184 @@
+{
+  "baseCommit": "35809b18702d2c61e3982fa5613f644cfcdb07fe",
+  "sourcePack": {
+    "name": "lara-pet-for-codex-small.zip",
+    "sha256": "3c4c591a977d648512933d47de3cf7e169ae05b453521317fe6d13d1363db8e5",
+    "moves": 50,
+    "localMedia": 72,
+    "displayScale": 0.65,
+    "firstPreviewScale": 0.5
+  },
+  "interactionChecks": {
+    "alphaHitTesting": true,
+    "clickReaction": true,
+    "dragToEdgeHangs": true,
+    "movingWindowCarriesLara": true,
+    "handstandPullUp": true,
+    "standsOnWindow": true,
+    "hiddenWindowMakesHerFall": true,
+    "targetWalkingAndTurning": true,
+    "pieMenuAndMute": true,
+    "backflipPhysics": true,
+    "pageErrors": []
+  },
+  "anchorChecks": {
+    "correctBackViewHangLeft": {
+      "move": "hang",
+      "frame": 0,
+      "view": "back",
+      "facing": -1,
+      "grip": [
+        100.1,
+        26
+      ],
+      "worldHand": [
+        650,
+        470
+      ],
+      "edge": [
+        650,
+        470
+      ],
+      "anchor": "hands",
+      "scale": 0.65
+    },
+    "correctBackViewHangRight": {
+      "move": "hang",
+      "frame": 0,
+      "view": "back",
+      "facing": 1,
+      "grip": [
+        100.1,
+        26
+      ],
+      "worldHand": [
+        650,
+        470
+      ],
+      "edge": [
+        650,
+        470
+      ],
+      "anchor": "hands",
+      "scale": 0.65
+    },
+    "perFrameShimmy": {
+      "move": "shimmy_left",
+      "frame": 6,
+      "view": "back",
+      "facing": -1,
+      "grip": [
+        134.5,
+        27.2
+      ],
+      "worldHand": [
+        636.779,
+        470
+      ],
+      "edge": [
+        636.7790000000002,
+        470
+      ],
+      "anchor": "hands",
+      "scale": 0.65
+    },
+    "perFrameHandstand": [
+      {
+        "move": "handstand",
+        "frame": 5,
+        "view": "back",
+        "facing": -1,
+        "grip": [
+          178.3,
+          250.9
+        ],
+        "worldHand": [
+          583.895,
+          470
+        ],
+        "edge": [
+          583.8950000000011,
+          470
+        ],
+        "anchor": "hands",
+        "scale": 0.65
+      },
+      {
+        "move": "handstand",
+        "frame": 35,
+        "view": "back",
+        "facing": -1,
+        "grip": [
+          176.4,
+          254.7
+        ],
+        "worldHand": [
+          583.895,
+          470
+        ],
+        "edge": [
+          583.8950000000011,
+          470
+        ],
+        "anchor": "hands",
+        "scale": 0.65
+      },
+      {
+        "move": "handstand",
+        "frame": 70,
+        "view": "back",
+        "facing": -1,
+        "grip": [
+          178,
+          255.4
+        ],
+        "worldHand": [
+          583.895,
+          470
+        ],
+        "edge": [
+          583.8950000000011,
+          470
+        ],
+        "anchor": "hands",
+        "scale": 0.65
+      }
+    ],
+    "cutToFrontStandingAtOuterEdge": true,
+    "thirtyPercentLarger": true,
+    "pageErrors": []
+  },
+  "windowNavigationAndSoundChecks": {
+    "actualDoubleClickWindowEdge": true,
+    "approachWallClimbHangAndHandstand": true,
+    "standsAtWindowTop": true,
+    "closeReopenKeepsPosition": true,
+    "manifestSoundsAtLowVolume": true,
+    "drawFireHolster": true,
+    "pageErrors": []
+  },
+  "all50SheetsDecodedAndDrewPixels": true,
+  "installer": {
+    "extractedLocalPackImportTested": true,
+    "all72MediaHashesVerified": true,
+    "allHtmlIncludingProtectedMainUnchanged": true,
+    "existingProgramsServerAndPrivateFilesUnchanged": true,
+    "existingLoaderBytesPreserved": true,
+    "previousManifestRecordsPreserved": true,
+    "corruptPayloadRefused": true,
+    "failedWritesRolledBack": true,
+    "idempotent": true,
+    "newerLaraCodeRefused": true,
+    "windowsZipPickerReviewedButNotExecutedOnLinux": true
+  },
+  "privacy": {
+    "publicKitContainsNoGameArtOrAudio": true,
+    "localArtworkIgnoredByGit": true
+  },
+  "assetAndPackageVerification": "python tools/build-caseys-room.py --base 35809b18702d2c61e3982fa5613f644cfcdb07fe passed; generic ZIPs restored, not delivered.",
+  "delivery": {
+    "bytes": 35499,
+    "sha256": "f59b21e9de8104fe045eefacb74f067ff47186e9d6ae14ac5a76743235719d03"
+  },
+  "largestSheetCacheTransitionsTested": true
+}
