@@ -3,7 +3,7 @@ import hashlib,json,zipfile,subprocess
 repo=Path(__file__).resolve().parents[2];here=Path(__file__).resolve().parent
 names=['assets/apps/lara-pet.js','assets/apps/lara-pet.css','assets/apps/lara-manifest.json'];files=[]
 for n in names:
- b=(repo/n).read_bytes();files.append(dict(path=n,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),allowed=[hashlib.sha256(subprocess.check_output(['git','show','6439ea29dc538e7bbcac7b03ed91bc836564d7da:'+n],cwd=repo)).hexdigest()]))
+ b=(repo/n).read_bytes();files.append(dict(path=n,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),allowed=[hashlib.sha256(subprocess.check_output(['git','show',base+':'+n],cwd=repo)).hexdigest()for base in ['6439ea29dc538e7bbcac7b03ed91bc836564d7da','8ccfc84d0c89413fd1a6c7f788fa45114e3ac028']]))
 loader=(here/'loader.js').read_bytes();config=dict(files=files,media=json.loads((here/'media.json').read_text()),loaderSha256=hashlib.sha256(loader).hexdigest());(here/'install.json').write_text(json.dumps(config,indent=2)+'\n')
 for f in config['media']:
  b=(repo/f['path']).read_bytes();assert len(b)==f['bytes']and hashlib.sha256(b).hexdigest()==f['sha256']

@@ -6,7 +6,7 @@
     "version": 3,
     "moves": 50,
     "views": 120,
-    "localMedia": 141,
+    "localMedia": 144,
     "displayScale": 0.65,
     "firstPreviewScale": 0.5
   },
@@ -317,7 +317,6 @@
   },
   "installer": {
     "freshInstallAndV2UpgradePassed": true,
-    "all141MediaHashesVerified": true,
     "allHtmlIncludingProtectedMainUnchanged": true,
     "existingProgramsServerPrivateFilesAndPreviousMediaRecordsUnchanged": true,
     "newerUnrelatedLoaderBytesPreserved": true,
@@ -325,16 +324,17 @@
     "failedWritesRolledBack": true,
     "idempotent": true,
     "unknownLaraCodeRefused": true,
-    "windowsZipPickerReviewedButNotExecutedOnLinux": true
+    "windowsZipPickerReviewedButNotExecutedOnLinux": true,
+    "all144MediaHashesVerified": true
   },
   "privacy": {
     "publicKitContainsNoGameArtOrAudio": true,
     "localArtworkIgnoredByGit": true
   },
-  "assetAndPackageVerification": "python tools/build-caseys-room.py --base 6439ea29dc538e7bbcac7b03ed91bc836564d7da passed; generic ZIPs restored, not delivered.",
+  "assetAndPackageVerification": "python tools/build-caseys-room.py --base 8ccfc84d0c89413fd1a6c7f788fa45114e3ac028 passed; generic ZIPs restored, not delivered.",
   "delivery": {
-    "bytes": 65653,
-    "sha256": "c07b1e0535c7ff510dea54ad4c74729de74220d6682e92f51261725f182679dd"
+    "bytes": 65995,
+    "sha256": "c68b03fa9bc349399f08a0cc00cf1f040b863ecc295ddb901819ad5c727ad008"
   },
   "directionAndGroundChecks": [
     {
@@ -461,5 +461,6 @@
       "expectedDy": 149.799,
       "pageErrors": []
     }
-  ]
+  ],
+  "pistolSoundCorrection": "See tools/lara-pistol-sounds/VERIFICATION.json for targeted all-view sound and selective-updater checks."
 }

@@ -5,7 +5,8 @@
       "bytes": 27044,
       "sha256": "de4b5ebfe8ba9ab1e5d2a714e2195563664816137a1711ce6c4046cc75c4d34c",
       "allowed": [
-        "534d85fa52020db5f882558f8487909b4973b3b5305cfec40e97a05210119155"
+        "534d85fa52020db5f882558f8487909b4973b3b5305cfec40e97a05210119155",
+        "de4b5ebfe8ba9ab1e5d2a714e2195563664816137a1711ce6c4046cc75c4d34c"
       ]
     },
     {
@@ -13,15 +14,17 @@
       "bytes": 1988,
       "sha256": "41515c0846deffdf6a38dd9b11c6b72a334e80765344ea39d09d0bd6a26ca66a",
       "allowed": [
+        "41515c0846deffdf6a38dd9b11c6b72a334e80765344ea39d09d0bd6a26ca66a",
         "41515c0846deffdf6a38dd9b11c6b72a334e80765344ea39d09d0bd6a26ca66a"
       ]
     },
     {
       "path": "assets/apps/lara-manifest.json",
-      "bytes": 389453,
-      "sha256": "4091539680152f9a8583cf2ab6c0caad45d4dfbaa35e1250ad134783ab2d8b50",
+      "bytes": 390272,
+      "sha256": "531a3ae01458d9a795d6279e5f9952b3085259d628a570abb14dad732b74cde5",
       "allowed": [
-        "bf2d1c06b3d58b650c6912b8f30d38e6e437b8e977adc5d0f0d3135e4a38301d"
+        "bf2d1c06b3d58b650c6912b8f30d38e6e437b8e977adc5d0f0d3135e4a38301d",
+        "4091539680152f9a8583cf2ab6c0caad45d4dfbaa35e1250ad134783ab2d8b50"
       ]
     }
   ],
@@ -1011,6 +1014,27 @@
       "path": "assets/lara/audio/8289e8c36a35842fa295caab.mp3",
       "sha256": "8289e8c36a35842fa295caab35cbc1cc52c06d3b7d1592f8eb40fb193af9c894",
       "bytes": 1971,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "sounds/mp3/009_LARA_DRAW.mp3",
+      "path": "assets/lara/audio/c514a788bba51a71e9e82496.mp3",
+      "sha256": "c514a788bba51a71e9e8249604f048b6f3b923f0475fbaeb709d14a4704b60a0",
+      "bytes": 3533,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "sounds/mp3/011_LARA_FIRE.mp3",
+      "path": "assets/lara/audio/8a696c99cd2d3073024f17e2.mp3",
+      "sha256": "8a696c99cd2d3073024f17e26d57fead2f515a9b97897c70c151879724c19ced",
+      "bytes": 3556,
+      "mime": "audio/mpeg"
+    },
+    {
+      "source": "sounds/mp3/010_LARA_HOLSTER.mp3",
+      "path": "assets/lara/audio/b65ac7aea3ee5e6b04577d8d.mp3",
+      "sha256": "b65ac7aea3ee5e6b04577d8dededc43d0d62a54a20b330efff0b9952278f8dd5",
+      "bytes": 2912,
       "mime": "audio/mpeg"
     }
   ],

@@ -985,5 +985,26 @@
     "sha256": "8289e8c36a35842fa295caab35cbc1cc52c06d3b7d1592f8eb40fb193af9c894",
     "bytes": 1971,
     "mime": "audio/mpeg"
+  },
+  {
+    "source": "sounds/mp3/009_LARA_DRAW.mp3",
+    "path": "assets/lara/audio/c514a788bba51a71e9e82496.mp3",
+    "sha256": "c514a788bba51a71e9e8249604f048b6f3b923f0475fbaeb709d14a4704b60a0",
+    "bytes": 3533,
+    "mime": "audio/mpeg"
+  },
+  {
+    "source": "sounds/mp3/011_LARA_FIRE.mp3",
+    "path": "assets/lara/audio/8a696c99cd2d3073024f17e2.mp3",
+    "sha256": "8a696c99cd2d3073024f17e26d57fead2f515a9b97897c70c151879724c19ced",
+    "bytes": 3556,
+    "mime": "audio/mpeg"
+  },
+  {
+    "source": "sounds/mp3/010_LARA_HOLSTER.mp3",
+    "path": "assets/lara/audio/b65ac7aea3ee5e6b04577d8d.mp3",
+    "sha256": "b65ac7aea3ee5e6b04577d8dededc43d0d62a54a20b330efff0b9952278f8dd5",
+    "bytes": 2912,
+    "mime": "audio/mpeg"
   }
 ]
