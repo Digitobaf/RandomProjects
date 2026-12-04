@@ -1,8 +1,8 @@
 LARA FOR CASEY'S ROOM
 
 1. Extract this small kit into your existing Casey's Room folder.
-2. Run Add Lara to Casey.cmd.
-3. If asked, select Pollux's corrected lara-pet-for-codex-small.zip.
+2. Run Update Lara to v3.cmd.
+3. If asked, select Pollux's lara-pet-v3-full.zip.
    The original ZIP can stay in Downloads. Its selected sprites/sounds
    are copied locally; the ZIP and your other files are not changed.
 4. Reload Casey and double-click Lara's desktop icon, or use Start > Lara.
@@ -35,13 +35,22 @@ contains no sprite sheets or game sounds. Backups are under
 _migration-backups/lara-pet-*. Repeat installation is safe.
 
 For another assistant: assets/apps/lara-pet.js and lara-pet.css contain the
-module; lara-manifest.json holds Pollux's v2 part/frame/physics/grip data
+module; lara-manifest.json holds Pollux's v3 part/frame/physics/grip data
 with local hashed URLs. Do not edit other programs to integrate Lara.
 The loader registration is in tools/lara-pet/loader.js. User state uses
 caseysRoomLara:v1. Artwork remains external and immutable. Keep unrelated
 newer installed files and media-manifest records intact in future updates.
 
-This version uses the corrected back-view wall/ledge sheets. Each held
-frame uses gripAnchor.per_frame on the window’s outer top border, including
-mirroring. Feet anchors are used for standing and landing, never to snap
-a hang. Pull-ups keep hand contact until release, then cut to front idle.
+Version 3 uses straight orthographic views: side faces right (mirror for
+left), front faces the user, back faces walls. Screen-left/right moves
+keep their named direction regardless of her previous walking heading.
+Hangs use the back view's measured grip on the outer window border.
+Pull-ups align the first hand grip, keep the sprite origin fixed for the
+whole animation, then place idle feet using standOnLedge metadata.
+Ladder travel uses [dx,dy] per-frame motion; every grab transition plays.
+Pickup uses the supplied aha, and climb/jump/landing cues stay on their
+listed frames. Empty sound lists remain silent. Size remains 30% larger.
+
+The installer upgrades known previous Lara code, imports the v3 media,
+and preserves all unrelated installed files. Unknown local Lara edits
+are refused so they can be reconciled rather than overwritten.
