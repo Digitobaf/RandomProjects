@@ -1,7 +1,7 @@
 /* Music stays in its folder. Casey remembers only the selected directory path. */
 (()=>{
 'use strict';
-function create({root,getState,isVisible=()=>!document.hidden,announce=()=>{}}){
+function create({root,getState,announce=()=>{}}){
  const settings=root.querySelector('.sp-settings');settings.setAttribute('aria-label','Build Mode settings');
  const box=document.createElement('div');box.className='sp-local-music';
  const button=document.createElement('button');button.type='button';button.className='sp-local-music-choose';button.textContent='Music…';button.title='Choose your music folder; Casey remembers it on this PC';
@@ -11,7 +11,7 @@ function create({root,getState,isVisible=()=>!document.hidden,announce=()=>{}}){
  root.querySelector('.sp-native-fastest')?.remove();
  const nextButton=document.createElement('button');nextButton.type='button';nextButton.className='sp-native-next-track';nextButton.setAttribute('aria-label','Next music track');nextButton.title='Next Build/Buy music track';nextButton.disabled=true;root.querySelector('.sp-actions').append(nextButton);
  let tracks=[],queue=[],last=-1,audio=null,url='',attempt=0,blocked=false,needsGesture=false,disposed=false,libraryEpoch=0;
- const allowed=()=>(getState().catalogOpen||getState().settingsOpen)&&getState().musicEnabled!==false&&getState().sound&&isVisible()&&!disposed;
+ const allowed=()=>(getState().catalogOpen||getState().settingsOpen)&&getState().musicEnabled!==false&&getState().sound&&!disposed;
  const count=()=>tracks.length+(tracks.length===1?' track':' tracks');
  function token(){try{const value=sessionStorage.getItem('caseysAIM:localSession:v1');return /^[a-f0-9]{64}$/.test(value||'')?value:null;}catch{return null;}}
  async function request(route,method='GET'){

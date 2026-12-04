@@ -18726,6 +18726,12 @@
       "mime": "image/png",
       "sha256": "5eec85fbc8e57804d65802a71ff4fec72454f60023b87bc7e0d11119655e6ef0",
       "bytes": 1067524
+    },
+    {
+      "path": "assets/apps/simpom/assets/audio/1831fdd07c139969a801cbe9.mp3",
+      "sha256": "1831fdd07c139969a801cbe9a37c65beaf3279b1dd307a3b6181016fd4c94305",
+      "bytes": 335040,
+      "mime": "audio/mpeg"
     }
   ],
   "apps": [

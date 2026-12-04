@@ -9,7 +9,7 @@ SIMPOM IN CASEY'S ROOM
 
 The widget has a transparent background and keeps the approved original-game console and attached right panels. Drag the blue console background to move it. Click its taskbar button to minimize/restore. Right-click the console or its taskbar button for Minimize/Close.
 
-Minimizing silences audio while the timer continues. Closing saves a paused timer and releases the widget/music folder; reopening requires choosing the music folder again. Build still holds timer settings, Reset and catalog search. Music files stay in your own folder. The desktop icon uses Casey's standard 32x32 image box.
+Minimizing and switching browser tabs keep audio and the timer going. Closing saves a paused timer and releases playback resources; Casey’s local helper remembers the chosen music folder for reopening. Build still holds timer settings, Reset and catalog search. Music files stay in your own folder. The desktop icon uses Casey's standard 32x32 image box.
 
 This installer patches the HTML currently installed, merges its media manifest, and adds CSS/FLAC MIME support to its public asset handler. It does not replace server.mjs, chat helpers, TamaScape, profiles, keys, ROMs, browser storage or the standalone SimPom. Existing code is backed up under _migration-backups/simpom-casey-<timestamp>. Unknown app-code/media conflicts stop before code changes. Repeating the installer is safe.
 

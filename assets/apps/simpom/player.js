@@ -26,7 +26,7 @@ if(!R.objectViews(object()).includes(views[state.view]))state.view=R.defaultView
 function stopChannel(name){const a=channels.get(name);if(a){a.pause();a.remove();channels.delete(name);}}
 function cancelSelectionSound(){selectionTicket++;selectionPending=false;clearTimeout(selectionTimer);selectionTimer=0;stopChannel('selection');}
 function silence({keepAmbient=false}={}){cancelSelectionSound();for(const k of[...channels.keys()])if(!(keepAmbient&&k==='ambient'&&channels.get(k)?.dataset.object===object().id))stopChannel(k);}
-function activateSelectedObject(){if(needsActivation&&state.running&&!isNonLiveMode()&&renderer.ready&&!selectionPending&&!isBackground()){needsActivation=false;enter('start');return true;}return false;}
+function activateSelectedObject(){if(needsActivation&&state.running&&!isNonLiveMode()&&renderer.ready&&!selectionPending){needsActivation=false;enter('start');return true;}return false;}
 function playSelectionSound(){
  cancelSelectionSound();if(!state.sound||isBackground()||!root.dataset.selectSound)return;
  const ticket=selectionTicket,a=new Audio(root.dataset.selectSound);selectionPending=true;a.hidden=true;a.loop=false;a.volume=state.volume;a.dataset.event='buy_mode_select';a.dataset.channel='selection';a.dataset.object=object().id;a.dataset.gain='1';root.append(a);channels.set('selection',a);
@@ -38,7 +38,7 @@ function sound(spec,defaultChannel='effect',keepExisting=false){
  if(!spec)return;const e=typeof spec==='string'?{event:spec}:spec,name=e.channel||defaultChannel;
  if(e.stop){stopChannel(name);return;}
  if(keepExisting&&channels.get(name)?.dataset.event===e.event&&channels.get(name)?.dataset.object===object().id)return;
- stopChannel(name);if(!state.sound||isBackground()||isNonLiveMode())return;
+ stopChannel(name);if(!state.sound||isNonLiveMode())return;
  const s=object().sounds[e.event];if(!s?.clips.length)return;
  const continuous=e.loop??s.loop===true,playlist=continuous&&['tv-station','programmes'].includes(s.kind);
  let queue=[],last=-1,programmeQueue=[],lastProgramme=-1,programmeLabel='';
@@ -61,12 +61,12 @@ function sound(spec,defaultChannel='effect',keepExisting=false){
  a.hidden=true;a.dataset.event=e.event;a.dataset.channel=name;a.dataset.object=object().id;a.dataset.playlist=String(playlist);a.dataset.clipTitle=clip.title||'';a.dataset.programme=programmeLabel;root.append(a);channels.set(name,a);
  const clear=()=>{if(channels.get(name)===a){channels.delete(name);a.remove();}};
  const play=()=>a.play().catch(error=>{if(channels.get(name)===a&&error.name!=='AbortError'){clear();say('Sound is blocked. Turn Sound off, then on to try again.');}});
- a.addEventListener('ended',()=>{if(channels.get(name)!==a)return;if(!playlist){clear();return;}if(!state.sound||isBackground()||isNonLiveMode()||a.dataset.object!==object().id){clear();return;}const clip=nextClip();a.dataset.clipTitle=clip.title||'';a.dataset.programme=programmeLabel;a.src=clip.file;play();});
+ a.addEventListener('ended',()=>{if(channels.get(name)!==a)return;if(!playlist){clear();return;}if(!state.sound||isNonLiveMode()||a.dataset.object!==object().id){clear();return;}const clip=nextClip();a.dataset.clipTitle=clip.title||'';a.dataset.programme=programmeLabel;a.src=clip.file;play();});
  a.addEventListener('error',()=>{if(channels.get(name)===a){clear();say('A sound could not load. Keep the assets folder beside SimPom.');}});
  play();
 }
 /* SimPom local catalog music v1 */
-const catalogMusic=window.SimPomCatalogMusic?.create({root,getState:()=>state,isVisible:()=>!isBackground(),announce:say});
+const catalogMusic=window.SimPomCatalogMusic?.create({root,getState:()=>state,announce:say});
 let lastAudioNonLiveMode=null;
 function isNonLiveMode(){return state.catalogOpen||state.settingsOpen;}
 function syncModeAudio(){
@@ -134,7 +134,7 @@ function settleSequence(previous,now){
 function frame(now=performance.now()){
  if(!run){const s=heldFrame||behavior().idle;return heldFrame?{...s}:decorate(s,null,now);}
  if(run.holding)return decorate(run.sequence.steps[run.index],run,now);
- let safety=0;const gap=now-run.lastTick;run.lastTick=now;const playTransitions=!isBackground()&&gap<1000;
+ let safety=0;const gap=now-run.lastTick;run.lastTick=now;const playTransitions=gap<1500;
  while(run&&now-run.at>=run.sequence.steps[run.index].durationMs&&safety++<128){
   const current=run;current.at+=current.sequence.steps[current.index].durationMs;current.index++;
   if(current.index>=current.sequence.steps.length){
@@ -154,8 +154,8 @@ function frame(now=performance.now()){
 }
 function fitObject(){const o=object(),box=q('.sp-object'),bounds=R.objectViews(o).map(v=>motion[o.id].fitBounds[v]);const w=Math.max(...bounds.map(b=>b.width)),h=Math.max(...bounds.map(b=>b.height));let scale=Math.min((box.clientWidth-42)/w,256/h);if(Number.isFinite(behavior().render?.nativeScale))scale=Math.min(scale,behavior().render.nativeScale);const height=Math.ceil(h*scale+28)+'px';if(box.style.height!==height)box.style.height=height;}
 function draw(){
- if(hostSuspended)return;
- const s=frame(),activity=run?.kind||(pausedRun?'paused':'idle'),fit=run?.sequence.fit;
+ const s=frame();if(isBackground())return;
+ const activity=run?.kind||(pausedRun?'paused':'idle'),fit=run?.sequence.fit;
  renderer.draw(object(),s,views[state.view],{enhanced:state.enhanced,sharp:state.sharp,zoom:state.zoom,activity,running:state.running,fit});
 }
 function resetActivity({clearHeld=true}={}){silence();run=null;pausedRun=null;previewReturn=null;needsActivation=false;if(clearHeld)heldFrame=null;renderer.invalidate();}
@@ -278,8 +278,10 @@ q('.sp-music-enabled').onchange=event=>{state.musicEnabled=event.target.checked;
 q('.sp-enhanced').onchange=event=>{state.enhanced=event.target.checked;renderer.invalidate();draw();persist();};
 q('.sp-sharp').onchange=event=>{state.sharp=event.target.checked;renderer.invalidate();draw();persist();};
 function syncHostVisibility(){
- if(isBackground()){silence();catalogMusic?.pause();hideObjectPreview();return;}
- if(state.running){if(remaining()<=0)finish();else{const activated=activateSelectedObject();frame();if(run&&!activated){sound(run.sequence.sound,'ambient');const current=run.sequence.steps[run.index];if(!run.sequence.sound)sound(current.sound);}}}render();
+ // Visibility controls drawing only; playing audio keeps its current position.
+ if(state.running&&remaining()<=0)finish();
+ if(isBackground()){hideObjectPreview();return;}
+ render();
 }
 document.addEventListener('visibilitychange',syncHostVisibility);
 window.SimPomHost={setVisible(visible){hostSuspended=!visible;syncHostVisibility();},dispose(){persist();silence();catalogMusic?.dispose();},status(){return{running:state.running,remaining:remaining(),objectId:state.objectId};}};

@@ -4969,45 +4969,7 @@ window.SIMS_BEHAVIORS = {
       }
     }
   },
-  "384c487b": {
-    "idle": {
-      "state": 0,
-      "durationMs": 250,
-      "layers": []
-    },
-    "active": {
-      "steps": [
-        {
-          "state": 0,
-          "durationMs": 180,
-          "layers": []
-        },
-        {
-          "state": 1,
-          "durationMs": 180,
-          "layers": []
-        },
-        {
-          "state": 2,
-          "durationMs": 180,
-          "layers": []
-        },
-        {
-          "state": 3,
-          "durationMs": 180,
-          "layers": []
-        },
-        {
-          "state": 4,
-          "durationMs": 180,
-          "layers": []
-        }
-      ],
-      "loop": true
-    },
-    "note": "Five water-wall bubble frames; generic kinetic sculpture sound omitted.",
-    "hint": "Rotate to see the other sides."
-  },
+  "384c487b": {"idle":{"state":0,"durationMs":250,"layers":[]},"active":{"steps":[{"state":0,"durationMs":180,"layers":[]},{"state":1,"durationMs":180,"layers":[]},{"state":2,"durationMs":180,"layers":[]},{"state":3,"durationMs":180,"layers":[]},{"state":4,"durationMs":180,"layers":[]}],"loop":true,"sound":{"event":"wall_bubbles_loop","loop":true}},"note":"Five water-wall bubble frames with the supplied looping bubbles sound while the timer runs.","hint":"Rotate to see the other sides."},
   "1b833d24": {
     "idle": {
       "state": 0,

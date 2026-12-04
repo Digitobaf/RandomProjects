@@ -6,7 +6,7 @@ Current integration uses the approved original-game v17 UI, including native con
 
 - `Caseys-Room-with-Mood-Ring.html`: the supplied current installed HTML, including its newer Fridge Poetry edit, plus the isolated `BEGIN CASEY SIMPOM PROGRAM v1` block. `tools/simpom-casey/desktop-program.html` is the matching installer insertion block; keep them identical.
 - `assets/apps/simpom/`: integrated HTML, code, stylesheet and immutable media. The app runs in a same-origin iframe through Casey's existing `/assets/` route. `casey-widget.css` removes the standalone page background/margins. `casey-widget.js` reports visible bounds so the empty area above the dock does not intercept desktop clicks.
-- The integrated `player.js` adds a host visibility hook and skips drawing while minimized. Audio guards include host visibility; the wall-clock timer continues. The integrated music module accepts the same visibility hook. Standalone sources under `previews/simpom/` remain independent.
+- The integrated `player.js` uses host visibility only to skip hidden drawing. Object sounds, sound-sequence timing and catalog music continue while minimized or in another browser tab; the wall-clock timer continues. Standalone sources under `previews/simpom/` remain independent.
 - `aim-local/asset-server.mjs` adds only CSS and FLAC MIME entries. Its traversal, symlink, range, cache and method checks are retained. No `server.mjs`, chat code or profile changes.
 - `assets/manifest.json` retains existing Casey media and app entries and adds 2,697 immutable SimPom media entries plus one supplied tomato. TamaScape is byte-identical to the supplied file. Future code packages include all integrated runtime files via `SIMPOM_CODE` in `tools/build-caseys-room.py`.
 
@@ -14,7 +14,7 @@ Current integration uses the approved original-game v17 UI, including native con
 
 Double-click the desktop icon to open. Drag unoccupied console artwork to move it. Taskbar click minimizes/restores; right-click the widget or taskbar button for Minimize/Close. A clipped host bounds the interactive area without adding window chrome. Position uses `caseysSimPom:window:v1`; timer preferences keep `sims-pomodoro-mockup:v3`. The integrated app uses Casey's existing localhost origin; a standalone file-origin preference store is separate.
 
-Minimizing pauses all audio and retains the timer deadline. Restoring resumes appropriate mode audio. Closing saves a paused timer, stops audio, releases local music resources and destroys the iframe. Music files are not copied or uploaded. The local helper now remembers the chosen folder path and restores its playlist on reopen. Unrelated localStorage/IndexedDB and other apps are untouched.
+Minimizing retains the timer deadline and playing audio. Switching browser tabs also keeps audio going. Restoring preserves the current audio element and playback position. Closing saves a paused timer, stops audio, releases local music resources and destroys the iframe. Music files are not copied or uploaded. The local helper now remembers the chosen folder path and restores its playlist on reopen. Unrelated localStorage/IndexedDB and other apps are untouched.
 
 ## Delivery and validation
 
@@ -22,7 +22,7 @@ Deliver `previews/Caseys-Room-SimPom-Integration.zip`, built with `python tools/
 
 Close Start AIM, extract into the existing Casey folder, run `Apply SimPom to Casey.cmd`, choose the existing standalone SimPom.html, wait for Done, restart Start AIM and reload the usual Firefox origin. Installer validates all payload/source media before replacing code, merges the actual installed manifest, inserts into the actual installed HTML, selectively adds CSS/FLAC support and creates backups. Unknown runtime conflicts stop; failed code copying restores prior code; repeat installs are safe. Private files and the standalone app are retained.
 
-`tools/simpom-casey/test-integration.py` runs the actual public asset handler and checks desktop/taskbar behavior, transparency, original dock geometry, click-through area, local music suspension, timer continuity, dragging, close/reopen, storage, screen bounds, CSS/FLAC responses and traversal protection. `test-installer.py` checks corruption, unknown newer code, preservation of unrelated newer HTML edits, rollback, backups, private sentinel files and idempotence. Reports are under `previews/simpom-casey/VERIFICATION.json`.
+`tools/simpom-casey/test-integration.py` runs the actual public asset handler and checks desktop/taskbar behavior, transparency, original dock geometry, click-through area, local music continuation, timer continuity, dragging, close/reopen, storage, screen bounds, CSS/FLAC responses and traversal protection. `test-installer.py` checks corruption, unknown newer code, preservation of unrelated newer HTML edits, rollback, backups, private sentinel files and idempotence. Reports are under `previews/simpom-casey/VERIFICATION.json`.
 
 ## Console placement and next-track update
 
@@ -40,6 +40,14 @@ The latest local helper remembers the selected music directory in private `aim-l
 
 `aim-local/simpom-music.mjs` serves authenticated same-origin library/folder requests and streams only opaque-ID audio entries inside the selected directory. It supports ranges and all existing music formats; symlink escapes and arbitrary file paths are rejected. `server.mjs` has three small integration insertions. The original asset routes, session/origin restrictions and chat implementation are retained. `tools/build-caseys-room.py` includes the new runtime module for future packages.
 
-The integrated catalog music module automatically restores the folder on widget reopen, page reload and helper restart, retains the shuffled next-track behavior and respects the original mode/visibility/volume settings. Browser autoplay restrictions can still require one Music click to start playback; no folder reselection is needed. The older file-input path remains a session-only fallback outside the authenticated Casey helper.
+The integrated catalog music module automatically restores the folder on widget reopen, page reload and helper restart, retains the shuffled next-track behavior and respects mode, Sound, music-enabled and volume settings; visibility no longer silences it. Browser autoplay restrictions can still require one Music click to start playback; no folder reselection is needed. The older file-input path remains a session-only fallback outside the authenticated Casey helper.
 
 Install `Caseys-Room-SimPom-Remember-Music.zip`: close Start AIM, extract into the permanent folder, run `Apply SimPom Remember Music.cmd`, restart Start AIM and reload Firefox, then choose the folder once in Build. The selective installer backs up code, preserves newer unrelated server edits and private state, refuses unknown playlist code, and rolls back failed writes. It does not touch Tama, main HTML, shared manifest, player/object logic or console controls.
+
+## Background audio and Strangled Ebullience wall
+
+`Apply SimPom Background Audio.cmd` selectively patches the installed player and catalog-music code and only object `384c487b` in the object/behavior data. It installs the supplied bubbles MP3 unchanged under a new hashed path and merges one manifest record. The wall loops this sound during its running Live timer, with normal pause, reset, mode, volume and object-switch behavior. Porcina and all other objects retain their data.
+
+Hidden visuals are skipped while the sequence clock continues to process current sound transitions. Active media and playlist end handlers are independent of host/document visibility. Restoring does not replay or duplicate audio. Closing still stops audio and destroys the iframe; no helper restart or folder reselection is needed. The main HTML, window host, standalone preview, other apps, helper, profiles and private remembered-folder state are not changed.
+
+The dedicated installer backs up changed files, preserves newer unrelated local edits and manifest records, rejects unknown layouts/corrupt payloads before mutation, rolls back failed writes and is idempotent. `tools/simpom-background-audio/` contains the installer and lifecycle/media regression checks.
