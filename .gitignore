@@ -11,3 +11,5 @@ _simpom-backups/
 
 # Lara artwork is imported locally from Pollux’s supplied zip.
 /assets/lara/
+
+/assets/corkboard/fonts/
