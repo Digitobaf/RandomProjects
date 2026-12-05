@@ -8,26 +8,33 @@ desktop or Start menu. No launcher restart or HTML replacement is needed.
 The board itself is the whole widget, with no window title bar or toolbar.
 Drag its wooden frame to move it, and use the bottom-right corner to resize.
 Right-click the frame or empty cork for Clear Board, Sound, Minimize and Close.
+The three round pins at the top are Minimize, Maximize/Restore and Close,
+left to right. Their original artwork has no added labels or highlights.
 There is one board. The diskette imports multiple PNG/JPG/WebP/GIF images;
 dropping files from Explorer onto the cork works too. Original image data,
-including transparency and GIF format, is retained. Each photo gets a pin.
+including transparency and GIF format, is retained. Each photo gets a
+random red, yellow or slate-blue pin copied from the board artwork.
 
 Drag images and notes freely; items may overlap. Clicking or dragging an
 item brings it to the front. Wheel turns it in five-degree steps. The top
 handle rotates it freely (Shift snaps 15 degrees); the corner handle
 resizes it without stretching. Double-click an image to straighten it.
 
+The original Post-it package is kept, with its printed logo and labels.
 Right-click the Post-it pad ON THE SHELF to cycle sky blue, pink, yellow,
 lavender and apple green. Drag your chosen note onto the cork and type.
 Double-click a placed note to edit it. Right-click any placed cork item,
 including notes, for Delete. There is no color menu on placed notes.
 
-Click the ceramic house to choose special pins. Drag a decoration from
-its collection onto the cork; the supplied bubble-pop plays once. Drag a
+Drag from the ceramic house to pull out a random special pin, without a
+selection popup; the supplied bubble-pop plays once on the cork. Drag a
 placed decoration back onto the house to remove it. Its design stays in
-the collection for reuse. Sound on/off controls this program only.
+the collection for reuse. The supplied house and paper sounds play when
+picking up pins and notes; right-clicking the shelf pack also plays paper.
+Sound on/off controls all Cork Board effects, including the landing pop.
 
-Clear Board asks for confirmation. Images, text, position, rotation, size,
+Click the egg man to clear the board, after confirmation. Images, text,
+position, rotation, size,
 stacking order and preferences save automatically in this program's own
 IndexedDB database. Keep the same Casey localhost address and browser
 profile. Original PC files, other programs and their saves are untouched.

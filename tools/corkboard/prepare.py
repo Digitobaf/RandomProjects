@@ -5,7 +5,7 @@ import argparse,json,hashlib,zipfile,re
 import numpy as np
 from scipy import ndimage
 repo=Path(__file__).resolve().parents[2];here=Path(__file__).resolve().parent
-parser=argparse.ArgumentParser();parser.add_argument('source_dir',type=Path);parser.add_argument('--fontzip',type=Path,required=True);parser.add_argument('--drop-sound',type=Path,required=True);args=parser.parse_args();records=[];decorations=[]
+parser=argparse.ArgumentParser();parser.add_argument('source_dir',type=Path);parser.add_argument('--fontzip',type=Path,required=True);parser.add_argument('--drop-sound',type=Path,required=True);parser.add_argument('--click-sounds',type=Path,required=True,help='Extracted house.mp3 and paper.mp3');args=parser.parse_args();records=[];decorations=[]
 def asset(source,kind,mime,private=False):
  b=source.read_bytes();sha=hashlib.sha256(b).hexdigest();dest=f'assets/corkboard/{kind}/{sha[:24]}{source.suffix.lower()}';p=repo/dest;p.parent.mkdir(parents=True,exist_ok=True)
  if p.exists():assert p.read_bytes()==b
@@ -42,6 +42,7 @@ with zipfile.ZipFile(args.fontzip)as z:
  font='/'+dest;fontrec=dict(path=dest,sha256=sha,bytes=len(b),mime='font/ttf',source='Webcomic.ttf');(here/'local-font.json').write_text(json.dumps(fontrec,indent=2)+'\n')
 drop,_=asset(args.drop_sound,'audio','audio/mpeg')
 config=dict(version=1,width=1530,height=1030,board=board,font=font,dropSound=drop,decorations=decorations);assert len(decorations)==45 and len({d['id']for d in decorations})==45
+config['houseSound'],_=asset(args.click_sounds/'house.mp3','audio','audio/mpeg');config['postItSound'],_=asset(args.click_sounds/'paper.mp3','audio','audio/mpeg')
 (repo/'assets/apps/corkboard.json').write_text(json.dumps(config,indent=2)+'\n');(here/'media.json').write_text(json.dumps(records,indent=2)+'\n')
 p=repo/'assets/manifest.json';m=json.loads(p.read_text());known={r['path']:r for r in m['assets']}
 for r in records:

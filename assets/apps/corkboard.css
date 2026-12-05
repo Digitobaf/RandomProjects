@@ -17,9 +17,9 @@
 @keyframes cb-clack{0%{translate:0 -3px;scale:1.06}55%{translate:0 0;scale:.97}100%{translate:0 0;scale:1}}
 #caseyCorkBoard .cb-item.cb-selected{outline:1px dashed #4a343e;outline-offset:5px}
 #caseyCorkBoard .cb-photo img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
-#caseyCorkBoard .cb-pin{position:absolute;left:50%;top:0;transform:translate(-50%,-25%);width:var(--pin-size,22px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 33% 24%,#fff9,var(--pin) 38%,color-mix(in srgb,var(--pin),#000 32%) 85%);box-shadow:2px 5px 4px #36220a88,inset 0 1px 1px #fff8;pointer-events:none}
-#caseyCorkBoard .cb-note .cb-content,#caseyCorkBoard .cb-note-source{background:linear-gradient(#fff1,#00000009),var(--paper,#fff28b);box-shadow:1px 3px 4px #2e211c35;border:0;border-radius:1px 2px 10px 1px}
-#caseyCorkBoard .cb-note .cb-content:before,#caseyCorkBoard .cb-note-source:before{content:'';position:absolute;left:0;right:0;top:0;height:16%;background:#ffffff10;border-bottom:1px solid #00000005}
+#caseyCorkBoard .cb-pin{position:absolute;left:50%;top:0;transform:translate(-50%,-30%);width:var(--pin-size,40px);height:auto;background:none;border:0;box-shadow:none;filter:drop-shadow(1px 3px 1.5px #28170988);pointer-events:none}
+#caseyCorkBoard .cb-note .cb-content{background:linear-gradient(#fff1,#00000009),var(--paper,#fff28b);box-shadow:1px 3px 4px #2e211c35;border:0;border-radius:1px 2px 10px 1px}
+#caseyCorkBoard .cb-note .cb-content:before{content:'';position:absolute;left:0;right:0;top:0;height:16%;background:#ffffff10;border-bottom:1px solid #00000005}
 #caseyCorkBoard .cb-note-text,#caseyCorkBoard .cb-note-editor{position:absolute;inset:13% 8% 8%;width:84%;height:79%;margin:0;padding:0;resize:none;border:0;outline:none;background:none;color:#253025;font:var(--note-font-size,27px)/1.2 'Corkboard Webcomic','Comic Sans MS',cursive;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;text-align:left;user-select:text}
 #caseyCorkBoard .cb-note-text{pointer-events:none;user-select:none}
 #caseyCorkBoard .cb-note-editor{cursor:text;touch-action:auto}
@@ -32,20 +32,10 @@
 #caseyCorkBoard .cb-hotspot{position:absolute;background:none;border:0;padding:0;cursor:pointer;touch-action:none;outline-offset:4px}
 #caseyCorkBoard .cb-hotspot:focus-visible{outline:3px dashed #fff;box-shadow:0 0 0 5px #4f2847}
 #caseyCorkBoard .cb-disk{left:79.7%;top:7.5%;width:14.8%;height:22%}
-#caseyCorkBoard .cb-note-source{position:absolute;left:81.7%;top:46.4%;width:10.1%;height:13.8%;transform:rotate(-3deg);cursor:grab;touch-action:none;font:27px/1.3 'Corkboard Webcomic','Comic Sans MS',cursive;color:#2b3a24;padding:22px 8px;text-align:center}
+#caseyCorkBoard .cb-note-source{position:absolute;left:80.7063%;top:44.5092%;width:11.9032%;height:17.3955%;padding:0;border:0;background:transparent;box-shadow:none;transform:none;cursor:grab;touch-action:none}
 #caseyCorkBoard .cb-house{left:83.4%;top:66.6%;width:11.7%;height:28.9%;border-radius:32px 32px 12px 12px}
 #caseyCorkBoard .cb-house.cb-return-hot{outline:5px solid #fff4b7;box-shadow:0 0 24px 9px #ffe498aa}
 #caseyCorkBoard .cb-pin-choice{top:5.5%;width:3.2%;height:5.4%;border-radius:50%}
-#caseyCorkBoard .cb-palette{position:absolute;right:26%;top:44%;width:590px;max-height:520px;z-index:200000;background:#f6e9d5;border:3px solid #673e55;box-shadow:6px 8px 14px #27122188;border-radius:8px;color:#3c273a;padding:14px;overflow:auto;touch-action:auto}
-#caseyCorkBoard .cb-palette-head{display:flex;gap:12px;align-items:center;font:24px Georgia,serif;margin-bottom:10px}
-#caseyCorkBoard .cb-palette-head strong{flex:1;font-weight:normal}
-#caseyCorkBoard .cb-palette button{font:20px/1.2 Arial;color:#3e2540;background:#fff8eb;border:1px solid #a88b90;border-radius:4px;padding:5px 9px;cursor:pointer}
-#caseyCorkBoard .cb-categories{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
-#caseyCorkBoard .cb-categories button{font-size:18px}
-#caseyCorkBoard .cb-categories button[aria-pressed=true]{background:#6b3756;color:#fff}
-#caseyCorkBoard .cb-palette-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
-#caseyCorkBoard .cb-palette-grid button{height:82px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;background:#fffbf2}
-#caseyCorkBoard .cb-palette-grid canvas{max-width:64px;max-height:64px;pointer-events:none}
 #caseyCorkBoard .cb-context{position:absolute;z-index:210000;background:#f3e8d6;border:2px outset #c5b3a7;box-shadow:3px 4px 8px #0005;padding:3px}
 #caseyCorkBoard .cb-context button{display:block;font:20px Arial;min-width:130px;padding:9px 14px;text-align:left;background:transparent;border:0;color:#44243b;cursor:pointer}
 #caseyCorkBoard .cb-context button:hover,#caseyCorkBoard .cb-context button:focus{background:#61324d;color:#fff}
@@ -71,3 +61,6 @@
 #caseyCorkBoard .cb-widget-menu{min-width:200px}
 #caseyCorkBoard .cb-toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:85%;padding:6px 10px;border-radius:5px;background:#3d263de6;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s;font:12px/1.3 Arial,sans-serif}
 #caseyCorkBoard .cb-toast-visible{opacity:1}
+#caseyCorkBoard .cb-note-source canvas{display:block;width:100%;height:100%;pointer-events:none}
+#caseyCorkBoard .cb-egg-man{left:78.2%;top:81.7%;width:4.7%;height:13.8%}
+#caseyCorkBoard .cb-pin-choice,#caseyCorkBoard .cb-pin-choice:hover,#caseyCorkBoard .cb-pin-choice:active,#caseyCorkBoard .cb-pin-choice:focus,#caseyCorkBoard .cb-pin-choice:focus-visible{appearance:none;outline:none!important;box-shadow:none!important;border:0!important;background:transparent!important}
