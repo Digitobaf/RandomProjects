@@ -5,7 +5,7 @@ import argparse,json,hashlib,zipfile,re
 import numpy as np
 from scipy import ndimage
 repo=Path(__file__).resolve().parents[2];here=Path(__file__).resolve().parent
-parser=argparse.ArgumentParser();parser.add_argument('source_dir',type=Path);parser.add_argument('--fontzip',type=Path,required=True);parser.add_argument('--drop-sound',type=Path,required=True);parser.add_argument('--click-sounds',type=Path,required=True,help='Extracted house.mp3 and paper.mp3');args=parser.parse_args();records=[];decorations=[]
+parser=argparse.ArgumentParser();parser.add_argument('source_dir',type=Path);parser.add_argument('--fontzip',type=Path,required=True);parser.add_argument('--drop-sound',type=Path,required=True);parser.add_argument('--board-image',type=Path);parser.add_argument('--click-sounds',type=Path,required=True,help='Extracted house.mp3 and paper.mp3');args=parser.parse_args();records=[];decorations=[]
 def asset(source,kind,mime,private=False):
  b=source.read_bytes();sha=hashlib.sha256(b).hexdigest();dest=f'assets/corkboard/{kind}/{sha[:24]}{source.suffix.lower()}';p=repo/dest;p.parent.mkdir(parents=True,exist_ok=True)
  if p.exists():assert p.read_bytes()==b
@@ -34,7 +34,7 @@ for group,time,cols,rows,names in sheets:
 # Measured connected-component bounds from the final three-nugget sheet. The rectangles contain no adjacent nugget pixels.
 ng=source('03_21_11');src,_=asset(ng,'images','image/png')
 for name,rect in [('Upright dino nugget',[21,140,454,543]),('Long-neck dino nugget',[657,147,732,386]),('Stegosaurus nugget',[416,580,630,393])]:decorations.append(dict(id=re.sub('[^a-z0-9]+','-',name.lower()),name=name,group='Dino nuggets',src=src,rect=rect,size=85))
-board,boardrec=asset(args.source_dir/'Untitled Design (2).png','images','image/png');assert Image.open(args.source_dir/'Untitled Design (2).png').size==(1529,1029)
+board_source=args.board_image or args.source_dir/'Untitled Design (2).png';board,boardrec=asset(board_source,'images','image/png');assert Image.open(board_source).size==(1529,1029)
 with zipfile.ZipFile(args.fontzip)as z:
  b=z.read('Webcomic.ttf');sha=hashlib.sha256(b).hexdigest();dest=f'assets/corkboard/fonts/{sha[:24]}.ttf';p=repo/dest;p.parent.mkdir(parents=True,exist_ok=True)
  if p.exists():assert p.read_bytes()==b
@@ -42,6 +42,7 @@ with zipfile.ZipFile(args.fontzip)as z:
  font='/'+dest;fontrec=dict(path=dest,sha256=sha,bytes=len(b),mime='font/ttf',source='Webcomic.ttf');(here/'local-font.json').write_text(json.dumps(fontrec,indent=2)+'\n')
 drop,_=asset(args.drop_sound,'audio','audio/mpeg')
 config=dict(version=1,width=1530,height=1030,board=board,font=font,dropSound=drop,decorations=decorations);assert len(decorations)==45 and len({d['id']for d in decorations})==45
+config['postItRect']=[1214,418,219,215]if args.board_image else[1234,458,182,179]
 config['houseSound'],_=asset(args.click_sounds/'house.mp3','audio','audio/mpeg');config['postItSound'],_=asset(args.click_sounds/'paper.mp3','audio','audio/mpeg')
 (repo/'assets/apps/corkboard.json').write_text(json.dumps(config,indent=2)+'\n');(here/'media.json').write_text(json.dumps(records,indent=2)+'\n')
 p=repo/'assets/manifest.json';m=json.loads(p.read_text());known={r['path']:r for r in m['assets']}

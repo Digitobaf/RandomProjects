@@ -10,7 +10,7 @@ Drag its wooden frame to move it, and use the bottom-right corner to resize.
 Right-click the frame or empty cork for Clear Board, Sound, Minimize and Close.
 The three round pins at the top are Minimize, Maximize/Restore and Close,
 left to right. Their original artwork has no added labels or highlights.
-There is one board. The diskette imports multiple PNG/JPG/WebP/GIF images;
+There is one board. The TV imports multiple PNG/JPG/WebP/GIF images;
 dropping files from Explorer onto the cork works too. Original image data,
 including transparency and GIF format, is retained. Each photo gets a
 random red, yellow or slate-blue pin copied from the board artwork.
@@ -27,7 +27,8 @@ Double-click a placed note to edit it. Right-click any placed cork item,
 including notes, for Delete. There is no color menu on placed notes.
 
 Drag from the ceramic house to pull out a random special pin, without a
-selection popup; the supplied bubble-pop plays once on the cork. Drag a
+selection popup. Designs not on the cork are favored; duplicates are
+still possible. The supplied bubble-pop plays once on the cork. Drag a
 placed decoration back onto the house to remove it. Its design stays in
 the collection for reuse. The supplied house and paper sounds play when
 picking up pins and notes; right-clicking the shelf pack also plays paper.

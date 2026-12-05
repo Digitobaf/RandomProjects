@@ -31,7 +31,7 @@
 #caseyCorkBoard .cb-resize{right:-14px;bottom:-14px;border-radius:3px;cursor:nwse-resize}
 #caseyCorkBoard .cb-hotspot{position:absolute;background:none;border:0;padding:0;cursor:pointer;touch-action:none;outline-offset:4px}
 #caseyCorkBoard .cb-hotspot:focus-visible{outline:3px dashed #fff;box-shadow:0 0 0 5px #4f2847}
-#caseyCorkBoard .cb-disk{left:79.7%;top:7.5%;width:14.8%;height:22%}
+#caseyCorkBoard .cb-disk{left:78.3%;top:6.8%;width:16.3%;height:25.4%}
 #caseyCorkBoard .cb-note-source{position:absolute;left:80.7063%;top:44.5092%;width:11.9032%;height:17.3955%;padding:0;border:0;background:transparent;box-shadow:none;transform:none;cursor:grab;touch-action:none}
 #caseyCorkBoard .cb-house{left:83.4%;top:66.6%;width:11.7%;height:28.9%;border-radius:32px 32px 12px 12px}
 #caseyCorkBoard .cb-house.cb-return-hot{outline:5px solid #fff4b7;box-shadow:0 0 24px 9px #ffe498aa}

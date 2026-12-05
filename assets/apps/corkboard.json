@@ -2,7 +2,7 @@
   "version": 1,
   "width": 1530,
   "height": 1030,
-  "board": "/assets/corkboard/images/00d317e286c0e17bb602dc48.png",
+  "board": "/assets/corkboard/images/0b994ae0086301cb308e24c8.png",
   "font": "/assets/corkboard/fonts/e030248401c456e1687abdac.ttf",
   "dropSound": "/assets/corkboard/audio/1118f13c7aea5cb326ee201d.mp3",
   "decorations": [
@@ -593,5 +593,11 @@
     }
   ],
   "houseSound": "/assets/corkboard/audio/279e741c839ea23903192d4d.mp3",
-  "postItSound": "/assets/corkboard/audio/68bf63f894673533e192ec14.mp3"
+  "postItSound": "/assets/corkboard/audio/68bf63f894673533e192ec14.mp3",
+  "postItRect": [
+    1214,
+    418,
+    219,
+    215
+  ]
 }
