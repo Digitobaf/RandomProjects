@@ -20,7 +20,8 @@ item brings it to the front. Wheel turns it in five-degree steps. The top
 handle rotates it freely (Shift snaps 15 degrees); the corner handle
 resizes it without stretching. Double-click an image to straighten it.
 
-The original Post-it package is kept, with its printed logo and labels.
+The regenerated high-resolution Post-it pack keeps its logo and labels.
+All five colors use its separate texture, with smooth rendering.
 Right-click the Post-it pad ON THE SHELF to cycle sky blue, pink, yellow,
 lavender and apple green. Drag your chosen note onto the cork and type.
 Double-click a placed note to edit it. Right-click any placed cork item,

@@ -109,6 +109,8 @@ For an existing Lara v3 installation, the pistol sound correction has a smaller 
 
 ## Cork Board widget
 
+For the independent high-resolution Post-it pack, extract `Caseys-Room-Cork-Board-Sharp-Post-its.zip`, run **Sharpen Cork Board Post-its.cmd**, and reload Casey. It installs one regenerated 1254 × 1254 texture, patches only its renderer/load/init snippets, merges two config fields and one media record, and preserves existing note-edit/clear fixes, all other code, current board artwork, fonts and saves. Its canvas overrides the global crisp-edges setting with smooth rendering; shelf geometry and all five colors remain unchanged.
+
 For native Post-it double-click editing and immediate clearing, extract `Caseys-Room-Cork-Board-Notes-Fix.zip`, run **Fix Cork Board Notes.cmd**, and reload Casey. This patch changes only the affected lines of the actual installed Cork Board JS. It preserves unrelated newer local code, artwork, CSS/config, shared files, other apps and saved boards. It supports all three prior releases; no earlier update needs to be reapplied. Egg-man and Clear Board actions now run without confirmation.
 
 For the new supplied board artwork, extract `Caseys-Room-Cork-Board-New-Board.zip` into the existing folder, run **Update Cork Board Artwork.cmd**, and reload Casey. It supports both earlier Cork Board releases, retains their controls and sound effects, maps the new TV to image import, and favors special-pin designs not already placed. It preserves installed HTML, loader, all other apps, existing media/metadata and browser saves; it adds only the required new media records. The PNG remains byte-for-byte identical to the supplied `new board.png`.

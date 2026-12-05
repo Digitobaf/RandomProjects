@@ -82,5 +82,11 @@
     "sha256": "68bf63f894673533e192ec148d2dcc010fc3a05b51b7c4e711fdb394f9cbaa47",
     "bytes": 13056,
     "mime": "audio/mpeg"
+  },
+  {
+    "path": "assets/corkboard/images/a3d98abbd96c7786baad810c.png",
+    "sha256": "a3d98abbd96c7786baad810c49833d414305f9cd21f8a029e2968a2023edde82",
+    "bytes": 1443100,
+    "mime": "image/png"
   }
 ]

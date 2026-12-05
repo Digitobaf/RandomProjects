@@ -8,7 +8,8 @@ repo=Path(__file__).resolve().parents[2];parser=argparse.ArgumentParser();parser
 assert len([d for d in m['decorations']if d['group']=='Gummy bears'])==11;assert not any('white'in d['name'].lower()for d in m['decorations']if d['group']=='Gummy bears')
 for f in records:
  b=(repo/f['path']).read_bytes();assert hashlib.sha256(b).hexdigest()==f['sha256']and len(b)==f['bytes']
- if f['mime']=='image/png':assert f['sha256']in source_hashes,f['path']
+ if '/'+f['path']==m.get('postItArt'):assert min(Image.open(repo/f['path']).size)>=1000
+ elif f['mime']=='image/png':assert f['sha256']in source_hashes,f['path']
 for src in dict.fromkeys(d['src']for d in m['decorations']):
  ds=[d for d in m['decorations']if d['src']==src];im=Image.open(repo/src.lstrip('/'));alpha=np.asarray(im.getchannel('A'));labels,n=ndimage.label(alpha>100);counts=np.bincount(labels.ravel());large={int(i)for i in np.where(counts>4000)[0]if i};assert len(large)==len(ds)
  used=set()

@@ -19,15 +19,11 @@ with sync_playwright()as p:
  pg.unroute_all();pg.reload();pg.wait_for_function('!!window.CaseyCorkBoard');pg.locator('#caseyCorkBoardIcon').dblclick();pg.wait_for_function('CaseyCorkBoard.status().loaded&&!CaseyCorkBoard.status().busy');assert pg.evaluate('CaseyCorkBoard.state()')==saved
  pg.evaluate("window.__clickSounds=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__clickSounds.push({src:this.src,volume:this.volume});return play.call(this)};void 0");assert pg.locator('.cb-palette').count()==0 and pg.locator('.cb-note-source').inner_text()==''
  while pg.evaluate('CaseyCorkBoard.state().noteColor')!=4:pg.locator('.cb-note-source').click(button='right')
- artwork=pg.evaluate('''()=>{const a=document.querySelector('.cb-board-art'),c=document.createElement('canvas');const [x,y,w,h]=[1214,418,219,215];c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(a,x,y,w,h,0,0,w,h);return [...g.getImageData(0,0,w,h).data]}''')
- def pad():return pg.locator('.cb-note-source canvas').evaluate('c=>[...c.getContext("2d").getImageData(0,0,c.width,c.height).data]')
- assert pad()==artwork
- pg.locator('.cb-note-source').click(button='right');tinted=pad();changed=0
- for i in range(0,len(artwork),4):
-  r,g,b=artwork[i:i+3]
-  if not(g>75 and g-r>18 and g-b>18):assert tinted[i:i+4]==artwork[i:i+4]
-  elif tinted[i:i+4]!=artwork[i:i+4]:changed+=1
- assert changed>10000
+ pg.evaluate("""async()=>{const config=await(await fetch('/assets/apps/corkboard.json')).json(),a=new Image();a.src=config.postItArt;await a.decode();const c=document.createElement('canvas');c.width=a.naturalWidth;c.height=a.naturalHeight;const g=c.getContext('2d');g.drawImage(a,0,0);window.__postItOriginal=g.getImageData(0,0,c.width,c.height).data;}""")
+ assert pg.locator('.cb-note-source canvas').evaluate('c=>c.width>=1000&&c.height>=1000')
+ pg.locator('.cb-note-source').click(button='right')
+ stats=pg.locator('.cb-note-source canvas').evaluate("""c=>{const raw=window.__postItOriginal,actual=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let paperChanged=0,printChanged=0;for(let i=0;i<raw.length;i+=4){const green=raw[i+1]>75&&raw[i+1]-raw[i]>18&&raw[i+1]-raw[i+2]>18,changed=actual[i]!==raw[i]||actual[i+1]!==raw[i+1]||actual[i+2]!==raw[i+2]||actual[i+3]!==raw[i+3];if(changed){if(green)paperChanged++;else printChanged++;}}return{paperChanged,printChanged}}""")
+ assert stats['paperChanged']>10000 and stats['printChanged']==0,stats
  for index,color in enumerate(['red','yellow','blue']):
   c=pg.locator('.cb-photo .cb-pin').nth(index);assert c.get_attribute('data-pin-color')==color
   actual=c.evaluate('c=>{const g=c.getContext("2d");return {alpha:g.getImageData(0,0,1,1).data[3],center:[...g.getImageData(20,19,4,4).data]}}');assert actual['alpha']==0

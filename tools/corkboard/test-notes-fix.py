@@ -9,7 +9,7 @@ for base in bases:
   with zipfile.ZipFile(kit)as z:assert z.testzip()is None;assert len(z.namelist())==3;z.extractall(root)
   helper=root/'tools/corkboard/fix-notes.mjs';command=['node',str(helper),str(root)];file=root/'assets/apps/corkboard.js'
   code=f"import fs from 'node:fs';import {{patch}} from {json.dumps(helper.as_uri())};process.stdout.write(patch(fs.readFileSync(0,'utf8')));";expected=subprocess.check_output(['node','--input-type=module','-e',code],input=source)
-  if base==bases[-1]:assert expected==(repo/'assets/apps/corkboard.js').read_bytes()+b'\n// Preserve unrelated newer local Cork Board code\n'
+  if base==bases[-1]:assert expected==subprocess.check_output(['git','show','9516db03685c757a4321b6fb8dc32c7be5759471:assets/apps/corkboard.js'],cwd=repo)+b'\n// Preserve unrelated newer local Cork Board code\n'
   code=f"import {{fix}} from {json.dumps(helper.as_uri())};try{{fix({json.dumps(str(root))},{{failAfterWrite:true}});process.exitCode=9}}catch(e){{if(!e.message.includes('Original file was restored'))throw e}}";r=subprocess.run(['node','--input-type=module','-e',code],capture_output=True,text=True);assert r.returncode==0,r.stderr;assert file.read_bytes()==source
   unknown=source.replace(b'function confirmClear(){',b'function unknownClear(){');file.write_bytes(unknown);r=subprocess.run(command,capture_output=True,text=True);assert r.returncode and'needs reconciliation'in r.stderr;assert file.read_bytes()==unknown;file.write_bytes(source)
   r=subprocess.run(command,capture_output=True,text=True);assert r.returncode==0,r.stderr;assert file.read_bytes()==expected

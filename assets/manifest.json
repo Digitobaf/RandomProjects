@@ -18828,6 +18828,12 @@
       "sha256": "0b994ae0086301cb308e24c80d946e8bfde40cbdf0f1612e342e45b2bcd312b0",
       "bytes": 3934887,
       "mime": "image/png"
+    },
+    {
+      "path": "assets/corkboard/images/a3d98abbd96c7786baad810c.png",
+      "sha256": "a3d98abbd96c7786baad810c49833d414305f9cd21f8a029e2968a2023edde82",
+      "bytes": 1443100,
+      "mime": "image/png"
     }
   ],
   "apps": [
