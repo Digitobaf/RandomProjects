@@ -109,6 +109,8 @@ For an existing Lara v3 installation, the pistol sound correction has a smaller 
 
 ## Cork Board widget
 
+For native Post-it double-click editing and immediate clearing, extract `Caseys-Room-Cork-Board-Notes-Fix.zip`, run **Fix Cork Board Notes.cmd**, and reload Casey. This patch changes only the affected lines of the actual installed Cork Board JS. It preserves unrelated newer local code, artwork, CSS/config, shared files, other apps and saved boards. It supports all three prior releases; no earlier update needs to be reapplied. Egg-man and Clear Board actions now run without confirmation.
+
 For the new supplied board artwork, extract `Caseys-Room-Cork-Board-New-Board.zip` into the existing folder, run **Update Cork Board Artwork.cmd**, and reload Casey. It supports both earlier Cork Board releases, retains their controls and sound effects, maps the new TV to image import, and favors special-pin designs not already placed. It preserves installed HTML, loader, all other apps, existing media/metadata and browser saves; it adds only the required new media records. The PNG remains byte-for-byte identical to the supplied `new board.png`.
 
 For the existing Cork Board controls correction, use the small `Caseys-Room-Cork-Board-Controls.zip`, run **Update Cork Board.cmd**, then reload Casey. It updates only Cork Board JS/CSS/config and adds the two supplied paper/house sounds with their new manifest records. Existing manifest records, saved boards, fonts, the loader, main HTML and all other apps are preserved. The house supplies random pins directly, the egg man clears after confirmation, and the three original top pins minimize, maximize/restore and close. The original Post-it package artwork remains visible while its paper color cycles.

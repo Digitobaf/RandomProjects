@@ -34,7 +34,7 @@ the collection for reuse. The supplied house and paper sounds play when
 picking up pins and notes; right-clicking the shelf pack also plays paper.
 Sound on/off controls all Cork Board effects, including the landing pop.
 
-Click the egg man to clear the board, after confirmation. Images, text,
+Click the egg man to clear the board immediately, without confirmation. Images, text,
 position, rotation, size,
 stacking order and preferences save automatically in this program's own
 IndexedDB database. Keep the same Casey localhost address and browser
