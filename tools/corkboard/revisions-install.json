@@ -9,17 +9,21 @@
         "435fd03f204908b9159bfc2ef866adcbfa0515adb50a81029ee158f3664cd85a",
         "879e8d11c8628736e5440ddf0fcecfc5ebb35f2a7f26a8698909d7e16f8b8249",
         "00cf1511ac3ec26fcc017f93b0226205990c203445ae6f90017e8dd5e3c85884",
-        "807c9e63bd62e63a6d1ee88e60b6325f9fe8664dbb1cea89638c5ae1240115bd"
+        "807c9e63bd62e63a6d1ee88e60b6325f9fe8664dbb1cea89638c5ae1240115bd",
+        "9640eff9262fc1a0aeb4ec6d86514cb981cd48dd0db30fc981834fac8e0d031c",
+        "86b1a35d3a5adb1ae5930ea38b3abc2c800ee483a06f6e197ce2001af5c871bf",
+        "9e40d813a56d0da215a22c8ae37081b98e1c6da7d3483da70a3f25391b77be4d"
       ]
     },
     {
       "path": "assets/apps/corkboard.css",
-      "sha256": "80464ed61714d6d8dd567a3bf82181a8ec42bcdffac1f5f2b636106170ea5ce7",
-      "bytes": 9462,
+      "sha256": "c07430d3242d7703d58804e97e0eb471629abaa14e4f2e60247462d990b10cc0",
+      "bytes": 10105,
       "allowed": [
         "0aad39993ec2c593e8eba433eeff44d686515c410d8d5e8d84b5d199d8bf55f7",
         "c535f617d940456465fb84ef2b3bed2c465b4c06afe124d959359bddccb6184e",
-        "4e3cdc78ee476d08ac6616b785bfcfc9c3105a1528ab151a6b1c3d1ee9dc8e50"
+        "4e3cdc78ee476d08ac6616b785bfcfc9c3105a1528ab151a6b1c3d1ee9dc8e50",
+        "ab76f704599232dd7bdf8410bab7e54a27043e28a990f29d4ce7b4bdb7a2eeb2"
       ]
     }
   ],
