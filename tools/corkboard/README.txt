@@ -18,22 +18,24 @@ random red, yellow or slate-blue pin copied from the board artwork.
 Drag images and notes freely; items may overlap. Clicking or dragging an
 item brings it to the front. Wheel turns it in five-degree steps. The top
 handle rotates it freely (Shift snaps 15 degrees); the corner handle
-resizes it without stretching. Double-click an image to straighten it.
+resizes it without stretching. A photo pushpin keeps the same size while
+the image resizes. Double-click an image to straighten it.
 
 The regenerated high-resolution Post-it pack keeps its logo and labels.
 All five colors use its separate texture, with smooth rendering.
 Right-click the Post-it pad ON THE SHELF to cycle sky blue, pink, yellow,
 lavender and apple green. Drag your chosen note onto the cork and type.
-Double-click a placed note to edit it. Right-click any placed cork item,
+Placed notes have four square corners. Double-click one to edit it. Right-click any placed cork item,
 including notes, for Delete. There is no color menu on placed notes.
 
-Drag from the ceramic house to pull out a random special pin, without a
-selection popup. Designs not on the cork are favored; duplicates are
-still possible. The supplied bubble-pop plays once on the cork. Drag a
-placed decoration back onto the house to remove it. Its design stays in
-the collection for reuse. The supplied house and paper sounds play when
-picking up pins and notes; right-clicking the shelf pack also plays paper.
-Sound on/off controls all Cork Board effects, including the landing pop.
+Click the ceramic house to open the supplied ceramic selection tray. It has
+25 compartments. Scroll using the molded arrows, draggable thumb or wheel.
+Click a design to place it, or drag it onto the cork. Escape or clicking
+outside closes the tray. Drag a placed special pin back to the house to
+remove it; its design remains available. The catalog has 76 designs.
+The supplied bubble-pop still plays on special-pin drops. Discarded notes
+and imported images use the supplied new discard sound. House and paper
+click sounds remain; Sound off mutes all Cork Board effects.
 
 Click the egg man to clear the board immediately, without confirmation. Images, text,
 position, rotation, size,
