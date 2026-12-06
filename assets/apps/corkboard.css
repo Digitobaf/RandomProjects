@@ -34,7 +34,7 @@
 #caseyCorkBoard .cb-disk{left:78.3%;top:6.8%;width:16.3%;height:25.4%}
 #caseyCorkBoard .cb-note-source{position:absolute;left:80.7063%;top:44.5092%;width:11.9032%;height:17.3955%;padding:0;border:0;background:transparent;box-shadow:none;transform:none;cursor:grab;touch-action:none}
 #caseyCorkBoard .cb-house{left:83.4%;top:66.6%;width:11.7%;height:28.9%;border-radius:32px 32px 12px 12px}
-#caseyCorkBoard .cb-house.cb-return-hot{outline:5px solid #fff4b7;box-shadow:0 0 24px 9px #ffe498aa}
+#caseyCorkBoard .cb-house,#caseyCorkBoard .cb-house:hover,#caseyCorkBoard .cb-house:active,#caseyCorkBoard .cb-house:focus,#caseyCorkBoard .cb-house:focus-visible,#caseyCorkBoard .cb-house.cb-return-hot{appearance:none;outline:none!important;box-shadow:none!important;border:0!important;background:transparent!important}
 #caseyCorkBoard .cb-pin-choice{top:5.5%;width:3.2%;height:5.4%;border-radius:50%}
 #caseyCorkBoard .cb-context{position:absolute;z-index:210000;background:#f3e8d6;border:2px outset #c5b3a7;box-shadow:3px 4px 8px #0005;padding:3px}
 #caseyCorkBoard .cb-context button{display:block;font:20px Arial;min-width:130px;padding:9px 14px;text-align:left;background:transparent;border:0;color:#44243b;cursor:pointer}
@@ -74,9 +74,9 @@
 #caseyCorkBoard .cb-picker-up,#caseyCorkBoard .cb-picker-down,#caseyCorkBoard .cb-picker-thumb{appearance:none;position:absolute;padding:0;background:none;border:0;box-shadow:none;cursor:pointer;touch-action:none}
 #caseyCorkBoard .cb-picker-up{left:89.3%;top:10%;width:5%;height:4.5%}
 #caseyCorkBoard .cb-picker-down{left:89.3%;top:85.8%;width:5%;height:4.5%}
-#caseyCorkBoard .cb-picker-rail{position:absolute;left:88.68%;top:15.15%;width:6.7%;height:70.33%;touch-action:none}
+#caseyCorkBoard .cb-picker-rail{position:absolute;left:88.5167%;top:15.15%;width:6.6986%;height:70.33%;touch-action:none}
 #caseyCorkBoard .cb-picker-thumb{left:0;width:100%;cursor:grab}
-#caseyCorkBoard .cb-picker-thumb canvas{display:block;width:100%;height:100%;pointer-events:none;image-rendering:auto}
+#caseyCorkBoard .cb-picker-thumb canvas{display:block;position:absolute;left:9.5238%;top:0;width:80.9524%;height:100%;pointer-events:none;image-rendering:auto;filter:drop-shadow(0 2px 1.5px #665f5138)}
 
 /* Duck Hunt dog breathing (TV on the top shelf). The dog+duck are cut into their own overlay, aligned
    to the board art; it only ever grows upward from the grass line, so the static art underneath is never uncovered. */
