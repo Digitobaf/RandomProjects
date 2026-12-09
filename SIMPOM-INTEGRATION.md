@@ -53,3 +53,9 @@ Hidden visuals are skipped while the sequence clock continues to process current
 The dedicated installer backs up changed files, preserves newer unrelated local edits and manifest records, rejects unknown layouts/corrupt payloads before mutation, rolls back failed writes and is idempotent. `tools/simpom-background-audio/` contains the installer and lifecycle/media regression checks.
 
 The wall loop was subsequently replaced with the user’s 11.5-second `squeak-clip-loop.wav`. `Replace SimPom Wall Loop.cmd` patches only that object’s sound definition and merges one hashed WAV record; it retains the prior background-audio behavior and all animation code.
+
+## Live Mode trim correction
+
+The integrated host stylesheet hides `.sp-panel::after` only under `data-mode="live"`. That native LivePatch contains the white curve and silver catalog end piece; hiding it reveals the original UniversalBack teal edge. Buy and Build Mode overlays, connectors and controls are unchanged, as are standalone previews.
+
+Deliver `previews/Caseys-Room-SimPom-Live-Trim-Fix.zip`: extract inside the existing Casey folder, run **Fix SimPom Live Mode Trim.cmd**, then press Ctrl+F5 in the whole Casey page and reopen SimPom. The installer appends one CSS rule to the actual installed `casey-widget.css`, retaining every previous byte and backing it up. It finds the installed parent folder or known Documents location, handles CRLF/BOM, is idempotent, verifies written bytes and restores failed writes. No media, manifest, HTML, player/audio/timer logic, saved preferences, shared files, Lara or other apps change. Actual in-Casey captures confirm the clean Live edge and pixel-identical Buy/Build consoles; mode switching, minimize/restore and timer preferences were checked. Installer and browser results are in `tools/simpom-live-trim/VERIFICATION.json`.

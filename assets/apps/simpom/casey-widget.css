@@ -16,3 +16,6 @@ body>main{margin:0!important;padding:0;width:300px}
 /* SimPom native reset v1: retain the original smaller fast-forward artwork. */
 .sp-native-reset{position:absolute;left:123px;top:134px;width:20px;height:15px;z-index:3;margin:0;padding:0;border:0;border-radius:0;background:url(assets/images/b1fb279fa73c96ddcc9133bd.png) 0 0/400% 100% no-repeat;box-shadow:none;opacity:1;image-rendering:pixelated;pointer-events:auto;cursor:pointer}
 .sp-native-reset:hover{background-position:66.666667% 0}.sp-native-reset:active{background-position:33.333333% 0}
+
+/* SimPom live trim fix v1: Live Mode keeps the clean UniversalBack teal edge. */
+#sims-pomodoro-preview[data-mode="live"] .sp-panel::after{display:none}
