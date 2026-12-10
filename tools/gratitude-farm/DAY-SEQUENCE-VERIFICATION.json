@@ -1,0 +1,125 @@
+{
+  "approvedWalkingCodeFramesAnchorsCadenceRetained": true,
+  "oldFarmRetained": true,
+  "missingOrChangedSourcesStopBeforeWrite": true,
+  "unknownOutputRetained": true,
+  "identicalRebuildNoOp": true,
+  "horseRemoved": true,
+  "roundAndWideEyedPosesExcluded": true,
+  "oldWhistleAndMilkingEffectsExcluded": true,
+  "titleUsesOriginalRecordingAndMusic": true,
+  "titleFramesPerSecondObserved": 30,
+  "titleLoopContinues": true,
+  "opensWithAnimatedWateringAndEffect": true,
+  "fourDirectionWalking": [
+    {
+      "key": "ArrowDown",
+      "dx": 8.991008991008982,
+      "dy": 4.495504495504491,
+      "distance": 10.052253645103951
+    },
+    {
+      "key": "ArrowUp",
+      "dx": -8.991008991008982,
+      "dy": -4.495504495504491,
+      "distance": 10.052253645103951
+    },
+    {
+      "key": "ArrowRight",
+      "dx": 8.991008991008982,
+      "dy": -4.495504495504491,
+      "distance": 10.052253645103951
+    },
+    {
+      "key": "ArrowLeft",
+      "dx": -8.991008991008982,
+      "dy": 4.495504495504491,
+      "distance": 10.052253645103951
+    }
+  ],
+  "dogFollowsAndStops": true,
+  "allThreeJoysAndCareComplete": true,
+  "henHiddenOnlyWhileHeld": true,
+  "pickupFramesObserved": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "reviewDoesNotCreateHistory": true,
+  "saveFailureRetainsTextAndStopsDeparture": true,
+  "savesBeforeSpring": true,
+  "oneHistoryEntry": true,
+  "remainsBathingAfter21Seconds": true,
+  "sourceAudioEvents": [
+    "original_title_recording",
+    "watering",
+    "step",
+    "watering",
+    "watering",
+    "watering",
+    "watering",
+    "watering",
+    "menu_select",
+    "step",
+    "step",
+    "brush_recorded",
+    "cow_moo",
+    "menu_select",
+    "step",
+    "step",
+    "brush_recorded",
+    "sheep_baa",
+    "menu_select",
+    "step",
+    "feed",
+    "step",
+    "chicken_pickup",
+    "set_down",
+    "menu_cursor",
+    "menu_select",
+    "menu_select",
+    "hotspring_splash",
+    "water_splash"
+  ],
+  "recordedAudioNonSilent": {
+    "watering": {
+      "seconds": 0.56,
+      "rms": 0.06264785916512368
+    },
+    "chicken_pickup": {
+      "seconds": 0.88,
+      "rms": 0.13764073408019403
+    },
+    "feed": {
+      "seconds": 0.26,
+      "rms": 0.03343350641212288
+    },
+    "set_down": {
+      "seconds": 0.2,
+      "rms": 0.1583967944067059
+    },
+    "step": {
+      "seconds": 0.1,
+      "rms": 0.13141419115547184
+    },
+    "brush_recorded": {
+      "seconds": 1.2,
+      "rms": 0.07707859192458134
+    }
+  },
+  "wholeOutputMuteWorks": true,
+  "exportContainsLoggedDay": true,
+  "diaryReturnWorks": true,
+  "oldStorageRetained": true,
+  "onlyNewJournalKeyWritten": true,
+  "savedDayContinuesInSpringWithoutDuplicate": true,
+  "explicitNewEntryRetainsHistory": true,
+  "noPageErrors": true,
+  "noExternalRequests": true,
+  "limitations": [
+    "Dog and care action cutouts retain video compression and slight edge residue.",
+    "Recorded effects may retain faint scene ambience/music.",
+    "The uploaded texture pages for clean dog sprites were not supplied."
+  ]
+}

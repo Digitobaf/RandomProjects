@@ -1,0 +1,784 @@
+{
+  "version": 1,
+  "baseAppSha256": "82869c04502028100c69cfe2957ed26426b5c0d0743014f7b8c2f9d13d592462",
+  "images": {
+    "am_cow_front_17": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_17.png",
+      "bytes": 2037,
+      "sha256": "d9faed469b3aa5a95780f1a38a4aee1a4f2215faa2a91af918e990708e72cc5f",
+      "mime": "image/png"
+    },
+    "am_cow_back_2": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_02.png",
+      "bytes": 1920,
+      "sha256": "5bef00a24a0ac6b6e329f90e4ef9e8240f25e49c414ddfedb9deeed7d199cd50",
+      "mime": "image/png"
+    },
+    "am_cow_back_5": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_05.png",
+      "bytes": 2043,
+      "sha256": "8a7a0eadc5bcbb520f47acb70e4352deba4deaf5832f1abf8c6f2c264ace9d32",
+      "mime": "image/png"
+    },
+    "am_cow_back_6": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_06.png",
+      "bytes": 2050,
+      "sha256": "3e279f3dfc317b7363d97862b3d545b7b164def09a57793ebefbe710fce2b95f",
+      "mime": "image/png"
+    },
+    "am_cow_back_7": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_07.png",
+      "bytes": 2043,
+      "sha256": "f21ff505344905dc336e2714406b88943cbdb05dc54a1e8ce8f028a748408d08",
+      "mime": "image/png"
+    },
+    "am_cow_back_8": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_08.png",
+      "bytes": 2060,
+      "sha256": "304dcebd8e390fd86045f77ff90b6e0643082f043aedd6daad4bef9999b554c9",
+      "mime": "image/png"
+    },
+    "am_cow_back_16": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_16.png",
+      "bytes": 2030,
+      "sha256": "744e382802d76728ee54a6f3421534736e5c0cc22e064b32c17b9a6368688dab",
+      "mime": "image/png"
+    },
+    "am_cow_back_18": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_18.png",
+      "bytes": 2049,
+      "sha256": "6a4d2ac37278ebb8ab8bf67e959b908c189a377cfd14fbeb5603fb93aa33710c",
+      "mime": "image/png"
+    },
+    "am_sheep_front_4": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/sheep/sheep_04.png",
+      "bytes": 1175,
+      "sha256": "b623cea59646189efe123722de77a82a868f9ddd05fc1078a3e2aa4e124df7a8",
+      "mime": "image/png"
+    },
+    "am_sheep_front_6": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/sheep/sheep_06.png",
+      "bytes": 1199,
+      "sha256": "c4eb52b4c7a876190c0560d8a5845a9d79a4786514c3bfea08c5f1f540901851",
+      "mime": "image/png"
+    },
+    "am_sheep_back_8": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/sheep/sheep_08.png",
+      "bytes": 1060,
+      "sha256": "ffe691c1abada4e6d15e27e21a71dacc19fa393a28e6658e6a02f54aa14ef1aa",
+      "mime": "image/png"
+    },
+    "am_sheep_back_1": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/sheep/sheep_01.png",
+      "bytes": 1147,
+      "sha256": "6e63c84eced73b98db4fa3008575631a1ac95e2c340dd4e94562983eda0a0571",
+      "mime": "image/png"
+    },
+    "am_sheep_back_13": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/sheep/sheep_13.png",
+      "bytes": 1320,
+      "sha256": "f0240643078db8afed47bad9dbdc5d3898d0392c055a09e121bfdb16fd72e238",
+      "mime": "image/png"
+    },
+    "am_sheep_back_7": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/sheep/sheep_07.png",
+      "bytes": 1245,
+      "sha256": "97bf5c98eeded5fc655223563868cc91b0a89e8f6f7eb64f89cdd3d9a82c288d",
+      "mime": "image/png"
+    },
+    "am_chicken_front_12": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_12.png",
+      "bytes": 733,
+      "sha256": "7b6075143ec04d3378d7d1af8b7b8055eb3f44532e775777f199d591fde05acc",
+      "mime": "image/png"
+    },
+    "am_chicken_front_7": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_07.png",
+      "bytes": 705,
+      "sha256": "973a83d4c9186ceb8d666d7fef07777acc3e6d9d9fc2b0dfcedf58154b4f2fce",
+      "mime": "image/png"
+    },
+    "am_chicken_back_2": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_02.png",
+      "bytes": 526,
+      "sha256": "7083859ac99abe001d80c7dc0f14da4fc655c6cd2032767f91b2e658bd415c18",
+      "mime": "image/png"
+    },
+    "am_chicken_back_3": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_03.png",
+      "bytes": 513,
+      "sha256": "c86cdfbb561ca2740341af1ac1fde4119aa434d6d7bbc37c8fc1cfd90d3269ee",
+      "mime": "image/png"
+    },
+    "am_chicken_back_4": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_04.png",
+      "bytes": 556,
+      "sha256": "1c38946ea61cf83687c69348e3f2436d93e48c0ea48a8857fcd525866c3a5b43",
+      "mime": "image/png"
+    },
+    "am_chicken_back_5": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_05.png",
+      "bytes": 484,
+      "sha256": "a117df1e81d284d7804cc0211c0f98b6eaf803cf716434ccc711db6d458444c3",
+      "mime": "image/png"
+    },
+    "am_chicken_back_15": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_15.png",
+      "bytes": 476,
+      "sha256": "be2fe145190b12a2bcbb62536d27ffd63206015b1b5b3d1175ab5b4d13adde1d",
+      "mime": "image/png"
+    },
+    "am_chicken_back_16": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_16.png",
+      "bytes": 507,
+      "sha256": "d6a7e34ce3a616fc941819d9e2327a4805f7d0cbffe938629ad329dbbffbf8a0",
+      "mime": "image/png"
+    },
+    "am_chicken_back_18": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/chicken/chicken_18.png",
+      "bytes": 534,
+      "sha256": "ca1550858a88ba25b95bec4ffd7bee13bcdb7711167b2c68be254d8223ac06de",
+      "mime": "image/png"
+    },
+    "am_pete_5": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/idle_emote_front/idle_emote_front_05.png",
+      "bytes": 2012,
+      "sha256": "23f50b73fc6f89d21d99326677e0533d9c1bc4546187bb0c1b857fdc75586759",
+      "mime": "image/png"
+    },
+    "am_pete_6": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/idle_emote_front/idle_emote_front_06.png",
+      "bytes": 1810,
+      "sha256": "cac5bc8c2c429e13a9def5e8d123fca77cc53407f92d17c0740ba33936a1bc93",
+      "mime": "image/png"
+    },
+    "day_spring": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/hotspring/hotspring_cleanplate_320_EDITED.png",
+      "bytes": 115399,
+      "sha256": "cd0dff695120a6c5f15842113a4a65a4ddd6e3410fffa83a7493fd9b8dfabac0",
+      "mime": "image/png"
+    },
+    "day_bath1": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/farmer_actions/farmer_bath/farmer_bath_hotspring_01.png",
+      "bytes": 1414,
+      "sha256": "6f85301b75780871d04007373390af8b8273ce03f86bfb08497267db10f992e7",
+      "mime": "image/png"
+    },
+    "day_bath2": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/farmer_actions/farmer_bath/farmer_bath_hotspring_02.png",
+      "bytes": 1460,
+      "sha256": "dc8e865b7e9827075234a7255ce160698062c3431032c21304e2466c337b9b4c",
+      "mime": "image/png"
+    },
+    "day_bath5": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/farmer_actions/farmer_bath/farmer_bath_hotspring_05.png",
+      "bytes": 1618,
+      "sha256": "7699a045ee0ed7d66e098a07949a6aaf49506f130c50a6c948f5c7a7b9d46f0a",
+      "mime": "image/png"
+    },
+    "day_bath6": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/farmer_actions/farmer_bath/farmer_bath_hotspring_06.png",
+      "bytes": 1518,
+      "sha256": "5d3d780d82a0f4035d8b7b66b82f10444ac99b82480b29abe095518f6d670963",
+      "mime": "image/png"
+    },
+    "day_bath7": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/farmer_actions/farmer_bath/farmer_bath_hotspring_07.png",
+      "bytes": 1456,
+      "sha256": "ab0c9010e830902114724d4f151f28aa8181b15dd6a82e6b87ebac23c52eddb4",
+      "mime": "image/png"
+    },
+    "day_diary_ui": {
+      "group": "ui",
+      "path": "gratitude_farm_pack/ui/refs_video_320/from_other_worker/diary_menu_t1952.png",
+      "bytes": 112492,
+      "sha256": "88c281e4700a8f6e121cf189369d3055c43b40143e8596e6af612ed739485070",
+      "mime": "image/png"
+    },
+    "day_icons": {
+      "group": "ui",
+      "path": "gratitude_farm_pack/ui/ui_atlas_pages/ui_icons_page_clut_619F2F7B.png",
+      "bytes": 30114,
+      "sha256": "d81eaf41c1aafa0ab6c701ece4b712796625d70c454f48439fd762e7a51bb93c",
+      "mime": "image/png"
+    },
+    "am_cow_back_9": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_09.png",
+      "bytes": 1914,
+      "sha256": "c16319dbabc9e06ae75bdfcd72a3e8e22208751c0c058f2d1f7845398d34b183",
+      "mime": "image/png"
+    },
+    "am_cow_back_10": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/cow/cow_10.png",
+      "bytes": 1893,
+      "sha256": "372b510dfd37584d972c8932112e6d5619af1840cdc735d301f152da2409e05c",
+      "mime": "image/png"
+    },
+    "am_sheep_front_5": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/sheep/sheep_05.png",
+      "bytes": 1169,
+      "sha256": "12a1b22b5ac0b36e2521e4fc4a7f582d776da54304c25a3eae32d272d3158f2b",
+      "mime": "image/png"
+    }
+  },
+  "poses": {
+    "am_cow_front_17": {
+      "size": [
+        40,
+        48
+      ],
+      "anchor": [
+        25,
+        47
+      ]
+    },
+    "am_cow_back_2": {
+      "size": [
+        38,
+        50
+      ],
+      "anchor": [
+        25,
+        49
+      ]
+    },
+    "am_cow_back_5": {
+      "size": [
+        39,
+        51
+      ],
+      "anchor": [
+        26,
+        50
+      ]
+    },
+    "am_cow_back_6": {
+      "size": [
+        43,
+        51
+      ],
+      "anchor": [
+        26,
+        50
+      ]
+    },
+    "am_cow_back_7": {
+      "size": [
+        39,
+        51
+      ],
+      "anchor": [
+        26,
+        50
+      ]
+    },
+    "am_cow_back_8": {
+      "size": [
+        40,
+        51
+      ],
+      "anchor": [
+        26,
+        50
+      ]
+    },
+    "am_cow_back_16": {
+      "size": [
+        40,
+        50
+      ],
+      "anchor": [
+        26,
+        49
+      ]
+    },
+    "am_cow_back_18": {
+      "size": [
+        39,
+        51
+      ],
+      "anchor": [
+        26,
+        50
+      ]
+    },
+    "am_sheep_front_4": {
+      "size": [
+        33,
+        32
+      ],
+      "anchor": [
+        21,
+        31
+      ]
+    },
+    "am_sheep_front_6": {
+      "size": [
+        33,
+        32
+      ],
+      "anchor": [
+        21,
+        31
+      ]
+    },
+    "am_sheep_back_8": {
+      "size": [
+        32,
+        35
+      ],
+      "anchor": [
+        17,
+        34
+      ]
+    },
+    "am_sheep_back_1": {
+      "size": [
+        32,
+        36
+      ],
+      "anchor": [
+        17,
+        35
+      ]
+    },
+    "am_sheep_back_13": {
+      "size": [
+        33,
+        38
+      ],
+      "anchor": [
+        19,
+        37
+      ]
+    },
+    "am_sheep_back_7": {
+      "size": [
+        34,
+        36
+      ],
+      "anchor": [
+        19,
+        35
+      ]
+    },
+    "am_chicken_front_12": {
+      "size": [
+        21,
+        21
+      ],
+      "anchor": [
+        13,
+        20
+      ]
+    },
+    "am_chicken_front_7": {
+      "size": [
+        21,
+        21
+      ],
+      "anchor": [
+        13,
+        20
+      ]
+    },
+    "am_chicken_back_2": {
+      "size": [
+        15,
+        22
+      ],
+      "anchor": [
+        6,
+        21
+      ]
+    },
+    "am_chicken_back_3": {
+      "size": [
+        16,
+        22
+      ],
+      "anchor": [
+        9,
+        21
+      ]
+    },
+    "am_chicken_back_4": {
+      "size": [
+        18,
+        22
+      ],
+      "anchor": [
+        9,
+        21
+      ]
+    },
+    "am_chicken_back_5": {
+      "size": [
+        16,
+        22
+      ],
+      "anchor": [
+        9,
+        21
+      ]
+    },
+    "am_chicken_back_15": {
+      "size": [
+        16,
+        20
+      ],
+      "anchor": [
+        9,
+        19
+      ]
+    },
+    "am_chicken_back_16": {
+      "size": [
+        17,
+        20
+      ],
+      "anchor": [
+        10,
+        19
+      ]
+    },
+    "am_chicken_back_18": {
+      "size": [
+        18,
+        18
+      ],
+      "anchor": [
+        10,
+        17
+      ]
+    },
+    "am_pete_5": {
+      "size": [
+        29,
+        42
+      ],
+      "anchor": [
+        14,
+        41
+      ]
+    },
+    "am_pete_6": {
+      "size": [
+        30,
+        40
+      ],
+      "anchor": [
+        15,
+        39
+      ]
+    },
+    "am_cow_back_9": {
+      "size": [
+        38,
+        50
+      ],
+      "anchor": [
+        25,
+        49
+      ]
+    },
+    "am_cow_back_10": {
+      "size": [
+        38,
+        50
+      ],
+      "anchor": [
+        25,
+        49
+      ]
+    },
+    "am_sheep_front_5": {
+      "size": [
+        34,
+        32
+      ],
+      "anchor": [
+        21,
+        31
+      ]
+    }
+  },
+  "species": {
+    "cow": {
+      "front": {
+        "stand": "am_cow_front_17",
+        "walk": [
+          "am_cow_front_17",
+          "am_cow_back_5",
+          "am_cow_back_16",
+          "am_cow_back_18"
+        ],
+        "idle": [
+          "am_cow_front_17",
+          "am_cow_back_6",
+          "am_cow_back_7",
+          "am_cow_back_8",
+          "am_cow_front_17"
+        ]
+      },
+      "back": {
+        "stand": "am_cow_back_2",
+        "walk": [
+          "am_cow_back_2",
+          "am_cow_back_9",
+          "am_cow_back_10",
+          "am_cow_back_2"
+        ],
+        "idle": [
+          "am_cow_back_2",
+          "am_cow_back_9",
+          "am_cow_back_10",
+          "am_cow_back_2"
+        ]
+      }
+    },
+    "sheep": {
+      "front": {
+        "stand": "am_sheep_front_4",
+        "walk": [
+          "am_sheep_front_4",
+          "am_sheep_front_6",
+          "am_sheep_front_5",
+          "am_sheep_front_6"
+        ],
+        "idle": [
+          "am_sheep_front_4",
+          "am_sheep_front_5",
+          "am_sheep_front_4"
+        ]
+      },
+      "back": {
+        "stand": "am_sheep_back_7",
+        "walk": [
+          "am_sheep_back_1",
+          "am_sheep_back_7",
+          "am_sheep_back_8",
+          "am_sheep_back_13"
+        ],
+        "idle": [
+          "am_sheep_back_7",
+          "am_sheep_back_8",
+          "am_sheep_back_7"
+        ]
+      }
+    },
+    "chicken": {
+      "front": {
+        "stand": "am_chicken_front_7",
+        "walk": [
+          "am_chicken_front_7",
+          "am_chicken_front_12",
+          "am_chicken_front_7",
+          "am_chicken_front_12"
+        ],
+        "idle": [
+          "am_chicken_front_7",
+          "am_chicken_front_12",
+          "am_chicken_front_7"
+        ]
+      },
+      "back": {
+        "stand": "am_chicken_back_5",
+        "walk": [
+          "am_chicken_back_2",
+          "am_chicken_back_3",
+          "am_chicken_back_4",
+          "am_chicken_back_5"
+        ],
+        "idle": [
+          "am_chicken_back_5",
+          "am_chicken_back_15",
+          "am_chicken_back_18",
+          "am_chicken_back_16",
+          "am_chicken_back_5"
+        ]
+      }
+    }
+  },
+  "peteEmote": [
+    {
+      "key": "am_pete_5",
+      "anchor_feet": [
+        14,
+        41
+      ],
+      "draw_size": [
+        29,
+        42
+      ]
+    },
+    {
+      "key": "am_pete_6",
+      "anchor_feet": [
+        15,
+        39
+      ],
+      "draw_size": [
+        30,
+        40
+      ]
+    }
+  ],
+  "dogCapture": {
+    "times": [
+      429.5,
+      429.6,
+      429.7,
+      429.8,
+      429.9,
+      430
+    ],
+    "crop": [
+      104,
+      128,
+      52,
+      40
+    ],
+    "source": "Owner gameplay recording, short dog movement during ball interaction. Video-derived until clean texture pages are available."
+  },
+  "pickupRecording": {
+    "name": "btn_feeding_chicken_short.mp4",
+    "bytes": 5734631,
+    "sha256": "1a1d44da66b9acca27c775468051d7734cbc8ebab6b0d8ebdada59cede6729b4"
+  },
+  "watering": {
+    "times": [
+      300.0,
+      300.18,
+      300.33,
+      300.58
+    ],
+    "crop": [
+      132,
+      74,
+      62,
+      56
+    ],
+    "nativeSize": [
+      320,
+      240
+    ],
+    "anchor": [
+      27,
+      49
+    ],
+    "flip": true,
+    "kind": "water"
+  },
+  "pickup": {
+    "times": [
+      7.25,
+      7.6,
+      8.25,
+      8.55
+    ],
+    "crop": [
+      36,
+      64,
+      58,
+      62
+    ],
+    "nativeSize": [
+      128,
+      228
+    ],
+    "anchor": [
+      29,
+      54
+    ],
+    "flip": false,
+    "kind": "pickup",
+    "audioStart": 7.26,
+    "audioDuration": 0.88
+  },
+  "feed": {
+    "times": [
+      14.45
+    ],
+    "crop": [
+      36,
+      64,
+      58,
+      62
+    ],
+    "nativeSize": [
+      128,
+      228
+    ],
+    "anchor": [
+      29,
+      54
+    ],
+    "flip": false,
+    "kind": "feed"
+  },
+  "audio": {
+    "hotspring_splash": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/hotspring_splash.ogg",
+      "bytes": 5134,
+      "sha256": "0d7b6470f55a785603da626166c3824b2b8b1b8c11f4e5e76fd7676c7e2d8568",
+      "mime": "audio/ogg"
+    },
+    "water_splash": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/water_splash.ogg",
+      "bytes": 9816,
+      "sha256": "f578a56472667a48df4b8f1cbfde1196014671e736b6e8f9342097070b230631",
+      "mime": "audio/ogg"
+    },
+    "menu_cursor": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/menu_cursor.ogg",
+      "bytes": 5802,
+      "sha256": "20d9990ca067a32183b785cbd9aeafb3e907c8ee23d64cf0c8798369149ce62e",
+      "mime": "audio/ogg"
+    },
+    "menu_cancel_close": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/menu_cancel_close.ogg",
+      "bytes": 8531,
+      "sha256": "94e8e10f18b2f8433a7d69c3c76e92b2f673470af553307fe4da93cfe15ab843",
+      "mime": "audio/ogg"
+    }
+  }
+}
