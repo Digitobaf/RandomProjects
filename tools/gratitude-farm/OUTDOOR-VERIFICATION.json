@@ -1,24 +1,99 @@
 {
   "offline": true,
-  "actualSuppliedFont": true,
-  "actualSuppliedFarmerAndAnimalFrames": true,
-  "navigationAvoidsBuildingsCropsAnimals": true,
-  "allThreeApproachesReachable": true,
-  "unrelatedDiaryUntouched": true,
-  "joyAndMutePersist": true,
-  "nativeVideoPlaybackTest": {
-    "time": 1.815258,
-    "paused": false,
-    "muted": true,
-    "quality": {
-      "totalVideoFrames": 58,
-      "droppedVideoFrames": 0
-    }
+  "actualUploadedTitleVideo": true,
+  "titlePlayback": {
+    "width": 640,
+    "height": 480,
+    "time": 5.011639,
+    "frames": 402,
+    "dropped": 0,
+    "muted": true
   },
-  "videoFixture": "Synthetic 30 fps MP4 for playback mechanics only; authentic title video is still missing",
-  "authenticTitleComplete": false,
-  "dogHorsePresent": false,
+  "authenticAudio": {
+    "duration": 212.39292517006803,
+    "start": 20,
+    "end": 54.58648526077098,
+    "loop": true
+  },
+  "titleVideoLoopAvoidsDemo": true,
+  "musicNotRestartedOnVideoLoop": true,
+  "actualRecordedStrideFrames": true,
+  "nativeBrushOrderMatchedToFootage": true,
+  "brushAudioIsolatedFromActualBrushActions": true,
+  "oldMilkingEffectExcluded": true,
+  "unverifiedFootstepsExcluded": true,
+  "walkDistance": 14.994000000000085,
+  "runDistance": 24.00300000000007,
+  "dogFromGameplay": true,
+  "horseFromPart4": true,
+  "allApproachesReachable": true,
+  "priorDiariesUntouched": true,
+  "draftAndMutePersist": true,
+  "visits": [
+    {
+      "animal": "cow",
+      "stridePhases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "brushPoses": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "animal": "sheep",
+      "stridePhases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "brushPoses": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "animal": "dog",
+      "stridePhases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "brushPoses": []
+    },
+    {
+      "animal": "horse",
+      "stridePhases": [
+        0,
+        1,
+        5,
+        6,
+        7
+      ],
+      "brushPoses": []
+    }
+  ],
   "errors": [],
-  "codeKitImportsOriginalAssetsLocally": true,
-  "publicKitHasNoGameMedia": true
+  "limitations": [
+    "Video-derived walking/dog cutouts retain recording compression.",
+    "Movement SFX are not confirmed and are not played.",
+    "Full diary/hot-spring flow is outside this preview."
+  ],
+  "privateGameMediaIncludedInPublicKit": false
 }

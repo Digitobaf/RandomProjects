@@ -4,36 +4,44 @@
     "sprites": "gfarm_part1_sprites.zip",
     "sound": "gfarm_part2_sound_title.zip",
     "ui": "gfarm_part3_ui.zip",
-    "old": "codex_handoff_hm_gratitude.zip"
+    "old": "codex_handoff_hm_gratitude.zip",
+    "animals": "gfarm_part4_animals.zip"
   },
   "images": {
     "down0": {
       "group": "sprites",
-      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_00.png",
+      "path": "gratitude_farm_pack/walk/down_left_C/down_left_C_03.png",
       "mime": "image/png",
-      "bytes": 1706,
-      "sha256": "794e8940a0a4f340845b0fa02982fb0987a4efc4cd03e90cd5e308bf65c87f0f"
+      "bytes": 1550,
+      "sha256": "0d5129131b4c45e6aa8a530c88266d5ab6adfde977be4a73adf5d725f397d76a"
     },
     "down1": {
       "group": "sprites",
-      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_01.png",
+      "path": "gratitude_farm_pack/walk/down_left_C/down_left_C_00.png",
       "mime": "image/png",
-      "bytes": 1691,
-      "sha256": "98fd58ec734d7d3db3cc9f641f6d77d4ed2ab22df0a5342182967844d441b0ec"
+      "bytes": 1596,
+      "sha256": "5f99f8559aaf4a73bafa8f67ad65859c710891e42ba90de48953805e63fe9f66"
     },
     "down2": {
       "group": "sprites",
-      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_02.png",
+      "path": "gratitude_farm_pack/walk/left_A/left_A_02.png",
       "mime": "image/png",
-      "bytes": 1775,
-      "sha256": "e3b061983f29cf68eae16939288e2f9e7a3feb44750a16d4d41f2227227cca32"
+      "bytes": 1771,
+      "sha256": "a8e6564a64c44fcc62f2ea33804ce8ca317cc63be21f4ddd3e09087b8a913e55"
     },
     "down3": {
       "group": "sprites",
-      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_03.png",
+      "path": "gratitude_farm_pack/walk/left_A/left_A_01.png",
       "mime": "image/png",
-      "bytes": 1798,
-      "sha256": "ee166221fb364f57514f1bbf300e7afdcdf39fb88ae1ae0741a7e0407f6cd468"
+      "bytes": 1718,
+      "sha256": "49d66f3ed69ed60419a208b519e62f10f3f6224276bac6e44ac743166c832e87"
+    },
+    "down4": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/left_A/left_A_00.png",
+      "mime": "image/png",
+      "bytes": 1669,
+      "sha256": "cac0bd7b918b36b21e6645071469f5c44de72d5a98713e95eef7f95b72a45fdc"
     },
     "up0": {
       "group": "sprites",
@@ -51,45 +59,66 @@
     },
     "up2": {
       "group": "sprites",
-      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_02.png",
+      "path": "gratitude_farm_pack/walk/up_left_C/up_left_C_00.png",
       "mime": "image/png",
-      "bytes": 1533,
-      "sha256": "fab8376c128e1e0f746d712d37d5aaba016fcb9eaf93c4a68cc81d126fd16639"
+      "bytes": 1552,
+      "sha256": "3ee24688c1aa41044c21d9df33008bfeff792b449cc2760c485424d6d556319b"
     },
     "up3": {
-      "group": "sprites",
-      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_03.png",
-      "mime": "image/png",
-      "bytes": 1565,
-      "sha256": "915865e483dca12a26dabc40824a4604946d0c92c57de26de7b2c6ea1aa97d70"
-    },
-    "up4": {
       "group": "sprites",
       "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_04.png",
       "mime": "image/png",
       "bytes": 1626,
       "sha256": "e04fa8c3934eeff745f2e1a32e389e80cc417263d3966007ca30f7d98dcc4129"
     },
-    "up5": {
+    "up4": {
       "group": "sprites",
       "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_05.png",
       "mime": "image/png",
       "bytes": 1652,
       "sha256": "fb940e06d2985876c837b922bc7785addc3a6568849e3f240640f3ccde4621f9"
     },
-    "up6": {
+    "idleDown": {
       "group": "sprites",
-      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_06.png",
+      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_00.png",
       "mime": "image/png",
-      "bytes": 1567,
-      "sha256": "a44a264a517bca3ac5ba4c08b69afbf12dd2e115bb3d72bd4b43f371b93eb039"
+      "bytes": 1706,
+      "sha256": "794e8940a0a4f340845b0fa02982fb0987a4efc4cd03e90cd5e308bf65c87f0f"
     },
-    "up7": {
+    "idleUp": {
       "group": "sprites",
-      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_07.png",
+      "path": "gratitude_farm_pack/walk/up_left_C/up_left_C_00.png",
       "mime": "image/png",
-      "bytes": 1418,
-      "sha256": "ffbfda97b5784579c831e5d8443beef11da4e54f10c748a83ec64ed10e58ddcf"
+      "bytes": 1552,
+      "sha256": "3ee24688c1aa41044c21d9df33008bfeff792b449cc2760c485424d6d556319b"
+    },
+    "brush0": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/farmer_actions/farmer_brush/farmer_brush_back_handsforward_01.png",
+      "mime": "image/png",
+      "bytes": 1385,
+      "sha256": "5abadd700424cc5ef656781c0d6544b0083fa2e72bc86d32e6d772726e0c1b57"
+    },
+    "brush1": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/farmer_actions/farmer_brush/farmer_brush_back_item_01.png",
+      "mime": "image/png",
+      "bytes": 1659,
+      "sha256": "c70d4bea87d6b56cf5cafd420ee249befa6a7f653e359e84a9600a9e5230f870"
+    },
+    "brush2": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/farmer_actions/farmer_brush/farmer_brush_back_item_03.png",
+      "mime": "image/png",
+      "bytes": 1771,
+      "sha256": "dca01d724420bdc2048df759a6635e1094d961ec27414266a10c30d5939d37c3"
+    },
+    "horse": {
+      "group": "animals",
+      "path": "gratitude_farm_pack/animals/horse/horse_33.png",
+      "mime": "image/png",
+      "bytes": 1734,
+      "sha256": "f2e58c57fe4f7118412ba2d1dd17ec342824854f794109635957ea7dcac14e16"
     },
     "cow_a": {
       "group": "old",
@@ -173,221 +202,511 @@
   },
   "code": {
     "app.js": {
-      "bytes": 14208,
-      "sha256": "38275fb5ae7e9d6a55080f01e8d6d609d1ed2a855a37d7951519e6e8a454d8ce"
+      "bytes": 29458,
+      "sha256": "bafecf50686ca5eca7fe0eebfa7a10770da4952af419a7c2134014ceec4c63b5"
     },
     "template.html": {
       "bytes": 2762,
       "sha256": "daf1f7d91a253382134d068d400a51883393e6912a911ab32a10ab628f57e320"
     }
   },
+  "upgradeFromSha256": [
+    "965d950cf49714b34fb428bd7b3de21b8adc8cc705f4c7325294b3a4da831b36",
+    "b92eeb7def8486aaead626158c6016d87b42d64653913c9bfccbe2b2845d9e0b"
+  ],
+  "brush": [
+    {
+      "file": "farmer_actions/farmer_brush/farmer_brush_back_handsforward_01.png",
+      "anchor_feet": [
+        10,
+        44
+      ],
+      "draw_size": [
+        25,
+        45
+      ],
+      "reference_s": 478.85,
+      "key": "brush0"
+    },
+    {
+      "file": "farmer_actions/farmer_brush/farmer_brush_back_item_01.png",
+      "anchor_feet": [
+        14,
+        44
+      ],
+      "draw_size": [
+        31,
+        45
+      ],
+      "reference_s": 479.03,
+      "key": "brush1"
+    },
+    {
+      "file": "farmer_actions/farmer_brush/farmer_brush_back_item_03.png",
+      "anchor_feet": [
+        19,
+        41
+      ],
+      "draw_size": [
+        36,
+        42
+      ],
+      "reference_s": 479.2,
+      "key": "brush2"
+    }
+  ],
   "walk": {
     "down": [
       {
-        "file": "walk/down_left_A/down_left_A_00.png",
-        "order": 0,
-        "size": [
-          33,
-          40
-        ],
+        "file": "walk/down_left_C/down_left_C_03.png",
         "anchor_feet": [
-          16,
+          21,
           39
         ],
-        "src_group": 5,
-        "near_duplicates_merged": [
-          27,
-          45,
-          131
+        "draw_size": [
+          36,
+          36
         ],
+        "reference_s": 84.237,
+        "scale": 1,
         "key": "down0"
       },
       {
-        "file": "walk/down_left_A/down_left_A_01.png",
-        "order": 1,
-        "size": [
-          32,
-          39
-        ],
+        "file": "walk/down_left_C/down_left_C_00.png",
         "anchor_feet": [
-          14,
-          38
+          21,
+          40
         ],
-        "src_group": 23,
-        "near_duplicates_merged": [
-          30,
-          70,
-          120,
-          125,
-          138,
-          161,
-          170,
-          183,
-          215
+        "draw_size": [
+          33,
+          37
         ],
+        "reference_s": 84.303,
+        "scale": 1,
         "key": "down1"
       },
       {
-        "file": "walk/down_left_A/down_left_A_02.png",
-        "order": 2,
-        "size": [
-          32,
-          39
-        ],
+        "file": "walk/left_A/left_A_02.png",
         "anchor_feet": [
-          12,
+          18,
           38
         ],
-        "src_group": 164,
-        "near_duplicates_merged": [
-          177
+        "draw_size": [
+          29,
+          38
         ],
+        "reference_s": 84.37,
+        "scale": 0.9,
         "key": "down2"
       },
       {
-        "file": "walk/down_left_A/down_left_A_03.png",
-        "order": 3,
-        "size": [
-          33,
-          41
-        ],
+        "file": "walk/left_A/left_A_01.png",
         "anchor_feet": [
-          14,
+          20,
           40
         ],
-        "src_group": 129,
-        "near_duplicates_merged": [],
+        "draw_size": [
+          35,
+          40
+        ],
+        "reference_s": 84.437,
+        "scale": 1,
         "key": "down3"
+      },
+      {
+        "file": "walk/left_A/left_A_00.png",
+        "anchor_feet": [
+          21,
+          39
+        ],
+        "draw_size": [
+          38,
+          38
+        ],
+        "reference_s": 84.504,
+        "scale": 1,
+        "key": "down4"
       }
     ],
     "up": [
       {
         "file": "walk/up_left_B/up_left_B_00.png",
-        "order": 0,
-        "size": [
-          29,
-          41
-        ],
-        "anchor_feet": [
-          14,
-          40
-        ],
-        "src_group": 0,
-        "near_duplicates_merged": [],
-        "key": "up0"
-      },
-      {
-        "file": "walk/up_left_B/up_left_B_01.png",
-        "order": 1,
-        "size": [
-          29,
-          43
-        ],
         "anchor_feet": [
           12,
           42
         ],
-        "src_group": 33,
-        "near_duplicates_merged": [
-          36
+        "draw_size": [
+          29,
+          41
         ],
+        "reference_s": 124.969,
+        "scale": 1,
+        "key": "up0"
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_01.png",
+        "anchor_feet": [
+          11,
+          43
+        ],
+        "draw_size": [
+          29,
+          43
+        ],
+        "reference_s": 125.069,
+        "scale": 1,
         "key": "up1"
       },
       {
-        "file": "walk/up_left_B/up_left_B_02.png",
-        "order": 2,
-        "size": [
-          31,
-          43
-        ],
+        "file": "walk/up_left_C/up_left_C_00.png",
         "anchor_feet": [
-          15,
-          42
+          11,
+          44
         ],
-        "src_group": 127,
-        "near_duplicates_merged": [],
+        "draw_size": [
+          29,
+          44
+        ],
+        "reference_s": 125.169,
+        "scale": 1,
         "key": "up2"
       },
       {
-        "file": "walk/up_left_B/up_left_B_03.png",
-        "order": 3,
-        "size": [
-          32,
-          44
-        ],
+        "file": "walk/up_left_B/up_left_B_04.png",
         "anchor_feet": [
-          14,
+          15,
           43
         ],
-        "src_group": 14,
-        "near_duplicates_merged": [],
-        "key": "up3"
-      },
-      {
-        "file": "walk/up_left_B/up_left_B_04.png",
-        "order": 4,
-        "size": [
+        "draw_size": [
           32,
           45
         ],
-        "anchor_feet": [
-          16,
-          44
-        ],
-        "src_group": 17,
-        "near_duplicates_merged": [],
-        "key": "up4"
+        "reference_s": 125.269,
+        "scale": 1,
+        "key": "up3"
       },
       {
         "file": "walk/up_left_B/up_left_B_05.png",
-        "order": 5,
-        "size": [
+        "anchor_feet": [
+          16,
+          42
+        ],
+        "draw_size": [
           35,
           44
         ],
-        "anchor_feet": [
-          18,
-          43
-        ],
-        "src_group": 16,
-        "near_duplicates_merged": [],
-        "key": "up5"
-      },
-      {
-        "file": "walk/up_left_B/up_left_B_06.png",
-        "order": 6,
-        "size": [
-          31,
-          41
-        ],
-        "anchor_feet": [
-          10,
-          40
-        ],
-        "src_group": 59,
-        "near_duplicates_merged": [
-          60
-        ],
-        "key": "up6"
-      },
-      {
-        "file": "walk/up_left_B/up_left_B_07.png",
-        "order": 7,
-        "size": [
-          25,
-          43
-        ],
-        "anchor_feet": [
-          9,
-          42
-        ],
-        "src_group": 86,
-        "near_duplicates_merged": [
-          89
-        ],
-        "key": "up7"
+        "reference_s": 125.369,
+        "scale": 1,
+        "key": "up4"
       }
     ]
+  },
+  "idleDown": {
+    "key": "idleDown",
+    "anchor_feet": [
+      16,
+      39
+    ]
+  },
+  "idleUp": {
+    "key": "idleUp",
+    "anchor_feet": [
+      9,
+      43
+    ]
+  },
+  "motion": {
+    "version": 1,
+    "source": "btn_title_640x480.mp4 supplied by owner; original game attract-mode demo",
+    "frameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1
+    ],
+    "front": [
+      {
+        "file": "walk/down_left_C/down_left_C_03.png",
+        "anchor_feet": [
+          21,
+          39
+        ],
+        "draw_size": [
+          36,
+          36
+        ],
+        "reference_s": 84.237,
+        "scale": 1
+      },
+      {
+        "file": "walk/down_left_C/down_left_C_00.png",
+        "anchor_feet": [
+          21,
+          40
+        ],
+        "draw_size": [
+          33,
+          37
+        ],
+        "reference_s": 84.303,
+        "scale": 1
+      },
+      {
+        "file": "walk/left_A/left_A_02.png",
+        "anchor_feet": [
+          18,
+          38
+        ],
+        "draw_size": [
+          29,
+          38
+        ],
+        "reference_s": 84.37,
+        "scale": 0.9
+      },
+      {
+        "file": "walk/left_A/left_A_01.png",
+        "anchor_feet": [
+          20,
+          40
+        ],
+        "draw_size": [
+          35,
+          40
+        ],
+        "reference_s": 84.437,
+        "scale": 1
+      },
+      {
+        "file": "walk/left_A/left_A_00.png",
+        "anchor_feet": [
+          21,
+          39
+        ],
+        "draw_size": [
+          38,
+          38
+        ],
+        "reference_s": 84.504,
+        "scale": 1
+      }
+    ],
+    "back": [
+      {
+        "file": "walk/up_left_B/up_left_B_00.png",
+        "anchor_feet": [
+          12,
+          42
+        ],
+        "draw_size": [
+          29,
+          41
+        ],
+        "reference_s": 124.969,
+        "scale": 1
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_01.png",
+        "anchor_feet": [
+          11,
+          43
+        ],
+        "draw_size": [
+          29,
+          43
+        ],
+        "reference_s": 125.069,
+        "scale": 1
+      },
+      {
+        "file": "walk/up_left_C/up_left_C_00.png",
+        "anchor_feet": [
+          11,
+          44
+        ],
+        "draw_size": [
+          29,
+          44
+        ],
+        "reference_s": 125.169,
+        "scale": 1
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_04.png",
+        "anchor_feet": [
+          15,
+          43
+        ],
+        "draw_size": [
+          32,
+          45
+        ],
+        "reference_s": 125.269,
+        "scale": 1
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_05.png",
+        "anchor_feet": [
+          16,
+          42
+        ],
+        "draw_size": [
+          35,
+          44
+        ],
+        "reference_s": 125.369,
+        "scale": 1
+      }
+    ],
+    "pixelsPerPose": 6,
+    "speed": 60,
+    "nativeSourceCadence": {
+      "front": {
+        "framesPerPose": 2,
+        "fps": 29.97,
+        "kind": "faster stride in demo"
+      },
+      "back": {
+        "framesPerPose": 3,
+        "fps": 29.97,
+        "kind": "slower stride in demo"
+      }
+    },
+    "limitations": [
+      "The walking frames are actual rendered game frames extracted locally from the owner's recording; the source is compressed video.",
+      "The original texture sets remain a fallback when that recording is not present. Their front passing pose is approximate.",
+      "The renderer uses the available three-quarter views for straight vertical travel."
+    ],
+    "title": {
+      "loopStart": 20,
+      "loopEnd": 54.58648526077098,
+      "videoLoopStart": 15,
+      "videoLoopEnd": 65.8
+    },
+    "videoSprites": {
+      "down": {
+        "times": [
+          84.25,
+          84.32,
+          84.39,
+          84.45,
+          84.52,
+          84.59,
+          84.65,
+          84.72
+        ],
+        "crop": [
+          134,
+          78,
+          56,
+          52
+        ],
+        "anchor": [
+          30,
+          46
+        ],
+        "mirrorSource": true
+      },
+      "up": {
+        "times": [
+          124.99,
+          125.09,
+          125.19,
+          125.29,
+          125.39,
+          124.69,
+          124.79,
+          124.89
+        ],
+        "crop": [
+          134,
+          74,
+          56,
+          56
+        ],
+        "anchor": [
+          26,
+          50
+        ]
+      }
+    },
+    "brush": {
+      "frames": [
+        {
+          "file": "farmer_actions/farmer_brush/farmer_brush_back_handsforward_01.png",
+          "anchor_feet": [
+            10,
+            44
+          ],
+          "draw_size": [
+            25,
+            45
+          ],
+          "reference_s": 478.85
+        },
+        {
+          "file": "farmer_actions/farmer_brush/farmer_brush_back_item_01.png",
+          "anchor_feet": [
+            14,
+            44
+          ],
+          "draw_size": [
+            31,
+            45
+          ],
+          "reference_s": 479.03
+        },
+        {
+          "file": "farmer_actions/farmer_brush/farmer_brush_back_item_03.png",
+          "anchor_feet": [
+            19,
+            41
+          ],
+          "draw_size": [
+            36,
+            42
+          ],
+          "reference_s": 479.2
+        }
+      ],
+      "durations": [
+        0.2,
+        0.1,
+        0.3
+      ],
+      "repeats": 2,
+      "source": "btn_gameplay_ImItpMcTDFo_640x480.mp4, 478.8\u2013480.0 and 482.2\u2013483.4; frame matches verified",
+      "audio_note": "Old brush_stroke sample matches milking at 467.115 and 489.928; excluded. No supplied sample matched the verified brush actions."
+    },
+    "dogCapture": {
+      "time": 430,
+      "crop": [
+        104,
+        129,
+        36,
+        36
+      ],
+      "anchor": [
+        19,
+        31
+      ],
+      "source": "Original dog rendered in the owner-supplied gameplay recording, 430 s. Clean texture pages may replace this cutout later."
+    }
+  },
+  "titleRecording": {
+    "name": "btn_title_640x480.mp4",
+    "bytes": 28847485,
+    "sha256": "c9d778222266c2a8de38a861e13f89254a28221dcda7329be6f75c93e160da10",
+    "duration": 212.426304,
+    "fps": 29.97,
+    "loopStart": 20,
+    "loopEnd": 54.58648526077098,
+    "videoLoopStart": 15,
+    "videoLoopEnd": 65.8
   },
   "font": {
     "group": "ui",
@@ -409,5 +728,10 @@
     "mime": "application/json",
     "bytes": 26735,
     "sha256": "99c857f66a3bbaff7dcbaecac67f494e7eaf9eb9efad3a5144ccb68f2e366e07"
+  },
+  "gameplayRecording": {
+    "name": "btn_gameplay_ImItpMcTDFo_640x480.mp4",
+    "bytes": 23495324,
+    "sha256": "bb3cfab01fe28e4010d43927482592d4e217d71ea6eff2b03aceb8ee2667ef39"
   }
 }
