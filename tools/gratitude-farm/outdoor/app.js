@@ -12,7 +12,7 @@ if(DATA.images.dog)animals.push({id:'dog',key:'dog',x:136,y:140,radius:10,approa
 if(DATA.images.horse)animals.push({id:'horse',key:'horse',x:205,y:97,anchor:[28,44],radius:18,approach:[184,123]});
 let phase='loading',ready=false,muted=false,engine=null,FONT,route=[],pendingAnimal=null,reaction=null,care=null,last=0,titleAt=0,joyIndex=0;
 let joys=['','',''],videoURL=null,videoReady=false,videoFailure='',titleBytes=null,titleProfile=DATA.titleProfile||null,titleMusic=null,titleAudioLoading=null,titlePlayback=false,titleSeen=false,videoFrameHandle=null;
-const keys=new Set(),events=[];let runtimeWalk=null,motionLoading=null,titleStarting=false,motionFailure='';
+const keys=new Set(),events=[];let titleStarting=false;
 try{const s=JSON.parse(localStorage.getItem(STORE));if(Array.isArray(s?.joys))joys=joys.map((_,i)=>typeof s.joys[i]==='string'?s.joys[i].slice(0,120):'');muted=s?.muted===true;}catch{}
 g.imageSmoothingEnabled=false;
 function decode64(s){const raw=atob(s),out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
@@ -32,9 +32,9 @@ class Sound{
 function sound(){if(!engine)engine=new Sound();engine.wake();return engine;}
 function setHelp(s){help.textContent=s;canvas.setAttribute('aria-label',s);}
 function assetStatus(){const missing=[];if(!videoReady)missing.push(videoFailure||'Full original title recording is not in the supplied lean pack. The title below is a still preview, without substitute music.');if(!IM.dog||!IM.horse)missing.push('Original dog and horse sprites are also absent from the supplied ZIPs.');document.querySelector('#asset-status').textContent=missing.join(' ');}
-function mediaWaiting(){return !!titleProfile&&((!videoReady&&!videoFailure)||(!runtimeWalk&&!motionFailure)||(DATA.gameplayVideo&&!IM.dog&&!events.some(e=>e.dog==='unavailable'))||(brushLoading&&!engine?.buffers.brush_recorded&&!events.some(e=>e.brushAudio==='unavailable')));}
+function mediaWaiting(){return !!titleProfile&&((!videoReady&&!videoFailure)||(DATA.gameplayVideo&&!IM.dog&&!events.some(e=>e.dog==='unavailable'))||(brushLoading&&!engine?.buffers.brush_recorded&&!events.some(e=>e.brushAudio==='unavailable')));}
 function refreshStart(){if(phase!=='title')return;const waiting=mediaWaiting();start.disabled=waiting||titleStarting;start.textContent=waiting?'Preparing recordings…':titlePlayback?'Enter farm':'Start title';}
-function phaseTo(value){phase=value;care=null;reaction=null;route=[];farmer.moving=false;keys.clear();pendingAnimal=null;input.hidden=value!=='farm';start.disabled=false;start.textContent=value==='farm'?'Log joy':titlePlayback?'Enter farm':'Start title';events.push({phase:value,at:performance.now()});if(value==='farm'){stopTitleMusic();titlePlayback=false;input.value=joys[joyIndex];video.pause();video.hidden=true;video.classList.remove('visible');setHelp('Click open ground or use arrow keys to walk; hold Shift to run. Click an animal to visit. Click the dialogue to write a joy.');}else{input.blur();input.hidden=true;setHelp(videoReady?'Press Enter to start the original title recording. Enter farm opens the outdoor mockup.':'Original title still preview. Enter farm opens the outdoor mockup.');}}
+function phaseTo(value){phase=value;care=null;reaction=null;route=[];farmer.moving=false;keys.clear();pendingAnimal=null;input.hidden=value!=='farm';start.disabled=false;start.textContent=value==='farm'?'Log joy':titlePlayback?'Enter farm':'Start title';events.push({phase:value,at:performance.now()});if(value==='farm'){stopTitleMusic();titlePlayback=false;input.value=joys[joyIndex];video.pause();video.hidden=true;video.classList.remove('visible');setHelp('Click open ground or use the four arrow keys to walk. Click an animal to visit. Click the dialogue to write a joy.');}else{input.blur();input.hidden=true;setHelp(videoReady?'Press Enter to start the original title recording. Enter farm opens the outdoor mockup.':'Original title still preview. Enter farm opens the outdoor mockup.');}}
 function stopTitleMusic(){if(titleMusic){try{titleMusic.stop();}catch{}titleMusic.disconnect();titleMusic=null;}}
 function guardTitleFrame(){
  if(phase!=='title'||!videoReady)return;
@@ -56,27 +56,50 @@ function showTitle(){stopTitleMusic();titlePlayback=false;video.pause();titleAt=
 function pointInside(x,y){let inside=false;for(let i=0,j=walkArea.length-1;i<walkArea.length;j=i++){const a=walkArea[i],b=walkArea[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
 function allowed(x,y){return pointInside(x,y)&&!animals.some(a=>Math.pow((x-a.x)/(a.radius+3),2)+Math.pow((y-a.y)/(a.radius*.55+3),2)<1);}
 const step=3;
-function pathTo(x,y){if(!allowed(x,y))return[];const sx=Math.round(farmer.x/step),sy=Math.round(farmer.y/step),tx=Math.round(x/step),ty=Math.round(y/step),key=(x,y)=>x+','+y;
- const open=[{x:sx,y:sy,cost:0,score:0}],best=new Map([[key(sx,sy),0]]),parent=new Map();let end=null,seen=0;
- while(open.length&&seen++<8000){open.sort((a,b)=>a.score-b.score);const a=open.shift(),ak=key(a.x,a.y);if(a.cost!==best.get(ak))continue;if(Math.hypot(a.x-tx,a.y-ty)<1.5){end=ak;break;}
- for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const nx=a.x+dx,ny=a.y+dy;if(!allowed(nx*step,ny*step)||!allowed((a.x+dx/2)*step,(a.y+dy/2)*step))continue;const nk=key(nx,ny),cost=a.cost+Math.hypot(dx,dy);if(cost>=(best.get(nk)??Infinity))continue;best.set(nk,cost);parent.set(nk,ak);open.push({x:nx,y:ny,cost,score:cost+Math.hypot(nx-tx,ny-ty)});}}
- if(!end)return[];const out=[];while(end!==key(sx,sy)){const p=end.split(',').map(Number);out.push({x:p[0]*step,y:p[1]*step});end=parent.get(end);if(!end)return[];}return smoothPath(out.reverse());}
-function smoothPath(points){const result=[];let origin={x:farmer.x,y:farmer.y},i=0;while(i<points.length){let last=i;for(let j=i+1;j<points.length;j++){const target=points[j],count=Math.ceil(Math.hypot(target.x-origin.x,target.y-origin.y)/1.5);let clear=true;for(let n=1;n<=count;n++)if(!allowed(origin.x+(target.x-origin.x)*n/count,origin.y+(target.y-origin.y)*n/count)){clear=false;break;}if(!clear)break;last=j;}result.push(points[last]);origin=points[last];i=last+1;}return result;}
-function visit(a){care=null;const target=a.approach||[a.x-a.radius-9,a.y+10];const result=pathTo(...target);if(!result.length){setHelp('That approach is blocked. Try a nearby patch of ground.');return;}route=result;pendingAnimal=a;input.blur();}
+function pathTo(x,y){
+ if(!allowed(x,y))return[];
+ const origin={x:farmer.x,y:farmer.y},project=(u,v)=>({x:origin.x+(u-v)*step,y:origin.y+(u+v)*step/2}),dx=x-origin.x,dy=y-origin.y,tx=Math.round(dx/(2*step)+dy/step),ty=Math.round(dy/step-dx/(2*step)),key=(u,v,d)=>u+','+v+','+d;
+ const open=[{u:0,v:0,dir:-1,cost:0,score:Math.max(0,Math.abs(tx)+Math.abs(ty)-2)}],best=new Map([['0,0,-1',0]]),parent=new Map(),directions=[[1,0],[-1,0],[0,1],[0,-1]];let end=null,seen=0;
+ while(open.length&&seen++<20000){
+  open.sort((a,b)=>a.score-b.score||b.cost-a.cost);const a=open.shift(),ak=key(a.u,a.v,a.dir);if(a.cost!==best.get(ak))continue;
+  const here=project(a.u,a.v);if(Math.hypot(here.x-x,here.y-y)<=step){end=ak;break;}
+  for(let d=0;d<directions.length;d++){
+   const [du,dv]=directions[d];
+   const u=a.u+du,v=a.v+dv,p=project(u,v),middle=project(a.u+du/2,a.v+dv/2);if(!allowed(p.x,p.y)||!allowed(middle.x,middle.y))continue;
+   const nk=key(u,v,d),cost=a.cost+1+(a.dir<0||a.dir===d?0:2);if(cost>=(best.get(nk)??Infinity))continue;best.set(nk,cost);parent.set(nk,ak);open.push({u,v,dir:d,cost,score:cost+Math.max(0,Math.abs(u-tx)+Math.abs(v-ty)-2)});
+  }
+ }
+ if(!end)return[];const out=[];while(end!=='0,0,-1'){const [u,v]=end.split(',').map(Number);out.push(project(u,v));end=parent.get(end);if(!end)return[];}
+ return smoothPath(out.reverse(),origin);
+}
+function smoothPath(points,origin){const result=[];let previous=origin;for(let i=0;i<points.length;i++){const p=points[i],next=points[i+1];if(!next||Math.abs((p.x-previous.x)*(next.y-p.y)-(p.y-previous.y)*(next.x-p.x))>.001)result.push(p);previous=p;}return result;}
+function visit(a){care=null;const target=a.approach||[a.x-a.radius-9,a.y+10];if(Math.hypot(farmer.x-target[0],farmer.y-target[1])<=step){route=[];pendingAnimal=null;input.blur();greet(a);return;}const result=pathTo(...target);if(!result.length){setHelp('That approach is blocked. Try a nearby patch of ground.');return;}route=result;pendingAnimal=a;input.blur();}
 function greet(a){if(['cow','sheep'].includes(a.id)){care={animal:a,at:performance.now(),frame:0};engine?.play('brush_recorded',.55);farmer.facing=a.x>farmer.x?'NE':'NW';farmer.flip=a.x>farmer.x;setHelp('Brushing the '+a.id+'.');return;}finishCare(a);}
 function finishCare(a){reaction={animal:a,at:performance.now()};engine?.play(a.sound);setHelp('A little company for '+(a.id==='hen2'?'the hens':'the '+a.id)+'.');}
-function walk(dt){farmer.moving=false;if(titleProfile&&!runtimeWalk&&!motionFailure)return;if(care){if([...keys].some(k=>k.startsWith('Arrow')))care=null;else return;}const manual=[...keys].some(k=>k.startsWith('Arrow'));let dx=0,dy=0;if(manual){route=[];pendingAnimal=null;dx=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0);dy=(keys.has('ArrowDown')?1:0)-(keys.has('ArrowUp')?1:0);}else if(route.length){dx=route[0].x-farmer.x;dy=route[0].y-farmer.y;}
- const distance=Math.hypot(dx,dy);if(!distance){if(pendingAnimal){greet(pendingAnimal);pendingAnimal=null;}return;}const pace=(keys.has('Shift')?90:DATA.motion.speed)*dt,amount=manual?pace:Math.min(pace,distance),nx=farmer.x+dx/distance*amount,ny=farmer.y+dy/distance*amount;
- if(allowed(nx,ny)){farmer.x=nx;farmer.y=ny;farmer.dx=dx;farmer.dy=dy;farmer.distance+=amount;farmer.moving=true;updateFacing(dx,dy);if(route.length&&distance<=amount+.01)route.shift();}else route=[];}
+function walk(dt){
+ farmer.moving=false;const arrow=[...keys].filter(k=>DATA.motion.directions[k]).at(-1),manual=!!arrow;
+ if(care){if(manual)care=null;else return;}
+ if(manual){route=[];pendingAnimal=null;}
+ let remaining=DATA.motion.speed*dt;
+ while(remaining>0){
+  let dx=0,dy=0;if(manual)[dx,dy]=DATA.motion.directions[arrow];else if(route.length){dx=route[0].x-farmer.x;dy=route[0].y-farmer.y;}else break;
+  const distance=Math.hypot(dx,dy);if(distance<.0001){route.shift();continue;}
+  const amount=manual?remaining:Math.min(remaining,distance),nx=farmer.x+dx/distance*amount,ny=farmer.y+dy/distance*amount;
+  if(!allowed(nx,ny)||!allowed((farmer.x+nx)/2,(farmer.y+ny)/2)){route=[];pendingAnimal=null;break;}
+  farmer.x=nx;farmer.y=ny;farmer.dx=dx;farmer.dy=dy;farmer.distance+=amount;farmer.moving=true;updateFacing(dx,dy);remaining-=amount;
+  if(manual)break;if(distance<=amount+.0001)route.shift();else break;
+ }
+ if(!route.length&&!manual&&pendingAnimal){const a=pendingAnimal;pendingAnimal=null;greet(a);}
+}
 function actor(key,anchor,x,y,flip=false){const im=IM[key];if(!im)return;anchor=anchor||[Math.floor(im.width/2),im.height-1];g.save();g.translate(Math.round(x),Math.round(y));if(flip)g.scale(-1,1);g.drawImage(im,-anchor[0],-anchor[1]);g.restore();}
-function updateFacing(dx,dy){const angle=Math.atan2(dy,dx),names=['E','SE','S','SW','W','NW','N','NE'];farmer.facing=names[(Math.round(angle/(Math.PI/4))+8)%8];if(Math.abs(dx)>.01)farmer.flip=dx>0;}
+function updateFacing(dx,dy){farmer.flip=dx>0;farmer.facing=dy<0?(farmer.flip?'NE':'NW'):(farmer.flip?'SE':'SW');}
 function drawFarmer(){
- const back=['N','NE','NW'].includes(farmer.facing);let f,flip=farmer.flip;
- if(care){const elapsed=(performance.now()-care.at)/1000;if(elapsed>=1.2){const animal=care.animal;care=null;finishCare(animal);f=runtimeWalk?runtimeWalk.up[2]:DATA.idleUp;}else{const t=elapsed%.6;care.frame=t<.2?0:t<.3?1:2;f=DATA.brush[care.frame];flip=care.animal.x>farmer.x;}}
- else if(farmer.moving){const cycle=runtimeWalk?(back?runtimeWalk.up:runtimeWalk.down):(back?DATA.walk.up:DATA.walk.down);farmer.frame=Math.floor(farmer.distance/DATA.motion.pixelsPerPose)%8;f=cycle[runtimeWalk?farmer.frame:DATA.motion.frameOrder[farmer.frame]];}
- else{farmer.frame=0;f=runtimeWalk?(back?runtimeWalk.up[2]:runtimeWalk.down[1]):(back?DATA.idleUp:DATA.idleDown);}
+ const back=['NE','NW'].includes(farmer.facing);let f,flip=farmer.flip;
+ if(care){const elapsed=(performance.now()-care.at)/1000;if(elapsed>=1.2){const animal=care.animal;care=null;finishCare(animal);f=DATA.idleUp;}else{const t=elapsed%.6;care.frame=t<.2?0:t<.3?1:2;f=DATA.brush[care.frame];flip=care.animal.x>farmer.x;}}
+ else if(farmer.moving){const cycle=back?DATA.walk.up:DATA.walk.down;farmer.frame=Math.floor(farmer.distance/DATA.motion.pixelsPerPose)%cycle.length;f=cycle[farmer.frame];}
+ else{farmer.frame=0;f=back?DATA.idleUp:DATA.idleDown;}
  g.fillStyle='rgba(40,37,19,.16)';g.beginPath();g.ellipse(Math.round(farmer.x),Math.round(farmer.y)-3,9,2.5,0,0,Math.PI*2);g.fill();
- const im=IM[f.key],size=f.draw_size||[im.width,im.height];g.save();g.translate(Math.round(farmer.x),Math.round(farmer.y));if(flip)g.scale(-1,1);g.drawImage(im,-f.anchor_feet[0],-f.anchor_feet[1],...size);g.restore();
+ const im=IM[f.key],size=f.draw_size||[im.width,im.height];g.save();g.translate(Math.round(farmer.x),Math.round(farmer.y));if(flip)g.scale(-1,1);g.imageSmoothingEnabled=true;g.drawImage(im,-f.anchor_feet[0],-f.anchor_feet[1],...size);g.restore();
 }
 function drawFarm(now){g.drawImage(IM.farm,0,0,W,H);for(const a of animals)if(['dog','horse'].includes(a.id)){g.fillStyle='rgba(40,37,19,.13)';g.beginPath();g.ellipse(a.x,a.y-1,a.id==='horse'?16:10,a.id==='horse'?3.5:2.5,0,0,Math.PI*2);g.fill();}const things=animals.map(a=>({y:a.y,paint:()=>actor(a.key,a.anchor,a.x,a.y)}));things.push({y:farmer.y,paint:drawFarmer});things.sort((a,b)=>a.y-b.y).forEach(a=>a.paint());
  if(reaction){const age=(now-reaction.at)/1000;if(age<1.7){g.globalAlpha=Math.min(1,(1.7-age)*2);actor('heart',[4,8],reaction.animal.x,reaction.animal.y-(IM[reaction.animal.key]?.height||32)-age*9);g.globalAlpha=1;}else reaction=null;}
@@ -84,23 +107,10 @@ function drawFarm(now){g.drawImage(IM.farm,0,0,W,H);for(const a of animals)if(['
  const writing=document.activeElement===input;const rows=wrap(input.value||'What made today a little brighter?');dialogue(writing?[`Joy ${joyIndex+1} of 3`,rows.at(-1)||'']:[`Joy ${joyIndex+1} of 3`,rows[0]]);
  if(writing&&Math.floor(now/500)%2===0){const t=rows.at(-1)||'';g.fillStyle='#49351e';g.fillRect(Math.min(365,15+t.length*8),260,1,10);}}
 function render(now){const dt=last?Math.min(.04,(now-last)/1000):0;last=now;g.fillStyle='#000';g.fillRect(0,0,W,H);if(ready){if(phase==='title'){g.drawImage(IM.title,0,0,W,H);const t=Math.min(1,(now-titleAt)/600);if(t<1){g.fillStyle=`rgba(0,0,0,${1-t})`;g.fillRect(0,0,W,H);}}else{walk(dt);drawFarm(now);}}requestAnimationFrame(render);}
-function enterFarm(){sound();phaseTo('farm');}
+function enterFarm(){sound();phaseTo('farm');canvas.focus();}
 function logJoy(){if(!input.value.trim()){input.focus();setHelp('Write a joy in the dialogue, then press Enter.');return;}joys[joyIndex]=input.value.trim();remember();engine?.play('menu_select');visit(animals[joyIndex]);joyIndex=(joyIndex+1)%3;input.value=joys[joyIndex];setHelp('Joy saved in this mockup. Visiting the animal.');}
 function fit(){const available=Math.min((innerWidth-28)/W,(innerHeight-165)/H),scale=available>=1?Math.floor(available):Math.max(.25,available);const box=document.querySelector('.display');box.style.width=W*scale+'px';box.style.height=H*scale+'px';}
 function once(target,event){return new Promise((resolve,reject)=>{const ok=()=>{cleanup();resolve();},no=()=>{cleanup();reject(Error('Video decoding failed'));},cleanup=()=>{target.removeEventListener(event,ok);target.removeEventListener('error',no);};target.addEventListener(event,ok,{once:true});target.addEventListener('error',no,{once:true});});}
-function matte(surface,reference,anchor){
- const c=surface.getContext('2d'),im=c.getImageData(0,0,surface.width,surface.height),p=im.data,w=surface.width,h=surface.height,valid=new Uint8Array(w*h),seen=new Uint8Array(w*h);let seed=-1,bestBlue=0;const stencil=document.createElement('canvas');stencil.width=w;stencil.height=h;const sc=stencil.getContext('2d'),source=IM[reference.key],size=reference.draw_size||[source.width,source.height];sc.drawImage(source,anchor[0]-reference.anchor_feet[0],anchor[1]-reference.anchor_feet[1],...size);const alpha=sc.getImageData(0,0,w,h).data;const at=(x,y)=>x>=0&&x<w&&y>=0&&y<h?alpha[(y*w+x)*4+3]:0;
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,o=i*4,r=p[o],g=p[o+1],b=p[o+2];const ground=(g>r*1.02&&g>b*1.08)||(r>b*1.35&&g>b*1.4&&r<g*1.16);let near=false;for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++)if(at(x+xx,y+yy)>120)near=true;const core=y<anchor[1]-10&&at(x,y)>200&&at(x-1,y)>200&&at(x+1,y)>200&&at(x,y-1)>200&&at(x,y+1)>200;const max=Math.max(r,g,b),min=Math.min(r,g,b),gray=max-min<32&&max>55&&max<200,boot=y>anchor[1]-15&&at(x,y)>200&&max<100,strongGreen=g>r*1.18&&g>b*1.2;valid[i]=near&&!strongGreen&&(core||boot||(!ground&&!gray))&&x>=5&&x<w-5&&y>=2&&y<(h===56?51:50)?1:0;const score=b-r;if(valid[i]&&y<h*.52&&score>bestBlue&&b>g*.9){seed=i;bestBlue=score;}}
- if(seed<0)throw Error('The recorded farmer was not found');const stack=[seed];seen[seed]=1;
- while(stack.length){const i=stack.pop(),x=i%w,y=Math.floor(i/w);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy,j=yy*w+xx;if(xx<0||xx>=w||yy<0||yy>=h||seen[j]||!valid[j])continue;seen[j]=1;stack.push(j);}}
- let count=0;for(let i=0;i<w*h;i++){p[i*4+3]=seen[i]?255:0;count+=seen[i];}if(count<250||count>1500)throw Error('Unexpected recorded-sprite outline: '+count);c.putImageData(im,0,0);return surface;
-}
-async function extractWalking(url){
- const reader=document.createElement('video');reader.muted=true;reader.preload='auto';reader.src=url;const loaded=once(reader,'loadeddata');reader.load();await loaded;const result={down:[],up:[]};
- try{for(const direction of ['down','up']){const info=DATA.motion.videoSprites[direction];for(let i=0;i<info.times.length;i++){const seeked=once(reader,'seeked');reader.currentTime=info.times[i];await seeked;const [x,y,w,h]=info.crop,scale=reader.videoWidth/320,surface=document.createElement('canvas');surface.width=w;surface.height=h;const c=surface.getContext('2d');c.imageSmoothingEnabled=true;if(info.mirrorSource){c.translate(w,0);c.scale(-1,1);}c.drawImage(reader,x*scale,y*scale,w*scale,h*scale,0,0,w,h);const ref=(direction==='down'?DATA.walk.down:DATA.walk.up)[DATA.motion.frameOrder[i]];try{matte(surface,ref,info.anchor);}catch(e){IM.failedMatte=surface;throw e;}const key='recorded_'+direction+i;IM[key]=surface;result[direction].push({key,anchor_feet:info.anchor,draw_size:[w,h]});}}
-  runtimeWalk=result;events.push({motion:'original_recorded_frames',at:performance.now()});refreshStart();if(phase==='farm')setHelp('Click open ground or use arrow keys to walk; hold Shift to run. Click an animal to visit.');return result;
- }finally{reader.pause();reader.removeAttribute('src');reader.load();}
-}
 let brushLoading=null;
 function fft(re,im,inverse=false){const n=re.length;for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}for(let len=2;len<=n;len<<=1){const angle=(inverse?2:-2)*Math.PI/len,wr=Math.cos(angle),wi=Math.sin(angle);for(let i=0;i<n;i+=len){let ar=1,ai=0;for(let j=0;j<len/2;j++){const k=i+j,l=k+len/2,br=re[l]*ar-im[l]*ai,bi=re[l]*ai+im[l]*ar;re[l]=re[k]-br;im[l]=im[k]-bi;re[k]+=br;im[k]+=bi;[ar,ai]=[ar*wr-ai*wi,ar*wi+ai*wr];}}}if(inverse)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n;}}
 function isolateBrush(buffer,ctx){
@@ -121,9 +131,9 @@ async function extractDog(){
  }finally{reader.pause();reader.removeAttribute('src');reader.load();URL.revokeObjectURL(url);}
 }
 async function installVideo(src,bytes,profile){
- video.pause();stopTitleMusic();titlePlayback=false;videoReady=false;runtimeWalk=null;motionLoading=null;motionFailure='';videoFailure='';titleBytes=bytes;titleAudioLoading=null;titleProfile=profile||null;video.src=src;video.loop=!titleProfile;video.muted=titleProfile?true:muted;
+ video.pause();stopTitleMusic();titlePlayback=false;videoReady=false;videoFailure='';titleBytes=bytes;titleAudioLoading=null;titleProfile=profile||null;video.src=src;video.loop=!titleProfile;video.muted=titleProfile?true:muted;
  video.onloadeddata=()=>{videoReady=true;assetStatus();if(phase==='title'){video.currentTime=titleProfile?titleProfile.videoLoopStart:0;video.hidden=false;video.classList.add('visible');refreshStart();setHelp('Press Enter or Start title to play the original recording.');}};
- video.onerror=()=>{videoReady=false;videoFailure='The original title recording could not be played in this browser.';assetStatus();};video.load();if(titleProfile){motionLoading=extractWalking(src).catch(e=>{motionFailure=String(e);events.push({motionError:String(e)});setHelp('The recorded walk could not be decoded. Texture-frame preview remains available.');refreshStart();});}
+ video.onerror=()=>{videoReady=false;videoFailure='The original title recording could not be played in this browser.';assetStatus();};video.load();
 }
 document.querySelector('#recording').onchange=async e=>{const file=e.target.files[0];if(!file)return;const bytes=await file.arrayBuffer();let profile=null;if(crypto.subtle&&DATA.titleRecording){const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');if(digest===DATA.titleRecording.sha256)profile=DATA.titleRecording;}if(videoURL)URL.revokeObjectURL(videoURL);videoURL=URL.createObjectURL(file);installVideo(videoURL,bytes,profile);showTitle();};
 start.onclick=()=>phase==='farm'?logJoy():playTitle();document.querySelector('#title').onclick=showTitle;
@@ -131,8 +141,8 @@ document.querySelector('#sound').onclick=()=>{sound();muted=!muted;engine.mute()
 document.querySelector('#full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.querySelector('main').requestFullscreen?.().catch(()=>{});};
 canvas.onclick=e=>{sound();if(phase==='title'){if(!titlePlayback)playTitle();else enterFarm();return;}const b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width,y=(e.clientY-b.top)*H/b.height;if(y>=237){input.focus();return;}input.blur();canvas.focus();care=null;const a=[...animals].reverse().find(a=>Math.abs(a.x-x)<a.radius+6&&y<a.y+7&&y>a.y-IM[a.key].height);if(a){visit(a);return;}pendingAnimal=null;route=pathTo(x,y);};
 video.onclick=()=>titlePlayback?enterFarm():playTitle();input.oninput=()=>{joys[joyIndex]=input.value;remember();};input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();logJoy();}if(e.key==='Escape'){input.blur();canvas.focus();}};
-document.addEventListener('keydown',e=>{if(e.target===input||e.target.closest('button,input')||e.isComposing)return;if(phase==='title'&&e.key==='Enter'){e.preventDefault();if(!titlePlayback)playTitle();else enterFarm();}else if(phase==='farm'&&e.key==='Shift'){keys.add('Shift');}else if(phase==='farm'&&e.key.startsWith('Arrow')){e.preventDefault();keys.add(e.key);input.blur();}else if(phase==='farm'&&e.key==='Enter'){e.preventDefault();input.focus();}});
+document.addEventListener('keydown',e=>{if(e.target===input||e.target.closest('button,input')||e.isComposing)return;if(phase==='title'&&e.key==='Enter'){e.preventDefault();if(!titlePlayback)playTitle();else enterFarm();}else if(phase==='farm'&&e.key.startsWith('Arrow')){e.preventDefault();keys.add(e.key);input.blur();}else if(phase==='farm'&&e.key==='Enter'){e.preventDefault();input.focus();}});
 document.addEventListener('keyup',e=>keys.delete(e.key));addEventListener('blur',()=>{keys.clear();route=[];});document.addEventListener('visibilitychange',()=>{last=0;keys.clear();});addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);
 Promise.all(Object.entries(DATA.images).map(([key,src])=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{IM[key]=im;ok();};im.onerror=no;im.src=src;}))).then(()=>{FONT=font();ready=true;document.querySelector('#sound').textContent=muted?'Sound off':'Sound on';document.querySelector('#sound').setAttribute('aria-pressed',String(muted));titleAt=performance.now();phaseTo(new URLSearchParams(location.search).has('farm')?'farm':'title');if(DATA.titleVideo){const bytes=decode64(DATA.titleVideo.split(',')[1]).buffer;videoURL=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));installVideo(videoURL,bytes,DATA.titleProfile);}if(DATA.gameplayVideo)extractDog().catch(()=>{events.push({dog:'unavailable'});setHelp('The dog recording could not be decoded.');refreshStart();});assetStatus();refreshStart();}).catch(()=>setHelp('A required local image could not load. Rebuild the mockup from its code kit.'));
 fit();requestAnimationFrame(render);
-window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...route],joyIndex,joys:[...joys],care:care?{animal:care.animal.id,frame:care.frame}:null,muted,titleVideoReady:videoReady,titleVideoPaused:video.paused,titlePlayback,titleAudioSource:titleMusic?'original_uploaded_recording':null,titleProfile:!!titleProfile,recordedWalkingReady:!!runtimeWalk,recordedBrushReady:!!engine?.buffers.brush_recorded,motionFailure,titleTime:video.currentTime,hasDog:!!IM.dog,hasHorse:!!IM.horse,events:[...events],audioEvents:engine?.events||[]}),enterFarm,showTitle,pathTo,allowed,visitAnimal:id=>visit(animals.find(a=>a.id===id)),record:()=>({canvas,audio:engine?.record}),storageKey:STORE};
+window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...route],joyIndex,joys:[...joys],care:care?{animal:care.animal.id,frame:care.frame}:null,muted,titleVideoReady:videoReady,titleVideoPaused:video.paused,titlePlayback,titleAudioSource:titleMusic?'original_uploaded_recording':null,titleProfile:!!titleProfile,nativeWalkingReady:ready,walkOnly:true,recordedBrushReady:!!engine?.buffers.brush_recorded,titleTime:video.currentTime,hasDog:!!IM.dog,hasHorse:!!IM.horse,events:[...events],audioEvents:engine?.events||[]}),enterFarm,showTitle,pathTo,allowed,visitAnimal:id=>visit(animals.find(a=>a.id===id)),record:()=>({canvas,audio:engine?.record}),storageKey:STORE};

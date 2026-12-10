@@ -4,7 +4,7 @@
   "titlePlayback": {
     "width": 640,
     "height": 480,
-    "time": 5.011639,
+    "time": 5.026956,
     "frames": 402,
     "dropped": 0,
     "muted": true
@@ -17,13 +17,15 @@
   },
   "titleVideoLoopAvoidsDemo": true,
   "musicNotRestartedOnVideoLoop": true,
-  "actualRecordedStrideFrames": true,
+  "approvedCompletePNGStrideFrames": true,
+  "singleWalkingPace": true,
+  "shiftDoesNotRun": true,
   "nativeBrushOrderMatchedToFootage": true,
   "brushAudioIsolatedFromActualBrushActions": true,
   "oldMilkingEffectExcluded": true,
   "unverifiedFootstepsExcluded": true,
-  "walkDistance": 14.994000000000085,
-  "runDistance": 24.00300000000007,
+  "walkDistance": 20.10450729020789,
+  "shiftHeldDistance": 20.10450729020789,
   "dogFromGameplay": true,
   "horseFromPart4": true,
   "allApproachesReachable": true,
@@ -36,9 +38,7 @@
         0,
         1,
         2,
-        3,
-        4,
-        5
+        3
       ],
       "brushPoses": [
         0,
@@ -70,8 +70,8 @@
         0,
         1,
         2,
-        3,
         4,
+        5,
         6,
         7
       ],
@@ -82,6 +82,8 @@
       "stridePhases": [
         0,
         1,
+        2,
+        3,
         5,
         6,
         7
@@ -91,9 +93,73 @@
   ],
   "errors": [],
   "limitations": [
-    "Video-derived walking/dog cutouts retain recording compression.",
+    "Dog cutout retains video compression; walking uses complete supplied PNGs.",
     "Movement SFX are not confirmed and are not played.",
     "Full diary/hot-spring flow is outside this preview."
   ],
-  "privateGameMediaIncludedInPublicKit": false
+  "fourIsometricDirections": [
+    {
+      "key": "ArrowDown",
+      "heading": "SE",
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "key": "ArrowUp",
+      "heading": "NW",
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "key": "ArrowRight",
+      "heading": "NE",
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "key": "ArrowLeft",
+      "heading": "SW",
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "routesUseOnlyFourHeadings": true,
+  "bothHensReachable": true,
+  "samePNGsAnchorsSizesAsApprovedComparison": true,
+  "nonWalkingMediaAndMetadataUnchanged": true,
+  "latestDeliveredPreviewUpgradeBackedUp": true,
+  "sharedPackageChecksumVerificationPassed": true,
+  "scope": "Walking only; idle, pickup, heart and whistle revisions remain queued."
 }

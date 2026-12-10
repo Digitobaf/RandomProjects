@@ -24,8 +24,8 @@ with zipfile.ZipFile(out) as z:
 print(json.dumps({'file':str(out),'bytes':out.stat().st_size,'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'privateGameMediaIncluded':False,'authenticTitleRecordingIncluded':False}))
 
 # Existing installations receive code changes only, without the unchanged scenery.
-changed=['Update Gratitude Farm Preview.cmd','tools/gratitude-farm/build-outdoor.mjs','tools/gratitude-farm/OUTDOOR-README.txt','tools/gratitude-farm/outdoor/app.js','tools/gratitude-farm/outdoor/sources.json']
-update=repo/'previews/Gratitude-Farm-Title-Walk-Pets-Update.zip'
+changed=['tools/gratitude-farm/OUTDOOR-README.txt','tools/gratitude-farm/outdoor/app.js','tools/gratitude-farm/outdoor/sources.json']
+update=repo/'previews/Gratitude-Farm-Four-Direction-Walking-Update.zip'
 with zipfile.ZipFile(update,'w')as z:
  for name in changed:
   i=zipfile.ZipInfo(name,(1980,1,1,0,0,0));i.external_attr=0o100644<<16;z.writestr(i,(repo/name).read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)

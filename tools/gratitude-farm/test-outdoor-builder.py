@@ -28,5 +28,8 @@ with tempfile.TemporaryDirectory(prefix='outdoor-import-',dir='/tmp')as t:
  assert not run({'sources':sources,'search':False})['changed']
  backup.write_text('existing owner backup');output.write_bytes(previous);run({'sources':sources,'search':False},False);assert backup.read_text()=='existing owner backup'and output.read_bytes()==previous
  backup.write_bytes(previous);run({'sources':sources,'search':False})
+ previous=Path('/workspace/gratitude-outdoor-mockup/previous-e7f70ac.html').read_bytes();output.write_bytes(previous)
+ walking=run({'sources':sources,'search':False});assert walking['backup'] and Path(walking['backup']).read_bytes()==previous
+ assert not run({'sources':sources,'search':False})['changed']
  clip=root/(recordings[0].stem+' (1).mp4');raw=bytearray(clip.read_bytes());raw[-1]^=1;clip.write_bytes(raw);saved=output.read_bytes();run({'sources':sources,'search':False},False);assert output.read_bytes()==saved
- print(json.dumps({'missingSourcesStopBeforeWrite':True,'requiredRecordingsChecked':True,'numberedVideoNamesSupported':True,'compiledDataMatchesReviewedPreview':True,'identicalRebuildSafe':True,'unknownHTMLPreserved':True,'knownPreviewUpgradeBackedUp':True,'unknownBackupPreserved':True,'modifiedTitleRejected':True,'privateGameMediaImportedLocally':True}))
+ print(json.dumps({'missingSourcesStopBeforeWrite':True,'requiredRecordingsChecked':True,'numberedVideoNamesSupported':True,'compiledDataMatchesReviewedPreview':True,'identicalRebuildSafe':True,'unknownHTMLPreserved':True,'knownPreviewUpgradeBackedUp':True,'latestDeliveredPreviewUpgradeBackedUp':True,'unknownBackupPreserved':True,'modifiedTitleRejected':True,'privateGameMediaImportedLocally':True}))
