@@ -1,0 +1,413 @@
+{
+  "version": 2,
+  "groups": {
+    "sprites": "gfarm_part1_sprites.zip",
+    "sound": "gfarm_part2_sound_title.zip",
+    "ui": "gfarm_part3_ui.zip",
+    "old": "codex_handoff_hm_gratitude.zip"
+  },
+  "images": {
+    "down0": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_00.png",
+      "mime": "image/png",
+      "bytes": 1706,
+      "sha256": "794e8940a0a4f340845b0fa02982fb0987a4efc4cd03e90cd5e308bf65c87f0f"
+    },
+    "down1": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_01.png",
+      "mime": "image/png",
+      "bytes": 1691,
+      "sha256": "98fd58ec734d7d3db3cc9f641f6d77d4ed2ab22df0a5342182967844d441b0ec"
+    },
+    "down2": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_02.png",
+      "mime": "image/png",
+      "bytes": 1775,
+      "sha256": "e3b061983f29cf68eae16939288e2f9e7a3feb44750a16d4d41f2227227cca32"
+    },
+    "down3": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/down_left_A/down_left_A_03.png",
+      "mime": "image/png",
+      "bytes": 1798,
+      "sha256": "ee166221fb364f57514f1bbf300e7afdcdf39fb88ae1ae0741a7e0407f6cd468"
+    },
+    "up0": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_00.png",
+      "mime": "image/png",
+      "bytes": 1514,
+      "sha256": "6501452540ec36eebc8790a16c0fa4bf02cfe88626176e6cbd0477c1b0989701"
+    },
+    "up1": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_01.png",
+      "mime": "image/png",
+      "bytes": 1493,
+      "sha256": "72702e8f34eb2923e1c290c3a8060a90109cf76e511414a6353a4f6f0bdc6464"
+    },
+    "up2": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_02.png",
+      "mime": "image/png",
+      "bytes": 1533,
+      "sha256": "fab8376c128e1e0f746d712d37d5aaba016fcb9eaf93c4a68cc81d126fd16639"
+    },
+    "up3": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_03.png",
+      "mime": "image/png",
+      "bytes": 1565,
+      "sha256": "915865e483dca12a26dabc40824a4604946d0c92c57de26de7b2c6ea1aa97d70"
+    },
+    "up4": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_04.png",
+      "mime": "image/png",
+      "bytes": 1626,
+      "sha256": "e04fa8c3934eeff745f2e1a32e389e80cc417263d3966007ca30f7d98dcc4129"
+    },
+    "up5": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_05.png",
+      "mime": "image/png",
+      "bytes": 1652,
+      "sha256": "fb940e06d2985876c837b922bc7785addc3a6568849e3f240640f3ccde4621f9"
+    },
+    "up6": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_06.png",
+      "mime": "image/png",
+      "bytes": 1567,
+      "sha256": "a44a264a517bca3ac5ba4c08b69afbf12dd2e115bb3d72bd4b43f371b93eb039"
+    },
+    "up7": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/up_left_B/up_left_B_07.png",
+      "mime": "image/png",
+      "bytes": 1418,
+      "sha256": "ffbfda97b5784579c831e5d8443beef11da4e54f10c748a83ec64ed10e58ddcf"
+    },
+    "cow_a": {
+      "group": "old",
+      "path": "mockup/assets/cow_a.png",
+      "mime": "image/png",
+      "bytes": 1904,
+      "sha256": "ce4737c31a37304967c97fb86ba4d928b8977759bb74a06ced6dc5dee605f6cd"
+    },
+    "sheep_a": {
+      "group": "old",
+      "path": "mockup/assets/sheep_a.png",
+      "mime": "image/png",
+      "bytes": 1175,
+      "sha256": "b623cea59646189efe123722de77a82a868f9ddd05fc1078a3e2aa4e124df7a8"
+    },
+    "hen_a": {
+      "group": "old",
+      "path": "mockup/assets/hen_a.png",
+      "mime": "image/png",
+      "bytes": 476,
+      "sha256": "be2fe145190b12a2bcbb62536d27ffd63206015b1b5b3d1175ab5b4d13adde1d"
+    },
+    "hen_c": {
+      "group": "old",
+      "path": "mockup/assets/hen_c.png",
+      "mime": "image/png",
+      "bytes": 491,
+      "sha256": "14ab88c34b9efa89fc9c8618ca53d59539d3a87e4769c282760142fb6a82c002"
+    },
+    "heart": {
+      "group": "old",
+      "path": "mockup/assets/heart.png",
+      "mime": "image/png",
+      "bytes": 165,
+      "sha256": "d9953e2a94341acf5ca6edef81112bf6d6874fa86cd7402b275cccbbfb860b6d"
+    },
+    "title": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/title/anim_320/menu_061.png",
+      "mime": "image/png",
+      "bytes": 161291,
+      "sha256": "ea1383311a4283f69d6ab8fbb6012ba53a1fcc792e3a517589be1c2606ddfe82"
+    },
+    "farm": {
+      "group": "kit",
+      "path": "tools/gratitude-farm/outdoor/media/e36300efa55e6926a344b7df.png",
+      "mime": "image/png",
+      "bytes": 2097701,
+      "sha256": "e36300efa55e6926a344b7dfb6a50e2086dbe4995290491e53734c551bce560c"
+    }
+  },
+  "audio": {
+    "cow_moo": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/cow_moo.ogg",
+      "mime": "audio/ogg",
+      "bytes": 31545,
+      "sha256": "cd61a67ed0ef1e10186f387f3990e5604129c865e80b24073c706a06bcb16db0"
+    },
+    "sheep_baa": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/sheep_baa.ogg",
+      "mime": "audio/ogg",
+      "bytes": 17654,
+      "sha256": "42ed72594c3d9b4511a7a4a2a785ef0efe0cb02caeb4247e3de0fb612ba34736"
+    },
+    "chicken_cluck": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/chicken_cluck.ogg",
+      "mime": "audio/ogg",
+      "bytes": 13940,
+      "sha256": "a2573cfb915f769a6da8cdb1b59bf30dc1a2500c042d48f127f6a9166ad64468"
+    },
+    "menu_select": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/menu_select.ogg",
+      "mime": "audio/ogg",
+      "bytes": 9189,
+      "sha256": "0584f4e816f645d4f3a18ea19b8b2cef217c89159276cc57c5890466d7d9b155"
+    }
+  },
+  "code": {
+    "app.js": {
+      "bytes": 14208,
+      "sha256": "38275fb5ae7e9d6a55080f01e8d6d609d1ed2a855a37d7951519e6e8a454d8ce"
+    },
+    "template.html": {
+      "bytes": 2762,
+      "sha256": "daf1f7d91a253382134d068d400a51883393e6912a911ab32a10ab628f57e320"
+    }
+  },
+  "walk": {
+    "down": [
+      {
+        "file": "walk/down_left_A/down_left_A_00.png",
+        "order": 0,
+        "size": [
+          33,
+          40
+        ],
+        "anchor_feet": [
+          16,
+          39
+        ],
+        "src_group": 5,
+        "near_duplicates_merged": [
+          27,
+          45,
+          131
+        ],
+        "key": "down0"
+      },
+      {
+        "file": "walk/down_left_A/down_left_A_01.png",
+        "order": 1,
+        "size": [
+          32,
+          39
+        ],
+        "anchor_feet": [
+          14,
+          38
+        ],
+        "src_group": 23,
+        "near_duplicates_merged": [
+          30,
+          70,
+          120,
+          125,
+          138,
+          161,
+          170,
+          183,
+          215
+        ],
+        "key": "down1"
+      },
+      {
+        "file": "walk/down_left_A/down_left_A_02.png",
+        "order": 2,
+        "size": [
+          32,
+          39
+        ],
+        "anchor_feet": [
+          12,
+          38
+        ],
+        "src_group": 164,
+        "near_duplicates_merged": [
+          177
+        ],
+        "key": "down2"
+      },
+      {
+        "file": "walk/down_left_A/down_left_A_03.png",
+        "order": 3,
+        "size": [
+          33,
+          41
+        ],
+        "anchor_feet": [
+          14,
+          40
+        ],
+        "src_group": 129,
+        "near_duplicates_merged": [],
+        "key": "down3"
+      }
+    ],
+    "up": [
+      {
+        "file": "walk/up_left_B/up_left_B_00.png",
+        "order": 0,
+        "size": [
+          29,
+          41
+        ],
+        "anchor_feet": [
+          14,
+          40
+        ],
+        "src_group": 0,
+        "near_duplicates_merged": [],
+        "key": "up0"
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_01.png",
+        "order": 1,
+        "size": [
+          29,
+          43
+        ],
+        "anchor_feet": [
+          12,
+          42
+        ],
+        "src_group": 33,
+        "near_duplicates_merged": [
+          36
+        ],
+        "key": "up1"
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_02.png",
+        "order": 2,
+        "size": [
+          31,
+          43
+        ],
+        "anchor_feet": [
+          15,
+          42
+        ],
+        "src_group": 127,
+        "near_duplicates_merged": [],
+        "key": "up2"
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_03.png",
+        "order": 3,
+        "size": [
+          32,
+          44
+        ],
+        "anchor_feet": [
+          14,
+          43
+        ],
+        "src_group": 14,
+        "near_duplicates_merged": [],
+        "key": "up3"
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_04.png",
+        "order": 4,
+        "size": [
+          32,
+          45
+        ],
+        "anchor_feet": [
+          16,
+          44
+        ],
+        "src_group": 17,
+        "near_duplicates_merged": [],
+        "key": "up4"
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_05.png",
+        "order": 5,
+        "size": [
+          35,
+          44
+        ],
+        "anchor_feet": [
+          18,
+          43
+        ],
+        "src_group": 16,
+        "near_duplicates_merged": [],
+        "key": "up5"
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_06.png",
+        "order": 6,
+        "size": [
+          31,
+          41
+        ],
+        "anchor_feet": [
+          10,
+          40
+        ],
+        "src_group": 59,
+        "near_duplicates_merged": [
+          60
+        ],
+        "key": "up6"
+      },
+      {
+        "file": "walk/up_left_B/up_left_B_07.png",
+        "order": 7,
+        "size": [
+          25,
+          43
+        ],
+        "anchor_feet": [
+          9,
+          42
+        ],
+        "src_group": 86,
+        "near_duplicates_merged": [
+          89
+        ],
+        "key": "up7"
+      }
+    ]
+  },
+  "font": {
+    "group": "ui",
+    "path": "gratitude_farm_pack/ui/font/font_page_indexed.png",
+    "mime": "image/png",
+    "bytes": 5828,
+    "sha256": "0738f84885e3226504ac9e2b1be6a8ecadb43a77b348103c3d981ffd01a48436"
+  },
+  "palette": {
+    "group": "ui",
+    "path": "gratitude_farm_pack/ui/font/palettes.json",
+    "mime": "application/json",
+    "bytes": 2354,
+    "sha256": "7c1d68d1a926cb90bb99d0ac67d80f5d25fc20fa18534086496a8a2a7fc14b22"
+  },
+  "charmap": {
+    "group": "ui",
+    "path": "gratitude_farm_pack/ui/font/charmap.json",
+    "mime": "application/json",
+    "bytes": 26735,
+    "sha256": "99c857f66a3bbaff7dcbaecac67f494e7eaf9eb9efad3a5144ccb68f2e366e07"
+  }
+}

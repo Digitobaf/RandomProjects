@@ -1,0 +1,24 @@
+{
+  "offline": true,
+  "actualSuppliedFont": true,
+  "actualSuppliedFarmerAndAnimalFrames": true,
+  "navigationAvoidsBuildingsCropsAnimals": true,
+  "allThreeApproachesReachable": true,
+  "unrelatedDiaryUntouched": true,
+  "joyAndMutePersist": true,
+  "nativeVideoPlaybackTest": {
+    "time": 1.815258,
+    "paused": false,
+    "muted": true,
+    "quality": {
+      "totalVideoFrames": 58,
+      "droppedVideoFrames": 0
+    }
+  },
+  "videoFixture": "Synthetic 30 fps MP4 for playback mechanics only; authentic title video is still missing",
+  "authenticTitleComplete": false,
+  "dogHorsePresent": false,
+  "errors": [],
+  "codeKitImportsOriginalAssetsLocally": true,
+  "publicKitHasNoGameMedia": true
+}
