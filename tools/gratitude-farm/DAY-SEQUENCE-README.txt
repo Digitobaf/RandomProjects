@@ -1,95 +1,102 @@
-GRATITUDE FARM - COMPLETE DAY SEQUENCE
+GRATITUDE FARM - REVISIONS: CONSOLE BOOT, LIVE MENU, ROAMING AND DOOR ENTRY
 
-INSTALL INTO YOUR EXISTING OUTDOOR FARM FOLDER
-1. Extract this small code kit into the folder containing your approved
-   Gratitude-Farm-Outdoor-Mockup.html. Keep its subfolders.
+UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
+1. Extract this small code kit into the existing folder containing
+   Gratitude-Farm-Outdoor-Mockup.html. Keep the subfolders.
 2. Keep these original supplied files beside the command, in its parent
-   folder, or in Downloads. The four ZIPs can remain zipped:
+   folder, or in Downloads. The ZIPs can remain zipped:
      gfarm_part1_sprites.zip
      gfarm_part2_sound_title.zip
      gfarm_part3_ui.zip
      gfarm_part4_animals.zip
+     codex_handoff_hm_gratitude.zip
      btn_feeding_chicken_short.mp4
+     btn_expert_pt1_13m00-13m42.mp4
 3. Run Build Gratitude Farm Day.cmd.
-4. Open the NEW Gratitude-Farm.html. Close earlier farm previews so you
-   are looking at the new program. Keep this file at a stable location
-   and use the same browser for your diary.
+4. Close the previous farm tab and reopen Gratitude-Farm.html from this
+   same folder in the same browser, retaining your existing diary storage.
 
-This reads your approved outdoor HTML, including the original title and
-long gameplay recordings already imported into it. It reuses your existing
-tools/gratitude-farm/build-local.mjs ZIP helper and installed Node.js.
-No need to download the original videos or game packs again. If the build
-cannot recognize the approved walking version, update that outdoor preview
-using the previously supplied four-direction walking update first.
+The exact previous delivered day program is backed up beside the HTML
+before replacement as Gratitude-Farm.html.before-revisions-<hash>.bak.
+The original outdoor farm and earlier mockups remain unchanged. Rebuilding
+identical output changes nothing. Unrecognized programs/backups are retained
+and reported; an unknown version is never silently overwritten. If an
+unknown newer program is installed, build in a copy of the approved outdoor
+folder and retain that program. No browser data is cleared by the command.
+The code kit reuses your installed Node.js and existing ZIP helper.
 
-The builder creates one new standalone private HTML. Your approved outdoor
-farm, animal mockup, walking comparison, Casey, Lara and other programs are
-retained. A repeated identical build changes nothing. If a different
-Gratitude-Farm.html already exists, it is retained; build in a copy of the
-outdoor folder instead. No browser data is cleared by the command.
+THE REVISED OPENING AND TITLE MENU
+Power on (or Enter) plays the complete original 14-second PS1 boot with
+its sound. It completes before the original title and recorded title music
+start. Press Start/Enter opens the LIVE New Game / Continue menu.
+Up/Down changes the choice; Enter selects. Clicking either menu option
+also works. Escape returns to the Press Start prompt. Continue resumes the
+current draft/saved day. New Game starts a fresh entry while preserving
+all saved diary entries. Returning to Title does not replay the console
+boot; reopening the program starts with it again.
 
-A WHOLE DAY
-Start plays the actual supplied title recording and its recorded music.
-Continue enters the yard with Pete already watering the corn. The original
-four-direction walking PNGs, anchors, pace and distance cadence are intact.
-The horse is removed. The dog follows Pete's trail, stops behind him, and
-waits outside the hot spring. The animals idle and take short steps with
-rests; round cow poses and wide-eyed sheep poses are excluded from loops.
+The original title video provides only the animated backdrop. Its recorded
+Press Start sequence does not drive menu choices or automatically enter
+the farm. The controls select actual application actions. The music plays
+from the original recording with its independent continuous loop.
 
-After the watering opening (or Enter to skip it), write three small joys.
-Enter or Log joy walks Pete to the cow, sheep and hens in turn. Cow and
-sheep care uses the supplied brushing poses. Hen care feeds, lifts, holds
-and sets down the hen using action cutouts from your chicken video. The
-free hen is hidden only while Pete is holding her. Animal hearts have
-room to rise without the old cropped sides.
+FARM AND CARE
+Pete starts beside the corn with his watering action already underway.
+The dog waits nearby and follows Pete's actual trail when he walks.
+His approved four-direction PNG walking cycle, pace and anchors are intact.
+The horse remains removed.
 
-After the third interaction, the diary menu offers Write in diary, Review
-the three joys, and Return to farm. Choose with arrows and Enter, or click.
-Write in diary stores the day BEFORE leaving for the spring. Pete enters,
-then stays bathing indefinitely. There is no sleep or automatic next day.
-The message clears after a few seconds so the pool remains unobstructed.
-New entry explicitly starts another entry, preserving earlier saved days.
+Cow, sheep and hens now take longer routes through the central yard, with
+rests and direction changes. The selected animal stops for Pete's visit;
+others avoid his planned route. The cow has a viewer-facing pose cut from
+the original gameplay footage, alongside its original rear-view sprites.
+The wide-eyed/round pose swaps remain excluded. The video's viewer-facing
+cow pose has fewer gait phases than the supplied rear-view cycle.
 
-Diary opens your saved entries. Left/Right changes days; Up/Down scrolls
-long entries; Esc returns. Export diary downloads a private JSON backup.
-Reopening the program and continuing a saved current entry returns Pete
-to the spring. An unfinished entry resumes its remaining animal visits.
-Browser storage uses the independent hmGratitudeFarmJournal.v1 key. Earlier
-preview/other diaries are retained. On first use, existing preview joy text
-is copied as a starting draft; earlier previews are not history entries.
-If the browser cannot save, Pete stays at the diary menu with the text
-retained and an Export diary option. Browser clearing/private browsing can
-lose local entries; keep backups. Cross-browser/file-origin storage differs.
+Write three joys and press Enter/Log joy to visit the cow, sheep and hens
+in turn. Cow and sheep use the existing brushing sequence. The chicken
+interaction is ONLY pick up, hold, set down, then heart. No feeding pose
+or feed sound precedes it. The ground hen is hidden only while carried.
+Click clear ground or use arrows to walk manually. Shift does not run.
+An interrupted visit retains the joy text so Log joy can retry it.
 
-CONTROLS AND SOUND
-Arrow keys walk at one pace; Shift does not run. Click clear ground to walk
-there. Clicking or walking interrupts an unfinished visit, keeping its joy
-text so Log joy can retry it. Sound on/off mutes the whole output, including
-title music and effects. Fullscreen is available from the existing control.
+SOUND REVISIONS
+Footsteps use the original clean sound-bank sample at the pitch matched
+against walking in the reference (NCC 0.87 at twice the handoff pitch).
+There is no video-music excerpt in the walking buffer. Chicken pickup,
+set-down, menus, animal responses and spring doors use source-bank effects.
+The whistle prefix is excluded from the pickup buffer. The old mislabeled
+milking sample is not used for brushing.
 
-Effects are tied to their actions:
-- Title music: the actual supplied title recording, with its independent
-  continuous music loop; no reconstructed replacement music.
-- Brushing: the verified brushing passages of the long gameplay video,
-  with its recurring music reduced by the existing isolation method.
-  The old mislabeled milking clip is not used.
-- Watering: the watering passage at 300.12 seconds in the gameplay video.
-- Chicken pickup: 7.26 seconds in btn_feeding_chicken_short.mp4, excluding
-  the old sample's leading intro. Feed/set-down/quiet steps also use brief
-  passages of that clip. The old whistle-prefixed cluck is not used.
-- Cow, sheep, menu and hot-spring entry: the supplied source sound bank;
-  spring splash clips were checked against the recorded spring scene.
+Watering uses the original watering passage with tonal music suppressed
+in the frequency domain, rather than the old unprocessed soundtrack cut.
+This is a processed recording, not a separately supplied original water
+stem. The dog/care/cow video cutouts retain compression and slight edge
+residue. Brushing retains its prior two-passage isolation.
+Sound on/off mutes both the console boot and all title/action output.
 
-Video-derived cutouts retain compression and a little edge residue. The
-recorded sound excerpts can retain faint scene ambience/music; they are
-not studio-isolated game stems. The dog's short motion cycle also comes
-from your footage because its original texture pages were not supplied.
-These are the remaining source limitations, rather than changes to Pete's
-approved walking cycle. A sound requires the browser's initial Start click.
+DIARY AND HOT SPRING
+After the third joy, Write in diary persists the entry BEFORE departure.
+The new hot-spring reference supplies the exact entrance/camera sequence:
+walk around the outside, open the changing hut's double doors, go inside,
+pause, emerge at the pool in bathing pose, enter the water and settle.
+The matching source-bank door/splash effects follow those moments.
+The recording's soundtrack stays muted. The settled bathing footage loops
+indefinitely; Pete does not sleep, leave automatically or start a new day.
+The dog waits outside. There is no walk through the fence or floating-head
+entrance path from the preceding build.
 
-PRIVATE MEDIA / HANDOFF
-The public ZIP contains code and import metadata only. Assets are verified
-and imported locally. The builder uploads nothing and the resulting farm
-uses no external requests. Keep the compiled HTML and exported diary JSON
-private; neither belongs in a public code release. This is standalone and
-is not installed into Casey's Room.
+Diary reads saved entries; Left/Right changes days and Up/Down scrolls.
+Escape returns. Export diary downloads a private JSON backup. Continuing
+a saved current entry returns to the spring without making a duplicate.
+New entry explicitly begins another entry and preserves history. A browser
+save failure holds the diary menu, keeps the text and offers Export diary.
+Storage remains hmGratitudeFarmJournal.v1; earlier preview/other diary keys
+are retained. Keep the same file location/browser. Private browsing or
+clearing browser data can discard local entries; keep exported backups.
+
+PRIVATE MEDIA / SCOPE
+This public ZIP contains code and import metadata only. The original game
+media is verified and imported locally. The completed HTML and exported
+diaries remain private. The program needs no external requests. Casey,
+Lara, SimPom, Cork Board, their launchers and saves are not changed.

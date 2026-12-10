@@ -53,6 +53,10 @@
   "remainsBathingAfter21Seconds": true,
   "sourceAudioEvents": [
     "original_title_recording",
+    "menu_select",
+    "menu_cursor",
+    "menu_cursor",
+    "menu_select",
     "watering",
     "step",
     "watering",
@@ -71,37 +75,39 @@
     "brush_recorded",
     "sheep_baa",
     "menu_select",
-    "step",
-    "feed",
-    "step",
     "chicken_pickup",
     "set_down",
     "menu_cursor",
     "menu_select",
     "menu_select",
-    "hotspring_splash",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "door_open",
+    "step",
+    "step",
+    "door_close",
     "water_splash"
   ],
   "recordedAudioNonSilent": {
     "watering": {
       "seconds": 0.56,
-      "rms": 0.06264785916512368
+      "rms": 0.07354668851195155
     },
     "chicken_pickup": {
-      "seconds": 0.88,
-      "rms": 0.13764073408019403
-    },
-    "feed": {
-      "seconds": 0.26,
-      "rms": 0.03343350641212288
+      "seconds": 0.78,
+      "rms": 0.13394152620916294
     },
     "set_down": {
-      "seconds": 0.2,
-      "rms": 0.1583967944067059
+      "seconds": 0.3308843537414966,
+      "rms": 0.26942891893308424
     },
     "step": {
-      "seconds": 0.1,
-      "rms": 0.13141419115547184
+      "seconds": 0.09061224489795919,
+      "rms": 0.38130209391045455
     },
     "brush_recorded": {
       "seconds": 1.2,
@@ -113,13 +119,40 @@
   "diaryReturnWorks": true,
   "oldStorageRetained": true,
   "onlyNewJournalKeyWritten": true,
+  "ps1BootPrecedesTitle": true,
+  "titleMenuHasKeyboardAndClickableChoices": true,
+  "nativeFootstepsContainNoRecordedMusic": true,
+  "animalsRoamBeyondOldTether": true,
+  "chickenHasNoFeedStage": true,
+  "springEntranceUsesDoorReference": true,
   "savedDayContinuesInSpringWithoutDuplicate": true,
   "explicitNewEntryRetainsHistory": true,
   "noPageErrors": true,
   "noExternalRequests": true,
   "limitations": [
     "Dog and care action cutouts retain video compression and slight edge residue.",
-    "Recorded effects may retain faint scene ambience/music.",
+    "Watering is a tonal-music-suppressed recording; brushing retains prior isolation.",
     "The uploaded texture pages for clean dog sprites were not supplied."
-  ]
+  ],
+  "knownPreviousDayBuildBackedUpAndUpdated": true,
+  "springLoopContinuesWhileDiaryOpen": true,
+  "audioSourceEvidence": {
+    "step": {
+      "source": "named/footstep_candidate.ogg",
+      "playbackPitch": 2,
+      "gameplayMatchNCC": 0.8708386815,
+      "gameplayTime": 436.5918367
+    },
+    "doorOpen": {
+      "source": "named/door_open.ogg",
+      "referenceMatchNCC": 0.6451565545,
+      "referenceTime": 6.53514739
+    },
+    "waterEntry": {
+      "source": "named/water_splash.ogg",
+      "referenceMatchNCC": 0.669964771,
+      "referenceTime": 9.1292517
+    },
+    "watering": "Original watering action processed to suppress tonal music; clean isolated original stem was not supplied."
+  }
 }

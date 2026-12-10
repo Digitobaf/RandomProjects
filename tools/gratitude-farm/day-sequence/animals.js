@@ -13,7 +13,19 @@
   for(let ch=0;ch<source.numberOfChannels;ch++){const from=source.getChannelData(ch),to=buffer.getChannelData(ch);for(let i=0;i<length;i++){to[i]=from[offset+i]*Math.min(1,i/(rate*.008),(length-1-i)/(rate*.012));peak=Math.max(peak,Math.abs(to[i]));}}
   if(normalize&&peak>0)for(let ch=0;ch<buffer.numberOfChannels;ch++){const a=buffer.getChannelData(ch);for(let i=0;i<a.length;i++)a[i]*=.5/peak;}return buffer;
  }
- prepareBrush=async function(bytes){if(brushLoading)return brushLoading;if(!engine)engine=new Sound();brushLoading=engine.ctx?engine.ctx.decodeAudioData(bytes.buffer.slice(0)).then(source=>{engine.buffers.brush_recorded=isolateBrush(source,engine.ctx);engine.buffers.watering=excerpt(source,300.12,.56);log.push('verified_brush_and_recorded_watering_audio_ready');}):Promise.resolve();return brushLoading;};
+ // Remove tonal music bins instead of replaying an unprocessed soundtrack cut.
+ function isolateWater(source){
+  const rate=source.sampleRate,start=Math.round(300.12*rate),length=Math.round(.56*rate),N=1024,hop=256,out=new Float64Array(length),norm=new Float64Array(length),win=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
+  for(let pos=-N+hop;pos<length;pos+=hop){
+   const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const j=pos+i;if(j>=0&&j<length)for(let ch=0;ch<source.numberOfChannels;ch++)re[i]+=source.getChannelData(ch)[start+j]*win[i]/source.numberOfChannels;}fft(re,im);
+   const mag=Float64Array.from(re,(v,i)=>Math.hypot(v,im[i]));
+   for(let k=0;k<N;k++){const f=Math.min(k,N-k)*rate/N,near=[];for(let j=-8;j<=8;j++)near.push(mag[(k+j+N)%N]);near.sort((a,b)=>a-b);const noise=near[8],gain=f<800?0:Math.min(1,Math.pow(noise*1.25/Math.max(1e-12,mag[k]),4));re[k]*=gain;im[k]*=gain;}
+   fft(re,im,true);for(let i=0;i<N;i++){const j=pos+i;if(j>=0&&j<length){out[j]+=re[i]*win[i];norm[j]+=win[i]*win[i];}}
+  }
+  let peak=0;for(let i=0;i<length;i++){out[i]=out[i]/Math.max(.001,norm[i])*Math.min(1,i/(rate*.025),(length-1-i)/(rate*.04));peak=Math.max(peak,Math.abs(out[i]));}
+  const b=engine.ctx.createBuffer(1,length,rate),samples=b.getChannelData(0);for(let i=0;i<length;i++)samples[i]=out[i]*.4/Math.max(peak,.0001);return b;
+ }
+ prepareBrush=async function(bytes){if(brushLoading)return brushLoading;if(!engine)engine=new Sound();brushLoading=engine.ctx?engine.ctx.decodeAudioData(bytes.buffer.slice(0)).then(source=>{engine.buffers.brush_recorded=isolateBrush(source,engine.ctx);engine.buffers.watering=isolateWater(source);log.push('brush_and_tonal_music_rejected_watering_ready');}):Promise.resolve();return brushLoading;};
  function inPolygon(x,y,points){let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;}
  function actionMask(surface,info,index){
   const c=surface.getContext('2d'),im=c.getImageData(0,0,surface.width,surface.height),p=im.data,w=surface.width,h=surface.height;
@@ -44,12 +56,19 @@
   }
   return frames;
  }
- async function preparePickup(bytes){
-  if(!engine)engine=new Sound();if(!engine.ctx)return;
-  const source=await engine.ctx.decodeAudioData(bytes.buffer.slice(0)),rate=source.sampleRate,start=Math.round(cfg.pickup.audioStart*rate),length=Math.round(cfg.pickup.audioDuration*rate),buffer=engine.ctx.createBuffer(source.numberOfChannels,length,rate);
-  for(let ch=0;ch<source.numberOfChannels;ch++){const from=source.getChannelData(ch),to=buffer.getChannelData(ch);for(let i=0;i<length;i++)to[i]=from[start+i]*Math.min(1,i/(rate*.01),(length-1-i)/(rate*.012));}
-  engine.buffers.chicken_pickup=buffer;log.push('pickup_audio_from_owner_clip');
-  engine.buffers.feed=excerpt(source,14.40,.26);engine.buffers.set_down=excerpt(source,8.86,.20);engine.buffers.step=excerpt(source,5.70,.10,true);
+ async function preparePickup(){
+  if(!engine)engine=new Sound();await engine.loading;if(!engine.ctx)return;
+  const pitch=2,source=engine.buffers.step_native,n=Math.round(source.length/pitch),b=engine.ctx.createBuffer(source.numberOfChannels,n,source.sampleRate);
+  for(let ch=0;ch<b.numberOfChannels;ch++){const to=b.getChannelData(ch),from=source.getChannelData(ch);for(let i=0;i<n;i++)to[i]=from[i*pitch];}engine.buffers.step=b;
+  engine.buffers.chicken_pickup=excerpt(engine.buffers.pickup_native,.16,.78);
+  engine.buffers.set_down=engine.buffers.put_down_native;log.push('clean_source_bank_steps_pickup_set_down_ready');
+ }
+ async function captureCow(reader){
+  const info=cfg.cowCapture,seeked=once(reader,'seeked');reader.currentTime=info.times[0];await seeked;
+  const [x,y,w,h]=info.crop,c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.drawImage(reader,x*2,y*2,w*2,h*2,0,0,w,h);
+  const image=ctx.getImageData(0,0,w,h),a=image.data,shape=[[9,17],[8,10],[13,11],[15,15],[20,13],[24,12],[26,8],[29,9],[31,12],[37,15],[42,20],[46,25],[47,35],[43,43],[43,47],[37,47],[36,43],[33,45],[30,47],[30,54],[26,57],[22,57],[21,50],[19,47],[14,44],[13,40],[6,38],[3,34],[3,27],[7,22],[9,20]];
+  for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const i=(yy*w+xx)*4;const r=a[i],green=a[i+1],b=a[i+2],soil=r>b*1.28&&green>b*1.1,face=xx>=3&&xx<=24&&yy>=24&&yy<=40,collar=r>green*1.4; a[i+3]=inPolygon(xx,yy,shape)&&(!soil||r<65||face||collar)?255:0;}ctx.putImageData(image,0,0);
+  const key='am_cow_viewer';IM[key]=c;cfg.poses[key]={size:[w,h],anchor:info.anchor};cfg.species.cow.front={stand:key,idle:[key],walk:[key]};
  }
  function dogMask(surface){
   const c=surface.getContext('2d'),im=c.getImageData(0,0,surface.width,surface.height),p=im.data,w=surface.width,h=surface.height,valid=new Uint8Array(w*h),seen=new Uint8Array(w*h);let largest=[];
@@ -76,11 +95,11 @@
    try{const loaded=once(reader,'loadeddata');reader.load();await loaded;for(let i=0;i<cfg.dogCapture.times.length;i++){
     const seeked=once(reader,'seeked');reader.currentTime=cfg.dogCapture.times[i];await seeked;const [x,y,w,h]=cfg.dogCapture.crop,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(reader,x*2,y*2,w*2,h*2,0,0,w,h);const cut=dogMask(c),key='am_dog_'+i;IM[key]=cut.image;cfg.poses[key]={size:[cut.image.width,cut.image.height],anchor:cut.anchor};frames.push(key);
    }
-   cfg.waterFrames=await captureActions(reader,cfg.watering,'day_water_');
+   cfg.waterFrames=await captureActions(reader,cfg.watering,'day_water_');await captureCow(reader);
    await prepareBrush(bytes);
    }finally{reader.pause();reader.removeAttribute('src');reader.load();URL.revokeObjectURL(url);}
    const pickupBytes=decode64(cfg.pickupVideo.split(',')[1]),pickupURL=URL.createObjectURL(new Blob([pickupBytes],{type:'video/mp4'})),pickReader=document.createElement('video');pickReader.muted=true;pickReader.src=pickupURL;
-   try{const loaded=once(pickReader,'loadeddata');pickReader.load();await loaded;cfg.pickupFrames=await captureActions(pickReader,cfg.pickup,'day_pickup_');cfg.feedFrames=await captureActions(pickReader,cfg.feed,'day_feed_');await preparePickup(pickupBytes);}finally{pickReader.pause();pickReader.removeAttribute('src');pickReader.load();URL.revokeObjectURL(pickupURL);}
+   try{const loaded=once(pickReader,'loadeddata');pickReader.load();await loaded;cfg.pickupFrames=await captureActions(pickReader,cfg.pickup,'day_pickup_');await preparePickup();}finally{pickReader.pause();pickReader.removeAttribute('src');pickReader.load();URL.revokeObjectURL(pickupURL);}
    cfg.species.dog={front:{stand:frames[0],idle:frames,walk:frames},back:{stand:frames[0],idle:frames,walk:frames}};IM.dog=IM[frames[0]];
    if(!animals.some(a=>a.id==='dog'))animals.push({id:'dog',key:'dog',x:137,y:139,anchor:cfg.poses[frames[0]].anchor,radius:10,approach:[159,145]});
    log.push('dog_frames_from_owner_recording');return frames;
@@ -95,23 +114,27 @@
   const type=a.id.startsWith('hen')?'chicken':a.id;
   if(type==='dog'){a.x=137;a.y=139;}
   const offsets={cow:4.3,sheep:3.2,hen:1.1,hen2:3.6,dog:Infinity};
-  const s={animal:a,type,home:[a.x,a.y],view:type==='cow'?'back':'front',flip:false,travel:null,distance:0,nextMove:offsets[a.id],idleOffset:index*.83,pose:null,changes:0,moved:0};
+  const s={animal:a,type,home:[a.x,a.y],view:'front',flip:false,travel:null,distance:0,nextMove:offsets[a.id],idleOffset:index*.83,pose:null,changes:0,moved:0};
   if(type==='chicken')s.view='back';states.push(s);pose(s,cfg.species[type][s.view].stand);approach(s);
  }
  function pose(s,key){if(s.pose!==key){s.changes++;s.pose=key;}const a=s.animal;a.key=key;a.anchor=cfg.poses[key].anchor;a.flip=s.flip;}
  function npcAllowed(s,x,y){
   if(s.type==='dog'){if(x<124||x>150||y<132||y>147)return false;}else if(!pointInside(x,y))return false;
   const a=s.animal;
-  if(Math.hypot((x-farmer.x)/(a.radius+11),(y-farmer.y)/(a.radius*.5+8))<1)return false;
+  const separation=Math.hypot((x-farmer.x)/(a.radius+11),(y-farmer.y)/(a.radius*.5+8)),previousSeparation=Math.hypot((a.x-farmer.x)/(a.radius+11),(a.y-farmer.y)/(a.radius*.5+8));
+  if(separation<1&&separation<=previousSeparation)return false;
+  let from=farmer;
+  for(const to of route){const dx=to.x-from.x,dy=to.y-from.y,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((x-from.x)*dx+(y-from.y)*dy)/den)):0;
+   if(Math.hypot(x-from.x-t*dx,y-from.y-t*dy)<a.radius+7)return false;from=to;}
   return !animals.some(b=>b!==a&&Math.hypot((x-b.x)/(a.radius+b.radius+2),(y-b.y)/((a.radius+b.radius)*.5+3))<1);
  }
  function beginStep(s){
-  const a=s.animal,limit=s.type==='cow'?13:11;
+  const a=s.animal;
   for(let attempt=0;attempt<12;attempt++){
    let [dx,dy]=[[2,1],[-2,-1],[-2,1],[2,-1]][Math.floor(random()*4)];
-   const amount=5+random()*6,length=Math.hypot(dx,dy),x=a.x+dx/length*amount,y=a.y+dy/length*amount;
-   if(Math.hypot(x-s.home[0],y-s.home[1])>limit||!npcAllowed(s,x,y)||!npcAllowed(s,(x+a.x)/2,(y+a.y)/2))continue;
-   s.travel={x,y};s.view=dy<0?'back':'front';s.flip=dx>0;s.distance=0;s.nextMove=clock+5+random()*5;return;
+   const amount=16+random()*22,length=Math.hypot(dx,dy),x=a.x+dx/length*amount,y=a.y+dy/length*amount;
+   if(x<181||y>208||!npcAllowed(s,x,y)||!npcAllowed(s,(x+a.x)/2,(y+a.y)/2))continue;
+   s.travel={x,y};s.view=dy<0?'back':'front';s.flip=dx>0;s.distance=0;s.nextMove=clock+2+random()*3;return;
   }
   s.nextMove=clock+1.5;
  }
@@ -137,23 +160,26 @@
   if(farmer.moving||care)lastPeteMove=clock;
   if(hooks.onFrame)hooks.onFrame(now,dt);
   followDog(dt);
-  const occupied=farmer.moving||route.length||pendingAnimal||care||dogActive||hooks.busy;
+  const occupied=hooks.busy;
   for(const s of states){
    const a=s.animal;
    if(s.type==='dog')continue;
    if(a.carried){pose(s,'day_empty');continue;}
-   if(!paused&&!occupied&&clock>=s.nextMove&&!s.travel)beginStep(s);
+   const reserved=a===pendingAnimal||a===care?.animal;
+   if(!paused&&!occupied&&!reserved&&clock>=s.nextMove&&!s.travel)beginStep(s);
    let walking=false;
-   if(s.travel&&!paused&&!occupied){
+   if(s.travel&&!paused&&!occupied&&!reserved){
     const dx=s.travel.x-a.x,dy=s.travel.y-a.y,distance=Math.hypot(dx,dy),amount=Math.min(distance,dt*(s.type==='chicken'?9:8));
-    if(distance<.05){s.travel=null;s.nextMove=clock+4+random()*5;}
+    if(distance<.05){s.travel=null;s.nextMove=clock+2+random()*3;}
     else{const x=a.x+dx/distance*amount,y=a.y+dy/distance*amount;if(npcAllowed(s,x,y)){a.x=x;a.y=y;s.distance+=amount;s.moved+=amount;walking=true;}else{s.travel=null;s.nextMove=clock+2;}}
    }
    const family=cfg.species[s.type][s.view];
    if(walking)pose(s,family.walk[Math.floor(s.distance/1.5)%family.walk.length]);
    else{
     const t=(clock+s.idleOffset)%4.8,active=t<1.3&&!care;
-    pose(s,active?family.idle[Math.min(family.idle.length-1,Math.floor(t/1.3*family.idle.length))]:family.stand);
+    if(s.type==='cow'&&!s.travel&&Math.floor(clock/7)%2===0)s.view='front';
+    const resting=cfg.species[s.type][s.view];
+    pose(s,active?resting.idle[Math.min(resting.idle.length-1,Math.floor(t/1.3*resting.idle.length))]:resting.stand);
    }
    approach(s);
   }
@@ -179,7 +205,7 @@
  const baseActor=actor;
  actor=function(key,anchor,x,y,flip=false){const s=states.find(s=>s.pose===key&&s.animal.x===x&&s.animal.y===y);baseActor(key,anchor,x,y,s?s.flip:flip);};
  function reset(){clock=0;lastPeteMove=0;previous=0;keys.clear();route=[];care=null;pendingAnimal=null;reaction=null;farmer.x=187;farmer.y=164;farmer.distance=0;farmer.moving=false;for(const s of states){[s.animal.x,s.animal.y]=s.home;s.travel=null;s.nextMove=s.type==='dog'?Infinity:1+random()*5;approach(s);}resetTrail();}
- window.FarmActors={hooks,status:()=>({ready:installed,clock,dogActive,animals:states.map(s=>({id:s.animal.id,x:s.animal.x,y:s.animal.y,pose:s.pose,moved:s.moved,changes:s.changes})),events:[...log]}),reset,placeDog(x,y){const s=states.find(s=>s.type==='dog');if(!s)return;s.animal.x=x;s.animal.y=y;resetTrail();},resetTrail};
+ window.FarmActors={hooks,status:()=>({ready:installed,clock,dogActive,animals:states.map(s=>({id:s.animal.id,x:s.animal.x,y:s.animal.y,pose:s.pose,view:s.view,flip:s.flip,moved:s.moved,changes:s.changes})),events:[...log]}),reset,place(id,x,y){const s=states.find(s=>s.animal.id===id);if(s){s.animal.x=x;s.animal.y=y;s.home=[x,y];s.travel=null;approach(s);}},placeDog(x,y){const s=states.find(s=>s.type==='dog');if(!s)return;s.animal.x=x;s.animal.y=y;resetTrail();},resetTrail};
  async function boot(){
   while(!ready)await new Promise(resolve=>requestAnimationFrame(resolve));resizePoses();
   await extractDog();animals.forEach(addState);installed=true;resetTrail();log.push('native_animals_ready');window.dispatchEvent(new Event('farm-actors-ready'));refreshStart();

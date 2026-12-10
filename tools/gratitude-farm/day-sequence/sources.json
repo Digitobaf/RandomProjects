@@ -730,27 +730,6 @@
     "audioStart": 7.26,
     "audioDuration": 0.88
   },
-  "feed": {
-    "times": [
-      14.45
-    ],
-    "crop": [
-      36,
-      64,
-      58,
-      62
-    ],
-    "nativeSize": [
-      128,
-      228
-    ],
-    "anchor": [
-      29,
-      54
-    ],
-    "flip": false,
-    "kind": "feed"
-  },
   "audio": {
     "hotspring_splash": {
       "group": "sound",
@@ -779,6 +758,83 @@
       "bytes": 8531,
       "sha256": "94e8e10f18b2f8433a7d69c3c76e92b2f673470af553307fe4da93cfe15ab843",
       "mime": "audio/ogg"
+    },
+    "step_native": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/footstep_candidate.ogg",
+      "bytes": 6591,
+      "sha256": "b8af8dd1e3f1030ae0c58a162f39fe93b266b0d84903bfe93fe73984ef516ea3",
+      "mime": "audio/ogg"
+    },
+    "door_open": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/door_open.ogg",
+      "bytes": 8264,
+      "sha256": "7266bc4917330bdcabbc34a142e9c458abb172e1f9ead97fecc460c2fbc85f4e",
+      "mime": "audio/ogg"
+    },
+    "door_close": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/door_close.ogg",
+      "bytes": 10157,
+      "sha256": "256e106792e4755681b31cecd3c4182d16514b23da6bf4b0f13670bbfb6ced01",
+      "mime": "audio/ogg"
+    },
+    "pickup_native": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/chicken_cluck.ogg",
+      "bytes": 13940,
+      "sha256": "a2573cfb915f769a6da8cdb1b59bf30dc1a2500c042d48f127f6a9166ad64468",
+      "mime": "audio/ogg"
+    },
+    "put_down_native": {
+      "group": "sound",
+      "path": "gratitude_farm_pack/sfx/named/item_action_b.ogg",
+      "bytes": 8000,
+      "sha256": "49f087f6010a21554c4231482f83e41b4192fecd5ea306733c9253c30427cd75",
+      "mime": "audio/ogg"
     }
+  },
+  "revision": 2,
+  "boot": {
+    "group": "legacy",
+    "path": "assets/boot/ps1_boot.mp4",
+    "bytes": 483489,
+    "sha256": "51eaa72ca9d26a6ce37d9fc8385b65421928450821d18b72a681cf1f9196fe0b",
+    "mime": "video/mp4"
+  },
+  "springRecording": {
+    "name": "btn_expert_pt1_13m00-13m42.mp4",
+    "bytes": 6156982,
+    "sha256": "25db481b567855f7f4f67bcffe9c7ec9e316762782baac4984d3454d56492437",
+    "entranceStart": 4.5,
+    "doorOpen": 6.535,
+    "doorClose": 8.3,
+    "waterEntry": 9.129,
+    "settled": 11.5,
+    "loopStart": 14,
+    "loopEnd": 26
+  },
+  "replaceablePrograms": [
+    "80db2f2af64bfd76e54db2d290ce5a79907053656cad99d4f94e2c45ae68b183"
+  ],
+  "cowCapture": {
+    "times": [
+      459.0
+    ],
+    "crop": [
+      168,
+      29,
+      53,
+      58
+    ],
+    "nativeSize": [
+      320,
+      240
+    ],
+    "anchor": [
+      27,
+      56
+    ]
   }
 }
