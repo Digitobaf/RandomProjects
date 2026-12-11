@@ -1,14 +1,12 @@
-GRATITUDE FARM - REVISIONS: CONSOLE BOOT, LIVE MENU, ROAMING AND DOOR ENTRY
+GRATITUDE FARM - AUTOMATIC BOOT, DIRECT START AND GROUNDED ANIMALS
 
 REVIEW STATUS (2026-12-11)
-The full farm is paused for visual revisions. This change replaces only
-Pete's walking cue with the supplied WAV and imports the other three
-supplied WAVs for future actions. It does not claim to resolve the pending
-title/menu, tomato watering, animal distribution, other animal gait, or
-chicken set-down sound feedback. The separate /chicken/ study has been
-approved by the user; its exact cycles, anchors, scale and cadence are
-recorded in chicken-study/APPROVAL.json and remain unchanged. It has not
-yet been merged into the full farm.
+The private live preview includes these revisions. Pete's approved walking
+and the approved chicken's original pixels, anchors and walking cadence
+are retained. Cow, sheep and dog now use selected calm poses from the new
+rip, rather than mismatched old frames or video cutouts. These other animal
+cycles still need the owner's visual review; they are not marked approved.
+No alarm, hurt or startled poses are selected.
 
 UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
 1. Extract this small code kit into the existing folder containing
@@ -19,6 +17,7 @@ UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
      gfarm_part2_sound_title.zip
      gfarm_part3_ui.zip
      gfarm_part4_animals.zip
+     gfarm_pete_dog_animals.zip
      codex_handoff_hm_gratitude.zip
      btn_feeding_chicken_short.mp4
      btn_expert_pt1_13m00-13m42.mp4
@@ -39,33 +38,32 @@ unknown newer program is installed, build in a copy of the approved outdoor
 folder and retain that program. No browser data is cleared by the command.
 The code kit reuses your installed Node.js and existing ZIP helper.
 
-THE REVISED OPENING AND TITLE MENU
-Power on (or Enter) plays the complete original 14-second PS1 boot with
-its sound. It completes before the original title and recorded title music
-start. Press Start/Enter opens the LIVE New Game / Continue menu.
-Up/Down changes the choice; Enter selects. Clicking either menu option
-also works. Escape returns to the Press Start prompt. Continue resumes the
-current draft/saved day. New Game starts a fresh entry while preserving
-all saved diary entries. Returning to Title does not replay the console
-boot; reopening the program starts with it again.
+THE REVISED OPENING
+Opening the program immediately plays the complete 14-second PS1 boot.
+There is no Power on or initial Enter gate. Browsers that block automatic
+sound play the video muted; the first pointer/key interaction enables sound
+without restarting or skipping the boot. The original title introduction
+follows. Controls remain inactive until the title is actually ready.
 
-The original title video provides only the animated backdrop. Its recorded
-Press Start sequence does not drive menu choices or automatically enter
-the farm. The controls select actual application actions. The music plays
-from the original recording with its independent continuous loop.
+One prompt is taken from the original title recording. The animated
+backdrop loops a verified prompt-free passage; the prompt cannot duplicate
+recorded text. Press Start/Enter opens the farm directly. New Game and
+Continue have been removed at the owner's request. Returning to Title does
+not replay the console boot. The original music has its independent loop.
 
 FARM AND CARE
-Pete starts beside the corn with his watering action already underway.
-The dog waits nearby and follows Pete's actual trail when he walks.
+Pete starts beside the tomatoes, with the pour aimed at the planted tile.
 His approved four-direction PNG walking cycle, pace and anchors are intact.
-The horse remains removed.
+The dog follows his trail at its walking-pose cadence. The horse is absent.
 
-Cow, sheep and hens now take longer routes through the central yard, with
-rests and direction changes. The selected animal stops for Pete's visit;
-others avoid his planned route. The cow has a viewer-facing pose cut from
-the original gameplay footage, alongside its original rear-view sprites.
-The wide-eyed/round pose swaps remain excluded. The video's viewer-facing
-cow pose has fewer gait phases than the supplied rear-view cycle.
+Animals begin in separate parts of the yard. Every route is checked along
+its complete length with the animal's ground footprint against the yard
+boundary, house, barn, crates, mailbox, trough, coop and crop beds. The dog
+can detour around an obstacle rather than cutting through it. Pete's path
+planner uses the same structures; he can stand on soil between crop rows,
+with a separate check that keeps his feet off plant stems. Resting, walking and pecking use calm
+sprites only. The approved chicken study is now merged into the farm,
+without rescaling or changing its walk cycle, anchors or cadence.
 
 Write three joys and press Enter/Log joy to visit the cow, sheep and hens
 in turn. Cow and sheep use the existing brushing sequence. The chicken
@@ -82,16 +80,18 @@ The original walking loop, running loop and jump WAVs are also imported
 unchanged, ready for their matching actions. They are not layered over the
 single footfalls. Pete remains walking-only; this update adds no running
 or jump behavior. The walk buffer does not contain soundtrack excerpts.
-Chicken pickup, set-down, menus, animal responses and spring doors retain
-their existing cues; the chicken set-down cue is still awaiting correction.
+Chicken set-down now comes from 8.915–9.160 seconds of the supplied chicken
+demonstration, replacing the guessed item-action cue. Sustained background
+music is removed with a time-median spectrum. It remains a processed
+recording for listening review, rather than an independently supplied stem.
+Chicken pickup, menu, animal-response and spring-door cues are retained.
 The whistle prefix is excluded from the pickup buffer. The old mislabeled
 milking sample is not used for brushing.
 
 Watering uses the original watering passage with tonal music suppressed
 in the frequency domain, rather than the old unprocessed soundtrack cut.
 This is a processed recording, not a separately supplied original water
-stem. The dog/care/cow video cutouts retain compression and slight edge
-residue. Brushing retains its prior two-passage isolation.
+stem. The Pete action video cutouts retain compression and slight edge residue. Brushing retains its prior two-passage isolation.
 Sound on/off mutes both the console boot and all title/action output.
 
 DIARY AND HOT SPRING

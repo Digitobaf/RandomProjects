@@ -699,7 +699,7 @@
     ],
     "anchor": [
       27,
-      49
+      51
     ],
     "flip": true,
     "kind": "water"
@@ -779,13 +779,6 @@
       "bytes": 13940,
       "sha256": "a2573cfb915f769a6da8cdb1b59bf30dc1a2500c042d48f127f6a9166ad64468",
       "mime": "audio/ogg"
-    },
-    "put_down_native": {
-      "group": "sound",
-      "path": "gratitude_farm_pack/sfx/named/item_action_b.ogg",
-      "bytes": 8000,
-      "sha256": "49f087f6010a21554c4231482f83e41b4192fecd5ea306733c9253c30427cd75",
-      "mime": "audio/ogg"
     }
   },
   "revision": 2,
@@ -810,7 +803,8 @@
   },
   "replaceablePrograms": [
     "80db2f2af64bfd76e54db2d290ce5a79907053656cad99d4f94e2c45ae68b183",
-    "0d813f8b7a1cd40b4a17d6f78ccc4f40de13c6cb3d66a9d4ce5401f58a0f15a4"
+    "0d813f8b7a1cd40b4a17d6f78ccc4f40de13c6cb3d66a9d4ce5401f58a0f15a4",
+    "6148a74c43acebed6aa503d78e737893aa3e6581d1e2ea3701c2e13706d68d4f"
   ],
   "cowCapture": {
     "times": [
@@ -860,5 +854,755 @@
       "mime": "audio/wav",
       "authority": "User supplied as the proper walking and jump effects, 2026-12-11."
     }
+  },
+  "calmAnimals": {
+    "source": "gfarm_pete_dog_animals.zip",
+    "frames": {
+      "calm_cow_1": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_001-(4bp).png",
+        "bytes": 1973,
+        "sha256": "33db0804116d0dd982bbcf153eaaae541cd903e44973650a719697da998abb0c",
+        "size": [
+          64,
+          56
+        ],
+        "anchor": [
+          32,
+          52
+        ]
+      },
+      "calm_cow_3": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_003-(4bp).png",
+        "bytes": 2001,
+        "sha256": "31e152bac459092148d939314e45f0d6b92864a99c390e126c3def34651cdbdb",
+        "size": [
+          64,
+          56
+        ],
+        "anchor": [
+          32,
+          53
+        ]
+      },
+      "calm_cow_4": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_004-(4bp).png",
+        "bytes": 2021,
+        "sha256": "6c30210f9b1240731e19c4cf8cdc75eb55af84a1659374cc0b2e713fffba2df4",
+        "size": [
+          64,
+          56
+        ],
+        "anchor": [
+          32,
+          54
+        ]
+      },
+      "calm_cow_5": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_005-(4bp).png",
+        "bytes": 1962,
+        "sha256": "b03cb83f2234574e28f16916e26711a4a3588c99ad817cade4e602ea8cb50204",
+        "size": [
+          64,
+          56
+        ],
+        "anchor": [
+          32,
+          51
+        ]
+      },
+      "calm_cow_6": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_006-(4bp).png",
+        "bytes": 1933,
+        "sha256": "23f6e45e64198bef8069c1f8c8c4b74c695dbbaca88020621f7bab7abca3b455",
+        "size": [
+          64,
+          56
+        ],
+        "anchor": [
+          32,
+          50
+        ]
+      },
+      "calm_cow_2": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_002-(4bp).png",
+        "bytes": 2120,
+        "sha256": "afb1462ddbbed9f8065c3e00b319f8b8d458c0c9400b5b06ea5c19ebc52a787c",
+        "size": [
+          64,
+          64
+        ],
+        "anchor": [
+          32,
+          62
+        ]
+      },
+      "calm_cow_7": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_007-(4bp).png",
+        "bytes": 2125,
+        "sha256": "cb2a3ecbb2d83c89b35a2427e3a0cbde01ffbb2a3eff3f53dab26bf4cefebfb0",
+        "size": [
+          64,
+          72
+        ],
+        "anchor": [
+          32,
+          67
+        ]
+      },
+      "calm_cow_8": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_008-(4bp).png",
+        "bytes": 2082,
+        "sha256": "38b2b07b3f633d3aa8a258438f8f777eeff86b0172f372a5d7facad6491e82ad",
+        "size": [
+          64,
+          72
+        ],
+        "anchor": [
+          32,
+          68
+        ]
+      },
+      "calm_cow_9": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_009-(4bp).png",
+        "bytes": 2119,
+        "sha256": "fbeecfc2a0daa7da5cc35c68af3c0b78daa080bf24ec8a5e3b886d57c83488fa",
+        "size": [
+          64,
+          64
+        ],
+        "anchor": [
+          32,
+          62
+        ]
+      },
+      "calm_cow_10": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_010-(4bp).png",
+        "bytes": 2099,
+        "sha256": "30e2bfcc514619042ceb863a06c7d93b18985e6e2db48480fee940329c5a13e5",
+        "size": [
+          64,
+          64
+        ],
+        "anchor": [
+          32,
+          62
+        ]
+      },
+      "calm_sheep_32": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_032-(4bp).png",
+        "bytes": 1190,
+        "sha256": "e2611f07b4882dc2fbc0579cf84698cce085208042c61a2dd0884992f6b61139",
+        "size": [
+          40,
+          34
+        ],
+        "anchor": [
+          21,
+          32
+        ]
+      },
+      "calm_sheep_33": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_033-(4bp).png",
+        "bytes": 1152,
+        "sha256": "96c6efd5cb0673982bb512d6a5740be6f83d7fcbd0891b6b75f4af9dbe0f6b06",
+        "size": [
+          40,
+          34
+        ],
+        "anchor": [
+          21,
+          32
+        ]
+      },
+      "calm_sheep_34": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_034-(4bp).png",
+        "bytes": 1158,
+        "sha256": "4b85a01565ff7b82705d54af2a6f01b15a80e7a7c445746730af083761a03f24",
+        "size": [
+          40,
+          33
+        ],
+        "anchor": [
+          21,
+          31
+        ]
+      },
+      "calm_sheep_35": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_035-(4bp).png",
+        "bytes": 1153,
+        "sha256": "5ecf4a1e303f6c0230d05fd1d83474a22e64c4fda40ab20039739d197b550ec1",
+        "size": [
+          40,
+          33
+        ],
+        "anchor": [
+          21,
+          31
+        ]
+      },
+      "calm_sheep_36": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_036-(4bp).png",
+        "bytes": 1131,
+        "sha256": "7852a2ef056a6576b846de9594f41db8fb395d9acdba5e0ac3ad8503fdd745d1",
+        "size": [
+          36,
+          33
+        ],
+        "anchor": [
+          18,
+          31
+        ]
+      },
+      "calm_sheep_37": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_037-(4bp).png",
+        "bytes": 1105,
+        "sha256": "beb34d221a48082fe2b6f1d6096098cfb57990279d718453118cc4aa3208d663",
+        "size": [
+          36,
+          31
+        ],
+        "anchor": [
+          18,
+          29
+        ]
+      },
+      "calm_sheep_47": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_047-(4bp).png",
+        "bytes": 1210,
+        "sha256": "1bf2f149a64b7cf7019d41f3bb6be0c1cfe03f76e754a8af3e302eb86ec68157",
+        "size": [
+          36,
+          42
+        ],
+        "anchor": [
+          18,
+          40
+        ]
+      },
+      "calm_sheep_48": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_048-(4bp).png",
+        "bytes": 1208,
+        "sha256": "6813a584196ac8a27516c5ef5babd16ed8ebd830a139b856bb2cacdbdeb3fb55",
+        "size": [
+          36,
+          42
+        ],
+        "anchor": [
+          18,
+          40
+        ]
+      },
+      "calm_sheep_49": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_049-(4bp).png",
+        "bytes": 1198,
+        "sha256": "e8136f4ff06c7a9cad098d9a54f148cf7ebc33da2729067758070170d49983e7",
+        "size": [
+          36,
+          42
+        ],
+        "anchor": [
+          18,
+          40
+        ]
+      },
+      "calm_sheep_50": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_050-(4bp).png",
+        "bytes": 1205,
+        "sha256": "8a46a56c86573217fd53b717c86ac5abbfea243c136b2dc8216325e213e037cd",
+        "size": [
+          40,
+          41
+        ],
+        "anchor": [
+          21,
+          39
+        ]
+      },
+      "calm_sheep_51": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_051-(4bp).png",
+        "bytes": 1190,
+        "sha256": "598d0a9f5f92e4e0dc1d6372224759b98ad8ecef55be26f0c8fa467570eb91c5",
+        "size": [
+          40,
+          39
+        ],
+        "anchor": [
+          21,
+          37
+        ]
+      },
+      "calm_sheep_52": {
+        "path": "gratitude_farm_pack/pete_dog_animals/cows_sheep/0266/0266_052-(4bp).png",
+        "bytes": 1214,
+        "sha256": "bdd0a3754b00d67695b808535a41b764ea0330b727bd4702fdf64cda2eb874ff",
+        "size": [
+          40,
+          39
+        ],
+        "anchor": [
+          21,
+          37
+        ]
+      },
+      "calm_chicken_1": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_001-(4bp).png",
+        "bytes": 571,
+        "sha256": "6d0ac8bc1381f0cf507219d2acf952574d4f8a455bfcde705e05a3fc8bbc3606",
+        "size": [
+          24,
+          23
+        ],
+        "anchor": [
+          14,
+          21
+        ]
+      },
+      "calm_chicken_2": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_002-(4bp).png",
+        "bytes": 505,
+        "sha256": "f77476fe1edfa3bedbcb6ace53c4a5ee978544c0b6fdd77597f2ad83599b88d0",
+        "size": [
+          24,
+          26
+        ],
+        "anchor": [
+          11,
+          24
+        ]
+      },
+      "calm_chicken_3": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_003-(4bp).png",
+        "bytes": 670,
+        "sha256": "321407fecd96197d9097f71e3b56a8e955d30bf25429b4de9de55e2da1829f89",
+        "size": [
+          28,
+          25
+        ],
+        "anchor": [
+          14,
+          23
+        ]
+      },
+      "calm_chicken_4": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_004-(4bp).png",
+        "bytes": 632,
+        "sha256": "d61f28cac1c880f6b5597ae0cd9dab3ae9cae3146c123dda4c7957edd36a951b",
+        "size": [
+          24,
+          24
+        ],
+        "anchor": [
+          14,
+          22
+        ]
+      },
+      "calm_chicken_5": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_005-(4bp).png",
+        "bytes": 587,
+        "sha256": "676937128ce03e8a8366322e48ccf6fdeca89850f932573ad852d2f1bad5225c",
+        "size": [
+          24,
+          24
+        ],
+        "anchor": [
+          14,
+          22
+        ]
+      },
+      "calm_chicken_6": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_006-(4bp).png",
+        "bytes": 544,
+        "sha256": "fcb373999263c0a30654e98acecd64c32fe486b08bee42f08f995c28ad3dd7e1",
+        "size": [
+          28,
+          25
+        ],
+        "anchor": [
+          11,
+          23
+        ]
+      },
+      "calm_chicken_7": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_007-(4bp).png",
+        "bytes": 521,
+        "sha256": "3a22bd3313a93685b1b021088c3e423f4106a10d45935a910cd30e704db38d40",
+        "size": [
+          24,
+          26
+        ],
+        "anchor": [
+          11,
+          24
+        ]
+      },
+      "calm_chicken_8": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_008-(4bp).png",
+        "bytes": 479,
+        "sha256": "89f6ac2ac0b6bbc6400f2fddd499c6ae5a68056df1a388e434024b6ac4c08366",
+        "size": [
+          24,
+          26
+        ],
+        "anchor": [
+          11,
+          24
+        ]
+      },
+      "calm_chicken_15": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_015-(4bp).png",
+        "bytes": 544,
+        "sha256": "00d65a9924207a968ee4f9022e4674aea55b695db0b911e33a03d5b4598b6078",
+        "size": [
+          24,
+          25
+        ],
+        "anchor": [
+          14,
+          23
+        ]
+      },
+      "calm_chicken_16": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_016-(4bp).png",
+        "bytes": 551,
+        "sha256": "aad2cd9518f75f7d2cb42d9e72e15af47b9c8689f0ecd8f57e6e2ce6c517914e",
+        "size": [
+          20,
+          27
+        ],
+        "anchor": [
+          14,
+          25
+        ]
+      },
+      "calm_chicken_17": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_017-(4bp).png",
+        "bytes": 543,
+        "sha256": "a8f984a4562db15faa4d858af52062f10b5d59c272aad522daba7bc20c33399e",
+        "size": [
+          20,
+          28
+        ],
+        "anchor": [
+          14,
+          26
+        ]
+      },
+      "calm_chicken_18": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_018-(4bp).png",
+        "bytes": 515,
+        "sha256": "8f1945f26fd692c875dbced1abda02e7f3e6b6948882e37dc9fac62eba7f4377",
+        "size": [
+          24,
+          27
+        ],
+        "anchor": [
+          11,
+          25
+        ]
+      },
+      "calm_chicken_19": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_019-(4bp).png",
+        "bytes": 501,
+        "sha256": "d28a66baa039203837755813610f79ead7aef4d9c8346049e9a4cae2351abb7d",
+        "size": [
+          20,
+          27
+        ],
+        "anchor": [
+          11,
+          25
+        ]
+      },
+      "calm_chicken_20": {
+        "path": "gratitude_farm_pack/pete_dog_animals/hens/0264/0264_020-(4bp).png",
+        "bytes": 522,
+        "sha256": "48e97bfc10f21a9b0208eab2d4b76794358be2278422af0718bf7057a81f4d27",
+        "size": [
+          20,
+          27
+        ],
+        "anchor": [
+          11,
+          25
+        ]
+      },
+      "calm_dog_1": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_001-(4bp).png",
+        "bytes": 850,
+        "sha256": "52eeaee8f246459eeabd3996980b4aa6dee12547f6ee3c2e32d4b409ac2aeb2e",
+        "size": [
+          36,
+          33
+        ],
+        "anchor": [
+          20,
+          31
+        ]
+      },
+      "calm_dog_3": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_003-(4bp).png",
+        "bytes": 824,
+        "sha256": "4358c6fe4aa2710b900bdd397f44f2d3a8b10d4d70c12390d6e7f2dfe337a734",
+        "size": [
+          32,
+          31
+        ],
+        "anchor": [
+          20,
+          29
+        ]
+      },
+      "calm_dog_4": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_004-(4bp).png",
+        "bytes": 814,
+        "sha256": "f88d3b3095b59d7ba6fd177cf28498ebe34c13b9ee6a047fc43f4354fba3096c",
+        "size": [
+          36,
+          30
+        ],
+        "anchor": [
+          23,
+          28
+        ]
+      },
+      "calm_dog_5": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_005-(4bp).png",
+        "bytes": 792,
+        "sha256": "133cd2b6fb348d2564344e30bd9bf591b436e13c3da5a243a28d7b259c6ff09e",
+        "size": [
+          32,
+          27
+        ],
+        "anchor": [
+          20,
+          25
+        ]
+      },
+      "calm_dog_6": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_006-(4bp).png",
+        "bytes": 797,
+        "sha256": "7f4bc979e488484988127b7eec6ab0c81c5e7ed224cb2304c21c07a74aa9fb5b",
+        "size": [
+          36,
+          27
+        ],
+        "anchor": [
+          23,
+          25
+        ]
+      },
+      "calm_dog_7": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_007-(4bp).png",
+        "bytes": 793,
+        "sha256": "17f81b795b57956c0085bd4a4dc6bd5c5e5b7563f4b7527162be2eaa813429c3",
+        "size": [
+          32,
+          34
+        ],
+        "anchor": [
+          16,
+          32
+        ]
+      },
+      "calm_dog_8": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_008-(4bp).png",
+        "bytes": 820,
+        "sha256": "2ccc3fbefa538e24e89d4ab577a043aa6b1ed872a160f3b7269638b509d36455",
+        "size": [
+          32,
+          35
+        ],
+        "anchor": [
+          16,
+          33
+        ]
+      },
+      "calm_dog_9": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_009-(4bp).png",
+        "bytes": 819,
+        "sha256": "dc66c243ebfa0c20b4a6115e3af081c13bbd9b0e173ce4752572d7e39705bcce",
+        "size": [
+          32,
+          32
+        ],
+        "anchor": [
+          16,
+          30
+        ]
+      }
+    },
+    "species": {
+      "cow": {
+        "front": {
+          "stand": "calm_cow_1",
+          "idle": [
+            "calm_cow_1"
+          ],
+          "walk": [
+            "calm_cow_3",
+            "calm_cow_4",
+            "calm_cow_5",
+            "calm_cow_6"
+          ]
+        },
+        "back": {
+          "stand": "calm_cow_2",
+          "idle": [
+            "calm_cow_2"
+          ],
+          "walk": [
+            "calm_cow_7",
+            "calm_cow_8",
+            "calm_cow_9",
+            "calm_cow_10"
+          ]
+        }
+      },
+      "sheep": {
+        "front": {
+          "stand": "calm_sheep_32",
+          "idle": [
+            "calm_sheep_32"
+          ],
+          "walk": [
+            "calm_sheep_33",
+            "calm_sheep_34",
+            "calm_sheep_35",
+            "calm_sheep_36",
+            "calm_sheep_37"
+          ]
+        },
+        "back": {
+          "stand": "calm_sheep_47",
+          "idle": [
+            "calm_sheep_47"
+          ],
+          "walk": [
+            "calm_sheep_48",
+            "calm_sheep_49",
+            "calm_sheep_50",
+            "calm_sheep_51",
+            "calm_sheep_52"
+          ]
+        }
+      },
+      "dog": {
+        "front": {
+          "stand": "calm_dog_3",
+          "idle": [
+            "calm_dog_3"
+          ],
+          "walk": [
+            "calm_dog_4",
+            "calm_dog_5",
+            "calm_dog_6",
+            "calm_dog_5"
+          ]
+        },
+        "back": {
+          "stand": "calm_dog_1",
+          "idle": [
+            "calm_dog_1"
+          ],
+          "walk": [
+            "calm_dog_7",
+            "calm_dog_8",
+            "calm_dog_9",
+            "calm_dog_8"
+          ]
+        }
+      },
+      "chicken": {
+        "front": {
+          "stand": "calm_chicken_1",
+          "idle": [
+            "calm_chicken_15",
+            "calm_chicken_16",
+            "calm_chicken_17",
+            "calm_chicken_16",
+            "calm_chicken_15"
+          ],
+          "walk": [
+            "calm_chicken_3",
+            "calm_chicken_4",
+            "calm_chicken_5",
+            "calm_chicken_4"
+          ]
+        },
+        "back": {
+          "stand": "calm_chicken_2",
+          "idle": [
+            "calm_chicken_18",
+            "calm_chicken_19",
+            "calm_chicken_20",
+            "calm_chicken_19",
+            "calm_chicken_18"
+          ],
+          "walk": [
+            "calm_chicken_6",
+            "calm_chicken_7",
+            "calm_chicken_8",
+            "calm_chicken_7"
+          ]
+        }
+      }
+    },
+    "motion": {
+      "cow": {
+        "pixelsPerPose": 2.23606797749979,
+        "posesPerSecond": 5
+      },
+      "sheep": {
+        "pixelsPerPose": 2.23606797749979,
+        "posesPerSecond": 5
+      },
+      "dog": {
+        "pixelsPerPose": 3.35,
+        "posesPerSecond": 8
+      },
+      "chicken": {
+        "pixelsPerPose": 2.23606797749979,
+        "posesPerSecond": 7.5
+      }
+    },
+    "chickenApproval": "7e7a81987e2da272b7f87bee3e7fa0ef5b2538714c3ead5932a2ba21106e4d9c",
+    "review": {
+      "dogSheet": "0262: collared domestic dog; 0004 wild-dog sheet excluded",
+      "cowSheet": "0266 normal stand/walk 001\u2013010 only",
+      "sheepSheet": "0266 normal stand/walk 032\u2013037 and 047\u2013052 only"
+    }
+  },
+  "titleControls": {
+    "backgroundLoopStart": 15,
+    "backgroundLoopEnd": 30,
+    "readyAt": 15,
+    "promptCaptureTime": 195,
+    "promptCrop": [
+      73,
+      151,
+      164,
+      18
+    ],
+    "nativeSize": [
+      320,
+      240
+    ]
+  },
+  "wateringPosition": {
+    "feet": [
+      120,
+      178
+    ],
+    "target": [
+      100,
+      156
+    ],
+    "crop": "tomatoes"
+  },
+  "recordedSetDown": {
+    "source": "btn_feeding_chicken_short.mp4",
+    "start": 8.915,
+    "duration": 0.245,
+    "processing": "time-median spectral subtraction of sustained music, no pitch change"
   }
 }

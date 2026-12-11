@@ -14,11 +14,13 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  const raw=fs.readFileSync(original,'utf8'),dataStart=raw.indexOf('const DATA=')+11,dataEnd=raw.indexOf(';</script>',dataStart),appStart=raw.lastIndexOf('<script>')+8,appEnd=raw.indexOf('</script>',appStart);
  if(dataStart<11||dataEnd<0||appStart<8||appEnd<0||hash(raw.slice(appStart,appEnd))!==spec.baseAppSha256)throw Error('The approved walking farm was not recognized. Your existing files were retained.');
  const data=JSON.parse(raw.slice(dataStart,dataEnd)),folders=[root,path.dirname(root),path.join(home,'Downloads')],candidates=new Set(sources),groups={};
- const records=[...Object.values(spec.images),...Object.values(spec.audio),spec.boot];
- for(const dir of folders)if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isFile()&&/^(?:gfarm_part[1234]_.*|codex_handoff_hm_gratitude.*)\.zip$/i.test(e.name))candidates.add(path.join(dir,e.name));
- for(const file of candidates){const z=new Zip(file);for(const group of ['animals','sprites','ui','sound','legacy'])if(!groups[group]&&records.filter(r=>r.group===group).every(r=>z.has(r.path)))groups[group]=z;}
+ const records=[...Object.values(spec.images),...Object.values(spec.audio),spec.boot,...Object.values(spec.calmAnimals.frames).map(r=>({...r,group:'calm'}))];
+ for(const dir of folders)if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isFile()&&/^(?:gfarm_part[1234]_.*|gfarm_pete_dog_animals.*|codex_handoff_hm_gratitude.*)\.zip$/i.test(e.name))candidates.add(path.join(dir,e.name));
+ for(const file of candidates){const z=new Zip(file);for(const group of ['animals','sprites','ui','sound','legacy','calm'])if(!groups[group]&&records.filter(r=>r.group===group).every(r=>z.has(r.path)))groups[group]=z;}
  for(const group of ['animals','sprites','ui','sound','legacy'])if(!groups[group])throw Error('Keep the original gfarm parts 1–4 and codex_handoff_hm_gratitude.zip beside this command, in its parent folder or Downloads. No files changed.');
  for(const [key,r]of Object.entries(spec.images)){const b=groups[r.group].read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('An original sprite differs from the reviewed handoff: '+r.path);data.images[key]='data:image/png;base64,'+b.toString('base64');}
+ if(!groups.calm)throw Error('Keep gfarm_pete_dog_animals.zip beside this command or in Downloads. No files changed.');
+ for(const [key,r]of Object.entries(spec.calmAnimals.frames)){const b=groups.calm.read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('A calm animal frame differs: '+r.path);data.images[key]='data:image/png;base64,'+b.toString('base64');}
  for(const [key,r]of Object.entries(spec.audio)){const b=groups[r.group].read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('An original effect differs from the reviewed handoff: '+r.path);data.audio[key]='data:audio/ogg;base64,'+b.toString('base64');}
  function recording(record){
   for(const dir of folders)if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isFile()&&e.name.replace(/\s*\(\d+\)(?=\.[^.]+$)/i,'')===record.name){const file=path.join(dir,e.name);if(fs.statSync(file).size!==record.bytes)continue;const b=fs.readFileSync(file);if(hash(b)===record.sha256)return b;}
@@ -33,9 +35,10 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  if(!data.titleVideo||!data.gameplayVideo)throw Error('The approved farm must include both original recordings. No files changed.');
  delete data.images.horse;delete data.audio.chicken_cluck;
  data.animalMotion={poses:spec.poses,species:spec.species,peteEmote:spec.peteEmote,dogCapture:spec.dogCapture,watering:spec.watering,pickup:spec.pickup,cowCapture:spec.cowCapture,pickupVideo:'data:video/mp4;base64,'+pickup.toString('base64')};
+ data.calmAnimals=spec.calmAnimals;data.titleControls=spec.titleControls;data.wateringPosition=spec.wateringPosition;
  // Register the additive controllers in the SAME script turn as the base.
  // Image load callbacks must not start the old media loader between scripts.
- const modules=['animals.js','app.js','startup.js'].map(n=>fs.readFileSync(path.join(payload,n),'utf8')).join('\n');
+ const modules=['ground.js','animals.js','app.js','startup.js'].map(n=>fs.readFileSync(path.join(payload,n),'utf8')).join('\n');
  const html=raw.slice(0,dataStart)+JSON.stringify(data)+raw.slice(dataEnd,appEnd)+'\n'+modules+raw.slice(appEnd),bytes=Buffer.from(html),output=path.join(root,'Gratitude-Farm.html');
  const result={output,bytes:bytes.length,sha256:hash(bytes),previousFarmRetained:true};
  let previous;

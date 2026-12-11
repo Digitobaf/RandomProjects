@@ -1,23 +1,49 @@
 {
-  "approvedWalkingCodeFramesAnchorsCadenceRetained": true,
-  "oldFarmRetained": true,
-  "missingOrChangedSourcesStopBeforeWrite": true,
-  "unknownOutputRetained": true,
-  "identicalRebuildNoOp": true,
-  "horseRemoved": true,
-  "roundAndWideEyedPosesExcluded": true,
-  "oldWhistleAndMilkingEffectsExcluded": true,
-  "titleUsesOriginalRecordingAndMusic": true,
-  "titleFramesPerSecondObserved": 30,
-  "titleLoopContinues": true,
-  "opensWithAnimatedWateringAndEffect": true,
+  "approvedPeteWalkUnchanged": true,
+  "approvedChickenPixelsAnchorsCyclesCadenceRetained": true,
+  "newCalmSpriteChecksumsVerified": 44,
+  "suppliedWavBytesUnchanged": true,
+  "bootStartsWithoutInput": true,
+  "complete14SecondBootBeforeTitle": true,
+  "earlyEnterCannotSkipBootOrIntro": true,
+  "oneNativePromptOverPromptFreeLoop": true,
+  "noNewGameOrContinueMenu": true,
+  "startOpensFarmDirectly": true,
+  "startsWateringTomatoes": true,
+  "tenMinuteRoamingWithNoStructureOrCropFootprintCrossings": true,
+  "animalTravelBounds": {
+    "cow": [
+      163.90208330943548,
+      261.8027425917065,
+      99.6076792684412,
+      210.37985249686102
+    ],
+    "sheep": [
+      110.74407355602847,
+      281.539315763047,
+      91.21109507281922,
+      207.36765269347947
+    ],
+    "hen": [
+      141.94718175368413,
+      264.7465047848155,
+      136.01783410884232,
+      214.83167299573358
+    ],
+    "hen2": [
+      89.68438427944713,
+      272.01265564982447,
+      99.39006497201808,
+      191.81847158058153
+    ],
+    "dog": [
+      141.34166246078468,
+      145.72969706818415,
+      148.31188799824903,
+      153.37500485294075
+    ]
+  },
   "fourDirectionWalking": [
-    {
-      "key": "ArrowDown",
-      "dx": 8.991008991008982,
-      "dy": 4.495504495504491,
-      "distance": 10.052253645103951
-    },
     {
       "key": "ArrowUp",
       "dx": -8.991008991008982,
@@ -25,9 +51,9 @@
       "distance": 10.052253645103951
     },
     {
-      "key": "ArrowRight",
+      "key": "ArrowDown",
       "dx": 8.991008991008982,
-      "dy": -4.495504495504491,
+      "dy": 4.495504495504491,
       "distance": 10.052253645103951
     },
     {
@@ -35,9 +61,56 @@
       "dx": -8.991008991008982,
       "dy": 4.495504495504491,
       "distance": 10.052253645103951
+    },
+    {
+      "key": "ArrowRight",
+      "dx": 8.991008991008982,
+      "dy": -4.495504495504491,
+      "distance": 10.052253645103951
     }
   ],
-  "dogFollowsAndStops": true,
+  "onlyCalmAllowedPosesObserved": [
+    "calm_cow_1",
+    "calm_sheep_47",
+    "calm_chicken_2",
+    "calm_chicken_7",
+    "calm_dog_6",
+    "calm_dog_5",
+    "calm_dog_4",
+    "calm_dog_3",
+    "calm_chicken_18",
+    "calm_chicken_19",
+    "calm_chicken_20",
+    "calm_chicken_3",
+    "calm_chicken_4",
+    "calm_chicken_5",
+    "calm_chicken_6",
+    "calm_chicken_8",
+    "calm_cow_7",
+    "calm_cow_8",
+    "calm_chicken_1",
+    "calm_cow_9",
+    "calm_cow_10",
+    "calm_sheep_48",
+    "calm_sheep_49",
+    "calm_sheep_50",
+    "calm_sheep_51",
+    "calm_sheep_52",
+    "calm_cow_2",
+    "calm_chicken_15",
+    "calm_chicken_16",
+    "calm_chicken_17",
+    "calm_cow_3",
+    "calm_cow_4",
+    "calm_cow_5",
+    "calm_sheep_33",
+    "calm_cow_6",
+    "calm_sheep_34",
+    "calm_sheep_35",
+    "calm_sheep_36",
+    "calm_sheep_37",
+    "calm_sheep_32"
+  ],
   "allThreeJoysAndCareComplete": true,
   "henHiddenOnlyWhileHeld": true,
   "pickupFramesObserved": [
@@ -46,115 +119,28 @@
     2,
     3
   ],
-  "reviewDoesNotCreateHistory": true,
+  "chickenHasPickupSetDownHeartWithoutFeed": true,
+  "dogFollowsPete": true,
+  "footfallsAtOriginalPitch": true,
+  "footfallsStopWhenWalkingStops": true,
+  "referenceSetDownReplacesGuessedCue": true,
   "saveFailureRetainsTextAndStopsDeparture": true,
   "savesBeforeSpring": true,
   "oneHistoryEntry": true,
   "remainsBathingAfter21Seconds": true,
-  "sourceAudioEvents": [
-    "original_title_recording",
-    "menu_select",
-    "menu_cursor",
-    "menu_cursor",
-    "menu_select",
-    "watering",
-    "step",
-    "watering",
-    "watering",
-    "watering",
-    "watering",
-    "watering",
-    "menu_select",
-    "step",
-    "step",
-    "brush_recorded",
-    "cow_moo",
-    "menu_select",
-    "step",
-    "step",
-    "brush_recorded",
-    "sheep_baa",
-    "menu_select",
-    "chicken_pickup",
-    "set_down",
-    "menu_cursor",
-    "menu_select",
-    "menu_select",
-    "step",
-    "step",
-    "step",
-    "step",
-    "step",
-    "step",
-    "door_open",
-    "step",
-    "step",
-    "door_close",
-    "water_splash"
-  ],
-  "recordedAudioNonSilent": {
-    "watering": {
-      "seconds": 0.56,
-      "rms": 0.07354668851195155
-    },
-    "chicken_pickup": {
-      "seconds": 0.78,
-      "rms": 0.13394152620916294
-    },
-    "set_down": {
-      "seconds": 0.3308843537414966,
-      "rms": 0.26942891893308424
-    },
-    "step": {
-      "seconds": 0.45,
-      "source": "footstep_single.wav"
-    },
-    "brush_recorded": {
-      "seconds": 1.2,
-      "rms": 0.07707859192458134
-    }
-  },
+  "doorEntranceReferenceUsed": true,
   "wholeOutputMuteWorks": true,
   "exportContainsLoggedDay": true,
   "diaryReturnWorks": true,
   "oldStorageRetained": true,
-  "onlyNewJournalKeyWritten": true,
-  "ps1BootPrecedesTitle": true,
-  "titleMenuHasKeyboardAndClickableChoices": true,
-  "animalsRoamBeyondOldTether": true,
-  "chickenHasNoFeedStage": true,
-  "springEntranceUsesDoorReference": true,
-  "savedDayContinuesInSpringWithoutDuplicate": true,
+  "onlyJournalKeyWritten": true,
+  "savedDayReopensInSpringWithoutDuplicate": true,
   "explicitNewEntryRetainsHistory": true,
   "noPageErrors": true,
   "noExternalRequests": true,
   "limitations": [
-    "Dog and care action cutouts retain video compression and slight edge residue.",
-    "Watering is a tonal-music-suppressed recording; brushing retains prior isolation.",
-    "The uploaded texture pages for clean dog sprites were not supplied."
-  ],
-  "knownPreviousDayBuildBackedUpAndUpdated": true,
-  "springLoopContinuesWhileDiaryOpen": true,
-  "audioSourceEvidence": {
-    "step": {
-      "source": "footstep_single.wav",
-      "authority": "User supplied as proper walking effect, 2026-12-11",
-      "sha256": "73c766b6f57ad9dfbec2e13f1f8ea8ec2a9b1e7741503a84e4dd68ac14ecee07",
-      "playbackRate": 1,
-      "detune": 0
-    },
-    "doorOpen": {
-      "source": "named/door_open.ogg",
-      "referenceMatchNCC": 0.6451565545,
-      "referenceTime": 6.53514739
-    },
-    "waterEntry": {
-      "source": "named/water_splash.ogg",
-      "referenceMatchNCC": 0.669964771,
-      "referenceTime": 9.1292517
-    },
-    "watering": "Original watering action processed to suppress tonal music; clean isolated original stem was not supplied."
-  },
-  "userSuppliedFootstepReplacesRejectedBankCue": true,
-  "audioRevision": "User-supplied WAV import and playback independently checked in SUPPLIED-SOUNDS-VERIFICATION.json; other full-day observations are retained from the preceding build."
+    "Cow, sheep and dog selected calm cycles still require owner visual approval.",
+    "Watering and chicken set-down are processed reference audio, not clean source stems.",
+    "Pete action cutouts retain original video compression."
+  ]
 }
