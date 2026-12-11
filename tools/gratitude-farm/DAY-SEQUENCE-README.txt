@@ -136,6 +136,8 @@ and splash cues. Arrival dissolves directly from the farm, and entry has
 no black-screen transition. His lower body is submerged; native calm bathing frames show his head above the surface.
 The pool and river use the still background artwork. Water shimmer, ripple
 and splash-particle effects have been removed; rising steam is retained.
+The owner's supplied Harvest Moon Spring Theme MP3 loops while on the farm,
+starting on entry and stopping when leaving for the title or hot spring.
 The owner's complete loop_clean.mp3 plays continuously in the spring,
 including when reopening a saved day. Sound on/off controls it along with
 the other audio; minimize pauses it, and leaving the spring stops it.

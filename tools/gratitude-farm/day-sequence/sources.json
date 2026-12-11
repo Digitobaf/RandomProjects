@@ -1010,7 +1010,8 @@
     "21ad12892a77abd417a010fe2ee4bc6d2d45acf0eb6e0bdcd51a1f177c3d70fb",
     "872fa33eb33fd0dc690850b103ea6641aa3464769537e332e8e38fa9b2955a2a",
     "e5a664b8effda72af07b9710dce69e490cd4949cb6be1cb3177094b57e15389d",
-    "2996e2007e6fc76aca0e8987ad9eefe6269b6d9cf950d36f1b8972d0103ffa50"
+    "2996e2007e6fc76aca0e8987ad9eefe6269b6d9cf950d36f1b8972d0103ffa50",
+    "3866897846908ecba4a9cadbc5b9761a74f1ae7d2be0f745c5493e9d69b5e7c7"
   ],
   "cowCapture": {
     "times": [
@@ -1073,6 +1074,13 @@
       "sha256": "94879e23109e612a83378c1b753cad296703fa55b65078872eb631c6c39ff9ec",
       "mime": "audio/mpeg",
       "authority": "User supplied clean hot spring background loop; retain original file, full duration and pitch."
+    },
+    "farm_theme": {
+      "name": "vidssave.com Harvest Moon Back to Nature Spring Theme Song 128KBPS.mp3",
+      "bytes": 2559123,
+      "sha256": "91cef7d56da24b8924a5ec1ba8c497012069e029587d924d4bb51dcc550679cc",
+      "mime": "audio/mpeg",
+      "origin": "Owner-supplied Harvest Moon Back to Nature Spring Theme Song. Original MP3, looped on farm entry, unchanged pitch and audio bytes."
     }
   },
   "calmAnimals": {
