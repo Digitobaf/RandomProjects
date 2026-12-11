@@ -14,20 +14,15 @@
  };
  function inside(x,y,points){let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;}
  function edgeDistance(x,y,a,b,rx,ry){const ax=(a[0]-x)/rx,ay=(a[1]-y)/ry,bx=(b[0]-x)/rx,by=(b[1]-y)/ry,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy)));return Math.hypot(ax+t*dx,ay+t*dy);}
- function clear(x,y,rx=7,ry=3,soil=false){
+ function clear(x,y,rx=7,ry=3){
   if(!inside(x,y,yard))return false;
   for(let i=0;i<yard.length;i++)if(edgeDistance(x,y,yard[i],yard[(i+1)%yard.length],rx,ry)<1)return false;
-  for(const [name,polygon] of Object.entries(structures)){
-   if(soil&&(name==='tomatoes'||name==='corn'))continue;
+  for(const polygon of Object.values(structures)){
    if(inside(x,y,polygon))return false;
    for(let i=0;i<polygon.length;i++)if(edgeDistance(x,y,polygon[i],polygon[(i+1)%polygon.length],rx,ry)<1)return false;
   }
   return true;
  }
- // Pete can stand on the soil between rows. Keep his feet clear of the
- // actual plant stems; NPCs stay outside the complete planted beds.
- const stems=[[84,154],[73,164],[100,162],[57,176],[88,176],[73,186],[137,173],[123,185],[157,183],[105,195],[144,195],[125,207]];
- function peteClear(x,y){return clear(x,y,7,3,true)&&stems.every(([u,v])=>Math.hypot((x-u)/10,(y-v)/5.5)>=1);}
  function segment(x1,y1,x2,y2,rx=7,ry=3,extra=()=>true){const distance=Math.hypot(x2-x1,y2-y1),steps=Math.max(1,Math.ceil(distance));for(let i=0;i<=steps;i++){const t=i/steps,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;if(!clear(x,y,rx,ry)||!extra(x,y))return false;}return true;}
  function path(from,to,rx,ry){
   if(segment(from.x,from.y,to.x,to.y,rx,ry))return [{...to}];
@@ -39,5 +34,5 @@
   }
   if(!goal)return [];const out=[{...to}];for(let p=goal;p&&(p.u||p.v);p=parents.get(key(p.u,p.v)))out.push({x:p.x,y:p.y});return out.reverse();
  }
- window.FarmGround={yard,structures,stems,peteClear,clear,segment,path,footprint:{cow:[22,8],sheep:[15,6],chicken:[11,4],dog:[11,4]}};
+ window.FarmGround={yard,structures,clear,segment,path,footprint:{cow:[22,8],sheep:[15,6],chicken:[11,4],dog:[11,4]}};
 })();

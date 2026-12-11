@@ -112,7 +112,17 @@
 
  }
  hooks.onFrame=updateDay;
+ function drawWaterLanding(){
+  if(stage!=='watering')return;
+  const t=(tick-waterAt)%1.25;if(t<.3||t>.85)return;
+  // Continue the recorded droplets to the tomato foliage. The source cutout
+  // ends before contact, so a short native-palette particle tail supplies it.
+  const [x,y]=DATA.wateringPosition.target,colors=['#b7d0c3','#d4e1d6','#96b9b1'];
+  for(let i=0;i<9;i++){const f=((t-.3)*3+i/9)%1;g.fillStyle=colors[i%3];g.fillRect(Math.round(x+5*(1-f)+(i%3-1)*1.4),Math.round(y-13*(1-f)),1,2);}
+  g.fillStyle=colors[1];g.fillRect(x-1,y,2,1);g.fillRect(x+2,y-1,1,1);
+ }
  function renderFarmUI(now){
+  drawWaterLanding();
   drawHud();
   if(stage==='watering'){message(['A quiet start to the day.','Pete waters the tomatoes.','Press Enter when you are ready to write.']);}
   else if(stage==='joy'){

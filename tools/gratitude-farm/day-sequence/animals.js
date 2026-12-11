@@ -35,16 +35,16 @@
   const cans=[[[34,22],[37,20],[44,22],[46,27],[46,33],[52,34],[54,37],[50,38],[44,36],[36,36],[34,32]],[[34,12],[39,9],[44,10],[46,16],[51,18],[52,21],[47,24],[39,25],[34,21]],[[33,10],[39,9],[44,10],[46,16],[51,17],[52,21],[47,24],[39,25],[34,22]],[[34,22],[39,20],[45,22],[47,28],[47,33],[53,34],[55,38],[50,39],[44,36],[36,36],[34,32]]];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    const i=(y*w+x)*4,r=p[i],green=p[i+1],b=p[i+2],soil=r>b*1.55&&green>b*1.5&&r>70&&r<green*1.6,red=r>green*1.6;
-   let region,protectedCore;
+   let region,protectedCore,waterSpray=false;
    if(info.kind==='water'){
-    const spray=index===1||index===2;region=inPolygon(x,y,waterBody)||inPolygon(x,y,cans[index])||(spray&&x>=34&&x<=60&&y>=20&&y<=44&&b>r*.82&&green>r*.88);
+    const spray=index===1||index===2;waterSpray=spray&&x>=34&&x<=60&&y>=20&&y<=44&&b>r*.64&&green>r*.88;region=inPolygon(x,y,waterBody)||inPolygon(x,y,cans[index])||waterSpray;
     protectedCore=x>=18&&x<=35&&y>=22&&y<=37;
    }else{
     region=inPolygon(x,y,person)||(info.kind==='pickup'&&x>=10&&x<=31&&y>=17&&y<=54);
     protectedCore=x>=20&&x<=38&&y>=24&&y<=43;
     if(info.kind==='feed')protectedCore=protectedCore||(x>=16&&x<=35&&y>=16&&y<=38);
    }
-   p[i+3]=region&&(!soil||protectedCore||red)?255:0;
+   p[i+3]=region&&(!soil||protectedCore||red||waterSpray)?255:0;
   }
   c.putImageData(im,0,0);if(!info.flip)return surface;
   const flipped=document.createElement('canvas');flipped.width=w;flipped.height=h;const f=flipped.getContext('2d');f.translate(w,0);f.scale(-1,1);f.drawImage(surface,0,0);return flipped;
@@ -133,7 +133,7 @@
   }
  }
  // The dog retraces Pete's footsteps instead of taking a straight line through the yard.
- allowed=(x,y)=>FarmGround.peteClear(x,y)&&!animals.some(a=>a.id!=='dog'&&Math.pow((x-a.x)/(a.radius+3),2)+Math.pow((y-a.y)/(a.radius*.55+3),2)<1);
+ allowed=(x,y)=>FarmGround.clear(x,y)&&!animals.some(a=>a.id!=='dog'&&Math.pow((x-a.x)/(a.radius+3),2)+Math.pow((y-a.y)/(a.radius*.55+3),2)<1);
  function resetTrail(){const dog=states.find(s=>s.type==='dog');trail.length=0;trailPete={x:farmer.x,y:farmer.y};if(dog)trail.push({x:dog.animal.x,y:dog.animal.y},{...trailPete});dogActive=false;}
  function followDog(dt){
   const s=states.find(s=>s.type==='dog');if(!s)return;

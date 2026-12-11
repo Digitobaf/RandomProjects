@@ -6,41 +6,42 @@
   "bootStartsWithoutInput": true,
   "complete14SecondBootBeforeTitle": true,
   "earlyEnterCannotSkipBootOrIntro": true,
-  "oneNativePromptOverPromptFreeLoop": true,
+  "oneRecordedPromptWithNoAddedOverlay": true,
   "noNewGameOrContinueMenu": true,
   "startOpensFarmDirectly": true,
-  "startsWateringTomatoes": true,
+  "startsWateringTomatoesFromOutsideBothBeds": true,
+  "lowerWaterDropletsPreserved": true,
   "tenMinuteRoamingWithNoStructureOrCropFootprintCrossings": true,
   "animalTravelBounds": {
     "cow": [
-      163.90208330943548,
-      261.8027425917065,
-      99.6076792684412,
-      210.37985249686102
+      155.14610122612055,
+      267.3654305139267,
+      98.4071136939885,
+      158.10417261244817
     ],
     "sheep": [
-      110.74407355602847,
-      281.539315763047,
-      91.21109507281922,
-      207.36765269347947
+      99.18654339491262,
+      227.30607718155278,
+      101.5891084090554,
+      176.50803249534746
     ],
     "hen": [
-      141.94718175368413,
-      264.7465047848155,
-      136.01783410884232,
-      214.83167299573358
+      150.1108836311229,
+      266.8091791998315,
+      123.81104498820815,
+      214.89278364546536
     ],
     "hen2": [
-      89.68438427944713,
-      272.01265564982447,
-      99.39006497201808,
-      191.81847158058153
+      138.3664933622083,
+      298.5451840440584,
+      99.37031929341452,
+      213.93689566177414
     ],
     "dog": [
-      141.34166246078468,
-      145.72969706818415,
-      148.31188799824903,
-      153.37500485294075
+      146,
+      146,
+      148,
+      148
     ]
   },
   "fourDirectionWalking": [
@@ -73,18 +74,15 @@
     "calm_cow_1",
     "calm_sheep_47",
     "calm_chicken_2",
-    "calm_chicken_7",
-    "calm_dog_6",
-    "calm_dog_5",
-    "calm_dog_4",
+    "calm_chicken_6",
     "calm_dog_3",
+    "calm_chicken_7",
     "calm_chicken_18",
     "calm_chicken_19",
     "calm_chicken_20",
     "calm_chicken_3",
     "calm_chicken_4",
     "calm_chicken_5",
-    "calm_chicken_6",
     "calm_chicken_8",
     "calm_cow_7",
     "calm_cow_8",
@@ -101,12 +99,12 @@
     "calm_chicken_16",
     "calm_chicken_17",
     "calm_cow_3",
-    "calm_cow_4",
-    "calm_cow_5",
     "calm_sheep_33",
-    "calm_cow_6",
+    "calm_cow_4",
     "calm_sheep_34",
+    "calm_cow_5",
     "calm_sheep_35",
+    "calm_cow_6",
     "calm_sheep_36",
     "calm_sheep_37",
     "calm_sheep_32"
@@ -142,5 +140,9 @@
     "Cow, sheep and dog selected calm cycles still require owner visual approval.",
     "Watering and chicken set-down are processed reference audio, not clean source stems.",
     "Pete action cutouts retain original video compression."
-  ]
+  ],
+  "bootThenNatsumeThenGameTitleVerified": true,
+  "addedStartPromptLayerRemoved": true,
+  "waterParticlesReachTomatoFoliage": true,
+  "PeteFootprintOutsideBothCropBeds": true
 }

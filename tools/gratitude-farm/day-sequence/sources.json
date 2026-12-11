@@ -804,7 +804,8 @@
   "replaceablePrograms": [
     "80db2f2af64bfd76e54db2d290ce5a79907053656cad99d4f94e2c45ae68b183",
     "0d813f8b7a1cd40b4a17d6f78ccc4f40de13c6cb3d66a9d4ce5401f58a0f15a4",
-    "6148a74c43acebed6aa503d78e737893aa3e6581d1e2ea3701c2e13706d68d4f"
+    "6148a74c43acebed6aa503d78e737893aa3e6581d1e2ea3701c2e13706d68d4f",
+    "5dc3a371a71368e05739e943830b149b4b26f1bb26354e21689fcf4a5ed9352f"
   ],
   "cowCapture": {
     "times": [
@@ -1574,15 +1575,8 @@
   },
   "titleControls": {
     "backgroundLoopStart": 15,
-    "backgroundLoopEnd": 30,
+    "backgroundLoopEnd": 65.8,
     "readyAt": 15,
-    "promptCaptureTime": 195,
-    "promptCrop": [
-      73,
-      151,
-      164,
-      18
-    ],
     "nativeSize": [
       320,
       240
@@ -1590,12 +1584,12 @@
   },
   "wateringPosition": {
     "feet": [
-      120,
-      178
+      126,
+      159
     ],
     "target": [
       100,
-      156
+      151
     ],
     "crop": "tomatoes"
   },

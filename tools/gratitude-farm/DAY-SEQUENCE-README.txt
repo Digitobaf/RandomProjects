@@ -45,11 +45,12 @@ sound play the video muted; the first pointer/key interaction enables sound
 without restarting or skipping the boot. The original title introduction
 follows. Controls remain inactive until the title is actually ready.
 
-One prompt is taken from the original title recording. The animated
-backdrop loops a verified prompt-free passage; the prompt cannot duplicate
-recorded text. Press Start/Enter opens the farm directly. New Game and
-Continue have been removed at the owner's request. Returning to Title does
-not replay the console boot. The original music has its independent loop.
+The sequence is PS1 boot, the original Natsume logo introduction, then the
+game's title screen. The original recording owns its Press Start prompt;
+no extracted, generated or font-rendered prompt is drawn over it. Its
+original animation plays through before looping. Press Start/Enter opens
+the farm directly. New Game and Continue remain removed. Returning to
+Title does not replay the console boot. Music has its independent loop.
 
 FARM AND CARE
 Pete starts beside the tomatoes, with the pour aimed at the planted tile.
@@ -60,8 +61,10 @@ Animals begin in separate parts of the yard. Every route is checked along
 its complete length with the animal's ground footprint against the yard
 boundary, house, barn, crates, mailbox, trough, coop and crop beds. The dog
 can detour around an obstacle rather than cutting through it. Pete's path
-planner uses the same structures; he can stand on soil between crop rows,
-with a separate check that keeps his feet off plant stems. Resting, walking and pecking use calm
+planner uses the same full planted-bed and structure exclusions. Pete
+stands outside both beds while watering. The action mask retains the lower
+water droplets rather than clipping their gray edges. A short particle tail
+in the source water palette carries the pour onto the tomato foliage. Resting, walking and pecking use calm
 sprites only. The approved chicken study is now merged into the farm,
 without rescaling or changing its walk cycle, anchors or cadence.
 
