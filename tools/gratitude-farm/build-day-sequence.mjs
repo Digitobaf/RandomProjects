@@ -37,7 +37,7 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  if(!data.titleVideo||!data.gameplayVideo)throw Error('The approved farm must include both original recordings. No files changed.');
  delete data.images.horse;delete data.audio.chicken_cluck;
  data.animalMotion={poses:spec.poses,species:spec.species,peteEmote:spec.peteEmote,dogCapture:spec.dogCapture,watering:spec.watering,pickup:spec.pickup,cowCapture:spec.cowCapture,pickupVideo:'data:video/mp4;base64,'+pickup.toString('base64')};
- data.calmAnimals=spec.calmAnimals;data.titleControls=spec.titleControls;data.wateringPosition=spec.wateringPosition;
+ data.calmAnimals=spec.calmAnimals;data.titleControls=spec.titleControls;data.wateringPosition=spec.wateringPosition;data.fieldIdle=spec.fieldIdle;
  // Register the additive controllers in the SAME script turn as the base.
  // Image load callbacks must not start the old media loader between scripts.
  const modules=['ground.js','animals.js','spring.js','app.js','startup.js'].map(n=>fs.readFileSync(path.join(payload,n),'utf8')).join('\n');

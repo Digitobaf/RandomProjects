@@ -1,7 +1,7 @@
 {
   "approvedPeteWalkUnchanged": true,
   "approvedChickenPixelsAnchorsCyclesCadenceRetained": true,
-  "newCalmSpriteChecksumsVerified": 60,
+  "newCalmSpriteChecksumsVerified": 61,
   "suppliedWavBytesUnchanged": true,
   "bootStartsWithoutInput": true,
   "complete14SecondBootBeforeTitle": true,
@@ -27,10 +27,10 @@
       211.73382519599855
     ],
     "hen": [
-      139.91737422681538,
-      273.9240564366947,
-      150.83266029676167,
-      214.94424625404966
+      139.91737422681544,
+      273.92405643669474,
+      150.83266029676162,
+      214.9442462540496
     ],
     "hen2": [
       105.63444370803256,
@@ -76,12 +76,15 @@
     "calm_sheep_50",
     "calm_chicken_2",
     "calm_chicken_8",
-    "calm_dog_1",
+    "calm_dog_3",
     "calm_chicken_7",
     "calm_sheep_51",
     "calm_chicken_6",
     "calm_sheep_47",
+    "calm_dog_65",
+    "calm_dog_66",
     "calm_chicken_18",
+    "calm_dog_67",
     "calm_chicken_19",
     "calm_chicken_20",
     "calm_chicken_3",

@@ -5,9 +5,12 @@
   "nativeFrames": 17,
   "observedPoses": 16,
   "feetFixedOutsideCropBeds": [
-    126,
-    143
+    118,
+    151
   ],
+  "lateDropletsOnVisibleTomatoPlant": 29,
+  "lateDropletCount": 35,
+  "plantOverlapFraction": 0.8285714285714286,
   "recordedDropletsReachTomatoes": true,
   "wateringCueCount": 4,
   "fullWavAtOriginalPitch": true,

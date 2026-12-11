@@ -253,6 +253,34 @@
       "bytes": 1169,
       "sha256": "12a1b22b5ac0b36e2521e4fc4a7f582d776da54304c25a3eae32d272d3158f2b",
       "mime": "image/png"
+    },
+    "field_pete_idle_0": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/idle_emote_front/idle_emote_front_00.png",
+      "bytes": 1717,
+      "sha256": "08ffa2a5548028d35777d3556a0555fde033ba1e13c23f52db43629e0f197400",
+      "mime": "image/png"
+    },
+    "field_pete_idle_1": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/idle_emote_front/idle_emote_front_01.png",
+      "bytes": 1824,
+      "sha256": "26b61128bcfa98d454d29c32d156144ab4c8b2260184900ee6c19ec69b3a9321",
+      "mime": "image/png"
+    },
+    "field_pete_idle_2": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/idle_emote_front/idle_emote_front_02.png",
+      "bytes": 1868,
+      "sha256": "cc0e5fbdba41030a3feba91a74e99a3b7a2c32058a9ec1526848ec69c67fc42c",
+      "mime": "image/png"
+    },
+    "field_pete_idle_3": {
+      "group": "sprites",
+      "path": "gratitude_farm_pack/walk/idle_emote_front/idle_emote_front_03.png",
+      "bytes": 1871,
+      "sha256": "1dcd332e70e65847f02b3511b472b62694962f62865932eb4566e96bb1ec4783",
+      "mime": "image/png"
     }
   },
   "poses": {
@@ -977,7 +1005,8 @@
     "e939c06204939d9ba7a5f34d92bf9a74585af937457d6c5cb966b96191d83fe2",
     "dc05b9264521b7a08e22c32cc256b625b3b6a7b93e672ecb7a841f870bb1f812",
     "e6aa72ee1c681e28396c6c4c70fa53f49f1be91061b435d102e585571432dde1",
-    "6be397cf3d2b041b507d7c40fee9cb171626fe0367cec87c99af07da68b40cce"
+    "6be397cf3d2b041b507d7c40fee9cb171626fe0367cec87c99af07da68b40cce",
+    "6db9cf4d4c70d2861c1ed20fe5436ccabbe2c1560e38c9538ffb98c14add044e"
   ],
   "cowCapture": {
     "times": [
@@ -1817,6 +1846,19 @@
           20,
           24
         ]
+      },
+      "calm_dog_2": {
+        "path": "gratitude_farm_pack/pete_dog_animals/dog/0262/0262_002-(4bp).png",
+        "bytes": 823,
+        "sha256": "65e85755bd6ce58f76ec0e2a4edcb058d00e8bae0e13bbf51de4e93a3e739ba6",
+        "size": [
+          32,
+          34
+        ],
+        "anchor": [
+          20,
+          31
+        ]
       }
     },
     "species": {
@@ -1972,12 +2014,12 @@
   },
   "wateringPosition": {
     "feet": [
-      126,
-      143
+      118,
+      151
     ],
     "target": [
       100,
-      151
+      156
     ],
     "crop": "tomatoes"
   },
@@ -2465,5 +2507,142 @@
     "bytes": 5971023,
     "sha256": "9bcc35635e9dbf3f1ed431e51e6b705406b63329261b33086ce867f0b43b5a15",
     "authority": "User supplied watering demonstration, 2026-12-11."
+  },
+  "fieldIdle": {
+    "peteFrames": [
+      {
+        "key": "field_pete_idle_0",
+        "anchor_feet": [
+          16,
+          41
+        ],
+        "draw_size": [
+          32,
+          42
+        ]
+      },
+      {
+        "key": "field_pete_idle_1",
+        "anchor_feet": [
+          16,
+          42
+        ],
+        "draw_size": [
+          33,
+          43
+        ]
+      },
+      {
+        "key": "field_pete_idle_2",
+        "anchor_feet": [
+          16,
+          43
+        ],
+        "draw_size": [
+          32,
+          44
+        ]
+      },
+      {
+        "key": "field_pete_idle_3",
+        "anchor_feet": [
+          15,
+          43
+        ],
+        "draw_size": [
+          31,
+          44
+        ]
+      }
+    ],
+    "peteCycle": [
+      {
+        "frame": 0,
+        "hold": 0.5
+      },
+      {
+        "frame": 1,
+        "hold": 0.22
+      },
+      {
+        "frame": 2,
+        "hold": 0.3
+      },
+      {
+        "frame": 3,
+        "hold": 0.14
+      },
+      {
+        "frame": 2,
+        "hold": 0.18
+      },
+      {
+        "frame": 1,
+        "hold": 0.22
+      },
+      {
+        "frame": 0,
+        "hold": 0.8
+      },
+      {
+        "frame": 1,
+        "hold": 0.22
+      },
+      {
+        "frame": 2,
+        "hold": 0.28
+      },
+      {
+        "frame": 3,
+        "hold": 0.14
+      },
+      {
+        "frame": 2,
+        "hold": 0.18
+      },
+      {
+        "frame": 1,
+        "hold": 0.22
+      }
+    ],
+    "dogCycle": [
+      {
+        "key": "calm_dog_3",
+        "hold": 0.65
+      },
+      {
+        "key": "calm_dog_65",
+        "hold": 0.18
+      },
+      {
+        "key": "calm_dog_66",
+        "hold": 0.18
+      },
+      {
+        "key": "calm_dog_67",
+        "hold": 0.24
+      },
+      {
+        "key": "calm_dog_3",
+        "hold": 0.95
+      },
+      {
+        "key": "calm_dog_65",
+        "hold": 0.18
+      },
+      {
+        "key": "calm_dog_66",
+        "hold": 0.18
+      },
+      {
+        "key": "calm_dog_65",
+        "hold": 0.18
+      },
+      {
+        "key": "calm_dog_3",
+        "hold": 0.65
+      }
+    ],
+    "source": "Native calm standing/head/blink poses only. Feet stay fixed; no bobbing or scaled sprites. Walking and tool actions keep priority."
   }
 }

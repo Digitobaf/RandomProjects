@@ -35,7 +35,7 @@ with sync_playwright() as p:
     while page.evaluate("FarmDay.status().stage==='watering'"):
         state=page.evaluate('FarmDay.status()')
         poses.add(state['waterPose'])
-        assert page.evaluate('FarmGround.clear(farmer.x,farmer.y) && farmer.x===126 && farmer.y===143 && !farmer.moving')
+        assert page.evaluate('FarmGround.clear(farmer.x,farmer.y) && farmer.x===118 && farmer.y===151 && !farmer.moving')
         if state['waterPose']=='day_water_12':
             page.locator('#screen').screenshot(path='/workspace/gratitude-day-sequence/review/new-watering-tomatoes.png')
         assert time.monotonic()<end
@@ -60,15 +60,21 @@ with sync_playwright() as p:
             skin=sum(1 for y in range(27,37) for x in range(40,55) if (lambda c:c[3] and c[0]>120 and c[1]>90 and c[2]>65)(im.getpixel((x,y))))
             assert skin>35,('First frame must face the crops throughout the loop',skin)
         sheet.paste(im.resize((210,210),Image.Resampling.NEAREST),(i%6*210,i//6*210),im.resize((210,210),Image.Resampling.NEAREST))
-        if i in [12,13]:
+        if i in [12,13,14]:
             for y in range(58,70):
-                for x in range(8,35):
-                    if im.getpixel((x,y))[3]: landing.append((126+x-f['anchor'][0],143+y-f['anchor'][1]))
+                for x in range(70):
+                    if im.getpixel((x,y))[3]: landing.append((118+x-f['anchor'][0],151+y-f['anchor'][1]))
     assert len(landing)>8,landing
-    assert any(abs(x-100)<=7 and abs(y-151)<=7 for x,y in landing),landing
+    bg=Image.open(BytesIO(base64.b64decode(data['images']['farm'].split(',',1)[1]))).convert('RGB').resize((384,288),Image.Resampling.NEAREST)
+    def plant_pixel(x,y):
+        if not (90<=x<=110 and 145<=y<=164):return False
+        r,g,b=bg.getpixel((x,y))
+        return (g>r*1.05 and g>b*1.3) or (r>g*1.2 and r>b*1.8 and r>100)
+    plant_hits=sum(plant_pixel(x,y) for x,y in landing)
+    assert plant_hits/len(landing)>=.75,(plant_hits,len(landing),landing)
     sheet.save('/workspace/gratitude-day-sequence/review/new-watering-cutouts.png')
     assert not errors,errors
     browser.close()
-report={'suppliedVideoSha256':spec['wateringRecording']['sha256'],'suppliedWavSha256':spec['looseAudio']['watering']['sha256'],'sourceBytesUnchanged':True,'nativeFrames':len(frames),'observedPoses':len(poses),'feetFixedOutsideCropBeds':[126,143],'recordedDropletsReachTomatoes':True,'wateringCueCount':len(calls),'fullWavAtOriginalPitch':True,'noPageErrors':True}
+report={'suppliedVideoSha256':spec['wateringRecording']['sha256'],'suppliedWavSha256':spec['looseAudio']['watering']['sha256'],'sourceBytesUnchanged':True,'nativeFrames':len(frames),'observedPoses':len(poses),'feetFixedOutsideCropBeds':[118,151],'lateDropletsOnVisibleTomatoPlant':plant_hits,'lateDropletCount':len(landing),'plantOverlapFraction':plant_hits/len(landing),'recordedDropletsReachTomatoes':True,'wateringCueCount':len(calls),'fullWavAtOriginalPitch':True,'noPageErrors':True}
 (repo/'tools/gratitude-farm/WATERING-REFERENCE-VERIFICATION.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))

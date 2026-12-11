@@ -59,6 +59,9 @@ Title does not replay the console boot. Music has its independent loop.
 FARM AND CARE
 Pete starts beside the tomatoes, with the pour aimed at the planted tile.
 His approved four-direction PNG walking cycle, pace and anchors are intact.
+While a joy is being written, native standing/head/blink poses animate Pete
+and the dog looks around and shifts its head. Their feet and ground shadows
+stay planted; the old raised-arm gesture and single-frame dog wait are gone.
 The dog follows his trail at its walking-pose cadence. The horse is absent.
 
 Animals begin in separate parts of the yard. Every route is checked along
@@ -69,7 +72,9 @@ planner uses the same full planted-bed and structure exclusions. Pete
 stands outside both beds while watering. The watering action now uses the owner's dedicated demonstration, with
 the black video sidebars excluded. Seventeen native frames retain the full
 lift, tilt, pour and lower motion, including actual falling droplets and
-the landing splash. There is no generated particle tail. Resting, walking and pecking use calm
+the landing splash. The late drops now land on the visible leaves and fruit
+of the rightmost tomato, checked against the actual plant pixels. There is
+no generated particle tail. Resting, walking and pecking use calm
 sprites only. The approved chicken study is now merged into the farm,
 without rescaling or changing its walk cycle, anchors or cadence.
 

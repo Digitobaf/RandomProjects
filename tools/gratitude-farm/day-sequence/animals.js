@@ -136,16 +136,19 @@
  visit=function(a){const s=states.find(s=>s.animal===a);if(s&&(s.type==='cow'||s.type==='sheep')&&!approach(s)){setHelp('There is no clear space beside the animal yet. Try the visit again in a moment.');return;}baseVisit(a);};
  // The dog retraces Pete's footsteps instead of taking a straight line through the yard.
  allowed=(x,y)=>FarmGround.clear(x,y)&&!animals.some(a=>a.id!=='dog'&&Math.pow((x-a.x)/(a.radius+3),2)+Math.pow((y-a.y)/(a.radius*.55+3),2)<1);
- function resetTrail(){const dog=states.find(s=>s.type==='dog');trail.length=0;trailPete={x:farmer.x,y:farmer.y};if(dog)trail.push({x:dog.animal.x,y:dog.animal.y},{...trailPete});dogActive=false;}
+ function restFrame(cycle,t){let left=t%cycle.reduce((sum,f)=>sum+f.hold,0);for(const f of cycle){if(left<f.hold)return f;left-=f.hold;}return cycle[0];}
+ function resetTrail(){const dog=states.find(s=>s.type==='dog');if(dog)dog.restSince=clock;trail.length=0;trailPete={x:farmer.x,y:farmer.y};if(dog)trail.push({x:dog.animal.x,y:dog.animal.y},{...trailPete});dogActive=false;}
  function followDog(dt){
   const s=states.find(s=>s.type==='dog');if(!s)return;
   if(!trailPete||Math.hypot(farmer.x-trailPete.x,farmer.y-trailPete.y)>=1){trailPete={x:farmer.x,y:farmer.y};trail.push({...trailPete});}
   const a=s.animal,remaining=()=>{let p=a,total=0;for(const q of trail){total+=Math.hypot(q.x-p.x,q.y-p.y);p=q;}return total;};
-  const motion=DATA.calmAnimals.motion.dog;dogActive=!paused&&remaining()>29;let budget=paused?0:Math.min(Math.max(0,remaining()-28),dt*motion.pixelsPerPose*motion.posesPerSecond),walked=0;
+  const motion=DATA.calmAnimals.motion.dog;dogActive=!paused&&(remaining()>29||(dogActive&&remaining()>28.05));let budget=dogActive?Math.min(Math.max(0,remaining()-28),dt*motion.pixelsPerPose*motion.posesPerSecond):0,walked=0;
   while(budget>0&&trail.length){const q=trail[0],dx=q.x-a.x,dy=q.y-a.y,distance=Math.hypot(dx,dy);if(distance<.01){trail.shift();continue;}const amount=Math.min(distance,budget),x=a.x+dx/distance*amount,y=a.y+dy/distance*amount;if(!FarmGround.segment(a.x,a.y,x,y,...FarmGround.footprint.dog)){
     const i=trail.findIndex(p=>FarmGround.clear(p.x,p.y,...FarmGround.footprint.dog));const detour=i<0?[]:FarmGround.path(a,trail[i],...FarmGround.footprint.dog);if(detour.length){trail.splice(0,i+1,...detour);}dogActive=false;break;
    }a.x=x;a.y=y;s.flip=dx>0;s.view=dy<0?'back':'front';walked+=amount;budget-=amount;if(amount>=distance-.001)trail.shift();}
-  s.distance+=walked;s.moved+=walked;const family=cfg.species.dog[s.view];pose(s,walked>0?family.walk[Math.floor(s.distance/DATA.calmAnimals.motion.dog.pixelsPerPose)%family.walk.length]:family.idle[Math.floor(clock*3)%family.idle.length]);
+  s.distance+=walked;s.moved+=walked;const family=cfg.species.dog[s.view];
+  if(walked>.001){s.restSince=clock;pose(s,family.walk[Math.floor(s.distance/DATA.calmAnimals.motion.dog.pixelsPerPose)%family.walk.length]);}
+  else{const rest=clock-(s.restSince??clock);if(rest<.7)pose(s,family.stand);else if(rest<.86&&s.view==='back')pose(s,'calm_dog_2');else{s.view='front';pose(s,restFrame(DATA.fieldIdle.dogCycle,Math.max(0,rest-.86)).key);}}
  }
  function update(now){
   const dt=previous?Math.min(.05,(now-previous)/1000):0;previous=now;if(!paused)clock+=dt;
@@ -176,14 +179,15 @@
    }
    approach(s);
   }
-  selectedPetePose=null;const rest=clock-lastPeteMove;
-  if(!farmer.moving&&!care&&rest>5){const t=(rest-5)%13;if(t<.85)selectedPetePose=cfg.peteEmote[t<.22||t>.62?0:1];}
+  selectedPetePose=null;
+  if(hooks.waiting&&!farmer.moving&&!care&&clock-lastPeteMove>.7&&['NW','NE'].includes(farmer.facing)){farmer.facing='SW';farmer.flip=false;}
+  if(!farmer.moving&&!care&&!['NW','NE'].includes(farmer.facing))selectedPetePose=DATA.fieldIdle.peteFrames[restFrame(DATA.fieldIdle.peteCycle,clock-lastPeteMove).frame];
  }
  drawFarmer=function(){
   if(hooks.petePose&&!farmer.moving){const f=hooks.petePose;g.save();g.translate(Math.round(farmer.x),Math.round(farmer.y));if(f.flip??farmer.flip)g.scale(-1,1);g.drawImage(IM[f.key],-f.anchor_feet[0],-f.anchor_feet[1]);g.restore();return;}
   if(!installed||farmer.moving||care){approvedDrawFarmer();return;}
-  if(selectedPetePose){DATA.idleDown=selectedPetePose;DATA.idleUp=selectedPetePose;}
-  try{approvedDrawFarmer();}finally{DATA.idleDown=baseIdleDown;DATA.idleUp=baseIdleUp;}
+  if(selectedPetePose){const f=selectedPetePose;g.save();g.translate(Math.round(farmer.x),Math.round(farmer.y));if(farmer.flip)g.scale(-1,1);g.drawImage(IM[f.key],-f.anchor_feet[0],-f.anchor_feet[1]);g.restore();return;}
+  approvedDrawFarmer();
  };
  drawFarm=function(now){
   if(!installed){approvedDrawFarm(now);return;}
@@ -198,7 +202,7 @@
  const baseActor=actor;
  actor=function(key,anchor,x,y,flip=false){const s=states.find(s=>s.pose===key&&s.animal.x===x&&s.animal.y===y);baseActor(key,anchor,x,y,s?s.flip:flip);};
  function reset(){clock=0;lastPeteMove=0;previous=0;keys.clear();route=[];care=null;pendingAnimal=null;reaction=null;farmer.x=187;farmer.y=164;farmer.distance=0;farmer.moving=false;for(const s of states){[s.animal.x,s.animal.y]=s.home;s.travel=null;s.nextMove=s.type==='dog'?Infinity:1+random()*5;approach(s);}resetTrail();}
- window.FarmActors={hooks,status:()=>({ready:installed,clock,dogActive,animals:states.map(s=>({id:s.animal.id,x:s.animal.x,y:s.animal.y,pose:s.pose,view:s.view,flip:s.flip,moved:s.moved,changes:s.changes,approach:s.animal.approach?[...s.animal.approach]:null,brushingSide:s.animal.brushingSide||null})),events:[...log]}),reset,place(id,x,y){const s=states.find(s=>s.animal.id===id);if(s){s.animal.x=x;s.animal.y=y;s.home=[x,y];s.travel=null;approach(s);}},placeDog(x,y){const s=states.find(s=>s.type==='dog');if(!s)return;s.animal.x=x;s.animal.y=y;resetTrail();},resetTrail};
+ window.FarmActors={hooks,status:()=>({ready:installed,clock,dogActive,petePose:(hooks.petePose||selectedPetePose)?.key||null,animals:states.map(s=>({id:s.animal.id,x:s.animal.x,y:s.animal.y,pose:s.pose,view:s.view,flip:s.flip,moved:s.moved,changes:s.changes,approach:s.animal.approach?[...s.animal.approach]:null,brushingSide:s.animal.brushingSide||null})),events:[...log]}),reset,place(id,x,y){const s=states.find(s=>s.animal.id===id);if(s){s.animal.x=x;s.animal.y=y;s.home=[x,y];s.travel=null;approach(s);}},placeDog(x,y){const s=states.find(s=>s.type==='dog');if(!s)return;s.animal.x=x;s.animal.y=y;resetTrail();},resetTrail};
  async function boot(){
   while(!ready)await new Promise(resolve=>requestAnimationFrame(resolve));resizePoses();
   await extractDog();animals.forEach(addState);installed=true;resetTrail();log.push('native_animals_ready');window.dispatchEvent(new Event('farm-actors-ready'));refreshStart();
