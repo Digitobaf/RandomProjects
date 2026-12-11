@@ -15,24 +15,35 @@
   ],
   "updatesAtMinuteChange": true,
   "hudLinesCentered": true,
-  "nativeHeart": {
+  "glossyRedHeart": {
     "glyph": [
-      8,
-      8
+      144,
+      118
     ],
     "reaction": [
-      18,
-      18
+      22,
+      20
     ],
     "icon": [
       20,
       20
     ],
-    "darkPixelsRetained": 5,
-    "bottomPointPixels": 1,
-    "exactNearestScaling": true,
-    "reactionBorder": 0,
-    "iconBorder": 0
+    "reactionPixels": {
+      "red": 207,
+      "shine": 14,
+      "tip": 23,
+      "leftLobe": 67,
+      "rightLobe": 66,
+      "border": 0
+    },
+    "iconPixels": {
+      "red": 138,
+      "shine": 8,
+      "tip": 6,
+      "leftLobe": 47,
+      "rightLobe": 48,
+      "border": 0
+    }
   },
   "noPageErrors": true
 }

@@ -1009,7 +1009,8 @@
     "6db9cf4d4c70d2861c1ed20fe5436ccabbe2c1560e38c9538ffb98c14add044e",
     "21ad12892a77abd417a010fe2ee4bc6d2d45acf0eb6e0bdcd51a1f177c3d70fb",
     "872fa33eb33fd0dc690850b103ea6641aa3464769537e332e8e38fa9b2955a2a",
-    "e5a664b8effda72af07b9710dce69e490cd4949cb6be1cb3177094b57e15389d"
+    "e5a664b8effda72af07b9710dce69e490cd4949cb6be1cb3177094b57e15389d",
+    "2996e2007e6fc76aca0e8987ad9eefe6269b6d9cf950d36f1b8972d0103ffa50"
   ],
   "cowCapture": {
     "times": [
@@ -2046,6 +2047,13 @@
       "sha256": "33e3898095c6c0fc85ddb26c3450a0e77011b57f9e7a1b60380969fa7ab2f4bb",
       "mime": "image/png",
       "origin": "Generated spring: owner-approved layout, nighttime lighting matched to the supplied game reference; bright pale water, dark natural greens, no added lamps."
+    },
+    "glossy_heart": {
+      "path": "art/heart-red-2c69cc9afbba7898a1fa3ef9.png",
+      "bytes": 561663,
+      "sha256": "2c69cc9afbba7898a1fa3ef96187069729c0ab5477d71ffe05b0f32a235694f5",
+      "mime": "image/png",
+      "origin": "Generated transparent glossy red heart matched to the owner reference: rounded lobes, white upper-left shine, deeper red lower/right shading."
     }
   },
   "springScene": {

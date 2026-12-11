@@ -50,13 +50,13 @@
   panel(295,7,82,32);text(day,295+(82-plain(day).length*8)/2,10);text(clock,295+(82-plain(clock).length*8)/2,24);
  }
  function makeIcons(){
-  const tile=document.createElement('canvas');tile.width=12;tile.height=10;const q=tile.getContext('2d');q.drawImage(IM.day_icons,160,8,12,10,0,0,12,10);
-  const pixels=q.getImageData(0,0,12,10).data;let left=12,top=10,right=0,bottom=0;
-  for(let y=0;y<10;y++)for(let x=0;x<12;x++)if(pixels[(y*12+x)*4+3]){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x+1);bottom=Math.max(bottom,y+1);}
-  const glyph=document.createElement('canvas');glyph.width=right-left;glyph.height=bottom-top;glyph.getContext('2d').drawImage(tile,left,top,glyph.width,glyph.height,0,0,glyph.width,glyph.height);IM.heartGlyph=glyph;
-  // Keep the original transparent sprite and all its shaded red pixels. The
-  // reaction uses a crisp 2x scale with a transparent margin on every side.
-  const c=document.createElement('canvas');c.width=glyph.width*2+2;c.height=glyph.height*2+2;const cxHeart=c.getContext('2d');cxHeart.imageSmoothingEnabled=false;cxHeart.drawImage(glyph,1,1,glyph.width*2,glyph.height*2);IM.heart=c;
+  // Use the owner's glossy red shape in both the care reaction and XP chrome.
+  // Ignore effectively invisible alpha noise when framing, then retain padding.
+  const source=IM.glossy_heart,scan=document.createElement('canvas');scan.width=source.width;scan.height=source.height;const q=scan.getContext('2d');q.drawImage(source,0,0);
+  const pixels=q.getImageData(0,0,scan.width,scan.height).data;let left=scan.width,top=scan.height,right=0,bottom=0;
+  for(let y=0;y<scan.height;y++)for(let x=0;x<scan.width;x++)if(pixels[(y*scan.width+x)*4+3]>16){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x+1);bottom=Math.max(bottom,y+1);}
+  const pad=12,w=right-left+pad*2,h=bottom-top+pad*2,glyph=document.createElement('canvas');glyph.width=144;glyph.height=Math.round(144*h/w);const shade=glyph.getContext('2d');shade.imageSmoothingEnabled=true;shade.imageSmoothingQuality='high';shade.drawImage(source,left-pad,top-pad,w,h,0,0,glyph.width,glyph.height);IM.heartGlyph=glyph;
+  const c=document.createElement('canvas');c.width=22;c.height=20;const cxHeart=c.getContext('2d'),scale=Math.min(20/glyph.width,18/glyph.height),dw=glyph.width*scale,dh=glyph.height*scale;cxHeart.imageSmoothingEnabled=true;cxHeart.imageSmoothingQuality='high';cxHeart.drawImage(glyph,(c.width-dw)/2,(c.height-dh)/2,dw,dh);IM.heart=c;
   window.dispatchEvent(new Event('farm-icons-ready'));
   const cursor=document.createElement('canvas');cursor.width=14;cursor.height=18;const cx=cursor.getContext('2d');cx.drawImage(IM.day_diary_ui,8,48,14,18,0,0,14,18);const px=cx.getImageData(0,0,14,18);for(let i=0;i<px.data.length;i+=4){const r=px.data[i],green=px.data[i+1],b=px.data[i+2];px.data[i+3]=b>r*1.1||(r>180&&Math.max(r,green,b)-Math.min(r,green,b)<28)?255:0;}cx.putImageData(px,0,0);IM.day_cursor=cursor;
  }

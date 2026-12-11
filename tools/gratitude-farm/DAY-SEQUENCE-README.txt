@@ -140,8 +140,9 @@ The owner's complete loop_clean.mp3 plays continuously in the spring,
 including when reopening a saved day. Sound on/off controls it along with
 the other audio; minimize pauses it, and leaving the spring stops it.
 The calendar and clock use the computer's local date and time, with both
-lines centered in their panel. Hearts retain the native sprite's complete
-shading, with a clear reaction size and padding inside the title-bar icon.
+lines centered in their panel. Hearts use a generated glossy red sprite
+matched to the owner's reference, with white shine, smooth red shading,
+a clear reaction size and padding inside the title-bar icon.
 The dog walks onto the dirt road beside the pool, away from the hut door,
 then cycles through
 calm head movement, lying down, rolling onto its back and resting belly-up.

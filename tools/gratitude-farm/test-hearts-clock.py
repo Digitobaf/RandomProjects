@@ -1,4 +1,4 @@
-"""Verify complete native hearts and centered dates/times in the browser's zone."""
+"""Verify complete glossy red hearts and centered dates/times in the browser's zone."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json,shutil
@@ -25,22 +25,17 @@ with sync_playwright()as p:
         if zone=='Asia/Manila':
             heart=page.evaluate("""()=>{
                 const glyph=IM.heartGlyph,large=IM.heart,icon=document.querySelector('.farm-titlebar .farm-app-icon');
-                const a=glyph.getContext('2d').getImageData(0,0,glyph.width,glyph.height).data;
                 const b=large.getContext('2d').getImageData(0,0,large.width,large.height).data;
                 const c=icon.getContext('2d').getImageData(0,0,icon.width,icon.height).data;
                 const border=(p,w,h)=>{let n=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if((x===0||y===0||x===w-1||y===h-1)&&p[(y*w+x)*4+3])n++;return n;};
-                let dark=0,match=true,tip=0;for(let y=0;y<glyph.height;y++)for(let x=0;x<glyph.width;x++){
-                    const i=(y*glyph.width+x)*4;if(a[i+3]&&a[i]<230)dark++;if(y===glyph.height-1&&a[i+3])tip++;
-                    for(let yy=0;yy<2;yy++)for(let xx=0;xx<2;xx++)for(let ch=0;ch<4;ch++){
-                        if(a[i+ch]!==b[((1+y*2+yy)*large.width+1+x*2+xx)*4+ch])match=false;
-                        if(a[i+ch]!==c[((2+y*2+yy)*icon.width+2+x*2+xx)*4+ch])match=false;
-                    }
-                }
-                return{glyph:[glyph.width,glyph.height],reaction:[large.width,large.height],icon:[icon.width,icon.height],darkPixelsRetained:dark,bottomPointPixels:tip,exactNearestScaling:match,reactionBorder: border(b,large.width,large.height),iconBorder:border(c,icon.width,icon.height)};
+                const inspect=(p,w,h)=>{let red=0,shine=0,tip=0,left=0,right=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(p[i+3]<128)continue;if(p[i]>120&&p[i]>p[i+1]*1.5&&p[i]>p[i+2]*1.5)red++;if(p[i]>200&&p[i+1]>130&&p[i+2]>130&&x<w/2&&y<h/2)shine++;if(y>=h*.7)tip++;if(y<h/2){if(x<w/2)left++;else right++;}}return{red,shine,tip,leftLobe:left,rightLobe:right,border:border(p,w,h)};};
+                return{glyph:[glyph.width,glyph.height],reaction:[large.width,large.height],icon:[icon.width,icon.height],reactionPixels:inspect(b,large.width,large.height),iconPixels:inspect(c,icon.width,icon.height)};
             }""")
-            assert heart['glyph']==[8,8] and heart['reaction']==[18,18] and heart['icon']==[20,20],heart
-            assert heart['darkPixelsRetained']>0 and heart['bottomPointPixels']>0 and heart['exactNearestScaling'],heart
-            assert heart['reactionBorder']==heart['iconBorder']==0,heart
+            assert heart['reaction']==[22,20] and heart['icon']==[20,20],heart
+            for target in ['reactionPixels','iconPixels']:
+                px=heart[target]
+                assert px['red']>55 and px['shine']>0 and px['tip']>0 and px['leftLobe']>10 and px['rightLobe']>10,heart
+                assert px['border']==0,heart
             page.wait_for_function("()=>FarmDay.status().stage==='joy'",timeout=10000)
             page.evaluate("reaction={animal:animals.find(a=>a.id==='sheep'),at:performance.now()};drawFarm(performance.now())")
             page.locator('#screen').screenshot(path='/workspace/gratitude-day-sequence/review/clear-animal-heart.png')
@@ -48,6 +43,6 @@ with sync_playwright()as p:
         assert not errors,errors
         context.close()
     browser.close()
-report={'localClockCases':clocks,'updatesAtMinuteChange':True,'hudLinesCentered':True,'nativeHeart':heart,'noPageErrors':True}
+report={'localClockCases':clocks,'updatesAtMinuteChange':True,'hudLinesCentered':True,'glossyRedHeart':heart,'noPageErrors':True}
 (repo/'tools/gratitude-farm/HEART-CLOCK-VERIFICATION.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))
