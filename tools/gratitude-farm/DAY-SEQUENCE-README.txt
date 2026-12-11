@@ -143,7 +143,9 @@ level has its own gain, leaving action sounds and spring ambience unchanged.
 Click the dog to approach, gently lift, cuddle, set down and show a heart.
 This optional interaction never logs or advances a joy.
 The owner's complete loop2.mp3 plays continuously in the spring,
-including when reopening a saved day. Sound on/off controls it along with
+including when reopening a saved day. Sound starts enabled on every launch;
+the first ordinary click or key unlocks browser audio without a mute toggle.
+Sound on/off controls it along with
 the other audio; minimize pauses it, and leaving the spring stops it.
 The calendar and clock use the computer's local date and time, with both
 lines centered in their panel. Hearts use a generated glossy red sprite

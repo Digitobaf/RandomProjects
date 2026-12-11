@@ -16,7 +16,9 @@
  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
  const inheritedJoys=[...joys];let loadedJournal=false,reviewRecord=null;
  let book={version:1,entries:[],draft:null,muted},stage='title',scene='farm',begun=false,tick=0,waterAt=0,afterCareAt=0,pendingJoy=null,menuIndex=0,viewIndex=0,diaryScroll=0,returnStage='spring',saveError='',springAt=0,lastTick=0,savedEntry=null,waterSoundCycle=-1,lastStep=0,springSounds=0,springStep=-1;
- try{const stored=JSON.parse(localStorage.getItem(JOURNAL));if(stored?.version===1&&Array.isArray(stored.entries)){book=stored;loadedJournal=true;book.entries=book.entries.filter(e=>e&&typeof e.id==='string'&&typeof e.date==='string'&&Array.isArray(e.joys)&&e.joys.length===3&&e.joys.every(j=>typeof j==='string'));if(typeof book.muted==='boolean')muted=book.muted;}}catch{}
+ try{const stored=JSON.parse(localStorage.getItem(JOURNAL));if(stored?.version===1&&Array.isArray(stored.entries)){book=stored;loadedJournal=true;book.entries=book.entries.filter(e=>e&&typeof e.id==='string'&&typeof e.date==='string'&&Array.isArray(e.joys)&&e.joys.length===3&&e.joys.every(j=>typeof j==='string'));}}catch{}
+ // Start every launch with sound enabled; muting remains available this session.
+ muted=false;book.muted=false;
  let bgmVolume=typeof book.bgmVolume==='number'&&Number.isFinite(book.bgmVolume)?Math.max(0,Math.min(1,book.bgmVolume)):1,farmTheme=null,farmThemeGain=null;
  function stopFarmTheme(){if(!farmTheme)return;const source=farmTheme;farmTheme=null;source.stop();source.disconnect();farmThemeGain?.disconnect();farmThemeGain=null;}
  function syncFarmTheme(){
