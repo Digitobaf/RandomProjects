@@ -1,0 +1,15 @@
+{
+  "sourceSha256": "94879e23109e612a83378c1b753cad296703fa55b65078872eb631c6c39ff9ec",
+  "originalMp3BytesUnchanged": true,
+  "loop": {
+    "duration": 147.3751247165533,
+    "loopEnd": 147.3751247165533,
+    "maxWrapError": 0,
+    "energyAfterWrap": 0.987812882406905
+  },
+  "singleLoopOnSceneEntry": true,
+  "muteUnmuteWithoutRestart": true,
+  "xpMinimizeResumeWithoutDuplicate": true,
+  "stopsWhenReturningToFarm": true,
+  "noPageErrors": true
+}

@@ -8,7 +8,7 @@
  #farmWindow *{box-sizing:border-box}
  #farmWindow button{font:inherit;cursor:default}
  #farmWindow .farm-titlebar{position:relative;display:flex;align-items:center;gap:5px;height:28px;min-height:28px;padding:0 2px 2px;color:#fff;background:linear-gradient(#4395ff 0,#0878f7 12%,#0054e3 65%,#0350d0 85%,#0b63ee);border-radius:5px 5px 0 0;touch-action:none}
- .farm-app-icon{display:block!important;width:16px!important;height:16px!important;flex:none;pointer-events:none;background:transparent;image-rendering:pixelated}
+ .farm-app-icon{display:block!important;width:20px!important;height:20px!important;flex:none;pointer-events:none;background:transparent;image-rendering:pixelated}
  #farmWindow .farm-title{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:bold;font-size:13px;text-shadow:1px 1px #00307d;pointer-events:none}
  #farmWindow .farm-window-button{display:grid;place-items:center;flex:none;width:23px;height:22px;margin:0;padding:0;border:1px solid #fff;border-radius:3px;color:#fff;background:linear-gradient(135deg,#99c4ff,#2879f4 45%,#0042be);box-shadow:inset 1px 1px #dbeeff99,inset -1px -1px #003b9b;font:bold 20px/1 Arial,sans-serif;touch-action:manipulation}
  #farmWindow .farm-window-button:hover{filter:brightness(1.15)}
@@ -37,16 +37,16 @@
  #farmWindow .farm-window-button:focus-visible{outline-color:#fff;outline-offset:-4px}
  .farm-task{position:fixed;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;min-width:180px;padding:6px 10px;border:1px solid #8db8ff;border-radius:3px;background:linear-gradient(#3985e5,#1958bd);box-shadow:inset 1px 1px #ffffff55;color:#fff;font:13px Tahoma,"Segoe UI",Arial,sans-serif;cursor:default}
  .farm-shortcut{position:fixed;left:24px;top:24px;display:flex;flex-direction:column;align-items:center;gap:6px;width:105px;padding:8px 3px;border:0;background:transparent;color:#fff;font:13px Tahoma,"Segoe UI",Arial,sans-serif;text-shadow:1px 1px #000;cursor:default}
- .farm-shortcut .farm-app-icon{width:32px!important;height:32px!important}
+ .farm-shortcut .farm-app-icon{width:40px!important;height:40px!important}
  `;document.head.append(style);
  root.id='farmWindow';root.setAttribute('role','application');root.setAttribute('aria-label','Gratitude Farm');
  const titlebar=document.createElement('div');titlebar.className='farm-titlebar';
- titlebar.innerHTML='<canvas class="farm-app-icon" width="16" height="16" aria-hidden="true"></canvas><span class="farm-title">Gratitude Farm</span><button class="farm-window-button farm-min" aria-label="Minimize Gratitude Farm"><span></span></button><button class="farm-window-button farm-max" aria-label="Maximize Gratitude Farm"><span></span></button><button class="farm-window-button farm-close" aria-label="Close Gratitude Farm">×</button>';
+ titlebar.innerHTML='<canvas class="farm-app-icon" width="20" height="20" aria-hidden="true"></canvas><span class="farm-title">Gratitude Farm</span><button class="farm-window-button farm-min" aria-label="Minimize Gratitude Farm"><span></span></button><button class="farm-window-button farm-max" aria-label="Maximize Gratitude Farm"><span></span></button><button class="farm-window-button farm-close" aria-label="Close Gratitude Farm">×</button>';
  const chrome=document.createElement('div'),view=document.createElement('div'),status=document.createElement('div'),resize=document.createElement('button');
  chrome.className='farm-chrome';view.className='farm-game-view';status.className='farm-statusbar';resize.className='farm-resize';resize.setAttribute('aria-label','Resize Gratitude Farm');
  toolbar.classList.add('farm-toolbar');toolbar.setAttribute('aria-label','Farm controls');view.append(box);status.append(help);chrome.append(toolbar,view,status);root.replaceChildren(titlebar,chrome,resize);
  const task=document.createElement('button'),shortcut=document.createElement('button');task.className='farm-task';shortcut.className='farm-shortcut';
- for(const el of [task,shortcut]){el.hidden=true;el.innerHTML='<canvas class="farm-app-icon" width="16" height="16" aria-hidden="true"></canvas><span>Gratitude Farm</span>';document.body.append(el);}
+ for(const el of [task,shortcut]){el.hidden=true;el.innerHTML='<canvas class="farm-app-icon" width="20" height="20" aria-hidden="true"></canvas><span>Gratitude Farm</span>';document.body.append(el);}
  task.setAttribute('aria-label','Restore Gratitude Farm');shortcut.setAttribute('aria-label','Open Gratitude Farm');
  let mode='open',maximized=false,normalRect=null,pausedAt=0,resumeAudio=false,playing=new Set();
  const rect=()=>({left:root.offsetLeft,top:root.offsetTop,width:root.offsetWidth,height:root.offsetHeight});
@@ -56,8 +56,8 @@
  size({left:Math.max(0,Math.round((innerWidth-Math.min(790,innerWidth-16))/2)),top:Math.max(0,Math.round((innerHeight-Math.min(685,innerHeight-24))/2)),width:Math.max(1,Math.min(790,innerWidth-16)),height:Math.max(1,Math.min(685,innerHeight-24))});
  new ResizeObserver(fitWindow).observe(view);
  addEventListener('resize',()=>{if(root.hidden)return;if(!maximized){const r=rect();r.width=Math.min(r.width,innerWidth-8);r.height=Math.min(r.height,innerHeight-8);r.left=Math.max(0,Math.min(r.left,innerWidth-r.width));r.top=Math.max(0,Math.min(r.top,innerHeight-r.height));size(r);}fitWindow();});
- function paintIcons(){if(!IM.heart)return;for(const c of document.querySelectorAll('.farm-app-icon')){const q=c.getContext('2d');q.clearRect(0,0,16,16);q.imageSmoothingEnabled=false;q.drawImage(IM.heart,2,3,12,10);}}
- addEventListener('farm-actors-ready',paintIcons);paintIcons();
+ function paintIcons(){if(!IM.heartGlyph)return;const glyph=IM.heartGlyph;for(const c of document.querySelectorAll('.farm-app-icon')){const q=c.getContext('2d'),scale=Math.min(16/glyph.width,16/glyph.height),w=glyph.width*scale,h=glyph.height*scale;q.clearRect(0,0,c.width,c.height);q.imageSmoothingEnabled=false;q.drawImage(glyph,Math.round((c.width-w)/2),Math.round((c.height-h)/2),w,h);}}
+ addEventListener('farm-icons-ready',paintIcons);paintIcons();
  function pauseWindow(){pausedAt=performance.now();playing=new Set([...document.querySelectorAll('video,audio')].filter(v=>!v.paused&&!v.ended));for(const v of playing)v.pause();resumeAudio=engine?.ctx?.state==='running';if(resumeAudio)engine.ctx.suspend().catch(()=>{});keys.clear();}
  function show(){const elapsed=pausedAt?performance.now()-pausedAt:0;if(care?.at)care.at+=elapsed;if(reaction?.at)reaction.at+=elapsed;titleAt+=elapsed;last=performance.now();pausedAt=0;mode='open';root.hidden=false;task.hidden=true;shortcut.hidden=true;if(resumeAudio)engine?.ctx?.resume().catch(()=>{});for(const v of playing)v.play().catch(()=>{});playing.clear();fitWindow();if(FarmDay.status().stage==='joy')input.focus();else canvas.focus();}
  function hide(next){if(mode!=='open')return;pauseWindow();mode=next;root.hidden=true;task.hidden=next!=='minimized';shortcut.hidden=next!=='closed';(next==='minimized'?task:shortcut).focus();}

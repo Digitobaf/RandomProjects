@@ -7,7 +7,7 @@
   "unchangedWallPixelsOutsideSwing": 0,
   "closedDoorBackgroundDifferences": 0,
   "seamlessEntryWithoutBlackout": true,
-  "minimumEntryFramePeakBrightness": 247,
+  "minimumEntryFramePeakBrightness": 245,
   "visibleJumpArcObserved": true,
   "jumpAndSplashCuesPlayOnce": true,
   "dogRestActivities": [
@@ -94,16 +94,17 @@
     280,
     210
   ],
-  "waterSurfacePixelMotion": {
-    "changedPixels": 192,
+  "stillWaterPixelComparison": {
+    "changedPixels": 0,
     "totalPixels": 300,
-    "meanChannelDifference": 13.383333333333333
+    "meanChannelDifference": 0
   },
   "waterCoversLowerBody": {
-    "red": 212.25,
-    "blue": 253.33333333333334
+    "red": 212.45833333333334,
+    "blue": 253.45833333333334
   },
-  "waterAndSteamAnimate": true,
+  "waterStaysStill": true,
+  "steamAnimates": true,
   "stillBathingAfterTwelveSimulatedHours": true,
   "noAnimationStorageWrites": true,
   "doorAndSplashCuesPlayOnce": true,

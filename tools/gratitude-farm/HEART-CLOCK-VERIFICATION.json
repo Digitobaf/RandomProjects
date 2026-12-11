@@ -1,0 +1,38 @@
+{
+  "localClockCases": [
+    {
+      "zone": "Asia/Manila",
+      "day": "12 Sat",
+      "clock": "AM 2:07",
+      "centerX": 336
+    },
+    {
+      "zone": "America/Los_Angeles",
+      "day": "11 Fri",
+      "clock": "AM 10:07",
+      "centerX": 336
+    }
+  ],
+  "updatesAtMinuteChange": true,
+  "hudLinesCentered": true,
+  "nativeHeart": {
+    "glyph": [
+      8,
+      8
+    ],
+    "reaction": [
+      18,
+      18
+    ],
+    "icon": [
+      20,
+      20
+    ],
+    "darkPixelsRetained": 5,
+    "bottomPointPixels": 1,
+    "exactNearestScaling": true,
+    "reactionBorder": 0,
+    "iconBorder": 0
+  },
+  "noPageErrors": true
+}

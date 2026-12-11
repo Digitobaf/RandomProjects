@@ -17,6 +17,14 @@
  const inheritedJoys=[...joys];let loadedJournal=false,reviewRecord=null;
  let book={version:1,entries:[],draft:null,muted},stage='title',scene='farm',begun=false,tick=0,waterAt=0,afterCareAt=0,pendingJoy=null,menuIndex=0,viewIndex=0,diaryScroll=0,returnStage='spring',saveError='',springAt=0,lastTick=0,savedEntry=null,waterSoundCycle=-1,lastStep=0,springSounds=0,springStep=-1;
  try{const stored=JSON.parse(localStorage.getItem(JOURNAL));if(stored?.version===1&&Array.isArray(stored.entries)){book=stored;loadedJournal=true;book.entries=book.entries.filter(e=>e&&typeof e.id==='string'&&typeof e.date==='string'&&Array.isArray(e.joys)&&e.joys.length===3&&e.joys.every(j=>typeof j==='string'));if(typeof book.muted==='boolean')muted=book.muted;}}catch{}
+ let springAmbience=null;
+ function stopSpringAmbience(){if(!springAmbience)return;const source=springAmbience;springAmbience=null;source.stop();source.disconnect();}
+ function syncSpringAmbience(){
+  if(phase!=='farm'||scene!=='spring'){stopSpringAmbience();return;}
+  if(springAmbience||!engine?.ctx||!engine.buffers.spring_ambience)return;
+  const source=engine.ctx.createBufferSource();source.buffer=engine.buffers.spring_ambience;source.loop=true;source.loopStart=0;source.loopEnd=source.buffer.duration;source.connect(engine.gain);springAmbience=source;
+  source.onended=()=>{source.disconnect();if(springAmbience===source)springAmbience=null;};source.start();engine.events.push('spring_ambience');
+ }
  function draft(){if(!book.draft||book.draft.date!==today()||!Array.isArray(book.draft.joys)||!Array.isArray(book.draft.done)){book.draft={id:Date.now().toString(36),date:today(),joys:loadedJournal?['','','']:[...inheritedJoys],done:[false,false,false]};}return book.draft;}
  const d=draft();joys=d.joys.map(j=>String(j||'').slice(0,120));joyIndex=Math.max(0,d.done.findIndex(v=>!v));
  function persist(){book.muted=muted;localStorage.setItem(JOURNAL,JSON.stringify(book));}
@@ -37,20 +45,30 @@
  }
  function panel(x,y,w,h){g.fillStyle='#896b43';g.fillRect(x,y,w,h);g.fillStyle='#ffefc5';g.fillRect(x+1,y+1,w-2,h-2);g.fillStyle='#f5dfb3';g.fillRect(x+2,y+2,w-4,h-4);}
  function message(lines){panel(8,211,368,72);lines.slice(0,4).forEach((line,i)=>text(line,16,217+i*15));}
- function drawHud(){const date=new Date(),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];panel(295,7,82,32);text(date.getDate()+' '+days[date.getDay()],303,9);text(stage==='spring'||scene==='spring'?DATA.springScene.clock:['AM 6:00','AM 8:00','AM 10:00'][Math.min(joyIndex,2)],303,23);}
+ function drawHud(){
+  const date=new Date(),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],hours=date.getHours(),day=date.getDate()+' '+days[date.getDay()],clock=(hours<12?'AM':'PM')+' '+(hours%12||12)+':'+String(date.getMinutes()).padStart(2,'0');
+  panel(295,7,82,32);text(day,295+(82-plain(day).length*8)/2,10);text(clock,295+(82-plain(clock).length*8)/2,24);
+ }
  function makeIcons(){
-  const c=document.createElement('canvas');c.width=12;c.height=10;const q=c.getContext('2d');q.drawImage(IM.day_icons,160,8,12,10,0,0,12,10);const im=q.getImageData(0,0,12,10);for(let i=0;i<im.data.length;i+=4){const r=im.data[i],green=im.data[i+1];im.data[i+3]=r>225&&green>65?255:0;}q.putImageData(im,0,0);IM.heart=c;
+  const tile=document.createElement('canvas');tile.width=12;tile.height=10;const q=tile.getContext('2d');q.drawImage(IM.day_icons,160,8,12,10,0,0,12,10);
+  const pixels=q.getImageData(0,0,12,10).data;let left=12,top=10,right=0,bottom=0;
+  for(let y=0;y<10;y++)for(let x=0;x<12;x++)if(pixels[(y*12+x)*4+3]){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x+1);bottom=Math.max(bottom,y+1);}
+  const glyph=document.createElement('canvas');glyph.width=right-left;glyph.height=bottom-top;glyph.getContext('2d').drawImage(tile,left,top,glyph.width,glyph.height,0,0,glyph.width,glyph.height);IM.heartGlyph=glyph;
+  // Keep the original transparent sprite and all its shaded red pixels. The
+  // reaction uses a crisp 2x scale with a transparent margin on every side.
+  const c=document.createElement('canvas');c.width=glyph.width*2+2;c.height=glyph.height*2+2;const cxHeart=c.getContext('2d');cxHeart.imageSmoothingEnabled=false;cxHeart.drawImage(glyph,1,1,glyph.width*2,glyph.height*2);IM.heart=c;
+  window.dispatchEvent(new Event('farm-icons-ready'));
   const cursor=document.createElement('canvas');cursor.width=14;cursor.height=18;const cx=cursor.getContext('2d');cx.drawImage(IM.day_diary_ui,8,48,14,18,0,0,14,18);const px=cx.getImageData(0,0,14,18);for(let i=0;i<px.data.length;i+=4){const r=px.data[i],green=px.data[i+1],b=px.data[i+2];px.data[i+3]=b>r*1.1||(r>180&&Math.max(r,green,b)-Math.min(r,green,b)<28)?255:0;}cx.putImageData(px,0,0);IM.day_cursor=cursor;
  }
  const oldActor=actor;actor=function(key,anchor,x,y,flip){if(key==='heart')anchor=[IM.heart.width/2,IM.heart.height];oldActor(key,anchor,x,y,flip);};
  function enterWatering(){
-  FarmActors.reset();FarmActors.place('cow',226,134);FarmActors.place('sheep',207,183);FarmActors.place('hen',184,211);[farmer.x,farmer.y]=DATA.wateringPosition.feet;farmer.facing='SW';farmer.flip=false;farmer.moving=false;FarmActors.placeDog(158,148);FarmActors.resetTrail();scene='farm';stage='watering';waterAt=tick;waterSoundCycle=-1;lastStep=0;pendingJoy=null;care=null;reaction=null;route=[];keys.clear();
+  stopSpringAmbience();FarmActors.reset();FarmActors.place('cow',226,134);FarmActors.place('sheep',207,183);FarmActors.place('hen',184,211);[farmer.x,farmer.y]=DATA.wateringPosition.feet;farmer.facing='SW';farmer.flip=false;farmer.moving=false;FarmActors.placeDog(158,148);FarmActors.resetTrail();scene='farm';stage='watering';waterAt=tick;waterSoundCycle=-1;lastStep=0;pendingJoy=null;care=null;reaction=null;route=[];keys.clear();
   const current=draft();joys=current.joys.map(j=>String(j||'').slice(0,120));joyIndex=current.done.findIndex(v=>!v);if(joyIndex<0)joyIndex=2;input.value=joys[joyIndex];setHelp('Pete is watering the tomatoes. Press Enter or click to start writing.');updateControls();
   if(current.done.every(Boolean))diaryMenu();
  }
  function beginJoy(){stage='joy';hooks.petePose=null;input.value=joys[joyIndex];input.hidden=false;setHelp('Joy '+(joyIndex+1)+' of 3. Write a joy, then press Enter to visit '+labels[joyIndex].toLowerCase()+'.');updateControls();}
- function goSpring(entry,resume=false){savedEntry=entry;scene='spring';stage=resume?'spring':'entering';springAt=tick;springSounds=0;springStep=-1;FarmSpring.begin(resume);hooks.petePose=null;care=null;pendingAnimal=null;route=[];keys.clear();farmer.moving=false;input.hidden=true;setHelp(resume?'Day saved. Rest in the hot spring as long as you like.':'Your day is saved. Pete is heading into the hot spring.');updateControls();}
- phaseTo=function(value){basePhase(value);if(value==='farm'){if(!begun){begun=true;const existing=book.entries.find(e=>e.id===draft().id&&e.date===today());if(existing)goSpring(existing,true);else enterWatering();}else if(scene==='spring'){FarmSpring.settle();stage='spring';updateControls();}else beginJoy();}else{stage='title';pendingJoy=null;hooks.petePose=null;animals.forEach(a=>{a.carried=false;});}};
+ function goSpring(entry,resume=false){savedEntry=entry;scene='spring';stage=resume?'spring':'entering';springAt=tick;springSounds=0;springStep=-1;FarmSpring.begin(resume);syncSpringAmbience();hooks.petePose=null;care=null;pendingAnimal=null;route=[];keys.clear();farmer.moving=false;input.hidden=true;setHelp(resume?'Day saved. Rest in the hot spring as long as you like.':'Your day is saved. Pete is heading into the hot spring.');updateControls();}
+ phaseTo=function(value){basePhase(value);if(value==='farm'){if(!begun){begun=true;const existing=book.entries.find(e=>e.id===draft().id&&e.date===today());if(existing)goSpring(existing,true);else enterWatering();}else if(scene==='spring'){FarmSpring.settle();stage='spring';updateControls();}else beginJoy();}else{stage='title';pendingJoy=null;hooks.petePose=null;animals.forEach(a=>{a.carried=false;});}syncSpringAmbience();};
  walk=function(dt){if(phase!=='farm'||scene==='spring'||['diaryMenu','viewDiary','saving','response'].includes(stage)){farmer.moving=false;return;}approvedWalk(dt);};
  function interrupt(){
   if(stage==='watering'){beginJoy();return;}
@@ -85,7 +103,7 @@
  function closeDiary(){reviewRecord=null;stage=returnStage;input.hidden=stage!=='joy';updateControls();canvas.focus();}
  function diaryMenu(){stage='diaryMenu';menuIndex=0;keys.clear();route=[];care=null;input.hidden=true;setHelp('Choose Write in diary to save the day and retire to the hot spring.');updateControls();}
  function updateDay(now,dt){
-  tick+=dt;hooks.petePose=null;hooks.waiting=stage==='joy';hooks.busy=['diaryMenu','viewDiary','response','saving'].includes(stage);
+  tick+=dt;syncSpringAmbience();hooks.petePose=null;hooks.waiting=stage==='joy';hooks.busy=['diaryMenu','viewDiary','response','saving'].includes(stage);
   if(farmer.moving&&scene==='farm'){const step=Math.floor(farmer.distance/(DATA.motion.pixelsPerPose*4));if(step!==lastStep){engine?.play('step',.18);lastStep=step;}}
   if(stage==='watering'){
    const t=(tick-waterAt)%cfg.watering.cycleDuration,index=Math.min(cfg.waterFrames.length-1,Math.floor(t/cfg.watering.frameDuration));hooks.petePose={...cfg.waterFrames[index],flip:false};

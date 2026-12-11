@@ -1,4 +1,4 @@
-"""Verify visible river motion without moving its banks or writing diary data."""
+"""Verify the river stays still without changing its banks or diary data."""
 from pathlib import Path
 import base64
 import json
@@ -41,11 +41,12 @@ with sync_playwright() as p:
         }
         return {waterChanged,bankChanged,bankSamples,storageUnchanged:storage===JSON.stringify({...localStorage}),image:canvas.toDataURL()};
     }""")
-    assert result['waterChanged'] > 300, result['waterChanged']
+    assert result['waterChanged'] == 0, result['waterChanged']
     assert result['bankSamples'] > 1000 and result['bankChanged'] == 0, result
     assert result['storageUnchanged'] and not errors, errors
     Path('/workspace/gratitude-day-sequence/review/river-flow.png').write_bytes(base64.b64decode(result.pop('image').split(',', 1)[1]))
     browser.close()
 result['noPageErrors'] = True
+result['waterAnimationRemoved'] = True
 (repo/'tools/gratitude-farm/RIVER-VERIFICATION.json').write_text(json.dumps(result, indent=2)+'\n')
 print(json.dumps(result))

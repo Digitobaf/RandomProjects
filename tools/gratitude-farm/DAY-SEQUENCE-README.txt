@@ -26,6 +26,7 @@ UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
      jump.wav
      ImItpMcTDFo_2m28-3m15.mp4
      watering_crops.wav
+     loop_clean.mp3
 3. Run Build Gratitude Farm Day.cmd.
 4. Close the previous farm tab and reopen Gratitude-Farm.html from this
    same folder in the same browser, retaining your existing diary storage.
@@ -133,10 +134,14 @@ panels extend outside the doorway. The camera stays on the spring while he chang
 hides his pool-side exit; he then hops visibly into the water, with jump
 and splash cues. Arrival dissolves directly from the farm, and entry has
 no black-screen transition. His lower body is submerged; native calm bathing frames show his head above the surface.
-The pool texture gently shimmers, overlapping ripples travel across it,
-and continuous staggered steam plumes rise and spread indefinitely.
-The background river shimmers with highlights flowing downstream; its
-banks and rocks stay fixed.
+The pool and river use the still background artwork. Water shimmer, ripple
+and splash-particle effects have been removed; rising steam is retained.
+The owner's complete loop_clean.mp3 plays continuously in the spring,
+including when reopening a saved day. Sound on/off controls it along with
+the other audio; minimize pauses it, and leaving the spring stops it.
+The calendar and clock use the computer's local date and time, with both
+lines centered in their panel. Hearts retain the native sprite's complete
+shading, with a clear reaction size and padding inside the title-bar icon.
 The dog walks onto the dirt road beside the pool, away from the hut door,
 then cycles through
 calm head movement, lying down, rolling onto its back and resting belly-up.
