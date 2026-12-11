@@ -12,7 +12,7 @@
   "lateDropletCount": 35,
   "plantOverlapFraction": 0.8285714285714286,
   "recordedDropletsReachTomatoes": true,
-  "wateringCueCount": 4,
+  "wateringCueCount": 3,
   "fullWavAtOriginalPitch": true,
   "noPageErrors": true
 }

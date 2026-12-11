@@ -43,8 +43,8 @@ with sync_playwright() as p:
     poses.discard(None)
     assert len(poses)>=15, poses
     calls=page.evaluate('waterCalls')
-    assert len(calls)==4, calls
-    assert page.evaluate('waterSources.length===4 && waterSources.every(s=>s.rate===1 && s.detune===0)')
+    assert len(calls)==3, calls
+    assert page.evaluate('waterSources.length===3 && waterSources.every(s=>s.rate===1 && s.detune===0)')
     assert all(abs(calls[i]['time']-calls[i-1]['time']-spec['watering']['cycleDuration'])<.08 for i in range(1,len(calls))),calls
     assert page.evaluate('Math.abs(engine.buffers.watering.duration-0.977755102)<.0001')
     # Capture every actual runtime cutout for visual inspection and inspect the

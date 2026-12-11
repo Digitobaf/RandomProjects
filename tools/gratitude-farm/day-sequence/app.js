@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  const cfg=DATA.animalMotion,hooks=FarmActors.hooks,livingDraw=drawFarm,approvedWalk=walk,basePhase=phaseTo,baseGreet=greet,baseFinish=finishCare,baseRefresh=refreshStart,baseWaiting=mediaWaiting;
- const JOURNAL='hmGratitudeFarmJournal.v1',names=['cow','sheep','hen'],labels=['The cow','The sheep','The hens'];
+ const JOURNAL='hmGratitudeFarmJournal.v1',names=['cow','sheep','hen'],labels=['The cow','The sheep','The chicken'];
  // Mute immediately, including when an idle audio graph is not processing a
  // scheduled fade. It applies to both the original title and action effects.
  Sound.prototype.mute=function(){if(!this.ctx)return;this.gain.gain.cancelScheduledValues(0);this.gain.gain.value=muted?0:.5;};
@@ -44,7 +44,7 @@
  }
  const oldActor=actor;actor=function(key,anchor,x,y,flip){if(key==='heart')anchor=[IM.heart.width/2,IM.heart.height];oldActor(key,anchor,x,y,flip);};
  function enterWatering(){
-  FarmActors.reset();FarmActors.place('cow',226,134);FarmActors.place('sheep',207,183);FarmActors.place('hen',184,211);FarmActors.place('hen2',258,204);[farmer.x,farmer.y]=DATA.wateringPosition.feet;farmer.facing='SW';farmer.flip=false;farmer.moving=false;FarmActors.placeDog(158,148);FarmActors.resetTrail();scene='farm';stage='watering';waterAt=tick;waterSoundCycle=-1;lastStep=0;pendingJoy=null;care=null;reaction=null;route=[];keys.clear();
+  FarmActors.reset();FarmActors.place('cow',226,134);FarmActors.place('sheep',207,183);FarmActors.place('hen',184,211);[farmer.x,farmer.y]=DATA.wateringPosition.feet;farmer.facing='SW';farmer.flip=false;farmer.moving=false;FarmActors.placeDog(158,148);FarmActors.resetTrail();scene='farm';stage='watering';waterAt=tick;waterSoundCycle=-1;lastStep=0;pendingJoy=null;care=null;reaction=null;route=[];keys.clear();
   const current=draft();joys=current.joys.map(j=>String(j||'').slice(0,120));joyIndex=current.done.findIndex(v=>!v);if(joyIndex<0)joyIndex=2;input.value=joys[joyIndex];setHelp('Pete is watering the tomatoes. Press Enter or click to start writing.');updateControls();
   if(current.done.every(Boolean))diaryMenu();
  }
@@ -90,7 +90,7 @@
   if(stage==='watering'){
    const t=(tick-waterAt)%cfg.watering.cycleDuration,index=Math.min(cfg.waterFrames.length-1,Math.floor(t/cfg.watering.frameDuration));hooks.petePose={...cfg.waterFrames[index],flip:false};
    const cycle=Math.floor((tick-waterAt)/cfg.watering.cycleDuration);if(t>=cfg.watering.soundAt&&cycle!==waterSoundCycle){engine?.play('watering',.4);waterSoundCycle=cycle;}
-   if(tick-waterAt>=cfg.watering.cycleDuration*4)beginJoy();
+   if(tick-waterAt>=cfg.watering.cycleDuration*3)beginJoy();
   }
   if(care?.kind==='hen'){
    care.elapsed+=dt;const t=care.elapsed;care.animal.carried=true;

@@ -39,8 +39,8 @@ with sync_playwright()as p:
  page.evaluate('video.currentTime=20');page.wait_for_timeout(200);page.locator('.display').screenshot(path='/workspace/gratitude-day-sequence/review/revision-title-direct.png')
  assert page.evaluate("titleProfile.videoLoopStart===15&&titleProfile.videoLoopEnd===65.8&&FarmStartup.status().nativePromptSource==='original_title_recording'&&!FarmStartup.status().interactiveMenu")
  page.evaluate('video.currentTime=65.65');page.wait_for_timeout(600);assert page.evaluate('video.currentTime')<17
- page.locator('#title-controls').click();wait("FarmDay.status().stage==='watering'");assert page.evaluate('OutdoorMockup.status().farmer.x===118&&OutdoorMockup.status().farmer.y===151');assert 'tomatoes'in page.locator('#help').inner_text();assert not page.locator('#title-controls').is_visible();assert page.get_by_role('menuitem').count()==0
- wait("FarmDay.status().waterPose==='day_water_12'");page.locator('#screen').screenshot(path='/workspace/gratitude-day-sequence/review/revision-tomatoes.png');wait("FarmDay.status().stage==='joy'",10)
+ page.locator('#title-controls').click();wait("FarmDay.status().stage==='watering'");assert page.evaluate('OutdoorMockup.status().farmer.x===118&&OutdoorMockup.status().farmer.y===151');assert page.evaluate("animals.filter(a=>a.id.startsWith('hen')).length===1 && animals.some(a=>a.id==='hen')");assert 'tomatoes'in page.locator('#help').inner_text();assert not page.locator('#title-controls').is_visible();assert page.get_by_role('menuitem').count()==0
+ wait("['day_water_10','day_water_11','day_water_12','day_water_13'].includes(FarmDay.status().waterPose)");page.locator('#screen').screenshot(path='/workspace/gratitude-day-sequence/review/revision-tomatoes.png');wait("FarmDay.status().stage==='joy'",10)
  assert page.evaluate("OutdoorMockup.status().joys[0]")=='Earlier preview text'
  assert page.evaluate('FarmGround.clear(118,151)')
  assert page.evaluate("(()=>{const c=IM.day_water_12,p=c.getContext('2d').getImageData(0,0,70,70).data;let count=0;for(let y=38;y<68;y++)for(let x=8;x<35;x++)if(p[(y*70+x)*4+3])count++;return count>=12;})()")

@@ -94,7 +94,7 @@
  function addState(a,index){
   const type=a.id.startsWith('hen')?'chicken':a.id;
   if(type==='dog'){a.x=146;a.y=148;}
-  const offsets={cow:4.3,sheep:3.2,hen:1.1,hen2:3.6,dog:Infinity};
+  const offsets={cow:4.3,sheep:3.2,hen:1.1,dog:Infinity};
   const s={animal:a,type,home:[a.x,a.y],view:'front',flip:false,travel:null,distance:0,nextMove:offsets[a.id],idleOffset:index*.83,pose:null,changes:0,moved:0};
   if(type==='chicken')s.view='front';states.push(s);pose(s,cfg.species[type][s.view].stand);approach(s);
  }
@@ -205,7 +205,7 @@
  window.FarmActors={hooks,status:()=>({ready:installed,clock,dogActive,petePose:(hooks.petePose||selectedPetePose)?.key||null,animals:states.map(s=>({id:s.animal.id,x:s.animal.x,y:s.animal.y,pose:s.pose,view:s.view,flip:s.flip,moved:s.moved,changes:s.changes,approach:s.animal.approach?[...s.animal.approach]:null,brushingSide:s.animal.brushingSide||null})),events:[...log]}),reset,place(id,x,y){const s=states.find(s=>s.animal.id===id);if(s){s.animal.x=x;s.animal.y=y;s.home=[x,y];s.travel=null;approach(s);}},placeDog(x,y){const s=states.find(s=>s.type==='dog');if(!s)return;s.animal.x=x;s.animal.y=y;resetTrail();},resetTrail};
  async function boot(){
   while(!ready)await new Promise(resolve=>requestAnimationFrame(resolve));resizePoses();
-  await extractDog();animals.forEach(addState);installed=true;resetTrail();log.push('native_animals_ready');window.dispatchEvent(new Event('farm-actors-ready'));refreshStart();
+  await extractDog();for(let i=animals.length-1;i>=0;i--)if(animals[i].id==='hen2')animals.splice(i,1);animals.forEach(addState);installed=true;resetTrail();log.push('native_animals_ready');window.dispatchEvent(new Event('farm-actors-ready'));refreshStart();
  }
  boot().catch(e=>{log.push('error:'+e.message);setHelp('The original action frames could not load. '+e.message);});
 })();

@@ -40,7 +40,7 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  data.calmAnimals=spec.calmAnimals;data.titleControls=spec.titleControls;data.wateringPosition=spec.wateringPosition;data.fieldIdle=spec.fieldIdle;
  // Register the additive controllers in the SAME script turn as the base.
  // Image load callbacks must not start the old media loader between scripts.
- const modules=['ground.js','animals.js','spring.js','app.js','startup.js'].map(n=>fs.readFileSync(path.join(payload,n),'utf8')).join('\n');
+ const modules=['ground.js','animals.js','spring.js','app.js','startup.js','window.js'].map(n=>fs.readFileSync(path.join(payload,n),'utf8')).join('\n');
  const html=raw.slice(0,dataStart)+JSON.stringify(data)+raw.slice(dataEnd,appEnd)+'\n'+modules+raw.slice(appEnd),bytes=Buffer.from(html),output=path.join(root,'Gratitude-Farm.html');
  const result={output,bytes:bytes.length,sha256:hash(bytes),previousFarmRetained:true};
  let previous;

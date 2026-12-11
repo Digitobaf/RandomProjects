@@ -39,6 +39,14 @@ unknown newer program is installed, build in a copy of the approved outdoor
 folder and retain that program. No browser data is cleared by the command.
 The code kit reuses your installed Node.js and existing ZIP helper.
 
+XP WINDOW
+The standalone farm now uses an XP frame matching Casey's mGBA window.
+Drag the blue title bar, resize from the lower-right grip, or maximize.
+Minimize pauses the farm and its audio; use its task button to restore.
+Close keeps the current session and shows an icon to reopen it. The game
+fills the content area without black borders, including when maximized.
+Diary storage and the preview address remain unchanged.
+
 THE REVISED OPENING
 Opening the program immediately plays the complete 14-second PS1 boot.
 There is no Power on or initial Enter gate. Browsers that block automatic
@@ -58,6 +66,7 @@ Title does not replay the console boot. Music has its independent loop.
 
 FARM AND CARE
 Pete starts beside the tomatoes, with the pour aimed at the planted tile.
+Three complete watering cycles play before the joy prompt appears.
 His approved four-direction PNG walking cycle, pace and anchors are intact.
 While a joy is being written, native standing/head/blink poses animate Pete
 and the dog looks around and shifts its head. Their feet and ground shadows
@@ -78,12 +87,12 @@ no generated particle tail. Resting, walking and pecking use calm
 sprites only. The approved chicken study is now merged into the farm,
 without rescaling or changing its walk cycle, anchors or cadence.
 
-Write three joys and press Enter/Log joy to visit the cow, sheep and hens
+Write three joys and press Enter/Log joy to visit the cow, sheep and the chicken
 in turn. Cow and sheep use the existing brushing sequence from a clear
 position beside their flank. Their facing stays fixed during the visit,
 and brush contact is kept away from their muzzle. The chicken
 interaction is ONLY pick up, hold, set down, then heart. No feeding pose
-or feed sound precedes it. The ground hen is hidden only while carried.
+or feed sound precedes it. There is one chicken in the yard, and she is hidden only while carried.
 Click clear ground or use arrows to walk manually. Shift does not run.
 An interrupted visit retains the joy text so Log joy can retry it.
 
