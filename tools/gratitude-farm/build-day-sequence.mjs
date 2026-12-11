@@ -21,6 +21,7 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  for(const [key,r]of Object.entries(spec.images)){const b=groups[r.group].read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('An original sprite differs from the reviewed handoff: '+r.path);data.images[key]='data:image/png;base64,'+b.toString('base64');}
  if(!groups.calm)throw Error('Keep gfarm_pete_dog_animals.zip beside this command or in Downloads. No files changed.');
  for(const [key,r]of Object.entries(spec.calmAnimals.frames)){const b=groups.calm.read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('A calm animal frame differs: '+r.path);data.images[key]='data:image/png;base64,'+b.toString('base64');}
+ for(const [key,r]of Object.entries(spec.bundledImages)){const b=fs.readFileSync(path.join(payload,r.path));if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('The generated spring artwork differs: '+r.path);data.images[key]='data:'+r.mime+';base64,'+b.toString('base64');}
  for(const [key,r]of Object.entries(spec.audio)){const b=groups[r.group].read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('An original effect differs from the reviewed handoff: '+r.path);data.audio[key]='data:audio/ogg;base64,'+b.toString('base64');}
  function recording(record){
   for(const dir of folders)if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isFile()&&e.name.replace(/\s*\(\d+\)(?=\.[^.]+$)/i,'')===record.name){const file=path.join(dir,e.name);if(fs.statSync(file).size!==record.bytes)continue;const b=fs.readFileSync(file);if(hash(b)===record.sha256)return b;}
@@ -28,17 +29,17 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  }
  for(const [key,r]of Object.entries(spec.looseAudio)){const b=recording(r);data.audio[key]='data:'+r.mime+';base64,'+b.toString('base64');}
  delete data.audio.step_native;
- const pickup=recording({...spec.pickupRecording,name:'btn_feeding_chicken_short.mp4'}),spring=recording(spec.springRecording),boot=groups.legacy.read(spec.boot.path);
+ const pickup=recording({...spec.pickupRecording,name:'btn_feeding_chicken_short.mp4'}),boot=groups.legacy.read(spec.boot.path);
  if(boot.length!==spec.boot.bytes||hash(boot)!==spec.boot.sha256)throw Error('The original PS1 boot recording differs from the handoff.');
  data.bootVideo='data:video/mp4;base64,'+boot.toString('base64');
- data.springVideo='data:video/mp4;base64,'+spring.toString('base64');data.springProfile=spec.springRecording;
+ delete data.springVideo;data.springScene=spec.springScene;
  if(!data.titleVideo||!data.gameplayVideo)throw Error('The approved farm must include both original recordings. No files changed.');
  delete data.images.horse;delete data.audio.chicken_cluck;
  data.animalMotion={poses:spec.poses,species:spec.species,peteEmote:spec.peteEmote,dogCapture:spec.dogCapture,watering:spec.watering,pickup:spec.pickup,cowCapture:spec.cowCapture,pickupVideo:'data:video/mp4;base64,'+pickup.toString('base64')};
  data.calmAnimals=spec.calmAnimals;data.titleControls=spec.titleControls;data.wateringPosition=spec.wateringPosition;
  // Register the additive controllers in the SAME script turn as the base.
  // Image load callbacks must not start the old media loader between scripts.
- const modules=['ground.js','animals.js','app.js','startup.js'].map(n=>fs.readFileSync(path.join(payload,n),'utf8')).join('\n');
+ const modules=['ground.js','animals.js','spring.js','app.js','startup.js'].map(n=>fs.readFileSync(path.join(payload,n),'utf8')).join('\n');
  const html=raw.slice(0,dataStart)+JSON.stringify(data)+raw.slice(dataEnd,appEnd)+'\n'+modules+raw.slice(appEnd),bytes=Buffer.from(html),output=path.join(root,'Gratitude-Farm.html');
  const result={output,bytes:bytes.length,sha256:hash(bytes),previousFarmRetained:true};
  let previous;

@@ -20,7 +20,6 @@ UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
      gfarm_pete_dog_animals.zip
      codex_handoff_hm_gratitude.zip
      btn_feeding_chicken_short.mp4
-     btn_expert_pt1_13m00-13m42.mp4
      footstep_single.wav
      footsteps_walk_loop.wav
      footsteps_run_loop.wav
@@ -42,7 +41,10 @@ THE REVISED OPENING
 Opening the program immediately plays the complete 14-second PS1 boot.
 There is no Power on or initial Enter gate. Browsers that block automatic
 sound play the video muted; the first pointer/key interaction enables sound
-without restarting or skipping the boot. The original title introduction
+without restarting or skipping the boot. The preloaded title poster and
+fallback canvas stay hidden. A black cover remains over asynchronous audio
+decoding and seeking until an opening video frame has actually been
+presented. The original title introduction
 follows. Controls remain inactive until the title is actually ready.
 
 The sequence is PS1 boot, the original Natsume logo introduction, then the
@@ -99,14 +101,21 @@ Sound on/off mutes both the console boot and all title/action output.
 
 DIARY AND HOT SPRING
 After the third joy, Write in diary persists the entry BEFORE departure.
-The new hot-spring reference supplies the exact entrance/camera sequence:
-walk around the outside, open the changing hut's double doors, go inside,
-pause, emerge at the pool in bathing pose, enter the water and settle.
-The matching source-bank door/splash effects follow those moments.
-The recording's soundtrack stays muted. The settled bathing footage loops
-indefinitely; Pete does not sleep, leave automatically or start a new day.
-The dog waits outside. There is no walk through the fence or floating-head
-entrance path from the preceding build.
+The ending is now a recreated nighttime environment with original game
+sprites, not a video playing behind them. The generated background uses
+the approved hut/pool layout and the supplied game screenshot's lighting:
+pale bright water, dark natural-green surroundings, no invented lantern.
+This new generated PNG is included in the kit; source game media is not.
+
+Pete uses his approved walking cycle to approach the hut. Both textured
+door leaves open, he crosses the doorway and disappears inside, and the
+doors close. A short changing-room fade leads to the pool. His lower body
+is submerged; native calm bathing frames show his head above the surface.
+Water ripples, steam and those poses animate indefinitely. The dog follows
+at its walking cadence and waits outside. Original door and water-entry
+sounds follow the visible events. There is no sleep or automatic next day.
+The old spring MP4 remains a reference and is no longer embedded or needed
+by the build. Reopening an already saved day returns directly to bathing.
 
 Diary reads saved entries; Left/Right changes days and Up/Down scrolls.
 Escape returns. Export diary downloads a private JSON backup. Continuing
@@ -118,7 +127,7 @@ are retained. Keep the same file location/browser. Private browsing or
 clearing browser data can discard local entries; keep exported backups.
 
 PRIVATE MEDIA / SCOPE
-This public ZIP contains code and import metadata only. The original game
-media is verified and imported locally. The completed HTML and exported
+This public ZIP contains code, import metadata and the new generated night
+environment. Original game media is verified and imported locally. The completed HTML and exported
 diaries remain private. The program needs no external requests. Casey,
 Lara, SimPom, Cork Board, their launchers and saves are not changed.

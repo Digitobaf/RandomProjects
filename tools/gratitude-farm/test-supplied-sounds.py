@@ -5,7 +5,7 @@ import ast,base64,hashlib,json,shutil,time
 repo=Path(__file__).resolve().parents[2];spec=json.loads((repo/'tools/gratitude-farm/day-sequence/sources.json').read_text());root=Path('/workspace/gratitude-day-sequence/preview');new=(root/'Gratitude-Farm.html').read_text()
 def data(text):return json.loads(text.split('const DATA=',1)[1].split(';</script>',1)[0])
 old=(root/('Gratitude-Farm.html.before-revisions-'+spec['replaceablePrograms'][-1][:12]+'.bak')).read_text();before,after=data(old),data(new)
-for k in ['walk','motion','idleDown','idleUp','brush','fontIndices','fontPalette','charmap','titleVideo','springVideo']:assert before[k]==after[k],k
+for k in ['walk','motion','idleDown','idleUp','brush','fontIndices','fontPalette','charmap','titleVideo']:assert before[k]==after[k],k
 checks={}
 for key,r in spec['looseAudio'].items():
  b=base64.b64decode(after['audio'][key].split(',')[1]);assert len(b)==r['bytes']and hashlib.sha256(b).hexdigest()==r['sha256'];checks[key]={'file':r['name'],'sha256':r['sha256'],'originalBytesRetained':True}

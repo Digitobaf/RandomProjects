@@ -805,7 +805,8 @@
     "80db2f2af64bfd76e54db2d290ce5a79907053656cad99d4f94e2c45ae68b183",
     "0d813f8b7a1cd40b4a17d6f78ccc4f40de13c6cb3d66a9d4ce5401f58a0f15a4",
     "6148a74c43acebed6aa503d78e737893aa3e6581d1e2ea3701c2e13706d68d4f",
-    "5dc3a371a71368e05739e943830b149b4b26f1bb26354e21689fcf4a5ed9352f"
+    "5dc3a371a71368e05739e943830b149b4b26f1bb26354e21689fcf4a5ed9352f",
+    "8155144fa5ab8ac2b2728fa2382722f7e00e5f7dfa49f64668ef110ee7664925"
   ],
   "cowCapture": {
     "times": [
@@ -1598,5 +1599,135 @@
     "start": 8.915,
     "duration": 0.245,
     "processing": "time-median spectral subtraction of sustained music, no pitch change"
+  },
+  "bundledImages": {
+    "spring_night": {
+      "path": "art/hotspring-night-33e3898095c6c0fc85ddb26c.png",
+      "bytes": 2480286,
+      "sha256": "33e3898095c6c0fc85ddb26c3450a0e77011b57f9e7a1b60380969fa7ab2f4bb",
+      "mime": "image/png",
+      "origin": "Generated spring: owner-approved layout, nighttime lighting matched to the supplied game reference; bright pale water, dark natural greens, no added lamps."
+    }
+  },
+  "springScene": {
+    "clock": "PM 8:00",
+    "route": [
+      [
+        145,
+        233
+      ],
+      [
+        54,
+        187.5
+      ],
+      [
+        91,
+        169
+      ]
+    ],
+    "doorQuad": [
+      [
+        60,
+        128
+      ],
+      [
+        97,
+        140
+      ],
+      [
+        97,
+        179
+      ],
+      [
+        60,
+        166
+      ]
+    ],
+    "doorSplit": 0.49,
+    "doorPause": 0.2,
+    "doorDuration": 0.4,
+    "changeDuration": 1.4,
+    "bathTransition": 0.7,
+    "poolPoint": [
+      232,
+      140
+    ],
+    "poolPolygon": [
+      [
+        154,
+        119
+      ],
+      [
+        184,
+        102
+      ],
+      [
+        229,
+        90
+      ],
+      [
+        272,
+        97
+      ],
+      [
+        306,
+        115
+      ],
+      [
+        305,
+        137
+      ],
+      [
+        272,
+        153
+      ],
+      [
+        222,
+        158
+      ],
+      [
+        181,
+        147
+      ],
+      [
+        155,
+        137
+      ]
+    ],
+    "dogLag": 28,
+    "bathFrames": [
+      {
+        "key": "day_bath1",
+        "anchor": [
+          16,
+          23
+        ],
+        "hold": 2.0
+      },
+      {
+        "key": "day_bath2",
+        "anchor": [
+          16,
+          23
+        ],
+        "hold": 0.55
+      },
+      {
+        "key": "day_bath1",
+        "anchor": [
+          16,
+          23
+        ],
+        "hold": 2.0
+      },
+      {
+        "key": "day_bath7",
+        "anchor": [
+          16,
+          23
+        ],
+        "hold": 0.65
+      }
+    ]
   }
 }

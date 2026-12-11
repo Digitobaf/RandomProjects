@@ -2,7 +2,10 @@
 (()=>{
  'use strict';
  const nativePlayTitle=playTitle,dayPhase=phaseTo,dayRefresh=refreshStart,display=document.querySelector('.display'),profile=DATA.titleControls;
- let mode='boot',bootStarted=false,bootCompleted=false,titleLaunched=false,audioPending=false;
+ let mode='boot',bootStarted=false,bootCompleted=false,titleLaunched=false,audioPending=false,openingFrameReady=false,openingFrameTime=null,transitionEpoch=0;
+ // The base media loader prepares a title poster before starting playback.
+ // Keep it and the fallback title canvas off screen throughout console boot.
+ video.style.visibility='hidden';video.style.transition='none';video.style.opacity='1';canvas.style.visibility='hidden';
  const boot=document.createElement('video');boot.id='console-boot';boot.playsInline=true;boot.preload='auto';boot.autoplay=true;boot.setAttribute('aria-label','Original PlayStation boot sequence');boot.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:1;transition:none;z-index:3;pointer-events:none;object-fit:contain;background:#000';
  boot.src=URL.createObjectURL(new Blob([decode64(DATA.bootVideo.split(',')[1])],{type:'video/mp4'}));display.append(boot);
  const overlay=document.createElement('canvas');overlay.id='title-controls';overlay.width=320;overlay.height=240;overlay.tabIndex=0;overlay.setAttribute('aria-label','Original PlayStation boot sequence');overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:4;image-rendering:pixelated';display.append(overlay);const ctx=overlay.getContext('2d');ctx.imageSmoothingEnabled=false;
@@ -12,6 +15,7 @@
   document.querySelector('#title').disabled=mode==='boot'||mode==='waiting'||mode==='intro';
   for(const b of document.querySelectorAll('nav button'))if(['Diary','Export diary'].includes(b.textContent))b.hidden=true;
   overlay.hidden=false;boot.muted=muted||!bootSoundUnlocked;
+  overlay.style.background=mode==='waiting'?'#000':'transparent';
  }
  let bootSoundUnlocked=false;
  function resumeTitleSound(){
@@ -22,10 +26,24 @@
   bootSoundUnlocked=true;boot.muted=muted;sound();engine?.ctx?.resume().then(resumeTitleSound).catch(()=>{});
  }
  document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('keydown',unlock,{capture:true});
+ function openingFrame(offset){
+  return new Promise(resolve=>{
+   if(video.requestVideoFrameCallback){const presented=(now,frame)=>{if(frame.mediaTime>=offset-.04&&frame.mediaTime<offset+3)resolve(frame.mediaTime);else{video.currentTime=offset;stopTitleMusic();audioPending=true;video.requestVideoFrameCallback(presented);}};video.requestVideoFrameCallback(presented);}
+   else requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(video.currentTime)));
+  });
+ }
  async function title(){
-  mode='waiting';sync();while(mediaWaiting())await new Promise(requestAnimationFrame);
-  boot.hidden=true;mode='intro';titleSeen=titleLaunched;titleLaunched=true;titleProfile={...titleProfile,videoLoopStart:profile.backgroundLoopStart,videoLoopEnd:profile.backgroundLoopEnd};
-  await nativePlayTitle();if(engine?.ctx?.state!=='running'){stopTitleMusic();audioPending=true;}sync();setHelp('The original title introduction is playing.');
+  const epoch=++transitionEpoch;mode='waiting';openingFrameReady=false;openingFrameTime=null;
+  video.style.visibility='hidden';canvas.style.visibility='hidden';ctx.fillStyle='#000';ctx.fillRect(0,0,320,240);sync();
+  while(mediaWaiting()){if(epoch!==transitionEpoch)return;await new Promise(requestAnimationFrame);}
+  if(epoch!==transitionEpoch)return;
+  boot.hidden=true;titleSeen=titleLaunched;const offset=titleSeen?profile.backgroundLoopStart:0;titleLaunched=true;titleProfile={...titleProfile,videoLoopStart:profile.backgroundLoopStart,videoLoopEnd:profile.backgroundLoopEnd};
+  // Seek away from the preloaded poster before asynchronous audio decoding.
+  video.pause();video.currentTime=offset;await nativePlayTitle();if(epoch!==transitionEpoch)return;
+  if(video.seeking)await once(video,'seeked');
+  video.style.visibility='visible';const mediaTime=await openingFrame(offset);if(epoch!==transitionEpoch)return;
+  openingFrameTime=mediaTime;openingFrameReady=true;mode='intro';ctx.clearRect(0,0,320,240);
+  if(engine?.ctx?.state!=='running'){stopTitleMusic();audioPending=true;}sync();resumeTitleSound();setHelp('The original title introduction is playing.');
  }
  async function power(){
   if(bootStarted)return;bootStarted=true;boot.currentTime=0;boot.volume=.5;boot.hidden=false;
@@ -39,7 +57,7 @@
   enterFarm();canvas.focus();
  }
  playTitle=activate;
- phaseTo=function(value){dayPhase(value);if(value==='title'&&mode==='farm'){mode='waiting';overlay.hidden=false;title();}else if(value==='farm'){mode='farm';overlay.hidden=true;boot.pause();boot.hidden=true;start.hidden=false;}};
+ phaseTo=function(value){dayPhase(value);if(value==='title'&&mode==='farm'){mode='waiting';overlay.hidden=false;title();}else if(value==='farm'){transitionEpoch++;mode='farm';overlay.hidden=true;boot.pause();boot.hidden=true;start.hidden=false;canvas.style.visibility='visible';video.style.visibility='hidden';}};
  refreshStart=function(){dayRefresh();sync();};start.onclick=()=>phase==='title'?activate():logJoy();video.onclick=activate;overlay.onclick=activate;
  document.addEventListener('keydown',e=>{if(mode==='farm'||e.isComposing)return;if(['Enter',' ','ArrowUp','ArrowDown','Escape'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(e.key==='Enter'||e.key===' ')activate();}},true);
  function paint(now){
@@ -52,6 +70,6 @@
   }
   requestAnimationFrame(paint);
  }
- window.FarmStartup={status:()=>({mode,bootStarted,bootCompleted,bootTime:boot.currentTime,bootDuration:boot.duration,interactiveMenu:false,directStart:true,nativePrompt:true,nativePromptSource:'original_title_recording',titleReady:mode==='prompt',audioNeedsGesture:audioPending||(!bootSoundUnlocked&&mode==='boot')}),activate};
+ window.FarmStartup={status:()=>({mode,bootStarted,bootCompleted,bootTime:boot.currentTime,bootDuration:boot.duration,openingFrameReady,openingFrameTime,interactiveMenu:false,directStart:true,nativePrompt:true,nativePromptSource:'original_title_recording',titleReady:mode==='prompt',audioNeedsGesture:audioPending||(!bootSoundUnlocked&&mode==='boot')}),activate};
  requestAnimationFrame(paint);sync();boot.load();power().catch(e=>setHelp('The console boot could not play: '+e.message));
 })();

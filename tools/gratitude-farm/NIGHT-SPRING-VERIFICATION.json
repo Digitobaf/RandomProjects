@@ -1,0 +1,53 @@
+{
+  "generatedNightArtSha256": "33e3898095c6c0fc85ddb26c3450a0e77011b57f9e7a1b60380969fa7ab2f4bb",
+  "brightPoolAgainstDarkSurroundings": {
+    "pool": 227.8399999999998,
+    "path": 49.16055555555557
+  },
+  "noRecordedSceneVideo": true,
+  "savedBeforeDeparture": true,
+  "entryPhases": [
+    "arrival",
+    "approach",
+    "waiting_at_door",
+    "opening_doors",
+    "entering_hut",
+    "closing_doors",
+    "changing",
+    "bath_transition"
+  ],
+  "approvedWalkingPosesObserved": [
+    "up0",
+    "up1",
+    "up2",
+    "up3",
+    "up4",
+    "up5",
+    "up6",
+    "up7"
+  ],
+  "entersOpenDoorAndDisappearsInside": true,
+  "doorsCloseBeforeBathing": true,
+  "calmBathingPosesObserved": [
+    "day_bath1",
+    "day_bath2",
+    "day_bath7"
+  ],
+  "fixedBathPosition": [
+    232,
+    140
+  ],
+  "dogWaitsOutside": [
+    79.044,
+    200.022
+  ],
+  "waterCoversLowerBody": {
+    "red": 148.125,
+    "blue": 210.08333333333334
+  },
+  "waterAndSteamAnimate": true,
+  "stillBathingAfterTwelveSimulatedHours": true,
+  "noAnimationStorageWrites": true,
+  "doorAndSplashCuesPlayOnce": true,
+  "noPageErrors": true
+}
