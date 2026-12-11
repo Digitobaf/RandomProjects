@@ -24,7 +24,7 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  for(const [key,r]of Object.entries(spec.bundledImages)){const b=fs.readFileSync(path.join(payload,r.path));if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('The generated spring artwork differs: '+r.path);data.images[key]='data:'+r.mime+';base64,'+b.toString('base64');}
  for(const [key,r]of Object.entries(spec.audio)){const b=groups[r.group].read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('An original effect differs from the reviewed handoff: '+r.path);data.audio[key]='data:audio/ogg;base64,'+b.toString('base64');}
  function recording(record){
-  for(const dir of folders)if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isFile()&&e.name.replace(/\s*\(\d+\)(?=\.[^.]+$)/i,'')===record.name){const file=path.join(dir,e.name);if(fs.statSync(file).size!==record.bytes)continue;const b=fs.readFileSync(file);if(hash(b)===record.sha256)return b;}
+  for(const dir of folders)if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true}))if((e.isFile()||e.isSymbolicLink())&&e.name.replace(/\s*\(\d+\)(?=\.[^.]+$)/i,'')===record.name){const file=path.join(dir,e.name);if(fs.statSync(file).size!==record.bytes)continue;const b=fs.readFileSync(file);if(hash(b)===record.sha256)return b;}
   throw Error('Keep '+record.name+' beside this command, in its parent folder or Downloads. No files changed.');
  }
  for(const [key,r]of Object.entries(spec.looseAudio)){const b=recording(r);data.audio[key]='data:'+r.mime+';base64,'+b.toString('base64');}
@@ -33,6 +33,7 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  if(boot.length!==spec.boot.bytes||hash(boot)!==spec.boot.sha256)throw Error('The original PS1 boot recording differs from the handoff.');
  data.bootVideo='data:video/mp4;base64,'+boot.toString('base64');
  delete data.springVideo;data.springScene=spec.springScene;
+ data.wateringVideo='data:video/mp4;base64,'+recording(spec.wateringRecording).toString('base64');
  if(!data.titleVideo||!data.gameplayVideo)throw Error('The approved farm must include both original recordings. No files changed.');
  delete data.images.horse;delete data.audio.chicken_cluck;
  data.animalMotion={poses:spec.poses,species:spec.species,peteEmote:spec.peteEmote,dogCapture:spec.dogCapture,watering:spec.watering,pickup:spec.pickup,cowCapture:spec.cowCapture,pickupVideo:'data:video/mp4;base64,'+pickup.toString('base64')};

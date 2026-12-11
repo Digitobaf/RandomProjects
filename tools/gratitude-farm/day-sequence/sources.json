@@ -682,27 +682,194 @@
   },
   "watering": {
     "times": [
-      300.0,
-      300.18,
-      300.33,
-      300.58
+      4.58333333,
+      4.65,
+      4.71666667,
+      4.78333333,
+      4.85,
+      4.91666667,
+      4.98333333,
+      5.05,
+      5.11666667,
+      5.18333333,
+      5.25,
+      5.31666667,
+      5.38333333,
+      5.45,
+      5.51666667,
+      5.58333333,
+      5.65
     ],
     "crop": [
-      132,
-      74,
-      62,
-      56
+      137,
+      70,
+      70,
+      70
     ],
     "nativeSize": [
       320,
       240
     ],
+    "sourceViewport": [
+      160,
+      0,
+      960,
+      720
+    ],
     "anchor": [
-      27,
-      51
+      23,
+      54
     ],
     "flip": true,
-    "kind": "water"
+    "kind": "water_reference",
+    "frameDuration": 0.06666666666666667,
+    "cycleDuration": 1.333333333333,
+    "soundAt": 0.133333333333,
+    "pourFrames": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "bodyPolygon": [
+      [
+        8,
+        22
+      ],
+      [
+        9,
+        17
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        25,
+        10
+      ],
+      [
+        29,
+        13
+      ],
+      [
+        33,
+        13
+      ],
+      [
+        36,
+        16
+      ],
+      [
+        35,
+        18
+      ],
+      [
+        39,
+        19
+      ],
+      [
+        41,
+        22
+      ],
+      [
+        40,
+        25
+      ],
+      [
+        31,
+        22
+      ],
+      [
+        30,
+        24
+      ],
+      [
+        32,
+        31
+      ],
+      [
+        30,
+        36
+      ],
+      [
+        32,
+        40
+      ],
+      [
+        31,
+        45
+      ],
+      [
+        35,
+        47
+      ],
+      [
+        36,
+        50
+      ],
+      [
+        32,
+        53
+      ],
+      [
+        27,
+        54
+      ],
+      [
+        23,
+        52
+      ],
+      [
+        18,
+        53
+      ],
+      [
+        14,
+        51
+      ],
+      [
+        13,
+        48
+      ],
+      [
+        15,
+        43
+      ],
+      [
+        14,
+        39
+      ],
+      [
+        16,
+        35
+      ],
+      [
+        12,
+        34
+      ],
+      [
+        11,
+        30
+      ],
+      [
+        10,
+        28
+      ],
+      [
+        7,
+        27
+      ]
+    ],
+    "source": "Full front-facing lift, tilt, pour and lower sequence from the owner clip. Native 320x240 game viewport; black sidebars excluded. Includes original falling droplets and landing splash."
   },
   "pickup": {
     "times": [
@@ -809,7 +976,8 @@
     "8155144fa5ab8ac2b2728fa2382722f7e00e5f7dfa49f64668ef110ee7664925",
     "e939c06204939d9ba7a5f34d92bf9a74585af937457d6c5cb966b96191d83fe2",
     "dc05b9264521b7a08e22c32cc256b625b3b6a7b93e672ecb7a841f870bb1f812",
-    "e6aa72ee1c681e28396c6c4c70fa53f49f1be91061b435d102e585571432dde1"
+    "e6aa72ee1c681e28396c6c4c70fa53f49f1be91061b435d102e585571432dde1",
+    "6be397cf3d2b041b507d7c40fee9cb171626fe0367cec87c99af07da68b40cce"
   ],
   "cowCapture": {
     "times": [
@@ -858,6 +1026,13 @@
       "sha256": "9d2faaba0f7a6637ac0020b4186a7f520e8d121edb588505b83de96902498c02",
       "mime": "audio/wav",
       "authority": "User supplied as the proper walking and jump effects, 2026-12-11."
+    },
+    "watering": {
+      "name": "watering_crops.wav",
+      "bytes": 86282,
+      "sha256": "8b2f765ae022c3e9f69d0fd79bbe83d87c0d27263b71916456cdf7907b1869ad",
+      "mime": "audio/wav",
+      "authority": "User supplied watering effect; retain complete original WAV and pitch."
     }
   },
   "calmAnimals": {
@@ -1798,7 +1973,7 @@
   "wateringPosition": {
     "feet": [
       126,
-      159
+      143
     ],
     "target": [
       100,
@@ -2284,5 +2459,11 @@
         22
       ]
     ]
+  },
+  "wateringRecording": {
+    "name": "ImItpMcTDFo_2m28-3m15.mp4",
+    "bytes": 5971023,
+    "sha256": "9bcc35635e9dbf3f1ed431e51e6b705406b63329261b33086ce867f0b43b5a15",
+    "authority": "User supplied watering demonstration, 2026-12-11."
   }
 }

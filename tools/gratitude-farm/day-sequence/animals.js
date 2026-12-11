@@ -14,31 +14,21 @@
   for(let ch=0;ch<source.numberOfChannels;ch++){const from=source.getChannelData(ch),to=buffer.getChannelData(ch);for(let i=0;i<length;i++){to[i]=from[offset+i]*Math.min(1,i/(rate*.008),(length-1-i)/(rate*.012));peak=Math.max(peak,Math.abs(to[i]));}}
   if(normalize&&peak>0)for(let ch=0;ch<buffer.numberOfChannels;ch++){const a=buffer.getChannelData(ch);for(let i=0;i<a.length;i++)a[i]*=.5/peak;}return buffer;
  }
- // Remove tonal music bins instead of replaying an unprocessed soundtrack cut.
- function isolateWater(source){
-  const rate=source.sampleRate,start=Math.round(300.12*rate),length=Math.round(.56*rate),N=1024,hop=256,out=new Float64Array(length),norm=new Float64Array(length),win=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
-  for(let pos=-N+hop;pos<length;pos+=hop){
-   const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const j=pos+i;if(j>=0&&j<length)for(let ch=0;ch<source.numberOfChannels;ch++)re[i]+=source.getChannelData(ch)[start+j]*win[i]/source.numberOfChannels;}fft(re,im);
-   const mag=Float64Array.from(re,(v,i)=>Math.hypot(v,im[i]));
-   for(let k=0;k<N;k++){const f=Math.min(k,N-k)*rate/N,near=[];for(let j=-8;j<=8;j++)near.push(mag[(k+j+N)%N]);near.sort((a,b)=>a-b);const noise=near[8],gain=f<2400||f>11000?0:Math.min(1,Math.pow(noise*.85/Math.max(1e-12,mag[k]),8));re[k]*=gain;im[k]*=gain;}
-   fft(re,im,true);for(let i=0;i<N;i++){const j=pos+i;if(j>=0&&j<length){out[j]+=re[i]*win[i];norm[j]+=win[i]*win[i];}}
-  }
-  let peak=0;for(let i=0;i<length;i++){out[i]=out[i]/Math.max(.001,norm[i])*Math.min(1,i/(rate*.025),(length-1-i)/(rate*.04));peak=Math.max(peak,Math.abs(out[i]));}
-  const b=engine.ctx.createBuffer(1,length,rate),samples=b.getChannelData(0);for(let i=0;i<length;i++)samples[i]=out[i]*.4/Math.max(peak,.0001);return b;
- }
- prepareBrush=async function(bytes){if(brushLoading)return brushLoading;if(!engine)engine=new Sound();brushLoading=engine.ctx?engine.ctx.decodeAudioData(bytes.buffer.slice(0)).then(source=>{engine.buffers.brush_recorded=isolateBrush(source,engine.ctx);engine.buffers.watering=isolateWater(source);log.push('brush_and_tonal_music_rejected_watering_ready');}):Promise.resolve();return brushLoading;};
+ prepareBrush=async function(bytes){if(brushLoading)return brushLoading;if(!engine)engine=new Sound();brushLoading=engine.ctx?engine.ctx.decodeAudioData(bytes.buffer.slice(0)).then(source=>{engine.buffers.brush_recorded=isolateBrush(source,engine.ctx);log.push('brush_ready_supplied_watering_retained');}):Promise.resolve();return brushLoading;};
  function inPolygon(x,y,points){let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;}
- function actionMask(surface,info,index){
+ function actionMask(surface,info,index,reference){
   const c=surface.getContext('2d'),im=c.getImageData(0,0,surface.width,surface.height),p=im.data,w=surface.width,h=surface.height;
-  const waterBody=[[10,15],[15,10],[20,7],[28,7],[35,10],[37,14],[42,15],[43,20],[36,23],[36,30],[39,33],[38,40],[39,44],[35,49],[29,52],[23,51],[19,48],[18,42],[20,37],[17,36],[16,30],[17,25],[12,24],[10,20]];
   const person=[[13,19],[17,13],[23,10],[33,10],[38,13],[40,18],[44,19],[44,23],[39,26],[39,34],[40,39],[38,48],[33,55],[26,56],[19,54],[16,48],[12,43],[12,37],[16,34],[18,27],[14,24]];
-  const cans=[[[34,22],[37,20],[44,22],[46,27],[46,33],[52,34],[54,37],[50,38],[44,36],[36,36],[34,32]],[[34,12],[39,9],[44,10],[46,16],[51,18],[52,21],[47,24],[39,25],[34,21]],[[33,10],[39,9],[44,10],[46,16],[51,17],[52,21],[47,24],[39,25],[34,22]],[[34,22],[39,20],[45,22],[47,28],[47,33],[53,34],[55,38],[50,39],[44,36],[36,36],[34,32]]];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    const i=(y*w+x)*4,r=p[i],green=p[i+1],b=p[i+2],soil=r>b*1.55&&green>b*1.5&&r>70&&r<green*1.6,red=r>green*1.6;
    let region,protectedCore,waterSpray=false;
-   if(info.kind==='water'){
-    const spray=index===1||index===2;waterSpray=spray&&x>=34&&x<=60&&y>=20&&y<=44&&b>r*.64&&green>r*.88;region=inPolygon(x,y,waterBody)||inPolygon(x,y,cans[index])||waterSpray;
-    protectedCore=x>=18&&x<=35&&y>=22&&y<=37;
+   if(info.kind==='water_reference'){
+    const grass=green>r*1.18&&green>b*1.4,body=inPolygon(x,y,info.bodyPolygon)&&!grass;
+    const can=x>=28&&x<=54&&y>=12&&y<=49&&b>r*1.12&&b>green*.9&&b>50;
+    // Compare the same dry tile after the pour to retain faint landing
+    // droplets without importing the soil texture around them.
+    waterSpray=info.pourFrames.includes(index)&&x>=(index>=12?26:34)&&x<=60&&y>=20&&b>r*.6&&green>r*.8&&b>green*.6&&Math.max(r,green,b)>100&&b>reference[i+2]+12;
+    p[i+3]=body||can||waterSpray?255:0;continue;
    }else{
     region=inPolygon(x,y,person)||(info.kind==='pickup'&&x>=10&&x<=31&&y>=17&&y<=54);
     protectedCore=x>=20&&x<=38&&y>=24&&y<=43;
@@ -50,11 +40,13 @@
   const flipped=document.createElement('canvas');flipped.width=w;flipped.height=h;const f=flipped.getContext('2d');f.translate(w,0);f.scale(-1,1);f.drawImage(surface,0,0);return flipped;
  }
  async function captureActions(reader,info,prefix){
-  const frames=[];
+  const frames=[],surfaces=[];
   for(let i=0;i<info.times.length;i++){
-   const seeked=once(reader,'seeked');reader.currentTime=info.times[i];await seeked;const [x,y,w,h]=info.crop,[nw,nh]=info.nativeSize,surface=document.createElement('canvas');surface.width=w;surface.height=h;surface.getContext('2d').drawImage(reader,x*reader.videoWidth/nw,y*reader.videoHeight/nh,w*reader.videoWidth/nw,h*reader.videoHeight/nh,0,0,w,h);
-   const key=prefix+i;IM[key]=actionMask(surface,info,i);frames.push({key,anchor_feet:[info.flip?w-1-info.anchor[0]:info.anchor[0],info.anchor[1]],draw_size:[w,h]});
+   const seeked=once(reader,'seeked');reader.currentTime=info.times[i];await seeked;const [x,y,w,h]=info.crop,[nw,nh]=info.nativeSize,[vx,vy,vw,vh]=info.sourceViewport||[0,0,reader.videoWidth,reader.videoHeight],surface=document.createElement('canvas');surface.width=w;surface.height=h;surface.getContext('2d').drawImage(reader,vx+x*vw/nw,vy+y*vh/nh,w*vw/nw,h*vh/nh,0,0,w,h);
+   const key=prefix+i;surfaces.push(surface);frames.push({key,anchor_feet:[info.flip?w-1-info.anchor[0]:info.anchor[0],info.anchor[1]],draw_size:[w,h]});
   }
+  const last=surfaces.at(-1),reference=info.kind==='water_reference'?last.getContext('2d').getImageData(0,0,last.width,last.height).data:null;
+  surfaces.forEach((surface,i)=>{IM[frames[i].key]=actionMask(surface,info,i,reference);});
   return frames;
  }
  // The set-down cue comes from the supplied pickup/drop demonstration at
@@ -82,8 +74,9 @@
   if(dogLoading)return dogLoading;
   dogLoading=(async()=>{
    installCalmPoses();
-   const bytes=decode64(DATA.gameplayVideo.split(',')[1]),url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'})),reader=document.createElement('video');reader.muted=true;reader.src=url;
-   try{const loaded=once(reader,'loadeddata');reader.load();await loaded;cfg.waterFrames=await captureActions(reader,cfg.watering,'day_water_');await prepareBrush(bytes);}
+   const bytes=decode64(DATA.gameplayVideo.split(',')[1]);await prepareBrush(bytes);
+   const waterBytes=decode64(DATA.wateringVideo.split(',')[1]),url=URL.createObjectURL(new Blob([waterBytes],{type:'video/mp4'})),reader=document.createElement('video');reader.muted=true;reader.src=url;
+   try{const loaded=once(reader,'loadeddata');reader.load();await loaded;cfg.waterFrames=await captureActions(reader,cfg.watering,'day_water_');log.push('owner_reference_watering_frames_ready');}
    finally{reader.pause();reader.removeAttribute('src');reader.load();URL.revokeObjectURL(url);}
    const pickupBytes=decode64(cfg.pickupVideo.split(',')[1]),pickupURL=URL.createObjectURL(new Blob([pickupBytes],{type:'video/mp4'})),pickReader=document.createElement('video');pickReader.muted=true;pickReader.src=pickupURL;
    try{const loaded=once(pickReader,'loadeddata');pickReader.load();await loaded;cfg.pickupFrames=await captureActions(pickReader,cfg.pickup,'day_pickup_');await preparePickup();}

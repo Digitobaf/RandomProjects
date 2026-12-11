@@ -24,6 +24,8 @@ UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
      footsteps_walk_loop.wav
      footsteps_run_loop.wav
      jump.wav
+     ImItpMcTDFo_2m28-3m15.mp4
+     watering_crops.wav
 3. Run Build Gratitude Farm Day.cmd.
 4. Close the previous farm tab and reopen Gratitude-Farm.html from this
    same folder in the same browser, retaining your existing diary storage.
@@ -64,9 +66,10 @@ its complete length with the animal's ground footprint against the yard
 boundary, house, barn, crates, mailbox, trough, coop and crop beds. The dog
 can detour around an obstacle rather than cutting through it. Pete's path
 planner uses the same full planted-bed and structure exclusions. Pete
-stands outside both beds while watering. The action mask retains the lower
-water droplets rather than clipping their gray edges. A short particle tail
-in the source water palette carries the pour onto the tomato foliage. Resting, walking and pecking use calm
+stands outside both beds while watering. The watering action now uses the owner's dedicated demonstration, with
+the black video sidebars excluded. Seventeen native frames retain the full
+lift, tilt, pour and lower motion, including actual falling droplets and
+the landing splash. There is no generated particle tail. Resting, walking and pecking use calm
 sprites only. The approved chicken study is now merged into the farm,
 without rescaling or changing its walk cycle, anchors or cadence.
 
@@ -86,7 +89,9 @@ schedule. The previous guessed/pitch-shifted sound-bank cue is removed.
 The original walking loop, running loop and jump WAVs are also imported
 unchanged. The jump WAV now plays once during the spring-entry hop; the
 loop WAVs are not layered over single footfalls. Manual movement remains
-walking-only, with no running or jumping from the farm movement controls. The walk buffer does not contain soundtrack excerpts.
+walking-only, with no running or jumping from the farm movement controls. The walk buffer does not contain soundtrack excerpts. Watering now plays
+the owner's complete watering_crops.wav once per lift/pour cycle at its
+original pitch. The old extracted and filtered watering soundtrack is removed.
 Chicken set-down now comes from 8.915–9.160 seconds of the supplied chicken
 demonstration, replacing the guessed item-action cue. Sustained background
 music is removed with a time-median spectrum. It remains a processed
@@ -95,10 +100,8 @@ Chicken pickup, menu, animal-response and spring-door cues are retained.
 The whistle prefix is excluded from the pickup buffer. The old mislabeled
 milking sample is not used for brushing.
 
-Watering uses the original watering passage with tonal music suppressed
-in the frequency domain, rather than the old unprocessed soundtrack cut.
-This is a processed recording, not a separately supplied original water
-stem. The Pete action video cutouts retain compression and slight edge residue. Brushing retains its prior two-passage isolation.
+The Pete action video cutouts retain source compression and slight edge
+residue. Brushing retains its prior two-passage isolation.
 Sound on/off mutes both the console boot and all title/action output.
 
 DIARY AND HOT SPRING
