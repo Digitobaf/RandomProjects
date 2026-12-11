@@ -34,7 +34,6 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  data.bootVideo='data:video/mp4;base64,'+boot.toString('base64');
  delete data.springVideo;data.springScene=spec.springScene;
  data.wateringVideo='data:video/mp4;base64,'+recording(spec.wateringRecording).toString('base64');
- data.dogPickupVideo='data:video/mp4;base64,'+recording(spec.dogPickupRecording).toString('base64');
  if(!data.titleVideo||!data.gameplayVideo)throw Error('The approved farm must include both original recordings. No files changed.');
  delete data.images.horse;delete data.audio.chicken_cluck;
  data.animalMotion={poses:spec.poses,species:spec.species,peteEmote:spec.peteEmote,dogCapture:spec.dogCapture,watering:spec.watering,pickup:spec.pickup,cowCapture:spec.cowCapture,pickupVideo:'data:video/mp4;base64,'+pickup.toString('base64')};

@@ -27,7 +27,6 @@ UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
      ImItpMcTDFo_2m28-3m15.mp4
      watering_crops.wav
      loop2.mp3
-     pete_pickup_dog_q5ScsOZq6s4_1m46.mp4
 3. Run Build Gratitude Farm Day.cmd.
 4. Close the previous farm tab and reopen Gratitude-Farm.html from this
    same folder in the same browser, retaining your existing diary storage.
@@ -141,10 +140,9 @@ The owner's supplied Harvest Moon Spring Theme MP3 loops while on the farm,
 starting on entry and stopping when leaving for the title or hot spring.
 The two unlabelled barn crates lower/raise farm BGM in 10% steps. The remembered BGM
 level has its own gain, leaving action sounds and spring ambience unchanged.
-Click the dog to approach, gently lift, hold, set down and show a heart.
-The lift, chest hold and set-down use the supplied dog video at native scale,
-with a fixed feet anchor. Voiceover and other audio from this clip are never
-played. There is no sliding, shrinking or added hand overlay.
+Click the dog for a nearby visit and a heart. The pickup has been removed;
+Pete and the dog keep their approved native sprites and ground anchors.
+Following, resting and hot-spring behavior are retained.
 This optional interaction never logs or advances a joy.
 The owner's complete loop2.mp3 plays continuously in the spring,
 including when reopening a saved day. Sound starts enabled on every launch;
