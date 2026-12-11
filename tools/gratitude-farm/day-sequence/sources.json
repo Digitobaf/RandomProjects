@@ -1006,7 +1006,8 @@
     "dc05b9264521b7a08e22c32cc256b625b3b6a7b93e672ecb7a841f870bb1f812",
     "e6aa72ee1c681e28396c6c4c70fa53f49f1be91061b435d102e585571432dde1",
     "6be397cf3d2b041b507d7c40fee9cb171626fe0367cec87c99af07da68b40cce",
-    "6db9cf4d4c70d2861c1ed20fe5436ccabbe2c1560e38c9538ffb98c14add044e"
+    "6db9cf4d4c70d2861c1ed20fe5436ccabbe2c1560e38c9538ffb98c14add044e",
+    "21ad12892a77abd417a010fe2ee4bc6d2d45acf0eb6e0bdcd51a1f177c3d70fb"
   ],
   "cowCapture": {
     "times": [
@@ -2074,7 +2075,7 @@
     ],
     "doorSplit": 0.49,
     "doorPause": 0.2,
-    "doorDuration": 0.4,
+    "doorDuration": 0.5,
     "changeDuration": 1.4,
     "poolPoint": [
       217,
@@ -2500,6 +2501,10 @@
         215,
         22
       ]
+    ],
+    "doorOutward": [
+      -14,
+      8
     ]
   },
   "wateringRecording": {

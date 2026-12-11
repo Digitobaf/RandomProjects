@@ -20,15 +20,26 @@
  }
  function polygon(points){g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();}
  function prepareBackground(){if(background)return;background=document.createElement('canvas');background.width=W;background.height=H;const q=background.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(IM.spring_night,0,0,W,H);}
- function triangle(source,target){
-  const [a,b,c]=source,[p,q,r]=target,ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-a[0],vy=c[1]-a[1],det=ux*vy-vx*uy;if(Math.abs(det)<.00001)return;
+ function paintDoorPanel(source,target,shade){
+  // Each wooden leaf is one affine surface. Splitting it into two clipped
+  // triangles left a diagonal seam and made the texture appear to buckle.
+  const [a,b,,c]=source,[p,q,,r]=target,ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-a[0],vy=c[1]-a[1],det=ux*vy-vx*uy;if(Math.abs(det)<.00001)return;
   const dx=q[0]-p[0],dy=q[1]-p[1],ex=r[0]-p[0],ey=r[1]-p[1],A=(dx*vy-ex*uy)/det,C=(ex*ux-dx*vx)/det,B=(dy*vy-ey*uy)/det,D=(ey*ux-dy*vx)/det;
   g.save();polygon(target);g.clip();g.transform(A,B,C,D,p[0]-A*a[0]-C*a[1],p[1]-B*a[0]-D*a[1]);g.drawImage(background,0,0);g.restore();
+  g.save();polygon(target);g.fillStyle='rgba(0,0,0,'+shade+')';g.fill();g.restore();
+ }
+ function doorPanels(amount){
+  const [a,b,c,d]=cfg.doorQuad,m=lerp(a,b,cfg.doorSplit),n=lerp(d,c,cfg.doorSplit),t=clamp(amount),angle=t*t*(3-2*t)*Math.PI/2;
+  const swing=(free,hinge)=>[hinge[0]+(free[0]-hinge[0])*Math.cos(angle)+cfg.doorOutward[0]*Math.sin(angle),hinge[1]+(free[1]-hinge[1])*Math.cos(angle)+cfg.doorOutward[1]*Math.sin(angle)];
+  const leftTop=swing(m,a),rightTop=swing(m,b),leftBottom=[n[0]+leftTop[0]-m[0],n[1]+leftTop[1]-m[1]],rightBottom=[n[0]+rightTop[0]-m[0],n[1]+rightTop[1]-m[1]];
+  return[{source:[a,m,n,d],target:[a,leftTop,leftBottom,d]},{source:[m,b,c,n],target:[rightTop,b,c,rightBottom]}];
  }
  function doorInterior(amount){if(amount<=0)return;g.save();polygon(cfg.doorQuad);g.clip();g.fillStyle='#080d14';g.fillRect(50,120,60,70);g.fillStyle='rgba(190,126,54,.14)';g.fillRect(61,168,36,11);g.restore();}
- function doorLeaves(amount){
-  if(amount<=0)return;const [a,b,c,d]=cfg.doorQuad,m=lerp(a,b,cfg.doorSplit),n=lerp(d,c,cfg.doorSplit),left=[a,m,n,d],right=[m,b,c,n],free=(p,hinge)=>{const q=lerp(p,hinge,amount*.86);return[q[0],q[1]-8*amount];},L=[a,free(m,a),free(n,d),d],R=[free(m,b),b,c,free(n,c)];
-  g.save();polygon(cfg.doorQuad);g.clip();for(const [s,t]of [[left,L],[right,R]]){triangle([s[0],s[1],s[2]],[t[0],t[1],t[2]]);triangle([s[0],s[2],s[3]],[t[0],t[2],t[3]]);}g.restore();
+ function doorLeaves(amount,only){
+  if(amount<=0)return;
+  // Swing around the jambs into the foreground, as in the reference. The
+  // open panels extend outside the doorway instead of being cut off there.
+  for(const [i,panel]of doorPanels(amount).entries())if(only===undefined||only===i)paintDoorPanel(panel.source,panel.target,Math.sin(amount*Math.PI/2)*.12);
  }
  function shadow(x,y,rx=8,ry=2.5){g.fillStyle='rgba(4,9,14,.32)';g.beginPath();g.ellipse(Math.round(x),Math.round(y),rx,ry,0,0,Math.PI*2);g.fill();}
  function walkSprite(p,moving,d){const back=p.dy<0,frames=back?DATA.walk.up:DATA.walk.down,f=moving?frames[Math.floor(d/DATA.motion.pixelsPerPose)%frames.length]:(back?DATA.idleUp:DATA.idleDown),im=IM[f.key],size=f.draw_size||[im.width,im.height];poseKey=f.key;g.save();g.translate(Math.round(p.x),Math.round(p.y));if(p.dx>0)g.scale(-1,1);g.imageSmoothingEnabled=true;g.drawImage(im,-f.anchor_feet[0],-f.anchor_feet[1],...size);g.restore();}
@@ -89,7 +100,7 @@
    g.strokeStyle='rgba(230,240,235,'+(a*.24)+')';g.lineWidth=2.5+t;g.stroke();g.restore();
   }
  }
- function draw(){prepareBackground();g.drawImage(background,0,0);riverEffects();waterEffects();steam();const open=doorAmount();doorInterior(open);doorLeaves(open);drawJump();drawBath();drawPete();drawDog();if(phase()==='entering_hut')doorLeaves(open);}
- function status(){const d=distance(),p=along(cfg.route,d),dog=along(dogPath,dogTravel);return{started,time,phase:phase(),settled:time>=times.bath,settledAt:times.bath,doorOpen:doorAmount(),fade:0,sounds:cues,rendering:'night_background_and_game_sprites',videoPlayback:false,pete:{x:p.x,y:p.y,hiddenInHut:time>=times.close&&time<times.jump,pose:poseKey},jump:jumpPosition(),bathPosition:[...cfg.poolPoint],dog:{x:dog.x,y:dog.y,waiting:dogTravel>=dogLength-.01,pose:dogPoseKey,activity:dogMode,restTime:dogRestTime}};}
+ function draw(){prepareBackground();g.drawImage(background,0,0);riverEffects();waterEffects();steam();const open=doorAmount();doorInterior(open);doorLeaves(open);drawJump();drawBath();drawPete();drawDog();if(phase()==='entering_hut')doorLeaves(open,1);}
+ function status(){const d=distance(),p=along(cfg.route,d),dog=along(dogPath,dogTravel);return{started,time,phase:phase(),settled:time>=times.bath,settledAt:times.bath,doorOpen:doorAmount(),doorPanels:doorPanels(doorAmount()).map(p=>p.target),fade:0,sounds:cues,rendering:'night_background_and_game_sprites',videoPlayback:false,pete:{x:p.x,y:p.y,hiddenInHut:time>=times.close&&time<times.jump,pose:poseKey},jump:jumpPosition(),bathPosition:[...cfg.poolPoint],dog:{x:dog.x,y:dog.y,waiting:dogTravel>=dogLength-.01,pose:dogPoseKey,activity:dogMode,restTime:dogRestTime}};}
  window.FarmSpring={begin,advance,draw,captureArrival,drawArrival,status,settle:()=>begin(true)};
 })();

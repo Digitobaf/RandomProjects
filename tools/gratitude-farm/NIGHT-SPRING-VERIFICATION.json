@@ -1,5 +1,11 @@
 {
   "generatedNightArtSha256": "33e3898095c6c0fc85ddb26c3450a0e77011b57f9e7a1b60380969fa7ab2f4bb",
+  "peteCapVisibleInFrontOfLeftDoor": 140,
+  "fixedDoorHinges": true,
+  "doorLeavesKeepFullHeight": true,
+  "outwardDoorPixels": 36,
+  "unchangedWallPixelsOutsideSwing": 0,
+  "closedDoorBackgroundDifferences": 0,
   "seamlessEntryWithoutBlackout": true,
   "minimumEntryFramePeakBrightness": 247,
   "visibleJumpArcObserved": true,
@@ -89,9 +95,9 @@
     210
   ],
   "waterSurfacePixelMotion": {
-    "changedPixels": 193,
+    "changedPixels": 192,
     "totalPixels": 300,
-    "meanChannelDifference": 13.352222222222222
+    "meanChannelDifference": 13.383333333333333
   },
   "waterCoversLowerBody": {
     "red": 212.25,

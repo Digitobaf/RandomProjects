@@ -2,6 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
+from io import BytesIO
 import base64,hashlib,json,shutil,time
 repo=Path(__file__).resolve().parents[2];spec=json.loads((repo/'tools/gratitude-farm/day-sequence/sources.json').read_text());art=spec['bundledImages']['spring_night'];raw=(repo/'tools/gratitude-farm/day-sequence'/art['path']).read_bytes();assert len(raw)==art['bytes']and hashlib.sha256(raw).hexdigest()==art['sha256']
 report={'generatedNightArtSha256':art['sha256']}
@@ -17,10 +18,24 @@ with sync_playwright()as p:
  brightness=page.evaluate("""(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');q.drawImage(IM.spring_night,0,0,W,H);const mean=(x,y,w,h)=>{const a=q.getImageData(x,y,w,h).data;let sum=0;for(let i=0;i<a.length;i+=4)sum+=(a[i]+a[i+1]+a[i+2])/3;return sum/(w*h);};return{pool:mean(210,120,30,20),path:mean(210,230,30,20)};})()""")
  assert brightness['pool']>160 and brightness['pool']>brightness['path']*2,brightness
  page.evaluate('OutdoorMockup.enterFarm()');assert page.evaluate("FarmDay.status().stage==='diaryMenu'");page.get_by_role('button',name='Write in diary',exact=True).click();wait("FarmDay.status().stage==='saving'");assert len(page.evaluate('FarmDay.status().entries'))==1;assert page.evaluate("FarmDay.status().scene==='farm'")
- wait("FarmDay.status().stage==='entering'",4);phases=[];captured=set();walk_keys=set();inward=False;jump_samples=[];brightness_samples=[];end=time.monotonic()+15
+ wait("FarmDay.status().stage==='entering'",4);phases=[];captured=set();walk_keys=set();inward=False;jump_samples=[];brightness_samples=[];door_views={};outward_pixels=None;wall_changed=None;closed_changed=None;front_hat=None;end=time.monotonic()+15
  while page.evaluate("FarmDay.status().stage!=='spring'"):
   s=page.evaluate('FarmDay.status().springScene');name=s['phase']
   if not phases or phases[-1]!=name:phases.append(name)
+  q=spec['springScene']['doorQuad'];panels=s['doorPanels'];assert panels[0][0]==q[0]and panels[0][3]==q[3]and panels[1][1]==q[1]and panels[1][2]==q[2],panels
+  mid_top=q[0][1]+(q[1][1]-q[0][1])*spec['springScene']['doorSplit'];mid_bottom=q[3][1]+(q[2][1]-q[3][1])*spec['springScene']['doorSplit']
+  assert abs(panels[0][2][1]-panels[0][1][1]-(mid_bottom-mid_top))<.001
+  assert abs(panels[1][3][1]-panels[1][0][1]-(mid_bottom-mid_top))<.001
+  if name=='opening_doors':
+   band=min(3,int(s['doorOpen']*4))
+   if band not in door_views:door_views[band]=Image.open(BytesIO(base64.b64decode(page.evaluate('canvas.toDataURL()').split(',')[1]))).crop((38,118,108,196))
+  if name=='entering_hut'and outward_pixels is None:
+   assert min(p[0]for p in panels[0])<q[0][0]-10,panels
+   changes=page.evaluate("""()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(IM.spring_night,0,0,W,H);const count=(x,y,w,h)=>{const a=g.getImageData(x,y,w,h).data,b=q.getImageData(x,y,w,h).data;let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>8)n++;return n;};return{outside:count(47,136,10,4),wall:count(30,130,8,8),frontHat:(()=>{const a=g.getImageData(48,144,12,16).data;let n=0;for(let i=0;i<a.length;i+=4)if(a[i+2]>a[i]*1.7&&a[i+2]>a[i+1]*.9&&a[i+2]>60)n++;return n;})()};}""")
+   outward_pixels=changes['outside'];wall_changed=changes['wall'];front_hat=changes['frontHat'];assert front_hat>8,changes;assert outward_pixels>15 and wall_changed==0,changes
+   door_views[4]=Image.open(BytesIO(base64.b64decode(page.evaluate('canvas.toDataURL()').split(',')[1]))).crop((38,118,108,196))
+  if name=='changing'and closed_changed is None:
+   closed_changed=page.evaluate("""()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(IM.spring_night,0,0,W,H);const a=g.getImageData(50,125,55,58).data,b=q.getImageData(50,125,55,58).data;let n=0;for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])n++;return n;}""");assert closed_changed==0,closed_changed
   if name=='entering_hut':assert s['doorOpen']==1;inward=inward or s['pete']['x']>80
   if name in ['approach','entering_hut']:walk_keys.add(s['pete']['pose'])
   if name in ['opening_doors','entering_hut','changing']and name not in captured:
@@ -31,6 +46,10 @@ with sync_playwright()as p:
   if name=='jumping_into_water':jump_samples.append(s['jump'])
   assert time.monotonic()<end,(s,errors);page.wait_for_timeout(20)
  assert all(name in phases for name in ['approach','opening_doors','entering_hut','closing_doors','changing','preparing_jump','jumping_into_water','settling_in_water']),phases
+ assert len(door_views)>=3 and 0 in door_views and 4 in door_views and outward_pixels>15 and closed_changed==0,(door_views.keys(),outward_pixels,closed_changed)
+ sheet=Image.new('RGB',(70*4*len(door_views),78*4));
+ for i,(_,im)in enumerate(sorted(door_views.items())):sheet.paste(im.resize((280,312),Image.Resampling.NEAREST),(i*280,0))
+ sheet.save('/workspace/gratitude-day-sequence/review/door-swing-sequence.png')
  assert inward and len(walk_keys)>=3,(inward,walk_keys)
  assert len(jump_samples)>=4 and max(p['height']for p in jump_samples)>15,jump_samples
  assert jump_samples[-1]['x']>jump_samples[0]['x']and min(brightness_samples)>90,(jump_samples,brightness_samples)
@@ -49,5 +68,5 @@ with sync_playwright()as p:
  before=page.evaluate("localStorage.getItem('hmGratitudeFarmJournal.v1')");page.evaluate('FarmSpring.advance(3600*12)');page.wait_for_timeout(100);assert page.evaluate("FarmDay.status().stage==='spring'&&FarmDay.status().springScene.phase==='bathing'");assert page.evaluate("localStorage.getItem('hmGratitudeFarmJournal.v1')")==before;assert page.evaluate("localStorage.getItem('other-program-sentinel')")=='KEEP'
  audio=page.evaluate('OutdoorMockup.status().audioEvents');assert all(audio.count(k)==1 for k in ['door_open','door_close','jump','water_splash']),audio
  assert not errors,errors;browser.close()
-report.update(seamlessEntryWithoutBlackout=True,minimumEntryFramePeakBrightness=min(brightness_samples),visibleJumpArcObserved=True,jumpAndSplashCuesPlayOnce=True,dogRestActivities=rest['activities'],dogRestPoses=rest['poses'],dogRestGroundPositionStable=True,dogRestIsSilent=True,risingSteamPixelCentroids=steam,brightPoolAgainstDarkSurroundings=brightness,noRecordedSceneVideo=True,savedBeforeDeparture=True,entryPhases=phases,approvedWalkingPosesObserved=sorted(walk_keys),entersOpenDoorAndDisappearsInside=True,doorsCloseBeforeBathing=True,calmBathingPosesObserved=sorted(keys),fixedBathPosition=list(positions)[0],dogRestsOnRoadBesidePool=list(dog_positions)[0],waterSurfacePixelMotion=surface,waterCoversLowerBody=underwater,waterAndSteamAnimate=True,stillBathingAfterTwelveSimulatedHours=True,noAnimationStorageWrites=True,doorAndSplashCuesPlayOnce=True,noPageErrors=True)
+report.update(peteCapVisibleInFrontOfLeftDoor=front_hat,fixedDoorHinges=True,doorLeavesKeepFullHeight=True,outwardDoorPixels=outward_pixels,unchangedWallPixelsOutsideSwing=wall_changed,closedDoorBackgroundDifferences=closed_changed,seamlessEntryWithoutBlackout=True,minimumEntryFramePeakBrightness=min(brightness_samples),visibleJumpArcObserved=True,jumpAndSplashCuesPlayOnce=True,dogRestActivities=rest['activities'],dogRestPoses=rest['poses'],dogRestGroundPositionStable=True,dogRestIsSilent=True,risingSteamPixelCentroids=steam,brightPoolAgainstDarkSurroundings=brightness,noRecordedSceneVideo=True,savedBeforeDeparture=True,entryPhases=phases,approvedWalkingPosesObserved=sorted(walk_keys),entersOpenDoorAndDisappearsInside=True,doorsCloseBeforeBathing=True,calmBathingPosesObserved=sorted(keys),fixedBathPosition=list(positions)[0],dogRestsOnRoadBesidePool=list(dog_positions)[0],waterSurfacePixelMotion=surface,waterCoversLowerBody=underwater,waterAndSteamAnimate=True,stillBathingAfterTwelveSimulatedHours=True,noAnimationStorageWrites=True,doorAndSplashCuesPlayOnce=True,noPageErrors=True)
 (repo/'tools/gratitude-farm/NIGHT-SPRING-VERIFICATION.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

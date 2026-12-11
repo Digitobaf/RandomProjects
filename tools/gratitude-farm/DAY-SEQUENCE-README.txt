@@ -118,8 +118,9 @@ pale bright water, dark natural-green surroundings, no invented lantern.
 This new generated PNG is included in the kit; source game media is not.
 
 Pete uses his approved walking cycle to approach the hut. Both textured
-door leaves open, he crosses the doorway and disappears inside, and the
-doors close. The camera stays on the spring while he changes. The hut
+door leaves swing outward around fixed hinges, he crosses the doorway and disappears inside, and the
+doors close. Each leaf keeps its full height and wood texture; the open
+panels extend outside the doorway. The camera stays on the spring while he changes. The hut
 hides his pool-side exit; he then hops visibly into the water, with jump
 and splash cues. Arrival dissolves directly from the farm, and entry has
 no black-screen transition. His lower body is submerged; native calm bathing frames show his head above the surface.
