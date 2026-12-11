@@ -1,5 +1,15 @@
 GRATITUDE FARM - REVISIONS: CONSOLE BOOT, LIVE MENU, ROAMING AND DOOR ENTRY
 
+REVIEW STATUS (2026-12-11)
+The full farm is paused for visual revisions. This change replaces only
+Pete's walking cue with the supplied WAV and imports the other three
+supplied WAVs for future actions. It does not claim to resolve the pending
+title/menu, tomato watering, animal distribution, other animal gait, or
+chicken set-down sound feedback. The separate /chicken/ study has been
+approved by the user; its exact cycles, anchors, scale and cadence are
+recorded in chicken-study/APPROVAL.json and remain unchanged. It has not
+yet been merged into the full farm.
+
 UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
 1. Extract this small code kit into the existing folder containing
    Gratitude-Farm-Outdoor-Mockup.html. Keep the subfolders.
@@ -12,6 +22,10 @@ UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
      codex_handoff_hm_gratitude.zip
      btn_feeding_chicken_short.mp4
      btn_expert_pt1_13m00-13m42.mp4
+     footstep_single.wav
+     footsteps_walk_loop.wav
+     footsteps_run_loop.wav
+     jump.wav
 3. Run Build Gratitude Farm Day.cmd.
 4. Close the previous farm tab and reopen Gratitude-Farm.html from this
    same folder in the same browser, retaining your existing diary storage.
@@ -61,10 +75,15 @@ Click clear ground or use arrows to walk manually. Shift does not run.
 An interrupted visit retains the joy text so Log joy can retry it.
 
 SOUND REVISIONS
-Footsteps use the original clean sound-bank sample at the pitch matched
-against walking in the reference (NCC 0.87 at twice the handoff pitch).
-There is no video-music excerpt in the walking buffer. Chicken pickup,
-set-down, menus, animal responses and spring doors use source-bank effects.
+Footsteps now use Tish's footstep_single.wav, supplied on 2026-12-11, at
+its original pitch. The single cue follows the existing walking footfall
+schedule. The previous guessed/pitch-shifted sound-bank cue is removed.
+The original walking loop, running loop and jump WAVs are also imported
+unchanged, ready for their matching actions. They are not layered over the
+single footfalls. Pete remains walking-only; this update adds no running
+or jump behavior. The walk buffer does not contain soundtrack excerpts.
+Chicken pickup, set-down, menus, animal responses and spring doors retain
+their existing cues; the chicken set-down cue is still awaiting correction.
 The whistle prefix is excluded from the pickup buffer. The old mislabeled
 milking sample is not used for brushing.
 

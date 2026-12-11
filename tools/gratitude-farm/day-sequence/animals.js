@@ -58,10 +58,11 @@
  }
  async function preparePickup(){
   if(!engine)engine=new Sound();await engine.loading;if(!engine.ctx)return;
-  const pitch=2,source=engine.buffers.step_native,n=Math.round(source.length/pitch),b=engine.ctx.createBuffer(source.numberOfChannels,n,source.sampleRate);
-  for(let ch=0;ch<b.numberOfChannels;ch++){const to=b.getChannelData(ch),from=source.getChannelData(ch);for(let i=0;i<n;i++)to[i]=from[i*pitch];}engine.buffers.step=b;
+  // The user-supplied single footfall is already decoded by Sound. Keep its
+  // original pitch and timing; walking triggers it on the existing footfalls.
+  if(!engine.buffers.step)throw Error('The supplied footstep could not load.');
   engine.buffers.chicken_pickup=excerpt(engine.buffers.pickup_native,.16,.78);
-  engine.buffers.set_down=engine.buffers.put_down_native;log.push('clean_source_bank_steps_pickup_set_down_ready');
+  engine.buffers.set_down=engine.buffers.put_down_native;log.push('user_supplied_footstep_ready');
  }
  async function captureCow(reader){
   const info=cfg.cowCapture,seeked=once(reader,'seeked');reader.currentTime=info.times[0];await seeked;

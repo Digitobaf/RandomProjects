@@ -106,8 +106,8 @@
       "rms": 0.26942891893308424
     },
     "step": {
-      "seconds": 0.09061224489795919,
-      "rms": 0.38130209391045455
+      "seconds": 0.45,
+      "source": "footstep_single.wav"
     },
     "brush_recorded": {
       "seconds": 1.2,
@@ -121,7 +121,6 @@
   "onlyNewJournalKeyWritten": true,
   "ps1BootPrecedesTitle": true,
   "titleMenuHasKeyboardAndClickableChoices": true,
-  "nativeFootstepsContainNoRecordedMusic": true,
   "animalsRoamBeyondOldTether": true,
   "chickenHasNoFeedStage": true,
   "springEntranceUsesDoorReference": true,
@@ -138,10 +137,11 @@
   "springLoopContinuesWhileDiaryOpen": true,
   "audioSourceEvidence": {
     "step": {
-      "source": "named/footstep_candidate.ogg",
-      "playbackPitch": 2,
-      "gameplayMatchNCC": 0.8708386815,
-      "gameplayTime": 436.5918367
+      "source": "footstep_single.wav",
+      "authority": "User supplied as proper walking effect, 2026-12-11",
+      "sha256": "73c766b6f57ad9dfbec2e13f1f8ea8ec2a9b1e7741503a84e4dd68ac14ecee07",
+      "playbackRate": 1,
+      "detune": 0
     },
     "doorOpen": {
       "source": "named/door_open.ogg",
@@ -154,5 +154,7 @@
       "referenceTime": 9.1292517
     },
     "watering": "Original watering action processed to suppress tonal music; clean isolated original stem was not supplied."
-  }
+  },
+  "userSuppliedFootstepReplacesRejectedBankCue": true,
+  "audioRevision": "User-supplied WAV import and playback independently checked in SUPPLIED-SOUNDS-VERIFICATION.json; other full-day observations are retained from the preceding build."
 }

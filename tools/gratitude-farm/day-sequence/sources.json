@@ -759,13 +759,6 @@
       "sha256": "94e8e10f18b2f8433a7d69c3c76e92b2f673470af553307fe4da93cfe15ab843",
       "mime": "audio/ogg"
     },
-    "step_native": {
-      "group": "sound",
-      "path": "gratitude_farm_pack/sfx/named/footstep_candidate.ogg",
-      "bytes": 6591,
-      "sha256": "b8af8dd1e3f1030ae0c58a162f39fe93b266b0d84903bfe93fe73984ef516ea3",
-      "mime": "audio/ogg"
-    },
     "door_open": {
       "group": "sound",
       "path": "gratitude_farm_pack/sfx/named/door_open.ogg",
@@ -816,7 +809,8 @@
     "loopEnd": 26
   },
   "replaceablePrograms": [
-    "80db2f2af64bfd76e54db2d290ce5a79907053656cad99d4f94e2c45ae68b183"
+    "80db2f2af64bfd76e54db2d290ce5a79907053656cad99d4f94e2c45ae68b183",
+    "0d813f8b7a1cd40b4a17d6f78ccc4f40de13c6cb3d66a9d4ce5401f58a0f15a4"
   ],
   "cowCapture": {
     "times": [
@@ -836,5 +830,35 @@
       27,
       56
     ]
+  },
+  "looseAudio": {
+    "step": {
+      "name": "footstep_single.wav",
+      "bytes": 86544,
+      "sha256": "73c766b6f57ad9dfbec2e13f1f8ea8ec2a9b1e7741503a84e4dd68ac14ecee07",
+      "mime": "audio/wav",
+      "authority": "User supplied as the proper walking and jump effects, 2026-12-11."
+    },
+    "walk_loop": {
+      "name": "footsteps_walk_loop.wav",
+      "bytes": 1017744,
+      "sha256": "fbe14510e8106987c16897525de208aefbbde4ed2eb3b56f18b11aa12cc37702",
+      "mime": "audio/wav",
+      "authority": "User supplied as the proper walking and jump effects, 2026-12-11."
+    },
+    "run_loop": {
+      "name": "footsteps_run_loop.wav",
+      "bytes": 1231760,
+      "sha256": "fd9915813d150103683b04ddcf5d576e4959279fed905cb076b86280f3494f76",
+      "mime": "audio/wav",
+      "authority": "User supplied as the proper walking and jump effects, 2026-12-11."
+    },
+    "jump": {
+      "name": "jump.wav",
+      "bytes": 153744,
+      "sha256": "9d2faaba0f7a6637ac0020b4186a7f520e8d121edb588505b83de96902498c02",
+      "mime": "audio/wav",
+      "authority": "User supplied as the proper walking and jump effects, 2026-12-11."
+    }
   }
 }

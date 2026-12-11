@@ -21,9 +21,11 @@ export function buildDaySequence(root,{home=os.homedir(),sources=[]}={}){
  for(const [key,r]of Object.entries(spec.images)){const b=groups[r.group].read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('An original sprite differs from the reviewed handoff: '+r.path);data.images[key]='data:image/png;base64,'+b.toString('base64');}
  for(const [key,r]of Object.entries(spec.audio)){const b=groups[r.group].read(r.path);if(b.length!==r.bytes||hash(b)!==r.sha256)throw Error('An original effect differs from the reviewed handoff: '+r.path);data.audio[key]='data:audio/ogg;base64,'+b.toString('base64');}
  function recording(record){
-  for(const dir of folders)if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isFile()&&e.name.replace(/\s*\(\d+\)(?=\.mp4$)/i,'')===record.name){const file=path.join(dir,e.name);if(fs.statSync(file).size!==record.bytes)continue;const b=fs.readFileSync(file);if(hash(b)===record.sha256)return b;}
+  for(const dir of folders)if(fs.existsSync(dir))for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isFile()&&e.name.replace(/\s*\(\d+\)(?=\.[^.]+$)/i,'')===record.name){const file=path.join(dir,e.name);if(fs.statSync(file).size!==record.bytes)continue;const b=fs.readFileSync(file);if(hash(b)===record.sha256)return b;}
   throw Error('Keep '+record.name+' beside this command, in its parent folder or Downloads. No files changed.');
  }
+ for(const [key,r]of Object.entries(spec.looseAudio)){const b=recording(r);data.audio[key]='data:'+r.mime+';base64,'+b.toString('base64');}
+ delete data.audio.step_native;
  const pickup=recording({...spec.pickupRecording,name:'btn_feeding_chicken_short.mp4'}),spring=recording(spec.springRecording),boot=groups.legacy.read(spec.boot.path);
  if(boot.length!==spec.boot.bytes||hash(boot)!==spec.boot.sha256)throw Error('The original PS1 boot recording differs from the handoff.');
  data.bootVideo='data:video/mp4;base64,'+boot.toString('base64');
