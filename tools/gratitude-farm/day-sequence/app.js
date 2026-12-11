@@ -126,7 +126,7 @@
    if(document.activeElement===input&&Math.floor(now/500)%2===0){const line=lines.at(-1)||'';g.fillStyle='#49351e';g.fillRect(Math.min(362,16+line.length*8),232+Math.min(2,lines.length-1)*15,1,11);}
   }else if(stage==='approach'||stage==='care'){message([stage==='approach'?'A little visit.':'A little care.',care?.kind==='hen'?'Pick her up, gently set her down.':'Pete spends a moment with '+labels[joyIndex].toLowerCase()+'.']);}
   else if(stage==='response'){message(['A joy remembered.',...wrap(joys[joyIndex],43)]);}
-  else if(stage==='saving'){message(['Writing in the diary…','Your day will be waiting here.']);const fade=Math.max(0,Math.min(1,(tick-afterCareAt-.3)/.4));g.fillStyle='rgba(0,0,0,'+fade+')';g.fillRect(0,0,W,H);}
+  else if(stage==='saving'){message(['Writing in the diary…','Your day will be waiting here.']);}
   if(stage==='diaryMenu')drawDiaryMenu();else if(stage==='viewDiary')drawDiary();
  }
  function drawDiaryMenu(){
@@ -142,12 +142,12 @@
   FarmSpring.draw();drawHud();const spring=FarmSpring.status();
   if(stage==='spring'&&spring.time<spring.settledAt+4)message(['Day saved.','Rest here as long as you like.']);
   if(stage==='viewDiary')drawDiary();
-  if(spring.fade>0){g.fillStyle='rgba(0,0,0,'+spring.fade+')';g.fillRect(0,0,W,H);}
+  FarmSpring.drawArrival();
  }
 
  drawFarm=function(now){
   if(scene==='spring'){const dt=lastTick?Math.min(.05,(now-lastTick)/1000):0;lastTick=now;updateDay(now,dt);drawSpring(now);return;}
-  lastTick=now;livingDraw(now);if(scene==='spring')drawSpring(now);else renderFarmUI(now);
+  lastTick=now;livingDraw(now);if(scene==='spring')drawSpring(now);else{renderFarmUI(now);if(stage==='saving')FarmSpring.captureArrival();}
  };
  const oldClick=canvas.onclick;
  canvas.onclick=function(e){

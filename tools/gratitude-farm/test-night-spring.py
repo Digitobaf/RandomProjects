@@ -17,7 +17,7 @@ with sync_playwright()as p:
  brightness=page.evaluate("""(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');q.drawImage(IM.spring_night,0,0,W,H);const mean=(x,y,w,h)=>{const a=q.getImageData(x,y,w,h).data;let sum=0;for(let i=0;i<a.length;i+=4)sum+=(a[i]+a[i+1]+a[i+2])/3;return sum/(w*h);};return{pool:mean(210,120,30,20),path:mean(210,230,30,20)};})()""")
  assert brightness['pool']>160 and brightness['pool']>brightness['path']*2,brightness
  page.evaluate('OutdoorMockup.enterFarm()');assert page.evaluate("FarmDay.status().stage==='diaryMenu'");page.get_by_role('button',name='Write in diary',exact=True).click();wait("FarmDay.status().stage==='saving'");assert len(page.evaluate('FarmDay.status().entries'))==1;assert page.evaluate("FarmDay.status().scene==='farm'")
- wait("FarmDay.status().stage==='entering'",4);phases=[];captured=set();walk_keys=set();inward=False;end=time.monotonic()+15
+ wait("FarmDay.status().stage==='entering'",4);phases=[];captured=set();walk_keys=set();inward=False;jump_samples=[];brightness_samples=[];end=time.monotonic()+15
  while page.evaluate("FarmDay.status().stage!=='spring'"):
   s=page.evaluate('FarmDay.status().springScene');name=s['phase']
   if not phases or phases[-1]!=name:phases.append(name)
@@ -26,9 +26,14 @@ with sync_playwright()as p:
   if name in ['opening_doors','entering_hut','changing']and name not in captured:
    captured.add(name);page.locator('#screen').screenshot(path='/workspace/gratitude-day-sequence/review/night-'+name+'.png')
   if name=='changing':assert s['pete']['hiddenInHut'] and s['doorOpen']==0
+  assert s['fade']==0
+  brightness_samples.append(page.evaluate("(()=>{let peak=0;for(let y=10;y<H;y+=16)for(let x=10;x<W;x+=16){const a=g.getImageData(x,y,1,1).data;peak=Math.max(peak,a[0],a[1],a[2]);}return peak;})()"))
+  if name=='jumping_into_water':jump_samples.append(s['jump'])
   assert time.monotonic()<end,(s,errors);page.wait_for_timeout(20)
- assert all(name in phases for name in ['approach','opening_doors','entering_hut','closing_doors','changing','bath_transition']),phases
+ assert all(name in phases for name in ['approach','opening_doors','entering_hut','closing_doors','changing','preparing_jump','jumping_into_water','settling_in_water']),phases
  assert inward and len(walk_keys)>=3,(inward,walk_keys)
+ assert len(jump_samples)>=4 and max(p['height']for p in jump_samples)>15,jump_samples
+ assert jump_samples[-1]['x']>jump_samples[0]['x']and min(brightness_samples)>90,(jump_samples,brightness_samples)
  wait('FarmDay.status().springScene.time>10',8);page.locator('#screen').screenshot(path='/workspace/gratitude-day-sequence/review/night-bathing.png');first=page.evaluate('FarmDay.status()');assert first['springScene']['rendering']=='night_background_and_game_sprites'and not first['springScene']['videoPlayback']
  keys=set();positions=set();dog_positions=set();snapshot=page.locator('#screen').screenshot();end=time.monotonic()+6
  while time.monotonic()<end:
@@ -36,8 +41,10 @@ with sync_playwright()as p:
  assert keys=={'day_bath1','day_bath2','day_bath7'}and len(positions)==len(dog_positions)==1,(keys,positions,dog_positions)
  assert page.locator('#screen').screenshot()!=snapshot
  underwater=page.evaluate("""(()=>{const [x,y]=DATA.springScene.poolPoint,p=g.getImageData(x-3,y+6,6,4).data;let r=0,b=0;for(let i=0;i<p.length;i+=4){r+=p[i];b+=p[i+2];}return{red:r/24,blue:b/24};})()""");assert underwater['blue']>underwater['red'],underwater
+ rest=page.evaluate("""(()=>{const activities=new Set(),poses=new Set(),feet=new Set(),events=engine.events.length;for(let i=0;i<900;i++){FarmSpring.advance(.05);FarmSpring.draw();const s=FarmSpring.status();activities.add(s.dog.activity);poses.add(s.dog.pose);feet.add(s.dog.x.toFixed(3)+','+s.dog.y.toFixed(3));}return{activities:[...activities],poses:[...poses],feet:[...feet],silent:engine.events.length===events};})()""");assert all(k in rest['activities']for k in ['idle','lying','belly_up','rolling_over','rising'])and len(rest['feet'])==1 and rest['silent'],rest
+ steam=page.evaluate("""(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(IM.spring_night,0,0,W,H);const base=q.getImageData(178,75,22,45).data;const measure=()=>{const a=g.getImageData(178,75,22,45).data;let sum=0,y=0;for(let i=0;i<a.length;i+=4){const delta=Math.max(0,(a[i]+a[i+1]+a[i+2]-base[i]-base[i+1]-base[i+2])/3);sum+=delta;y+=delta*Math.floor(i/4/22);}return{weight:sum,y:y/Math.max(1,sum)};};const period=DATA.springScene.steam[0].period,t=FarmSpring.status().time,target=(Math.floor(t/period)+1)*period+period*.25;FarmSpring.advance(target-t);FarmSpring.draw();const first=measure();FarmSpring.advance(.8);FarmSpring.draw();return{first,second:measure()};})()""");assert steam['first']['weight']>100 and steam['second']['y']<steam['first']['y']-1.5,steam
  before=page.evaluate("localStorage.getItem('hmGratitudeFarmJournal.v1')");page.evaluate('FarmSpring.advance(3600*12)');page.wait_for_timeout(100);assert page.evaluate("FarmDay.status().stage==='spring'&&FarmDay.status().springScene.phase==='bathing'");assert page.evaluate("localStorage.getItem('hmGratitudeFarmJournal.v1')")==before;assert page.evaluate("localStorage.getItem('other-program-sentinel')")=='KEEP'
- audio=page.evaluate('OutdoorMockup.status().audioEvents');assert all(audio.count(k)==1 for k in ['door_open','door_close','water_splash']),audio
+ audio=page.evaluate('OutdoorMockup.status().audioEvents');assert all(audio.count(k)==1 for k in ['door_open','door_close','jump','water_splash']),audio
  assert not errors,errors;browser.close()
-report.update(brightPoolAgainstDarkSurroundings=brightness,noRecordedSceneVideo=True,savedBeforeDeparture=True,entryPhases=phases,approvedWalkingPosesObserved=sorted(walk_keys),entersOpenDoorAndDisappearsInside=True,doorsCloseBeforeBathing=True,calmBathingPosesObserved=sorted(keys),fixedBathPosition=list(positions)[0],dogWaitsOutside=list(dog_positions)[0],waterCoversLowerBody=underwater,waterAndSteamAnimate=True,stillBathingAfterTwelveSimulatedHours=True,noAnimationStorageWrites=True,doorAndSplashCuesPlayOnce=True,noPageErrors=True)
+report.update(seamlessEntryWithoutBlackout=True,minimumEntryFramePeakBrightness=min(brightness_samples),visibleJumpArcObserved=True,jumpAndSplashCuesPlayOnce=True,dogRestActivities=rest['activities'],dogRestPoses=rest['poses'],dogRestGroundPositionStable=True,dogRestIsSilent=True,risingSteamPixelCentroids=steam,brightPoolAgainstDarkSurroundings=brightness,noRecordedSceneVideo=True,savedBeforeDeparture=True,entryPhases=phases,approvedWalkingPosesObserved=sorted(walk_keys),entersOpenDoorAndDisappearsInside=True,doorsCloseBeforeBathing=True,calmBathingPosesObserved=sorted(keys),fixedBathPosition=list(positions)[0],dogWaitsOutside=list(dog_positions)[0],waterCoversLowerBody=underwater,waterAndSteamAnimate=True,stillBathingAfterTwelveSimulatedHours=True,noAnimationStorageWrites=True,doorAndSplashCuesPlayOnce=True,noPageErrors=True)
 (repo/'tools/gratitude-farm/NIGHT-SPRING-VERIFICATION.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

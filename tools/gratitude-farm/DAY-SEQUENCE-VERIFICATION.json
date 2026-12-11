@@ -1,7 +1,7 @@
 {
   "approvedPeteWalkUnchanged": true,
   "approvedChickenPixelsAnchorsCyclesCadenceRetained": true,
-  "newCalmSpriteChecksumsVerified": 44,
+  "newCalmSpriteChecksumsVerified": 60,
   "suppliedWavBytesUnchanged": true,
   "bootStartsWithoutInput": true,
   "complete14SecondBootBeforeTitle": true,
@@ -15,28 +15,28 @@
   "tenMinuteRoamingWithNoStructureOrCropFootprintCrossings": true,
   "animalTravelBounds": {
     "cow": [
-      133.9428561285567,
-      272.2307484913176,
-      96.70568594512937,
-      174.4501552257541
+      155.14610122612055,
+      267.3654305139267,
+      98.4071136939885,
+      158.10417261244817
     ],
     "sheep": [
-      128.43096082841993,
-      271.22004956939014,
-      110.78176111338135,
-      211.73382519599855
+      99.18654339491262,
+      227.30607718155278,
+      101.5891084090554,
+      176.50803249534746
     ],
     "hen": [
-      139.91737422681544,
-      273.92405643669474,
-      150.83266029676162,
-      214.9442462540496
+      150.10938363112277,
+      266.80767919983134,
+      123.81179498820819,
+      214.89353364546542
     ],
     "hen2": [
-      105.63444370803256,
-      273.9024023811539,
-      100.61392883385297,
-      210.1867571418834
+      138.3664933622083,
+      298.5451840440584,
+      99.37031929341452,
+      213.93689566177414
     ],
     "dog": [
       146,
@@ -75,15 +75,15 @@
     "calm_cow_1",
     "calm_sheep_47",
     "calm_chicken_2",
-    "calm_chicken_7",
+    "calm_chicken_6",
     "calm_dog_3",
+    "calm_chicken_7",
     "calm_chicken_18",
     "calm_chicken_19",
     "calm_chicken_20",
     "calm_chicken_3",
     "calm_chicken_4",
     "calm_chicken_5",
-    "calm_chicken_6",
     "calm_chicken_8",
     "calm_cow_7",
     "calm_cow_8",
@@ -100,12 +100,12 @@
     "calm_chicken_16",
     "calm_chicken_17",
     "calm_cow_3",
-    "calm_cow_4",
-    "calm_cow_5",
     "calm_sheep_33",
-    "calm_cow_6",
+    "calm_cow_4",
     "calm_sheep_34",
+    "calm_cow_5",
     "calm_sheep_35",
+    "calm_cow_6",
     "calm_sheep_36",
     "calm_sheep_37",
     "calm_sheep_32"

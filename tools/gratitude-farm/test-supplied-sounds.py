@@ -32,5 +32,5 @@ with sync_playwright()as p:
  assert not any(k in page.evaluate('OutdoorMockup.status().audioEvents')for k in ['run_loop','jump','walk_loop']);assert page.evaluate('OutdoorMockup.status().walkOnly')
  page.get_by_role('button',name='Sound on',exact=True).click();assert page.evaluate('muted&&engine.gain.gain.value===0');page.get_by_role('button',name='Sound off',exact=True).click();assert page.evaluate('!muted&&engine.gain.gain.value===.5')
  assert not errors,errors;b.close()
-report={'uploadedAudio':checks,'decodedBuffers':buffers,'actualFootfallSources':calls,'noPitchOrDetuneChanges':True,'footfallsStopWhenWalkingStops':True,'walkingOnlyPreserved':True,'loopAndJumpFilesImportedButInactive':True,'approvedChickenFramesCyclesAndCadenceRetained':True,'approvedPeteWalkingDataUnchanged':True,'muteWorks':True,'noPageErrors':True}
+report={'uploadedAudio':checks,'decodedBuffers':buffers,'actualFootfallSources':calls,'noPitchOrDetuneChanges':True,'footfallsStopWhenWalkingStops':True,'walkingOnlyPreserved':True,'runningAndJumpingNotTriggeredByFarmWalking':True,'approvedChickenFramesCyclesAndCadenceRetained':True,'approvedPeteWalkingDataUnchanged':True,'muteWorks':True,'noPageErrors':True}
 (repo/'tools/gratitude-farm/SUPPLIED-SOUNDS-VERIFICATION.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

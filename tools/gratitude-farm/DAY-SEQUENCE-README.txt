@@ -71,7 +71,9 @@ sprites only. The approved chicken study is now merged into the farm,
 without rescaling or changing its walk cycle, anchors or cadence.
 
 Write three joys and press Enter/Log joy to visit the cow, sheep and hens
-in turn. Cow and sheep use the existing brushing sequence. The chicken
+in turn. Cow and sheep use the existing brushing sequence from a clear
+position beside their flank. Their facing stays fixed during the visit,
+and brush contact is kept away from their muzzle. The chicken
 interaction is ONLY pick up, hold, set down, then heart. No feeding pose
 or feed sound precedes it. The ground hen is hidden only while carried.
 Click clear ground or use arrows to walk manually. Shift does not run.
@@ -82,9 +84,9 @@ Footsteps now use Tish's footstep_single.wav, supplied on 2026-12-11, at
 its original pitch. The single cue follows the existing walking footfall
 schedule. The previous guessed/pitch-shifted sound-bank cue is removed.
 The original walking loop, running loop and jump WAVs are also imported
-unchanged, ready for their matching actions. They are not layered over the
-single footfalls. Pete remains walking-only; this update adds no running
-or jump behavior. The walk buffer does not contain soundtrack excerpts.
+unchanged. The jump WAV now plays once during the spring-entry hop; the
+loop WAVs are not layered over single footfalls. Manual movement remains
+walking-only, with no running or jumping from the farm movement controls. The walk buffer does not contain soundtrack excerpts.
 Chicken set-down now comes from 8.915–9.160 seconds of the supplied chicken
 demonstration, replacing the guessed item-action cue. Sustained background
 music is removed with a time-median spectrum. It remains a processed
@@ -109,11 +111,15 @@ This new generated PNG is included in the kit; source game media is not.
 
 Pete uses his approved walking cycle to approach the hut. Both textured
 door leaves open, he crosses the doorway and disappears inside, and the
-doors close. A short changing-room fade leads to the pool. His lower body
-is submerged; native calm bathing frames show his head above the surface.
-Water ripples, steam and those poses animate indefinitely. The dog follows
-at its walking cadence and waits outside. Original door and water-entry
-sounds follow the visible events. There is no sleep or automatic next day.
+doors close. The camera stays on the spring while he changes. The hut
+hides his pool-side exit; he then hops visibly into the water, with jump
+and splash cues. Arrival dissolves directly from the farm, and entry has
+no black-screen transition. His lower body is submerged; native calm bathing frames show his head above the surface.
+Water ripples and visible wisps of rising steam animate indefinitely.
+The dog follows at its walking cadence, waits outside, then cycles through
+calm head movement, lying down, rolling onto its back and resting belly-up.
+Original pixels and ground anchors are retained; these activities are
+quiet. Original door and water-entry sounds follow the visible events. There is no sleep or automatic next day.
 The old spring MP4 remains a reference and is no longer embedded or needed
 by the build. Reopening an already saved day returns directly to bathing.
 

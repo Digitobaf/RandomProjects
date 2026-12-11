@@ -3,18 +3,20 @@
  'use strict';
  const cfg=DATA.springScene,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t,lerp=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
  const length=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),approach=length(cfg.route[0],cfg.route[1]),inside=length(cfg.route[1],cfg.route[2]),pace=DATA.motion.speed;
- const times={walk:.35,opening:.35+approach/pace+cfg.doorPause};times.enter=times.opening+cfg.doorDuration;times.close=times.enter+inside/pace;times.change=times.close+cfg.doorDuration;times.transition=times.change+cfg.changeDuration;times.bath=times.transition+cfg.bathTransition;
- const cueTimes=[times.opening,times.close,times.transition+cfg.bathTransition/2],cueKeys=['door_open','door_close','water_splash'];
- let time=0,started=false,cues=0,lastStep=-1,previousDistance=0,background=null,poseKey=null,dogTravel=0,dogMoving=false;
+ const times={walk:.35,opening:.35+approach/pace+cfg.doorPause};times.enter=times.opening+cfg.doorDuration;times.close=times.enter+inside/pace;times.change=times.close+cfg.doorDuration;times.transition=times.change+cfg.changeDuration;times.jump=times.transition+cfg.jump.prepare;times.land=times.jump+cfg.jump.duration;times.bath=times.land+cfg.jump.landing;
+ const cueTimes=[times.opening,times.close,times.jump,times.land],cueKeys=['door_open','door_close','jump','water_splash'];
+ let time=0,started=false,cues=0,lastStep=-1,previousDistance=0,background=null,arrivalFrame=null,poseKey=null,dogTravel=0,dogMoving=false,dogRestTime=0,dogPoseKey=null,dogMode='standing';
  const routeStart=cfg.route[0],firstVector=[(cfg.route[1][0]-routeStart[0])/approach,(cfg.route[1][1]-routeStart[1])/approach],dogPath=[[routeStart[0]-firstVector[0]*cfg.dogLag,routeStart[1]-firstVector[1]*cfg.dogLag],routeStart,cfg.route[1]];
- function phase(){if(time<times.walk)return'arrival';if(time<times.opening-cfg.doorPause)return'approach';if(time<times.opening)return'waiting_at_door';if(time<times.enter)return'opening_doors';if(time<times.close)return'entering_hut';if(time<times.change)return'closing_doors';if(time<times.transition)return'changing';if(time<times.bath)return'bath_transition';return'bathing';}
+ function phase(){if(time<times.walk)return'arrival';if(time<times.opening-cfg.doorPause)return'approach';if(time<times.opening)return'waiting_at_door';if(time<times.enter)return'opening_doors';if(time<times.close)return'entering_hut';if(time<times.change)return'closing_doors';if(time<times.transition)return'changing';if(time<times.jump)return'preparing_jump';if(time<times.land)return'jumping_into_water';if(time<times.bath)return'settling_in_water';return'bathing';}
  function distance(){if(time<times.walk)return 0;if(time<times.opening-cfg.doorPause)return Math.min(approach,(time-times.walk)*pace);if(time<times.enter)return approach;return approach+Math.min(inside,Math.max(0,time-times.enter)*pace);}
  function along(points,d){for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],l=length(a,b);if(d<=l||i===points.length-1){const t=clamp(d/l);return{x:mix(a[0],b[0],t),y:mix(a[1],b[1],t),dx:b[0]-a[0],dy:b[1]-a[1]};}d-=l;}}
  function doorAmount(){if(time<times.opening)return 0;if(time<times.enter)return clamp((time-times.opening)/cfg.doorDuration);if(time<times.close)return 1;if(time<times.change)return 1-clamp((time-times.close)/cfg.doorDuration);return 0;}
- function fade(){if(time<times.walk)return 1-clamp(time/times.walk);if(time>=times.transition&&time<times.bath){const t=(time-times.transition)/cfg.bathTransition;return 1-Math.abs(t*2-1);}return 0;}
- function begin(settled=false){started=true;time=settled?times.bath+10:0;cues=settled?3:0;lastStep=-1;previousDistance=settled?approach+inside:0;poseKey=null;dogTravel=settled?approach:0;dogMoving=false;}
+ function begin(settled=false){started=true;time=settled?times.bath+10:0;cues=settled?cueTimes.length:0;lastStep=-1;previousDistance=settled?approach+inside:0;poseKey=null;dogTravel=settled?approach:0;dogMoving=false;dogRestTime=0;dogPoseKey=null;dogMode='standing';if(settled)arrivalFrame=null;}
+ function captureArrival(){if(!arrivalFrame){arrivalFrame=document.createElement('canvas');arrivalFrame.width=W;arrivalFrame.height=H;}arrivalFrame.getContext('2d').drawImage(canvas,0,0);}
+ function drawArrival(){if(!arrivalFrame||time>=times.walk)return;g.save();g.globalAlpha=1-clamp(time/times.walk);g.drawImage(arrivalFrame,0,0);g.restore();}
  function advance(dt){if(!started)return;time+=dt;const d=distance(),moving=d>previousDistance+.001;if(moving){const step=Math.floor(d/(DATA.motion.pixelsPerPose*4));if(step!==lastStep){engine?.play('step',.16);lastStep=step;}}previousDistance=d;const motion=DATA.calmAnimals.motion.dog,target=Math.min(approach,d),travel=Math.min(Math.max(0,target-dogTravel),dt*motion.pixelsPerPose*motion.posesPerSecond);dogMoving=travel>.001;dogTravel+=travel;
-  while(cues<3&&time>=cueTimes[cues]){engine?.play(cueKeys[cues],cues===2?.4:.45);cues++;}
+  if(time>=times.bath&&dogTravel>=approach-.01&&!dogMoving)dogRestTime+=dt;
+  while(cues<cueTimes.length&&time>=cueTimes[cues]){engine?.play(cueKeys[cues],cues>=2?.4:.45);cues++;}
  }
  function polygon(points){g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();}
  function prepareBackground(){if(background)return;background=document.createElement('canvas');background.width=W;background.height=H;const q=background.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(IM.spring_night,0,0,W,H);}
@@ -35,8 +37,11 @@
   g.save();if(inward>0){polygon(q);g.clip();g.globalAlpha=1-inward;}shadow(p.x,p.y);walkSprite(p,moving,d);g.restore();
  }
  function drawDog(){
-  const d=dogTravel,p=along(dogPath,d),walking=dogMoving,view=walking?(p.dy<0?'back':'front'):'front',family=DATA.calmAnimals.species.dog[view],motion=DATA.calmAnimals.motion.dog,key=walking?family.walk[Math.floor(d/motion.pixelsPerPose)%family.walk.length]:family.stand,f=DATA.calmAnimals.frames[key];
-  shadow(p.x,p.y,8,2.5);g.save();g.translate(Math.round(p.x),Math.round(p.y));if(walking&&p.dx>0)g.scale(-1,1);g.drawImage(IM[key],-f.anchor[0],-f.anchor[1]);g.restore();
+  const d=dogTravel,p=along(dogPath,d),walking=dogMoving,view=walking?(p.dy<0?'back':'front'):'front',family=DATA.calmAnimals.species.dog[view],motion=DATA.calmAnimals.motion.dog;
+  let key=walking?family.walk[Math.floor(d/motion.pixelsPerPose)%family.walk.length]:family.stand;dogMode=walking?'walking':'standing';
+  if(time>=times.bath&&!walking&&dogTravel>=approach-.01){let t=dogRestTime%cfg.dogRest.reduce((sum,f)=>sum+f.hold,0);for(const frame of cfg.dogRest){if(t<frame.hold){key=frame.key;dogMode=frame.state;break;}t-=frame.hold;}}
+  dogPoseKey=key;const f=DATA.calmAnimals.frames[key],low=dogMode==='lying'||dogMode==='belly_up',lower=low||['lowering','rising','rolling_over','rolling_back'].includes(dogMode);
+  shadow(p.x-(low?4:lower?2:0),p.y,low?12:lower?10:8,low?2:2.5);g.save();g.translate(Math.round(p.x),Math.round(p.y));if(walking&&p.dx>0)g.scale(-1,1);g.drawImage(IM[key],-f.anchor[0],-f.anchor[1]);g.restore();
  }
  function waterEffects(){
   g.save();polygon(cfg.poolPolygon);g.clip();g.strokeStyle='rgba(179,219,225,.14)';g.lineWidth=1;
@@ -44,15 +49,24 @@
   g.restore();
  }
  function bathFrame(){let t=Math.max(0,time-times.bath)%cfg.bathFrames.reduce((sum,f)=>sum+f.hold,0);for(const f of cfg.bathFrames){if(t<f.hold)return f;t-=f.hold;}return cfg.bathFrames[0];}
+ function jumpPosition(){const t=clamp((time-times.jump)/cfg.jump.duration);return{x:mix(cfg.jump.from[0],cfg.poolPoint[0],t),y:mix(cfg.jump.from[1],cfg.poolPoint[1],t),height:4*cfg.jump.height*t*(1-t),progress:t};}
+ function drawJump(){
+  if(time<times.jump||time>=times.land)return;const p=jumpPosition(),f=cfg.jump.frames[Math.min(2,Math.floor(p.progress*3))];poseKey=f.key;
+  shadow(p.x,p.y,7,2);g.drawImage(IM[f.key],Math.round(p.x)-f.anchor[0],Math.round(p.y-p.height)-f.anchor[1]);
+  // The pool-side exit is behind the hut. Its roof hides the beginning of
+  // the hop, so Pete emerges continuously rather than appearing at the pool.
+  g.save();polygon(cfg.hutOccluder);g.clip();g.drawImage(background,0,0);g.restore();
+ }
  function drawBath(){
-  if(time<times.transition+cfg.bathTransition/2)return;const f=bathFrame(),[x,y]=cfg.poolPoint;poseKey=f.key;g.save();polygon(cfg.poolPolygon);g.clip();g.beginPath();g.rect(0,0,W,y+2);g.clip();g.drawImage(IM[f.key],Math.round(x)-f.anchor[0],Math.round(y)-f.anchor[1]);g.restore();
+  if(time<times.land)return;const f=bathFrame(),[x,y]=cfg.poolPoint,t=clamp((time-times.land)/cfg.jump.landing),sink=time<times.bath?Math.sin(t*Math.PI)*4:0,anchor=mix(34,f.anchor[1],clamp(t*2));poseKey=f.key;g.save();polygon(cfg.poolPolygon);g.clip();g.beginPath();g.rect(0,0,W,y+2);g.clip();g.drawImage(IM[f.key],Math.round(x)-f.anchor[0],Math.round(y+sink-anchor));g.restore();
   g.save();g.globalAlpha=.28;g.drawImage(background,x-18,y,36,3,x-18,y,36,3);g.restore();
   g.strokeStyle='rgba(190,226,230,.32)';g.lineWidth=1;for(let i=0;i<2;i++){g.beginPath();g.ellipse(x,y+1,13+i*4+Math.sin(time*1.1+i)*.6,2+i,0,0,Math.PI*2);g.stroke();}
+  if(time<times.land+.55){const t=(time-times.land)/.55;g.fillStyle='rgba(225,243,244,'+(1-t)+')';for(let i=0;i<7;i++){const angle=i/7*Math.PI*2;g.fillRect(Math.round(x+Math.cos(angle)*(5+t*13)),Math.round(y+Math.sin(angle)*2-14*t*(1-t)),1,2);}}
  }
  function steam(){
-  for(let i=0;i<3;i++){const t=(time*.09+i*.31)%1,x=198+i*32+Math.sin(time*.3+i)*2,y=122-t*13;g.fillStyle='rgba(190,216,227,'+(.035*Math.sin(t*Math.PI))+')';g.beginPath();g.ellipse(x,y,5+t*3,3+t*2,0,0,Math.PI*2);g.fill();}
+  for(const [i,wisp]of cfg.steam.entries()){const t=(time/wisp.period+wisp.offset)%1,a=Math.sin(t*Math.PI),x=wisp.source[0]+Math.sin(t*6+i)*2+t*2,y=wisp.source[1]-t*30;g.save();g.lineCap='round';g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+5,y-6,x-5,y-13,x+2,y-20);g.strokeStyle='rgba(213,229,226,'+(a*.045)+')';g.lineWidth=6;g.stroke();g.strokeStyle='rgba(222,235,231,'+(a*.16)+')';g.lineWidth=2;g.stroke();g.restore();}
  }
- function draw(){prepareBackground();g.drawImage(background,0,0);waterEffects();const open=doorAmount();doorInterior(open);doorLeaves(open);drawBath();drawPete();drawDog();if(phase()==='entering_hut')doorLeaves(open);steam();}
- function status(){const d=distance(),p=along(cfg.route,d),dog=along(dogPath,dogTravel);return{started,time,phase:phase(),settled:time>=times.bath,settledAt:times.bath,doorOpen:doorAmount(),fade:fade(),sounds:cues,rendering:'night_background_and_game_sprites',videoPlayback:false,pete:{x:p.x,y:p.y,hiddenInHut:time>=times.close&&time<times.transition+cfg.bathTransition/2,pose:poseKey},bathPosition:[...cfg.poolPoint],dog:{x:dog.x,y:dog.y,waiting:dogTravel>=approach-.01}};}
- window.FarmSpring={begin,advance,draw,status,settle:()=>begin(true)};
+ function draw(){prepareBackground();g.drawImage(background,0,0);waterEffects();steam();const open=doorAmount();doorInterior(open);doorLeaves(open);drawJump();drawBath();drawPete();drawDog();if(phase()==='entering_hut')doorLeaves(open);}
+ function status(){const d=distance(),p=along(cfg.route,d),dog=along(dogPath,dogTravel);return{started,time,phase:phase(),settled:time>=times.bath,settledAt:times.bath,doorOpen:doorAmount(),fade:0,sounds:cues,rendering:'night_background_and_game_sprites',videoPlayback:false,pete:{x:p.x,y:p.y,hiddenInHut:time>=times.close&&time<times.jump,pose:poseKey},jump:jumpPosition(),bathPosition:[...cfg.poolPoint],dog:{x:dog.x,y:dog.y,waiting:dogTravel>=approach-.01,pose:dogPoseKey,activity:dogMode,restTime:dogRestTime}};}
+ window.FarmSpring={begin,advance,draw,captureArrival,drawArrival,status,settle:()=>begin(true)};
 })();

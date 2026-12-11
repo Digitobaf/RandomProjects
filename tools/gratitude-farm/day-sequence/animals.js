@@ -1,7 +1,7 @@
 /* Isolated visual layer. The approved walking renderer and movement stay intact. */
 (()=>{
  'use strict';
- const cfg=DATA.animalMotion,approvedDrawFarm=drawFarm,approvedDrawFarmer=drawFarmer,basePhase=phaseTo,baseIdleDown=DATA.idleDown,baseIdleUp=DATA.idleUp;
+ const cfg=DATA.animalMotion,approvedDrawFarm=drawFarm,approvedDrawFarmer=drawFarmer,basePhase=phaseTo,baseVisit=visit,baseIdleDown=DATA.idleDown,baseIdleUp=DATA.idleUp;
  const layer=document.createElement('canvas');layer.width=W;layer.height=H;const ground=layer.getContext('2d');ground.imageSmoothingEnabled=false;
  const originalBackground=()=>IM.farm,states=[],log=[];let installed=false,paused=false,clock=0,previous=0,lastPeteMove=0,selectedPetePose=null,seed=37191;
  const hooks={petePose:null,onFrame:null,busy:false},trail=[];let trailPete=null,dogActive=false;
@@ -128,10 +128,19 @@
  }
  function approach(s){
   const a=s.animal;
-  for(const padding of [5,11,18])for(const [dx,dy]of [[-1,1],[1,1],[-1,-1],[1,-1]]){
-   const x=a.x+dx*(a.radius+padding),y=a.y+dy*5;if(allowed(x,y)){a.approach=[x,y];return;}
+  if(s.type==='cow'||s.type==='sheep'){
+   // The muzzle is on the opposite side of the sprite from this flank.
+   // Leave room for Pete's feet and aim his raised brush at the body.
+   const side=s.flip?-1:1,candidates=[[side*(a.radius+3),8],[side*(a.radius+7),11],[-side*8,a.radius*.5+4.5],[-side*10,a.radius*.5+6.5]];
+   for(const [dx,dy]of candidates){const x=a.x+dx,y=a.y+dy;if(allowed(x,y)){a.approach=[x,y];a.brushingSide=side>0?'right_flank':'left_flank';return true;}}
+   a.approach=null;return false;
   }
+  for(const padding of [5,11,18])for(const [dx,dy]of [[-1,1],[1,1],[-1,-1],[1,-1]]){
+   const x=a.x+dx*(a.radius+padding),y=a.y+dy*5;if(allowed(x,y)){a.approach=[x,y];return true;}
+  }
+  return false;
  }
+ visit=function(a){const s=states.find(s=>s.animal===a);if(s&&(s.type==='cow'||s.type==='sheep')&&!approach(s)){setHelp('There is no clear space beside the animal yet. Try the visit again in a moment.');return;}baseVisit(a);};
  // The dog retraces Pete's footsteps instead of taking a straight line through the yard.
  allowed=(x,y)=>FarmGround.clear(x,y)&&!animals.some(a=>a.id!=='dog'&&Math.pow((x-a.x)/(a.radius+3),2)+Math.pow((y-a.y)/(a.radius*.55+3),2)<1);
  function resetTrail(){const dog=states.find(s=>s.type==='dog');trail.length=0;trailPete={x:farmer.x,y:farmer.y};if(dog)trail.push({x:dog.animal.x,y:dog.animal.y},{...trailPete});dogActive=false;}
@@ -167,7 +176,7 @@
    if(walking)pose(s,family.walk[Math.floor(s.distance/DATA.calmAnimals.motion[s.type].pixelsPerPose)%family.walk.length]);
    else{
     const t=(clock+s.idleOffset)%4.8,active=t<1.3&&!care;
-    if(s.type==='cow'&&!s.travel&&Math.floor(clock/7)%2===0)s.view='front';
+    if(s.type==='cow'&&!s.travel&&!reserved&&Math.floor(clock/7)%2===0)s.view='front';
     const resting=cfg.species[s.type][s.view];
     if(s.type==='chicken'){const peck=t>=.15&&t<=.95&&!care;pose(s,peck?resting.idle[Math.min(resting.idle.length-1,Math.floor((t-.15)/.8*resting.idle.length))]:resting.stand);}
     else pose(s,active?resting.idle[Math.min(resting.idle.length-1,Math.floor(t/1.3*resting.idle.length))]:resting.stand);
@@ -196,7 +205,7 @@
  const baseActor=actor;
  actor=function(key,anchor,x,y,flip=false){const s=states.find(s=>s.pose===key&&s.animal.x===x&&s.animal.y===y);baseActor(key,anchor,x,y,s?s.flip:flip);};
  function reset(){clock=0;lastPeteMove=0;previous=0;keys.clear();route=[];care=null;pendingAnimal=null;reaction=null;farmer.x=187;farmer.y=164;farmer.distance=0;farmer.moving=false;for(const s of states){[s.animal.x,s.animal.y]=s.home;s.travel=null;s.nextMove=s.type==='dog'?Infinity:1+random()*5;approach(s);}resetTrail();}
- window.FarmActors={hooks,status:()=>({ready:installed,clock,dogActive,animals:states.map(s=>({id:s.animal.id,x:s.animal.x,y:s.animal.y,pose:s.pose,view:s.view,flip:s.flip,moved:s.moved,changes:s.changes})),events:[...log]}),reset,place(id,x,y){const s=states.find(s=>s.animal.id===id);if(s){s.animal.x=x;s.animal.y=y;s.home=[x,y];s.travel=null;approach(s);}},placeDog(x,y){const s=states.find(s=>s.type==='dog');if(!s)return;s.animal.x=x;s.animal.y=y;resetTrail();},resetTrail};
+ window.FarmActors={hooks,status:()=>({ready:installed,clock,dogActive,animals:states.map(s=>({id:s.animal.id,x:s.animal.x,y:s.animal.y,pose:s.pose,view:s.view,flip:s.flip,moved:s.moved,changes:s.changes,approach:s.animal.approach?[...s.animal.approach]:null,brushingSide:s.animal.brushingSide||null})),events:[...log]}),reset,place(id,x,y){const s=states.find(s=>s.animal.id===id);if(s){s.animal.x=x;s.animal.y=y;s.home=[x,y];s.travel=null;approach(s);}},placeDog(x,y){const s=states.find(s=>s.type==='dog');if(!s)return;s.animal.x=x;s.animal.y=y;resetTrail();},resetTrail};
  async function boot(){
   while(!ready)await new Promise(resolve=>requestAnimationFrame(resolve));resizePoses();
   await extractDog();animals.forEach(addState);installed=true;resetTrail();log.push('native_animals_ready');window.dispatchEvent(new Event('farm-actors-ready'));refreshStart();

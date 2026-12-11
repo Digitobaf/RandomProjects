@@ -1,5 +1,50 @@
 {
   "generatedNightArtSha256": "33e3898095c6c0fc85ddb26c3450a0e77011b57f9e7a1b60380969fa7ab2f4bb",
+  "seamlessEntryWithoutBlackout": true,
+  "minimumEntryFramePeakBrightness": 247,
+  "visibleJumpArcObserved": true,
+  "jumpAndSplashCuesPlayOnce": true,
+  "dogRestActivities": [
+    "lying",
+    "rolling_over",
+    "belly_up",
+    "rolling_back",
+    "rising",
+    "standing",
+    "idle",
+    "lowering"
+  ],
+  "dogRestPoses": [
+    "calm_dog_87",
+    "calm_dog_86",
+    "calm_dog_95",
+    "calm_dog_96",
+    "calm_dog_97",
+    "calm_dog_98",
+    "calm_dog_91",
+    "calm_dog_92",
+    "calm_dog_93",
+    "calm_dog_94",
+    "calm_dog_85",
+    "calm_dog_82",
+    "calm_dog_81",
+    "calm_dog_3",
+    "calm_dog_65",
+    "calm_dog_66",
+    "calm_dog_67"
+  ],
+  "dogRestGroundPositionStable": true,
+  "dogRestIsSilent": true,
+  "risingSteamPixelCentroids": {
+    "first": {
+      "weight": 286.3333333333333,
+      "y": 23.944121071012805
+    },
+    "second": {
+      "weight": 576.6666666666666,
+      "y": 20.889017341040475
+    }
+  },
   "brightPoolAgainstDarkSurroundings": {
     "pool": 227.8399999999998,
     "path": 49.16055555555557
@@ -14,7 +59,9 @@
     "entering_hut",
     "closing_doors",
     "changing",
-    "bath_transition"
+    "preparing_jump",
+    "jumping_into_water",
+    "settling_in_water"
   ],
   "approvedWalkingPosesObserved": [
     "up0",
@@ -34,16 +81,16 @@
     "day_bath7"
   ],
   "fixedBathPosition": [
-    232,
-    140
+    217,
+    139
   ],
   "dogWaitsOutside": [
     79.044,
     200.022
   ],
   "waterCoversLowerBody": {
-    "red": 148.125,
-    "blue": 210.08333333333334
+    "red": 212.45833333333334,
+    "blue": 253.45833333333334
   },
   "waterAndSteamAnimate": true,
   "stillBathingAfterTwelveSimulatedHours": true,
