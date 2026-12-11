@@ -1030,7 +1030,8 @@
     "e5a664b8effda72af07b9710dce69e490cd4949cb6be1cb3177094b57e15389d",
     "2996e2007e6fc76aca0e8987ad9eefe6269b6d9cf950d36f1b8972d0103ffa50",
     "3866897846908ecba4a9cadbc5b9761a74f1ae7d2be0f745c5493e9d69b5e7c7",
-    "50f89c3cc62880538a007ea07e601089f36995f60e44790bfa863a544d4640ab"
+    "50f89c3cc62880538a007ea07e601089f36995f60e44790bfa863a544d4640ab",
+    "11937101fa28d8feef3a8861398c207e4dee88a51da8f96ee7c723ee2c9203de"
   ],
   "cowCapture": {
     "times": [
@@ -1088,11 +1089,12 @@
       "authority": "User supplied watering effect; retain complete original WAV and pitch."
     },
     "spring_ambience": {
-      "name": "loop_clean.mp3",
-      "bytes": 2949164,
-      "sha256": "94879e23109e612a83378c1b753cad296703fa55b65078872eb631c6c39ff9ec",
+      "name": "loop2.mp3",
+      "bytes": 315602,
+      "sha256": "d320dd75386d3498503ac1eda2074f7d8367edaa58dd12c3e53cf60752635c22",
       "mime": "audio/mpeg",
-      "authority": "User supplied clean hot spring background loop; retain original file, full duration and pitch."
+      "durationSeconds": 19.696327,
+      "authority": "Owner supplied replacement hot-spring loop. Retain original MP3, full duration and pitch."
     },
     "farm_theme": {
       "name": "vidssave.com Harvest Moon Back to Nature Spring Theme Song 128KBPS.mp3",

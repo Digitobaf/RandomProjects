@@ -35,7 +35,7 @@ with sync_playwright()as p:
     loop=page.evaluate("""async()=>{
         const b=engine.buffers.spring_ambience,rate=b.sampleRate,ctx=new OfflineAudioContext(b.numberOfChannels,Math.ceil(rate*.5),rate),s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=b.duration;s.connect(ctx.destination);s.start(0,b.duration-.2);const rendered=await ctx.startRendering();let error=0,energy=0;for(let ch=0;ch<b.numberOfChannels;ch++){const a=rendered.getChannelData(ch),ref=b.getChannelData(ch);for(let i=Math.round(rate*.22);i<Math.round(rate*.45);i++){const wanted=ref[i-Math.round(rate*.2)];error=Math.max(error,Math.abs(a[i]-wanted));energy+=a[i]*a[i];}}return{duration:b.duration,loopEnd:ambienceNodes[0].loopEnd,maxWrapError:error,energyAfterWrap:energy};
     }""")
-    assert 140<loop['duration']<150 and loop['maxWrapError']<.001 and loop['energyAfterWrap']>0,loop
+    assert abs(loop['duration']-record['durationSeconds'])<.1 and loop['maxWrapError']<.001 and loop['energyAfterWrap']>0,loop
     page.get_by_role('button',name='Sound on',exact=True).click();assert page.evaluate('engine.gain.gain.value===0&&ambienceNodes.length===1')
     page.get_by_role('button',name='Sound off',exact=True).click();assert page.evaluate('engine.gain.gain.value===.5&&ambienceNodes.length===1')
     page.get_by_role('button',name='Minimize Gratitude Farm',exact=True).click();page.wait_for_timeout(200)

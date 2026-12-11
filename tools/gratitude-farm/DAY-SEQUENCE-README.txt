@@ -26,7 +26,7 @@ UPDATE YOUR EXISTING OUTDOOR FARM FOLDER
      jump.wav
      ImItpMcTDFo_2m28-3m15.mp4
      watering_crops.wav
-     loop_clean.mp3
+     loop2.mp3
 3. Run Build Gratitude Farm Day.cmd.
 4. Close the previous farm tab and reopen Gratitude-Farm.html from this
    same folder in the same browser, retaining your existing diary storage.
@@ -142,7 +142,7 @@ The two unlabelled barn crates lower/raise farm BGM in 10% steps. The remembered
 level has its own gain, leaving action sounds and spring ambience unchanged.
 Click the dog to approach, gently lift, cuddle, set down and show a heart.
 This optional interaction never logs or advances a joy.
-The owner's complete loop_clean.mp3 plays continuously in the spring,
+The owner's complete loop2.mp3 plays continuously in the spring,
 including when reopening a saved day. Sound on/off controls it along with
 the other audio; minimize pauses it, and leaving the spring stops it.
 The calendar and clock use the computer's local date and time, with both
