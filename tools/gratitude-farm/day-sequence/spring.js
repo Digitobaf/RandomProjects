@@ -43,6 +43,18 @@
   dogPoseKey=key;const f=DATA.calmAnimals.frames[key],low=dogMode==='lying'||dogMode==='belly_up',lower=low||['lowering','rising','rolling_over','rolling_back'].includes(dogMode);
   shadow(p.x-(low?4:lower?2:0),p.y,low?12:lower?10:8,low?2:2.5);g.save();g.translate(Math.round(p.x),Math.round(p.y));if(walking&&p.dx>0)g.scale(-1,1);g.drawImage(IM[key],-f.anchor[0],-f.anchor[1]);g.restore();
  }
+ function riverEffects(){
+  g.save();polygon(cfg.riverPolygon);g.clip();g.imageSmoothingEnabled=false;g.globalAlpha=.65;
+  for(let y=10;y<82;y+=2){const dx=Math.sin(y*.37+time*1.9)*1.4;g.drawImage(background,212,y,172,2,212+dx,y,172,2);}
+  g.lineWidth=1;g.lineCap='round';
+  // Highlights travel downstream with the diagonal river, fading at the
+  // ends of each pass. The riverbank and rocks remain outside this mask.
+  for(let lane=0;lane<5;lane++)for(let i=0;i<6;i++){
+   const t=(time*.055+i/6+lane*.071)%1,x=208+t*190,y=14+(x-218)*.28+lane*6+Math.sin(time*.7+i)*.5;
+   g.globalAlpha=Math.sin(t*Math.PI)*(.2+(lane%2)*.08);g.strokeStyle='#9de3e7';g.beginPath();g.moveTo(x,y);g.lineTo(x+4+(i%3)*2,y+1.5);g.stroke();
+  }
+  g.restore();
+ }
  function waterEffects(){
   g.save();polygon(cfg.poolPolygon);g.clip();g.imageSmoothingEnabled=false;
   // Shift only the water texture in narrow bands, keeping rocks, fence and
@@ -77,7 +89,7 @@
    g.strokeStyle='rgba(230,240,235,'+(a*.24)+')';g.lineWidth=2.5+t;g.stroke();g.restore();
   }
  }
- function draw(){prepareBackground();g.drawImage(background,0,0);waterEffects();steam();const open=doorAmount();doorInterior(open);doorLeaves(open);drawJump();drawBath();drawPete();drawDog();if(phase()==='entering_hut')doorLeaves(open);}
+ function draw(){prepareBackground();g.drawImage(background,0,0);riverEffects();waterEffects();steam();const open=doorAmount();doorInterior(open);doorLeaves(open);drawJump();drawBath();drawPete();drawDog();if(phase()==='entering_hut')doorLeaves(open);}
  function status(){const d=distance(),p=along(cfg.route,d),dog=along(dogPath,dogTravel);return{started,time,phase:phase(),settled:time>=times.bath,settledAt:times.bath,doorOpen:doorAmount(),fade:0,sounds:cues,rendering:'night_background_and_game_sprites',videoPlayback:false,pete:{x:p.x,y:p.y,hiddenInHut:time>=times.close&&time<times.jump,pose:poseKey},jump:jumpPosition(),bathPosition:[...cfg.poolPoint],dog:{x:dog.x,y:dog.y,waiting:dogTravel>=dogLength-.01,pose:dogPoseKey,activity:dogMode,restTime:dogRestTime}};}
  window.FarmSpring={begin,advance,draw,captureArrival,drawArrival,status,settle:()=>begin(true)};
 })();

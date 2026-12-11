@@ -117,6 +117,8 @@ and splash cues. Arrival dissolves directly from the farm, and entry has
 no black-screen transition. His lower body is submerged; native calm bathing frames show his head above the surface.
 The pool texture gently shimmers, overlapping ripples travel across it,
 and continuous staggered steam plumes rise and spread indefinitely.
+The background river shimmers with highlights flowing downstream; its
+banks and rocks stay fixed.
 The dog walks onto the dirt road beside the pool, away from the hut door,
 then cycles through
 calm head movement, lying down, rolling onto its back and resting belly-up.
