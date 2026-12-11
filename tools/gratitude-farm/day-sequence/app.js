@@ -34,12 +34,12 @@
   const source=engine.ctx.createBufferSource();source.buffer=engine.buffers.spring_ambience;source.loop=true;source.loopStart=0;source.loopEnd=source.buffer.duration;source.connect(engine.gain);springAmbience=source;
   source.onended=()=>{source.disconnect();if(springAmbience===source)springAmbience=null;};source.start();engine.events.push('spring_ambience');
  }
- const crateControls=[{delta:-.1,x:301,y:86,w:24,h:23,mark:[308,100]},{delta:.1,x:318,y:76,w:24,h:23,mark:[326,90]}],crateButtons=[];
+ const crateControls=[{delta:-.1,x:301,y:86,w:24,h:23},{delta:.1,x:318,y:76,w:24,h:23}],crateButtons=[];
  const crateStyle=document.createElement('style');crateStyle.textContent='#farmWindow .farm-volume-crate{position:absolute;z-index:3;margin:0;padding:0;border:0;background:transparent;box-shadow:none;color:transparent;cursor:pointer;clip-path:polygon(0 28%,50% 0,100% 26%,100% 78%,50% 100%,0 76%);touch-action:manipulation}#farmWindow .farm-volume-crate:focus-visible{background:#fff2}#farmWindow .farm-volume-crate[hidden]{display:none}';document.head.append(crateStyle);
  function refreshCrates(){for(let i=0;i<crateButtons.length;i++){const b=crateButtons[i],verb=i?'Increase':'Decrease';b.hidden=phase!=='farm'||scene!=='farm'||['diaryMenu','viewDiary','saving'].includes(stage);b.setAttribute('aria-label',verb+' music volume ('+Math.round(bgmVolume*100)+'%)');b.title=verb+' music volume — '+Math.round(bgmVolume*100)+'%';}}
  function changeBgm(delta){bgmVolume=Math.round(Math.max(0,Math.min(1,bgmVolume+delta))*10)/10;if(farmThemeGain){const at=engine.ctx.currentTime;farmThemeGain.gain.cancelScheduledValues(at);farmThemeGain.gain.setTargetAtTime(bgmVolume,at,.03);}book.bgmVolume=bgmVolume;try{persist();}catch{}refreshCrates();}
  for(const crate of crateControls){const b=document.createElement('button');b.type='button';b.className='farm-volume-crate';b.hidden=true;b.style.cssText='left:'+crate.x/W*100+'%;top:'+crate.y/H*100+'%;width:'+crate.w/W*100+'%;height:'+crate.h/H*100+'%;';b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();e.stopPropagation();sound();changeBgm(crate.delta);};document.querySelector('.display').append(b);crateButtons.push(b);}
- function drawCrates(){refreshCrates();for(const crate of crateControls){g.save();g.translate(...crate.mark);g.transform(1,.45,0,1,0,0);g.fillStyle='#583716';g.fillRect(-4,-3,9,3);if(crate.delta>0)g.fillRect(-1,-6,3,9);g.fillStyle='#ffe4a3';g.fillRect(-3,-2,7,1);if(crate.delta>0)g.fillRect(0,-5,1,7);g.restore();}}
+
  const dogCanvas=document.createElement('canvas');dogCanvas.width=dogCanvas.height=100;
  function dogPose(t,a){
   const settings=DATA.calmAnimals.dogCare,held=t>=.3&&t<1.9,f=settings.pete[held?(Math.floor(t/.5)%2?1:2):0],q=dogCanvas.getContext('2d'),anchor=[50,75];q.clearRect(0,0,100,100);q.drawImage(IM[f.key],anchor[0]-f.anchor_feet[0],anchor[1]-f.anchor_feet[1]);
@@ -159,7 +159,7 @@
  }
  hooks.onFrame=updateDay;
  function renderFarmUI(now){
-  drawHud();drawCrates();
+  drawHud();refreshCrates();
   if(stage==='watering'){message(['A quiet start to the day.','Pete waters the tomatoes.','Press Enter when you are ready to write.']);}
   else if(stage==='joy'){
    const lines=wrap(input.value||'What made today a little brighter?',43);message(['Joy '+(joyIndex+1)+' of 3  /  '+labels[joyIndex],...lines.slice(-3)]);
