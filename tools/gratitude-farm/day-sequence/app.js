@@ -42,14 +42,10 @@
  function changeBgm(delta){bgmVolume=Math.round(Math.max(0,Math.min(1,bgmVolume+delta))*10)/10;if(farmThemeGain){const at=engine.ctx.currentTime;farmThemeGain.gain.cancelScheduledValues(at);farmThemeGain.gain.setTargetAtTime(bgmVolume,at,.03);}book.bgmVolume=bgmVolume;try{persist();}catch{}refreshCrates();}
  for(const crate of crateControls){const b=document.createElement('button');b.type='button';b.className='farm-volume-crate';b.hidden=true;b.style.cssText='left:'+crate.x/W*100+'%;top:'+crate.y/H*100+'%;width:'+crate.w/W*100+'%;height:'+crate.h/H*100+'%;';b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();e.stopPropagation();sound();changeBgm(crate.delta);};document.querySelector('.display').append(b);crateButtons.push(b);}
 
- const dogCanvas=document.createElement('canvas');dogCanvas.width=dogCanvas.height=100;
- function dogPose(t,a){
-  const settings=DATA.calmAnimals.dogCare,held=t>=.3&&t<1.9,f=settings.pete[held?(Math.floor(t/.5)%2?1:2):0],q=dogCanvas.getContext('2d'),anchor=[50,75];q.clearRect(0,0,100,100);q.drawImage(IM[f.key],anchor[0]-f.anchor_feet[0],anchor[1]-f.anchor_feet[1]);
-  const lift=Math.max(0,Math.min(1,(t-.2)/.4,(2.2-t)/.4)),ease=lift*lift*(3-2*lift),dx=(a.x-farmer.x)*(farmer.flip?-1:1),dy=a.y-farmer.y,x=dx+(-11-dx)*ease,y=dy+(-10-dy)*ease,im=IM[settings.dog],scale=1-.35*ease,w=im.width*scale,h=im.height*scale;
-  q.drawImage(im,anchor[0]+x-w/2,anchor[1]+y-h,w,h);
-  // The original near glove stays in front, cradling the dog at Pete's waist.
-  if(held)q.drawImage(IM[f.key],24,25,9,9,anchor[0]-f.anchor_feet[0]+24,anchor[1]-f.anchor_feet[1]+25,9,9);
-  IM.day_dog_cuddle=dogCanvas;return{key:'day_dog_cuddle',anchor_feet:anchor,flip:farmer.flip};
+ function dogPose(t){
+  const settings=DATA.calmAnimals.dogCare;let elapsed=t,index=settings.frameHolds.length-1;
+  for(let i=0;i<settings.frameHolds.length;i++){if(elapsed<settings.frameHolds[i]){index=i;break;}elapsed-=settings.frameHolds[i];}
+  care.frame=index;return{...cfg.dogFrames[index],flip:farmer.flip};
  }
  function cancelDogCare(){if(care?.kind==='dog'){care.animal.carried=false;care=null;hooks.petePose=null;}pendingAnimal=null;route=[];FarmActors.resetTrail();beginJoy();}
  function draft(){if(!book.draft||book.draft.date!==today()||!Array.isArray(book.draft.joys)||!Array.isArray(book.draft.done)){book.draft={id:Date.now().toString(36),date:today(),joys:loadedJournal?['','','']:[...inheritedJoys],done:[false,false,false]};}return book.draft;}
@@ -119,7 +115,7 @@
  };
  finishCare=function(a){
   a.carried=false;baseFinish(a);
-  if(a.id==='dog'){FarmActors.resetTrail();stage='dogLoved';afterCareAt=tick;setHelp('A little love for the dog.');updateControls();return;}
+  if(a.id==='dog'){const [dx,dy]=DATA.calmAnimals.dogCare.groundOffset,x=farmer.x+dx*(farmer.flip?-1:1),y=farmer.y+dy;if(FarmGround.clear(x,y,...FarmGround.footprint.dog))FarmActors.placeDog(x,y);FarmActors.resetTrail();stage='dogLoved';afterCareAt=tick;setHelp('A little love for the dog.');updateControls();return;}
   if(pendingJoy!==null&&a.id===names[pendingJoy]){draft().done[pendingJoy]=true;draft().joys=[...joys];remember();pendingJoy=null;stage='response';afterCareAt=tick;setHelp('A joy remembered.');updateControls();}
  };
  function saveDay(){
@@ -147,7 +143,7 @@
    if(!care.played){engine?.play('chicken_pickup',.45);care.played=true;}
    if(t>1.95){const a=care.animal;care=null;hooks.petePose=null;engine?.play('set_down',.4);finishCare(a);}
   }
-  if(care?.kind==='dog'){care.elapsed+=dt;care.animal.carried=true;hooks.petePose=dogPose(care.elapsed,care.animal);if(care.elapsed>DATA.calmAnimals.dogCare.duration){const a=care.animal;care=null;hooks.petePose=null;finishCare(a);}}
+  if(care?.kind==='dog'){care.elapsed+=dt;care.animal.carried=true;hooks.petePose=dogPose(care.elapsed);if(care.elapsed>DATA.calmAnimals.dogCare.duration){const a=care.animal;care=null;hooks.petePose=null;finishCare(a);}}
   if(stage==='dogApproach'&&!route.length&&!pendingAnimal&&!care)beginJoy();
   if(stage==='dogLoved'&&tick-afterCareAt>1.2)beginJoy();
   if(stage==='approach'&&!route.length&&!pendingAnimal&&!care){pendingJoy=null;beginJoy();setHelp('Try that visit again. Your joy is still here.');}
@@ -211,7 +207,7 @@
   if(e.key.startsWith('Arrow')||e.key==='Enter'){interrupt();}
  },true);
  start.onclick=()=>phase==='title'?playTitle():logJoy();
- window.FarmDay={status:()=>({ready:FarmActors.status().ready,stage,scene,bgmVolume,dogCare:care?.kind==='dog'?{elapsed:care.elapsed,carried:care.animal.carried}:null,joyIndex,joys:[...joys],done:[...draft().done],entries:book.entries.filter(e=>!e.temporary).map(e=>({id:e.id,date:e.date,joys:[...e.joys]})),savedEntry:savedEntry?.id||null,tick,horsePresent:animals.some(a=>a.id==='horse'),pickupFrame:care?.kind==='hen'?care.frame:null,waterPose:stage==='watering'?hooks.petePose?.key:null,springTime:FarmSpring.status().time,springPaused:!FarmSpring.status().started,springScene:FarmSpring.status(),springSounds,saveError,storageKey:JOURNAL}),saveDay,readDiary:openDiary,newEntry,exportDiary};
+ window.FarmDay={status:()=>({ready:FarmActors.status().ready,stage,scene,bgmVolume,dogCare:care?.kind==='dog'?{elapsed:care.elapsed,frame:care.frame,carried:care.animal.carried}:null,joyIndex,joys:[...joys],done:[...draft().done],entries:book.entries.filter(e=>!e.temporary).map(e=>({id:e.id,date:e.date,joys:[...e.joys]})),savedEntry:savedEntry?.id||null,tick,horsePresent:animals.some(a=>a.id==='horse'),pickupFrame:care?.kind==='hen'?care.frame:null,waterPose:stage==='watering'?hooks.petePose?.key:null,springTime:FarmSpring.status().time,springPaused:!FarmSpring.status().started,springScene:FarmSpring.status(),springSounds,saveError,storageKey:JOURNAL}),saveDay,readDiary:openDiary,newEntry,exportDiary};
  async function boot(){while(!FarmActors.status().ready)await new Promise(resolve=>requestAnimationFrame(resolve));makeIcons();refreshStart();updateControls();if(phase!=='title')setHelp('Your farm is ready.');}
  boot();
 })();

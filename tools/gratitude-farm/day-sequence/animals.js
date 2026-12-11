@@ -22,7 +22,9 @@
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    const i=(y*w+x)*4,r=p[i],green=p[i+1],b=p[i+2],soil=r>b*1.55&&green>b*1.5&&r>70&&r<green*1.6,red=r>green*1.6;
    let region,protectedCore,waterSpray=false;
-   if(info.kind==='water_reference'){
+   if(info.kind==='dog_reference'){
+    const grass=green>r*1.13&&green>b*1.18;p[i+3]=inPolygon(x,y,info.bodyPolygons[index])&&!grass?255:0;continue;
+   }else if(info.kind==='water_reference'){
     const grass=green>r*1.18&&green>b*1.4,body=inPolygon(x,y,info.bodyPolygon)&&!grass;
     const can=x>=28&&x<=54&&y>=12&&y<=49&&b>r*1.12&&b>green*.9&&b>50;
     // Compare the same dry tile after the pour to retain faint landing
@@ -43,10 +45,10 @@
   const frames=[],surfaces=[];
   for(let i=0;i<info.times.length;i++){
    const seeked=once(reader,'seeked');reader.currentTime=info.times[i];await seeked;const [x,y,w,h]=info.crop,[nw,nh]=info.nativeSize,[vx,vy,vw,vh]=info.sourceViewport||[0,0,reader.videoWidth,reader.videoHeight],surface=document.createElement('canvas');surface.width=w;surface.height=h;surface.getContext('2d').drawImage(reader,vx+x*vw/nw,vy+y*vh/nh,w*vw/nw,h*vh/nh,0,0,w,h);
-   const key=prefix+i;surfaces.push(surface);frames.push({key,anchor_feet:[info.flip?w-1-info.anchor[0]:info.anchor[0],info.anchor[1]],draw_size:[w,h]});
+   const key=prefix+i,flip=info.frameFlips?.[i]??info.flip;surfaces.push(surface);frames.push({key,anchor_feet:[flip?w-1-info.anchor[0]:info.anchor[0],info.anchor[1]],draw_size:[w,h]});
   }
   const last=surfaces.at(-1),reference=info.kind==='water_reference'?last.getContext('2d').getImageData(0,0,last.width,last.height).data:null;
-  surfaces.forEach((surface,i)=>{IM[frames[i].key]=actionMask(surface,info,i,reference);});
+  surfaces.forEach((surface,i)=>{IM[frames[i].key]=actionMask(surface,{...info,flip:info.frameFlips?.[i]??info.flip},i,reference);});
   return frames;
  }
  // The set-down cue comes from the supplied pickup/drop demonstration at
@@ -81,6 +83,9 @@
    const pickupBytes=decode64(cfg.pickupVideo.split(',')[1]),pickupURL=URL.createObjectURL(new Blob([pickupBytes],{type:'video/mp4'})),pickReader=document.createElement('video');pickReader.muted=true;pickReader.src=pickupURL;
    try{const loaded=once(pickReader,'loadeddata');pickReader.load();await loaded;cfg.pickupFrames=await captureActions(pickReader,cfg.pickup,'day_pickup_');await preparePickup();}
    finally{pickReader.pause();pickReader.removeAttribute('src');pickReader.load();URL.revokeObjectURL(pickupURL);}
+   const dogBytes=decode64(DATA.dogPickupVideo.split(',')[1]),dogURL=URL.createObjectURL(new Blob([dogBytes],{type:'video/mp4'})),dogReader=document.createElement('video');dogReader.muted=true;dogReader.src=dogURL;
+   try{const loaded=once(dogReader,'loadeddata');dogReader.load();await loaded;cfg.dogFrames=await captureActions(dogReader,DATA.calmAnimals.dogCare,'day_dog_pickup_');log.push('owner_reference_dog_pickup_ready_visual_only');}
+   finally{dogReader.pause();dogReader.removeAttribute('src');dogReader.load();URL.revokeObjectURL(dogURL);}
    const key=cfg.species.dog.front.stand;IM.dog=IM[key];
    if(!animals.some(a=>a.id==='dog'))animals.push({id:'dog',key,x:146,y:148,anchor:cfg.poses[key].anchor,radius:10,approach:[177,134]});
    log.push('reviewed_calm_animal_frames_ready');return cfg.species.dog.front.walk;
@@ -128,6 +133,7 @@
    for(const [dx,dy]of candidates){const x=a.x+dx,y=a.y+dy;if(allowed(x,y)){a.approach=[x,y];a.brushingSide=side>0?'right_flank':'left_flank';return true;}}
    a.approach=null;return false;
   }
+  if(s.type==='dog'){for(const [dx,dy]of [[9,-1],[-9,-1],[9,2],[-9,2]]){const x=a.x+dx,y=a.y+dy;if(allowed(x,y)){a.approach=[x,y];return true;}}}
   for(const padding of [5,11,18])for(const [dx,dy]of [[-1,1],[1,1],[-1,-1],[1,-1]]){
    const x=a.x+dx*(a.radius+padding),y=a.y+dy*5;if(allowed(x,y)){a.approach=[x,y];return true;}
   }
