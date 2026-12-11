@@ -133,7 +133,7 @@
   }
   return false;
  }
- visit=function(a){const s=states.find(s=>s.animal===a);if(s&&(s.type==='cow'||s.type==='sheep')&&!approach(s)){setHelp('There is no clear space beside the animal yet. Try the visit again in a moment.');return;}baseVisit(a);};
+ visit=function(a){const s=states.find(s=>s.animal===a);if(s?.type==='dog'&&!approach(s))return;if(s&&(s.type==='cow'||s.type==='sheep')&&!approach(s)){setHelp('There is no clear space beside the animal yet. Try the visit again in a moment.');return;}baseVisit(a);};
  // The dog retraces Pete's footsteps instead of taking a straight line through the yard.
  allowed=(x,y)=>FarmGround.clear(x,y)&&!animals.some(a=>a.id!=='dog'&&Math.pow((x-a.x)/(a.radius+3),2)+Math.pow((y-a.y)/(a.radius*.55+3),2)<1);
  function restFrame(cycle,t){let left=t%cycle.reduce((sum,f)=>sum+f.hold,0);for(const f of cycle){if(left<f.hold)return f;left-=f.hold;}return cycle[0];}
@@ -141,7 +141,8 @@
  function followDog(dt){
   const s=states.find(s=>s.type==='dog');if(!s)return;
   if(!trailPete||Math.hypot(farmer.x-trailPete.x,farmer.y-trailPete.y)>=1){trailPete={x:farmer.x,y:farmer.y};trail.push({...trailPete});}
-  const a=s.animal,remaining=()=>{let p=a,total=0;for(const q of trail){total+=Math.hypot(q.x-p.x,q.y-p.y);p=q;}return total;};
+  const a=s.animal;if(a.carried){dogActive=false;pose(s,'day_empty');return;}if(a===pendingAnimal||a===care?.animal){dogActive=false;s.restSince=clock;pose(s,cfg.species.dog.front.stand);return;}
+  const remaining=()=>{let p=a,total=0;for(const q of trail){total+=Math.hypot(q.x-p.x,q.y-p.y);p=q;}return total;};
   const motion=DATA.calmAnimals.motion.dog;dogActive=!paused&&(remaining()>29||(dogActive&&remaining()>28.05));let budget=dogActive?Math.min(Math.max(0,remaining()-28),dt*motion.pixelsPerPose*motion.posesPerSecond):0,walked=0;
   while(budget>0&&trail.length){const q=trail[0],dx=q.x-a.x,dy=q.y-a.y,distance=Math.hypot(dx,dy);if(distance<.01){trail.shift();continue;}const amount=Math.min(distance,budget),x=a.x+dx/distance*amount,y=a.y+dy/distance*amount;if(!FarmGround.segment(a.x,a.y,x,y,...FarmGround.footprint.dog)){
     const i=trail.findIndex(p=>FarmGround.clear(p.x,p.y,...FarmGround.footprint.dog));const detour=i<0?[]:FarmGround.path(a,trail[i],...FarmGround.footprint.dog);if(detour.length){trail.splice(0,i+1,...detour);}dogActive=false;break;

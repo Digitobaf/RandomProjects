@@ -281,6 +281,24 @@
       "bytes": 1871,
       "sha256": "1dcd332e70e65847f02b3511b472b62694962f62865932eb4566e96bb1ec4783",
       "mime": "image/png"
+    },
+    "day_dog_pete_reach": {
+      "group": "calm",
+      "path": "gratitude_farm_pack/pete_dog_animals/pete/0003/0003_030-(8bp).png",
+      "bytes": 1433,
+      "sha256": "24e12d58144510cec228d6e05c66c7bc334c259136070a1fff5d049de7b8b230"
+    },
+    "day_dog_pete_hold": {
+      "group": "calm",
+      "path": "gratitude_farm_pack/pete_dog_animals/pete/0003/0003_220-(8bp).png",
+      "bytes": 1612,
+      "sha256": "4e6eb365e794c5c4ed91770cf11388bdac1f125e143831d2aa6193bcdec0ecf0"
+    },
+    "day_dog_pete_hold2": {
+      "group": "calm",
+      "path": "gratitude_farm_pack/pete_dog_animals/pete/0003/0003_221-(8bp).png",
+      "bytes": 1602,
+      "sha256": "34b8f09308f1d585a94f3855d8c728215ee5c67c9fa80019441997ca56787ce4"
     }
   },
   "poses": {
@@ -1011,7 +1029,8 @@
     "872fa33eb33fd0dc690850b103ea6641aa3464769537e332e8e38fa9b2955a2a",
     "e5a664b8effda72af07b9710dce69e490cd4949cb6be1cb3177094b57e15389d",
     "2996e2007e6fc76aca0e8987ad9eefe6269b6d9cf950d36f1b8972d0103ffa50",
-    "3866897846908ecba4a9cadbc5b9761a74f1ae7d2be0f745c5493e9d69b5e7c7"
+    "3866897846908ecba4a9cadbc5b9761a74f1ae7d2be0f745c5493e9d69b5e7c7",
+    "50f89c3cc62880538a007ea07e601089f36995f60e44790bfa863a544d4640ab"
   ],
   "cowCapture": {
     "times": [
@@ -2020,6 +2039,34 @@
       "cowSheet": "0266 normal stand/walk 001\u2013010 only",
       "sheepSheet": "0266 normal stand/walk 032\u2013037 and 047\u2013052 only",
       "springDogRest": "0262 calm head movement, crouch, lying-down and owner-confirmed relaxed belly-up/rolling poses. No bark, startled or hurt frames."
+    },
+    "dogCare": {
+      "pete": [
+        {
+          "key": "day_dog_pete_reach",
+          "anchor_feet": [
+            18,
+            37
+          ]
+        },
+        {
+          "key": "day_dog_pete_hold",
+          "anchor_feet": [
+            18,
+            40
+          ]
+        },
+        {
+          "key": "day_dog_pete_hold2",
+          "anchor_feet": [
+            18,
+            41
+          ]
+        }
+      ],
+      "dog": "calm_dog_3",
+      "duration": 2.3,
+      "authority": "Reviewed native empty-arm reach/hold poses and calm dog stand, composed as a gentle lift, cuddle and set-down. No alarm or hurt poses."
     }
   },
   "titleControls": {

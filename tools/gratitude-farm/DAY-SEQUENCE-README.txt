@@ -138,6 +138,10 @@ The pool and river use the still background artwork. Water shimmer, ripple
 and splash-particle effects have been removed; rising steam is retained.
 The owner's supplied Harvest Moon Spring Theme MP3 loops while on the farm,
 starting on entry and stopping when leaving for the title or hot spring.
+The two barn crates lower/raise farm BGM in 10% steps. The remembered BGM
+level has its own gain, leaving action sounds and spring ambience unchanged.
+Click the dog to approach, gently lift, cuddle, set down and show a heart.
+This optional interaction never logs or advances a joy.
 The owner's complete loop_clean.mp3 plays continuously in the spring,
 including when reopening a saved day. Sound on/off controls it along with
 the other audio; minimize pauses it, and leaving the spring stops it.
