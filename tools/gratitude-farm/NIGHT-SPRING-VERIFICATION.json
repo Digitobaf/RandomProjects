@@ -37,12 +37,12 @@
   "dogRestIsSilent": true,
   "risingSteamPixelCentroids": {
     "first": {
-      "weight": 286.3333333333333,
-      "y": 23.944121071012805
+      "weight": 3910.999999999999,
+      "y": 20.320889798005634
     },
     "second": {
-      "weight": 576.6666666666666,
-      "y": 20.889017341040475
+      "weight": 4855.999999999999,
+      "y": 18.381589785831967
     }
   },
   "brightPoolAgainstDarkSurroundings": {
@@ -84,13 +84,18 @@
     217,
     139
   ],
-  "dogWaitsOutside": [
-    79.044,
-    200.022
+  "dogRestsOnRoadBesidePool": [
+    280,
+    210
   ],
+  "waterSurfacePixelMotion": {
+    "changedPixels": 193,
+    "totalPixels": 300,
+    "meanChannelDifference": 13.352222222222222
+  },
   "waterCoversLowerBody": {
-    "red": 212.45833333333334,
-    "blue": 253.45833333333334
+    "red": 212.25,
+    "blue": 253.33333333333334
   },
   "waterAndSteamAnimate": true,
   "stillBathingAfterTwelveSimulatedHours": true,

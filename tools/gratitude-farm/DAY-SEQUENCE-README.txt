@@ -115,8 +115,10 @@ doors close. The camera stays on the spring while he changes. The hut
 hides his pool-side exit; he then hops visibly into the water, with jump
 and splash cues. Arrival dissolves directly from the farm, and entry has
 no black-screen transition. His lower body is submerged; native calm bathing frames show his head above the surface.
-Water ripples and visible wisps of rising steam animate indefinitely.
-The dog follows at its walking cadence, waits outside, then cycles through
+The pool texture gently shimmers, overlapping ripples travel across it,
+and continuous staggered steam plumes rise and spread indefinitely.
+The dog walks onto the dirt road beside the pool, away from the hut door,
+then cycles through
 calm head movement, lying down, rolling onto its back and resting belly-up.
 Original pixels and ground anchors are retained; these activities are
 quiet. Original door and water-entry sounds follow the visible events. There is no sleep or automatic next day.
