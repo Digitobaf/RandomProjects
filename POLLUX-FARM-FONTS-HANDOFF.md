@@ -20,7 +20,7 @@ Use app code and inventory from the same repository revision as this handoff. Me
 - `TheScore.woff2` → `assets/corkboard/fonts/6107b152db2d653b2116fa1f.woff2`
 - `SilenceBear.woff2` → `assets/corkboard/fonts/049e63527112ed68c13c9bd8.woff2`
 
-The complete inventory is **153 files / 76,079,613 bytes**. Those are app code and assets, separate from the following five selective merges.
+The complete inventory is **153 files / 76,081,920 bytes**. Those are app code and assets, separate from the following five selective merges.
 
 ## Merge these code changes
 
@@ -67,3 +67,5 @@ For an already integrated farm, the icon correction is only the three files list
 The current farm includes Pollux water animation v4 and the startup title-heart fix. See `GRATITUDE-FARM-WATER-HANDOFF.md`; retain both in later updates.
 
 Diary deletion is now available with Delete, Enter to confirm, and Esc to cancel. Keep it alongside the water/title-heart changes; see `GRATITUDE-FARM-DELETE-DAYS.md`.
+
+The current farm also supports immediate typing and saved-day visits between the farmhouse and hot-spring hut. See `GRATITUDE-FARM-FLOW-UPDATE.md`; retain these changes in later updates.

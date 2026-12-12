@@ -610,7 +610,7 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
  function changeBgm(delta){bgmVolume=Math.round(Math.max(0,Math.min(1,bgmVolume+delta))*10)/10;if(farmThemeGain){const at=engine.ctx.currentTime;farmThemeGain.gain.cancelScheduledValues(at);farmThemeGain.gain.setTargetAtTime(bgmVolume,at,.03);}book.bgmVolume=bgmVolume;try{persist();}catch{}refreshCrates();}
  for(const crate of crateControls){const b=document.createElement('button');b.type='button';b.className='farm-volume-crate';b.hidden=true;b.style.cssText='left:'+crate.x/W*100+'%;top:'+crate.y/H*100+'%;width:'+crate.w/W*100+'%;height:'+crate.h/H*100+'%;';b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();e.stopPropagation();sound();changeBgm(crate.delta);};document.querySelector('.display').append(b);crateButtons.push(b);}
 
- function cancelDogVisit(){pendingAnimal=null;route=[];FarmActors.resetTrail();beginJoy();}
+ function cancelDogVisit(){pendingAnimal=null;route=[];FarmActors.resetTrail();afterDogVisit();}
  function draft(){if(!book.draft||book.draft.date!==today()||!Array.isArray(book.draft.joys)||!Array.isArray(book.draft.done)){book.draft={id:Date.now().toString(36),date:today(),joys:loadedJournal?['','','']:[...inheritedJoys],done:[false,false,false]};}return book.draft;}
  const d=draft();joys=d.joys.map(j=>String(j||'').slice(0,120));joyIndex=Math.max(0,d.done.findIndex(v=>!v));
  function persist(){book.muted=muted;localStorage.setItem(JOURNAL,JSON.stringify(book));}
@@ -650,12 +650,31 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
  const oldActor=actor;actor=function(key,anchor,x,y,flip){if(key==='heart')anchor=[IM.heart.width/2,IM.heart.height];oldActor(key,anchor,x,y,flip);};
  function enterWatering(){
   stopSpringAmbience();FarmActors.reset();FarmActors.place('cow',226,134);FarmActors.place('sheep',207,183);FarmActors.place('hen',184,211);[farmer.x,farmer.y]=DATA.wateringPosition.feet;farmer.facing='SW';farmer.flip=false;farmer.moving=false;FarmActors.placeDog(158,148);FarmActors.resetTrail();scene='farm';stage='watering';waterAt=tick;waterSoundCycle=-1;lastStep=0;pendingJoy=null;care=null;reaction=null;route=[];keys.clear();
-  const current=draft();joys=current.joys.map(j=>String(j||'').slice(0,120));joyIndex=current.done.findIndex(v=>!v);if(joyIndex<0)joyIndex=2;input.value=joys[joyIndex];setHelp('Pete is watering the tomatoes. Press Enter or click to start writing.');updateControls();
+  const current=draft();joys=current.joys.map(j=>String(j||'').slice(0,120));joyIndex=current.done.findIndex(v=>!v);if(joyIndex<0)joyIndex=2;input.value=joys[joyIndex];setHelp('Pete is watering the tomatoes. Start typing a joy whenever you are ready.');updateControls();
   if(current.done.every(Boolean))diaryMenu();syncSceneAudio();
  }
- function beginJoy(){stage='joy';hooks.petePose=null;input.value=joys[joyIndex];input.hidden=false;setHelp('Joy '+(joyIndex+1)+' of 3. Write a joy, then press Enter to visit '+labels[joyIndex].toLowerCase()+'.');updateControls();}
- function goSpring(entry,resume=false){savedEntry=entry;scene='spring';stage=resume?'spring':'entering';springAt=tick;springSounds=0;springStep=-1;FarmSpring.begin(resume);syncSceneAudio();hooks.petePose=null;care=null;pendingAnimal=null;route=[];keys.clear();farmer.moving=false;input.hidden=true;setHelp(resume?'Day saved. Rest in the hot spring as long as you like.':'Your day is saved. Pete is heading into the hot spring.');updateControls();}
- phaseTo=function(value){basePhase(value);if(value==='farm'){if(!begun){begun=true;const existing=book.entries.find(e=>e.id===draft().id&&e.date===today());if(existing)goSpring(existing,true);else enterWatering();}else if(scene==='spring'){FarmSpring.settle();stage='spring';updateControls();}else beginJoy();}else{stage='title';pendingJoy=null;hooks.petePose=null;animals.forEach(a=>{a.carried=false;});}syncSceneAudio();refreshCrates();};
+ function focusJoy(){
+  if(stage!=='joy'||phase!=='farm'||!document.hasFocus()||document.querySelector('main').hidden)return;
+  route=[];keys.clear();farmer.moving=false;input.focus({preventScroll:true});
+ }
+ function beginJoy(){stage='joy';hooks.petePose=null;input.value=joys[joyIndex];input.hidden=false;setHelp('Joy '+(joyIndex+1)+' of 3. Write a joy, then press Enter to visit '+labels[joyIndex].toLowerCase()+'.');updateControls();focusJoy();}
+ // Saved-day visits change only the scene; they never create or re-log a day.
+ const farmhouse=[[26,57],[118,0],[142,16],[174,51],[172,105],[79,123],[35,103]];
+ function hitBuilding(points,x,y){let hit=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
+ function savedDay(){return savedEntry&&book.entries.find(e=>e.id===savedEntry.id);}
+ function farmVisit(){stage='spring';hooks.petePose=null;input.hidden=true;setHelp('Day saved. Click the farmhouse to return to the hot spring.');updateControls();}
+ function afterDogVisit(){if(scene==='farm'&&savedDay())farmVisit();else beginJoy();}
+ function visitFarm(){
+  if(scene!=='spring'||stage!=='spring'||!savedDay())return;
+  FarmActors.reset();farmer.x=158;farmer.y=137;if(!allowed(farmer.x,farmer.y)){farmer.x=187;farmer.y=164;}farmer.facing='SW';farmer.flip=false;FarmActors.placeDog(farmer.x+18,farmer.y+10);FarmActors.resetTrail();
+  scene='farm';care=null;pendingJoy=null;reaction=null;animals.forEach(a=>{a.carried=false;});farmVisit();syncSceneAudio();canvas.focus();
+ }
+ function returnToSpring(){
+  const entry=savedDay();if(scene!=='farm'||stage!=='spring'||!entry)return;
+  animals.forEach(a=>{a.carried=false;});FarmSpring.captureArrival();goSpring(entry);canvas.focus();
+ }
+ function goSpring(entry,resume=false){savedEntry=entry;scene='spring';stage=resume?'spring':'entering';springAt=tick;springSounds=0;springStep=-1;FarmSpring.begin(resume);syncSceneAudio();hooks.petePose=null;care=null;pendingAnimal=null;route=[];keys.clear();farmer.moving=false;input.hidden=true;setHelp(resume?'Day saved. Click the hut to visit the farm, or rest here as long as you like.':'Your day is saved. Pete is heading into the hot spring.');updateControls();}
+ phaseTo=function(value){basePhase(value);if(value==='farm'){if(!begun){begun=true;const existing=book.entries.find(e=>e.id===draft().id&&e.date===today());if(existing)goSpring(existing,true);else enterWatering();}else if(scene==='spring'){FarmSpring.settle();stage='spring';updateControls();}else if(savedDay())farmVisit();else beginJoy();}else{stage='title';pendingJoy=null;hooks.petePose=null;animals.forEach(a=>{a.carried=false;});}syncSceneAudio();refreshCrates();};
  walk=function(dt){if(phase!=='farm'||scene==='spring'||['diaryMenu','viewDiary','saving','response'].includes(stage)){farmer.moving=false;return;}approvedWalk(dt);};
  function interrupt(){
   if(['dogApproach','dogLoved'].includes(stage)){cancelDogVisit();return;}
@@ -690,7 +709,7 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
  }
  function newEntry(){book.draft={id:Date.now().toString(36),date:today(),joys:['','',''],done:[false,false,false]};savedEntry=null;joys=['','',''];joyIndex=0;remember();enterWatering();}
  function openDiary(){if(!FarmActors.status().ready)return;if(phase==='title')enterFarm();returnStage=stage;reviewRecord=null;deleteDayId=null;diaryScroll=0;viewIndex=Math.max(0,book.entries.length-1);stage='viewDiary';input.blur();input.hidden=true;keys.clear();route=[];farmer.moving=false;updateControls();diaryHelp();canvas.focus();}
- function closeDiary(){reviewRecord=null;deleteDayId=null;stage=returnStage;input.hidden=stage!=='joy';updateControls();canvas.focus();}
+ function closeDiary(){reviewRecord=null;deleteDayId=null;stage=returnStage;input.hidden=stage!=='joy';updateControls();if(stage==='joy')focusJoy();else canvas.focus();}
  function diaryHelp(){setHelp(reviewRecord?'Review today: Up/Down to scroll. Esc returns.':'Diary: Left/Right for days, Up/Down to scroll. Delete removes the viewed saved day; Esc returns.');}
  function requestDeleteDay(){
   const record=!reviewRecord&&book.entries[viewIndex];if(!record)return;
@@ -723,14 +742,14 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
    if(!care.played){engine?.play('chicken_pickup',.45);care.played=true;}
    if(t>1.95){const a=care.animal;care=null;hooks.petePose=null;engine?.play('set_down',.4);finishCare(a);}
   }
-  if(stage==='dogApproach'&&!route.length&&!pendingAnimal&&!care)beginJoy();
-  if(stage==='dogLoved'&&tick-afterCareAt>1.2)beginJoy();
+  if(stage==='dogApproach'&&!route.length&&!pendingAnimal&&!care)afterDogVisit();
+  if(stage==='dogLoved'&&tick-afterCareAt>1.2)afterDogVisit();
   if(stage==='approach'&&!route.length&&!pendingAnimal&&!care){pendingJoy=null;beginJoy();setHelp('Try that visit again. Your joy is still here.');}
   if(stage==='response'&&tick-afterCareAt>1.1){const next=draft().done.findIndex(v=>!v);if(next<0)diaryMenu();else{joyIndex=next;beginJoy();}}
   if(stage==='saving'&&tick-afterCareAt>.7)goSpring(savedEntry);
   if(scene==='spring'){
    FarmSpring.advance(dt);const spring=FarmSpring.status();springSounds=spring.sounds;
-   if(stage==='entering'&&spring.settled){stage='spring';setHelp('Day saved. Rest in the hot spring as long as you like.');updateControls();}
+   if(stage==='entering'&&spring.settled){stage='spring';setHelp('Day saved. Click the hut to visit the farm, or rest here as long as you like.');updateControls();}
   }
 
  }
@@ -773,14 +792,20 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
   if(phase==='title'){oldClick(e);return;}
   const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height;
   if(stage==='diaryMenu'){if(x>=17&&x<=262&&y>=44&&y<115){menuIndex=Math.max(0,Math.min(2,Math.floor((y-44)/23)));chooseMenu();}return;}
-  if(stage==='viewDiary'){if(deleteDayId){deleteDayId=null;diaryHelp();}else closeDiary();return;}if(scene==='spring')return;
+  if(stage==='viewDiary'){if(deleteDayId){deleteDayId=null;diaryHelp();}else closeDiary();return;}if(scene==='spring'){if(hitBuilding(DATA.springScene.hutOccluder,x,y))visitFarm();return;}
+  if(stage==='spring'&&savedDay()&&hitBuilding(farmhouse,x,y)){returnToSpring();return;}
   const dog=animals.find(a=>a.id==='dog');
-  if(dog&&Math.abs(dog.x-x)<dog.radius+6&&y<dog.y+7&&y>dog.y-IM[dog.key].height){if(['watering','joy'].includes(stage)){interrupt();stage='dogApproach';pendingJoy=null;keys.clear();visit(dog);updateControls();}return;}
+  if(dog&&Math.abs(dog.x-x)<dog.radius+6&&y<dog.y+7&&y>dog.y-IM[dog.key].height){if(['watering','joy','spring'].includes(stage)){interrupt();stage='dogApproach';pendingJoy=null;keys.clear();visit(dog);updateControls();}return;}
   interrupt();if(y>=211){input.focus();return;}oldClick(e);
  };
  function chooseMenu(){if(menuIndex===0)saveDay();else{engine?.play('menu_select',.4);if(menuIndex===1){returnStage='diaryMenu';stage='viewDiary';diaryScroll=0;reviewRecord={date:draft().date,joys:[...joys]};}else beginJoy();}}
  document.addEventListener('keydown',e=>{
   if(phase==='title'||e.target.closest?.('.farm-volume-crate'))return;
+  if((stage==='watering'||stage==='joy')&&(e.target===canvas||e.target===document.body)&&!e.isComposing){
+   const typing=!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key.length===1||e.key==='Dead');
+   const pasting=!e.altKey&&((e.key.toLowerCase()==='v'&&(e.ctrlKey||e.metaKey))||(e.key==='Insert'&&e.shiftKey));
+   if(typing||pasting){if(stage==='watering')beginJoy();focusJoy();e.stopImmediatePropagation();return;}
+  }
   if(stage==='diaryMenu'){if(e.key==='ArrowUp'||e.key==='ArrowDown'){menuIndex=(menuIndex+(e.key==='ArrowUp'?2:1))%3;engine?.play('menu_cursor',.3);}else if(e.key==='Enter')chooseMenu();else if(e.key==='Escape'){engine?.play('menu_cancel_close',.3);beginJoy();}else return;e.preventDefault();e.stopImmediatePropagation();return;}
   if(stage==='viewDiary'){
    if(e.isComposing||e.target.closest?.('input,textarea,[contenteditable="true"]'))return;
@@ -794,7 +819,7 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
    else if(e.key==='Escape'||e.key==='Enter')closeDiary();else return;
    e.preventDefault();e.stopImmediatePropagation();return;
   }
-  if(scene==='spring'){if(e.key==='Enter'){openDiary();e.preventDefault();e.stopImmediatePropagation();}return;}
+  if(scene==='spring'||stage==='spring'){if(e.key==='Enter'){openDiary();e.preventDefault();e.stopImmediatePropagation();}return;}
   if(e.key.startsWith('Arrow')||e.key==='Enter'){interrupt();}
  },true);
  start.onclick=()=>phase==='title'?playTitle():logJoy();
