@@ -14,7 +14,7 @@
   "originalSpringEntranceReplays": true,
   "musicSwitchesOncePerTrip": true,
   "waterAnimationKept": true,
-  "unsavedHouseClickDoesNotNavigateOrSave": true,
+  "houseReturnsUsingSavedDayWithoutSavingNewDraft": true,
   "explicitNewEntryStillWorks": true,
   "noPageErrors": true
 }

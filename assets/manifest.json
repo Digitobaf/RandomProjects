@@ -2,8 +2,8 @@
   "format": "caseys-assets-v1",
   "sourceHtmlSha256": "c0867e83a2a3f3d6227c1af07bc77c305f2196e3322bcc74c34168ae2daf6b77",
   "sourceHtmlBytes": 113531298,
-  "htmlSha256": "64f2c8a9a214506e2f1c2fa059f7a3535ea11c1b5e5ef753240c6927d70cecc3",
-  "htmlBytes": 2246318,
+  "htmlSha256": "7957ecb529be1383bab11857fcf59c7535be318cc5555ba67a0b1f914ea05ff9",
+  "htmlBytes": 2214030,
   "references": 343,
   "assets": [
     {
@@ -18903,8 +18903,8 @@
     },
     {
       "path": "assets/apps/gratitude-farm/farm.js",
-      "bytes": 119488,
-      "sha256": "be19c5ae04248218f2eee446b1824825d56a7841eb5564c12fd59fdab8674e70",
+      "bytes": 119986,
+      "sha256": "253b627caca6d3591e0fe71644a27b0b08dc019277a10e2d80bee6b7fafb3632",
       "mime": "text/javascript"
     },
     {

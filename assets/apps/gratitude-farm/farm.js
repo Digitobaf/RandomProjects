@@ -659,19 +659,22 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
  }
  function beginJoy(){stage='joy';hooks.petePose=null;input.value=joys[joyIndex];input.hidden=false;setHelp('Joy '+(joyIndex+1)+' of 3. Write a joy, then press Enter to visit '+labels[joyIndex].toLowerCase()+'.');updateControls();focusJoy();}
  // Saved-day visits change only the scene; they never create or re-log a day.
- const farmhouse=[[26,57],[118,0],[142,16],[174,51],[172,105],[79,123],[35,103]];
+ const farmhouse=[[24,57],[118,0],[145,16],[176,51],[176,108],[160,125],[79,128],[34,105]];let farmReturn=null;
  function hitBuilding(points,x,y){let hit=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
  function savedDay(){return savedEntry&&book.entries.find(e=>e.id===savedEntry.id);}
  function farmVisit(){stage='spring';hooks.petePose=null;input.hidden=true;setHelp('Day saved. Click the farmhouse to return to the hot spring.');updateControls();}
  function afterDogVisit(){if(scene==='farm'&&savedDay())farmVisit();else beginJoy();}
  function visitFarm(){
-  if(scene!=='spring'||stage!=='spring'||!savedDay())return;
+  if(scene!=='spring'||stage!=='spring'||(!savedDay()&&!farmReturn))return;
+  const back=farmReturn;farmReturn=null;
   FarmActors.reset();farmer.x=158;farmer.y=137;if(!allowed(farmer.x,farmer.y)){farmer.x=187;farmer.y=164;}farmer.facing='SW';farmer.flip=false;FarmActors.placeDog(farmer.x+18,farmer.y+10);FarmActors.resetTrail();
-  scene='farm';care=null;pendingJoy=null;reaction=null;animals.forEach(a=>{a.carried=false;});farmVisit();syncSceneAudio();canvas.focus();
+  scene='farm';care=null;pendingJoy=null;reaction=null;animals.forEach(a=>{a.carried=false;});
+  if(back&&back.stage!=='spring'){savedEntry=back.savedEntry&&book.entries.find(e=>e.id===back.savedEntry.id)||null;const next=draft().done.findIndex(v=>!v);if(next<0)diaryMenu();else{joyIndex=next;beginJoy();}}else farmVisit();
+  syncSceneAudio();if(stage==='joy')focusJoy();else canvas.focus();
  }
  function returnToSpring(){
-  const entry=savedDay();if(scene!=='farm'||stage!=='spring'||!entry)return;
-  animals.forEach(a=>{a.carried=false;});FarmSpring.captureArrival();goSpring(entry);canvas.focus();
+  const entry=savedDay()||book.entries.at(-1);if(scene!=='farm'||!entry)return;
+  farmReturn={stage:stage==='saving'?'spring':stage,savedEntry};animals.forEach(a=>{a.carried=false;});FarmSpring.captureArrival();goSpring(entry);canvas.focus();
  }
  function goSpring(entry,resume=false){savedEntry=entry;scene='spring';stage=resume?'spring':'entering';springAt=tick;springSounds=0;springStep=-1;FarmSpring.begin(resume);syncSceneAudio();hooks.petePose=null;care=null;pendingAnimal=null;route=[];keys.clear();farmer.moving=false;input.hidden=true;setHelp(resume?'Day saved. Click the hut to visit the farm, or rest here as long as you like.':'Your day is saved. Pete is heading into the hot spring.');updateControls();}
  phaseTo=function(value){basePhase(value);if(value==='farm'){if(!begun){begun=true;const existing=book.entries.find(e=>e.id===draft().id&&e.date===today());if(existing)goSpring(existing,true);else enterWatering();}else if(scene==='spring'){FarmSpring.settle();stage='spring';updateControls();}else if(savedDay())farmVisit();else beginJoy();}else{stage='title';pendingJoy=null;hooks.petePose=null;animals.forEach(a=>{a.carried=false;});}syncSceneAudio();refreshCrates();};
@@ -707,7 +710,7 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
   try{persist();engine?.play('menu_select',.4);saveError='';stage='saving';savedEntry=entry;afterCareAt=tick;setHelp('Day written in the diary.');updateControls();}
   catch{book.entries=previousEntries;book.lastEntryId=previousLast;saveError='Could not save. Export a backup, then retry.';setHelp(saveError);}
  }
- function newEntry(){book.draft={id:Date.now().toString(36),date:today(),joys:['','',''],done:[false,false,false]};savedEntry=null;joys=['','',''];joyIndex=0;remember();enterWatering();}
+ function newEntry(){book.draft={id:Date.now().toString(36),date:today(),joys:['','',''],done:[false,false,false]};savedEntry=null;farmReturn=null;joys=['','',''];joyIndex=0;remember();enterWatering();}
  function openDiary(){if(!FarmActors.status().ready)return;if(phase==='title')enterFarm();returnStage=stage;reviewRecord=null;deleteDayId=null;diaryScroll=0;viewIndex=Math.max(0,book.entries.length-1);stage='viewDiary';input.blur();input.hidden=true;keys.clear();route=[];farmer.moving=false;updateControls();diaryHelp();canvas.focus();}
  function closeDiary(){reviewRecord=null;deleteDayId=null;stage=returnStage;input.hidden=stage!=='joy';updateControls();if(stage==='joy')focusJoy();else canvas.focus();}
  function diaryHelp(){setHelp(reviewRecord?'Review today: Up/Down to scroll. Esc returns.':'Diary: Left/Right for days, Up/Down to scroll. Delete removes the viewed saved day; Esc returns.');}
@@ -793,7 +796,7 @@ window.OutdoorMockup={status:()=>({phase,ready,farmer:{...farmer},route:[...rout
   const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height;
   if(stage==='diaryMenu'){if(x>=17&&x<=262&&y>=44&&y<115){menuIndex=Math.max(0,Math.min(2,Math.floor((y-44)/23)));chooseMenu();}return;}
   if(stage==='viewDiary'){if(deleteDayId){deleteDayId=null;diaryHelp();}else closeDiary();return;}if(scene==='spring'){if(hitBuilding(DATA.springScene.hutOccluder,x,y))visitFarm();return;}
-  if(stage==='spring'&&savedDay()&&hitBuilding(farmhouse,x,y)){returnToSpring();return;}
+  if(hitBuilding(farmhouse,x,y)){if(savedDay()||book.entries.length)returnToSpring();else setHelp('Write a day in the diary before visiting the hot spring.');return;}
   const dog=animals.find(a=>a.id==='dog');
   if(dog&&Math.abs(dog.x-x)<dog.radius+6&&y<dog.y+7&&y>dog.y-IM[dog.key].height){if(['watering','joy','spring'].includes(stage)){interrupt();stage='dogApproach';pendingJoy=null;keys.clear();visit(dog);updateControls();}return;}
   interrupt();if(y>=211){input.focus();return;}oldClick(e);
