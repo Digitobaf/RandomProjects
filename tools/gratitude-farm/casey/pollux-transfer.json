@@ -1,20 +1,19 @@
 {
   "format": "casey-pollux-transfer-v1",
-  "codeCommit": "5af5e020b8512a794e8c90c38df9e7c15499811b",
-  "fileCount": 154,
-  "totalBytes": 76100697,
+  "fileCount": 153,
+  "totalBytes": 76070131,
   "files": [
     {
       "path": "assets/apps/gratitude-farm-host.js",
-      "bytes": 5148,
-      "sha256": "dcdd3c0f51523a612753cf4be8305e16b750ddf93695485fc12b121e9ccc890c",
+      "bytes": 5250,
+      "sha256": "798a43f83fddcaabd68d53d4006962611885b150f698ab7660c5ebf2a9b1359b",
       "mime": "text/javascript",
       "group": "new-app-code"
     },
     {
       "path": "assets/apps/gratitude-farm-host.css",
-      "bytes": 847,
-      "sha256": "20867e898c63e183ae70eab1001510d1e7d5fcc1c09b96182327abeb9c4f19f1",
+      "bytes": 1204,
+      "sha256": "9d3d94e22e2242bc6354c07e623b41fc77d493d790f7010169a857a3b8b2aadf",
       "mime": "text/css",
       "group": "new-app-code"
     },
@@ -48,8 +47,8 @@
     },
     {
       "path": "assets/apps/gratitude-farm/icon.json",
-      "bytes": 794,
-      "sha256": "867a902b61317d9a800cf1b242370f6309d517a169b50b5406bd059fa1ede656",
+      "bytes": 916,
+      "sha256": "ee0745b3ee0bf01a0dfe2c23300748cd46abb24b507a71935978097424c0829e",
       "mime": "application/json",
       "group": "new-app-code"
     },
@@ -1431,16 +1430,6 @@
       }
     },
     {
-      "path": "assets/gratitude-farm/images/95428678ce002b2e483c0e93.png",
-      "bytes": 31147,
-      "sha256": "95428678ce002b2e483c0e934d8f025721bb4d964bba693891bebf801ed9947c",
-      "mime": "image/png",
-      "group": "farm-media",
-      "source": {
-        "zipEntry": "gratitude_farm_pack/ui/ui_atlas_pages/ui_icons_page_clut_CF81E28F.png"
-      }
-    },
-    {
       "path": "assets/corkboard/fonts/6107b152db2d653b2116fa1f.woff2",
       "bytes": 8888,
       "sha256": "6107b152db2d653b2116fa1f076eabe86e3afd059404f5bd0926df84a5c9a3dc",
@@ -1482,7 +1471,7 @@
     },
     {
       "path": "assets/manifest.json",
-      "action": "Merge these 154 file records by path, preserving existing records and metadata."
+      "action": "Merge these 153 file records by path, preserving existing records and metadata."
     }
   ],
   "preserve": [
@@ -1495,5 +1484,6 @@
     "TheScore.woff2",
     "SilenceBear.woff2"
   ],
-  "sourceProgramSha256": "8478790970f00fbba4478c9dc85df5fa6b336222a80baaa717fab1d44c73f201"
+  "sourceProgramSha256": "8478790970f00fbba4478c9dc85df5fa6b336222a80baaa717fab1d44c73f201",
+  "codeRevision": "Use the same repository revision as this inventory."
 }

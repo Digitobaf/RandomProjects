@@ -27,7 +27,9 @@ def external(value,key=''):
   header,text=value.split(';base64,',1);mime=header[5:];url=media(base64.b64decode(text),mime,not mime.startswith('image/'));return url if mime.startswith('image/')else'asset:'+mime+','+url
  return value
 data=external(data);data['fontIndices']=media(base64.b64decode(original['fontIndices']),'application/octet-stream',True,{'htmlField':'fontIndices'})
-z=zipfile.ZipFile(args.ui_zip);entry='gratitude_farm_pack/ui/ui_atlas_pages/ui_icons_page_clut_CF81E28F.png';b=z.read(entry);icon={'src':media(b,'image/png',False,{'zipEntry':entry}),'rect':[73,62,23,23],'outline':[[10,0],[17,0],[17,2],[20,2],[20,4],[22,4],[22,14],[20,14],[20,18],[18,18],[18,20],[14,22],[8,22],[4,20],[1,17],[0,12],[2,10],[5,9],[5,6],[8,6],[8,2]]}
+# Use the already imported, calm front-facing cow. The UI-atlas palette is muted.
+cow=spec['calmAnimals']['frames']['calm_cow_1']
+icon={'src':'/assets/gratitude-farm/images/'+cow['sha256'][:24]+'.png','rect':[5,7,27,35],'outline':[[9,0],[10,3],[17,3],[20,4],[23,6],[25,9],[25,12],[27,14],[25,15],[25,25],[24,29],[21,32],[17,34],[9,34],[5,32],[2,30],[0,27],[0,19],[3,16],[6,14],[6,10],[8,9],[8,5],[7,4],[7,2]]}
 app=repo/'assets/apps/gratitude-farm';app.mkdir(parents=True,exist_ok=True);data['caseyMedia']=[{k:r[k]for k in ['path','bytes']}for r in records.values()if r['preload']];(app/'data.json').write_text(json.dumps(data,separators=(',',':'))+'\n');(app/'icon.json').write_text(json.dumps(icon,indent=2)+'\n')
 css=re.search(r'<style>(.*?)</style>',raw,re.S).group(1);(app/'farm.css').write_text(css.strip()+'\n')
 markup=raw[:raw.index('<script>')];markup=re.sub(r'<meta http-equiv="Content-Security-Policy".*?>','<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data: blob:; media-src \'self\' blob:; style-src \'self\' \'unsafe-inline\'; script-src \'self\'; connect-src \'self\'; base-uri \'none\'">',markup);markup=re.sub(r'<style>.*?</style>','<link rel="stylesheet" href="farm.css">',markup,flags=re.S).replace('<body>','<body style="visibility:hidden">');(app/'Gratitude-Farm.html').write_text(markup+'<script src="farm.js" defer></script>\n</body></html>\n')

@@ -18891,14 +18891,14 @@
     },
     {
       "path": "assets/apps/gratitude-farm-host.js",
-      "bytes": 5148,
-      "sha256": "dcdd3c0f51523a612753cf4be8305e16b750ddf93695485fc12b121e9ccc890c",
+      "bytes": 5250,
+      "sha256": "798a43f83fddcaabd68d53d4006962611885b150f698ab7660c5ebf2a9b1359b",
       "mime": "text/javascript"
     },
     {
       "path": "assets/apps/gratitude-farm-host.css",
-      "bytes": 847,
-      "sha256": "20867e898c63e183ae70eab1001510d1e7d5fcc1c09b96182327abeb9c4f19f1",
+      "bytes": 1204,
+      "sha256": "9d3d94e22e2242bc6354c07e623b41fc77d493d790f7010169a857a3b8b2aadf",
       "mime": "text/css"
     },
     {
@@ -18927,8 +18927,8 @@
     },
     {
       "path": "assets/apps/gratitude-farm/icon.json",
-      "bytes": 794,
-      "sha256": "867a902b61317d9a800cf1b242370f6309d517a169b50b5406bd059fa1ede656",
+      "bytes": 916,
+      "sha256": "ee0745b3ee0bf01a0dfe2c23300748cd46abb24b507a71935978097424c0829e",
       "mime": "application/json"
     },
     {
