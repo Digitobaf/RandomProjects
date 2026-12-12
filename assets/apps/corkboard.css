@@ -1,4 +1,6 @@
 /* All rules belong to Cork Board; other Casey programs remain independent. */
+@font-face{font-family:"TheScore";src:url("/assets/corkboard/fonts/6107b152db2d653b2116fa1f.woff2") format("woff2");font-display:block}
+@font-face{font-family:"SilenceBear";src:url("/assets/corkboard/fonts/049e63527112ed68c13c9bd8.woff2") format("woff2");font-display:block}
 #caseyCorkBoard{position:absolute;display:block;box-sizing:border-box;min-width:0;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible;color:#241725;font:13px/1.3 Arial,sans-serif;isolation:isolate;z-index:14750}
 #caseyCorkBoard[hidden],#caseyCorkBoard [hidden]{display:none!important}
 #caseyCorkBoard *{box-sizing:border-box}
@@ -20,9 +22,11 @@
 #caseyCorkBoard .cb-pin{position:absolute;left:50%;top:0;transform:translate(-50%,-30%);width:var(--pin-size,40px);height:auto;background:none;border:0;box-shadow:none;filter:drop-shadow(1px 3px 1.5px #28170988);pointer-events:none}
 #caseyCorkBoard .cb-note .cb-content{background:linear-gradient(#fff1,#00000009),var(--paper,#fff28b);box-shadow:1px 3px 4px #2e211c35;border:0;border-radius:0}
 #caseyCorkBoard .cb-note .cb-content:before{content:'';position:absolute;left:0;right:0;top:0;height:16%;background:#ffffff10;border-bottom:1px solid #00000005}
-#caseyCorkBoard .cb-note-text,#caseyCorkBoard .cb-note-editor{position:absolute;inset:13% 8% 8%;width:84%;height:79%;margin:0;padding:0;resize:none;border:0;outline:none;background:none;color:#253025;font:var(--note-font-size,27px)/1.2 'Corkboard Webcomic','Comic Sans MS',cursive;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;text-align:left;user-select:text}
+#caseyCorkBoard .cb-note-text,#caseyCorkBoard .cb-note-editor{position:absolute;inset:13% 8% 8%;width:84%;height:79%;margin:0;padding:0;resize:none;border:0;outline:none;background:none;color:#253025;font:var(--note-font-size,27px)/1.2 var(--note-font-family,'Corkboard Webcomic'),'Comic Sans MS',cursive;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;text-align:left;user-select:text}
 #caseyCorkBoard .cb-note-text{pointer-events:none;user-select:none}
 #caseyCorkBoard .cb-note-editor{cursor:text;touch-action:auto}
+#caseyCorkBoard .cb-font-cycle{position:absolute;top:4px;right:4px;width:30px;height:21px;margin:0;padding:0;border:1px solid #6a604755;border-radius:3px;background:#fff8;color:#253025;font:bold 14px/19px Arial,sans-serif;z-index:4;cursor:pointer;touch-action:manipulation}
+#caseyCorkBoard .cb-font-cycle:focus-visible{outline:2px solid #775b37;outline-offset:1px}
 #caseyCorkBoard .cb-decoration canvas{display:block;width:100%;height:100%;pointer-events:none}
 #caseyCorkBoard .cb-handle{position:absolute;display:none;width:26px;height:26px;padding:0;border:2px solid #705663;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#e7ddca);box-shadow:0 1px 3px #0004;z-index:3;touch-action:none;font:18px/20px Arial;color:#493648}
 #caseyCorkBoard .cb-item.cb-selected .cb-handle,#caseyCorkBoard .cb-item:hover .cb-handle{display:block}

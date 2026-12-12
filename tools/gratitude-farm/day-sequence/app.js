@@ -158,7 +158,7 @@
    if(document.activeElement===input&&Math.floor(now/500)%2===0){const line=lines.at(-1)||'';g.fillStyle='#49351e';g.fillRect(Math.min(362,16+line.length*8),232+Math.min(2,lines.length-1)*15,1,11);}
   }else if(['dogApproach','dogLoved'].includes(stage)){message([stage==='dogApproach'?'A little company.':'A little love, just because.',stage==='dogLoved'?'Whenever you are ready, write your next joy.':'Pete walks over to say hello.']);}
   else if(stage==='approach'||stage==='care'){message([stage==='approach'?'A little visit.':'A little care.',care?.kind==='hen'?'Pick her up, gently set her down.':'Pete spends a moment with '+labels[joyIndex].toLowerCase()+'.']);}
-  else if(stage==='response'){message(['A joy remembered.',...wrap(joys[joyIndex],43)]);}
+  else if(stage==='response'){message(['A joy remembered.']);}
   else if(stage==='saving'){message(['Writing in the diary…','Your day will be waiting here.']);}
   if(stage==='diaryMenu')drawDiaryMenu();else if(stage==='viewDiary')drawDiary();
  }

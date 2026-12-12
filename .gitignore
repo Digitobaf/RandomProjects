@@ -13,3 +13,6 @@ _simpom-backups/
 /assets/lara/
 
 /assets/corkboard/fonts/
+
+# Original game media is imported locally for Gratitude Farm.
+/assets/gratitude-farm/
