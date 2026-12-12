@@ -1,12 +1,12 @@
 # Gratitude Farm: Pollux water animation retained
 
-The working farm now uses the exact `farm.js` from the supplied **Gratitude-Farm-Water-Animation.zip**:
+The accepted water-animation baseline was the exact `farm.js` from the supplied **Gratitude-Farm-Water-Animation.zip**:
 
 - Path: `assets/apps/gratitude-farm/farm.js`
 - Size: 114,672 bytes
 - SHA-256: `42e426732ca17b79a41bb539d6103eef9b11405b7b55ae90ce1e40e894e4a29f`
 
-All three title-heart corrections remain. Pollux's only additions are the marked `POLLUX WATER ANIMATION v4` block and its `water();` call in the hot-spring draw step. Source/build inputs now retain the same additions; rebuilding must not discard them. The pool and river animate behind the existing characters/steam. Existing audio, journal keys, farm interactions, other apps and media are unchanged.
+The current farm adds the diary delete shortcut on top of that baseline; the water block remains unchanged. All three title-heart corrections remain. Pollux's only additions are the marked `POLLUX WATER ANIMATION v4` block and its `water();` call in the hot-spring draw step. Source/build inputs now retain the same additions; rebuilding must not discard them. The pool and river animate behind the existing characters/steam. Existing audio, journal keys, farm interactions, other apps and media are unchanged.
 
 If this supplied file is already installed on the PC, **no further installation or download is needed**. Future edits should start from this version or the newer actual installed file.
 

@@ -14,7 +14,7 @@
  text=function(s,x,y){for(const ch of plain(s)){if(ch==='.')g.drawImage(FONT,98,79,2,2,Math.round(x)+2,Math.round(y)+9,2,2);else nativeText(ch,x,y);x+=8;}};
  wrap=function(s,width=44){const rows=[];let line='';for(let word of plain(s).trim().split(/\s+/)){if(!word)continue;if(line&&line.length+1+word.length>width){rows.push(line);line='';}while(word.length>width){rows.push(word.slice(0,width));word=word.slice(width);}if(word)line+=(line?' ':'')+word;}if(line||!rows.length)rows.push(line);return rows;};
  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
- const inheritedJoys=[...joys];let loadedJournal=false,reviewRecord=null;
+ const inheritedJoys=[...joys];let loadedJournal=false,reviewRecord=null,deleteDayId=null;
  let book={version:1,entries:[],draft:null,muted},stage='title',scene='farm',begun=false,tick=0,waterAt=0,afterCareAt=0,pendingJoy=null,menuIndex=0,viewIndex=0,diaryScroll=0,returnStage='spring',saveError='',springAt=0,lastTick=0,savedEntry=null,waterSoundCycle=-1,lastStep=0,springSounds=0,springStep=-1;
  try{const stored=JSON.parse(localStorage.getItem(JOURNAL));if(stored?.version===1&&Array.isArray(stored.entries)){book=stored;loadedJournal=true;book.entries=book.entries.filter(e=>e&&typeof e.id==='string'&&typeof e.date==='string'&&Array.isArray(e.joys)&&e.joys.length===3&&e.joys.every(j=>typeof j==='string'));}}catch{}
  // Start every launch with sound enabled; muting remains available this session.
@@ -121,8 +121,25 @@
   catch{book.entries=previousEntries;book.lastEntryId=previousLast;saveError='Could not save. Export a backup, then retry.';setHelp(saveError);}
  }
  function newEntry(){book.draft={id:Date.now().toString(36),date:today(),joys:['','',''],done:[false,false,false]};savedEntry=null;joys=['','',''];joyIndex=0;remember();enterWatering();}
- function openDiary(){if(!FarmActors.status().ready)return;if(phase==='title')enterFarm();returnStage=stage;reviewRecord=null;diaryScroll=0;viewIndex=Math.max(0,book.entries.length-1);stage='viewDiary';input.blur();input.hidden=true;keys.clear();route=[];farmer.moving=false;updateControls();}
- function closeDiary(){reviewRecord=null;stage=returnStage;input.hidden=stage!=='joy';updateControls();canvas.focus();}
+ function openDiary(){if(!FarmActors.status().ready)return;if(phase==='title')enterFarm();returnStage=stage;reviewRecord=null;deleteDayId=null;diaryScroll=0;viewIndex=Math.max(0,book.entries.length-1);stage='viewDiary';input.blur();input.hidden=true;keys.clear();route=[];farmer.moving=false;updateControls();diaryHelp();canvas.focus();}
+ function closeDiary(){reviewRecord=null;deleteDayId=null;stage=returnStage;input.hidden=stage!=='joy';updateControls();canvas.focus();}
+ function diaryHelp(){setHelp(reviewRecord?'Review today: Up/Down to scroll. Esc returns.':'Diary: Left/Right for days, Up/Down to scroll. Delete removes the viewed saved day; Esc returns.');}
+ function requestDeleteDay(){
+  const record=!reviewRecord&&book.entries[viewIndex];if(!record)return;
+  deleteDayId=record.id;setHelp('Delete '+record.date+'? Enter deletes this saved day; Esc keeps it.');
+ }
+ function deleteViewedDay(){
+  if(!deleteDayId||reviewRecord)return;const id=deleteDayId,record=book.entries.find(e=>e.id===id);deleteDayId=null;if(!record)return;
+  const previous=book,resetDraft=book.draft?.id===id,entries=book.entries.filter(e=>e.id!==id);book={...book,entries};
+  if(book.lastEntryId===id){if(entries.length)book.lastEntryId=entries.at(-1).id;else delete book.lastEntryId;}
+  // A deleted completed day must not return through its matching saved draft.
+  // A separate unfinished draft is retained exactly as it was.
+  if(resetDraft)book.draft={id:Date.now().toString(36),date:today(),joys:['','',''],done:[false,false,false]};
+  try{persist();}catch{book=previous;saveError='Could not delete. Your saved day is still here.';setHelp(saveError);return;}
+  if(savedEntry?.id===id)savedEntry=null;
+  if(resetDraft){joys=['','',''];joyIndex=0;input.value='';if(returnStage==='diaryMenu')returnStage='joy';}
+  viewIndex=Math.max(0,Math.min(viewIndex,entries.length-1));diaryScroll=0;saveError='';setHelp('Day deleted. Left/Right: days. Esc: return.');updateControls();
+ }
  function diaryMenu(){stage='diaryMenu';menuIndex=0;keys.clear();route=[];care=null;input.hidden=true;setHelp('Choose Write in diary to save the day and retire to the hot spring.');updateControls();}
  function updateDay(now,dt){
   tick+=dt;syncSceneAudio();hooks.petePose=null;hooks.waiting=stage==='joy';hooks.busy=['diaryMenu','viewDiary','response','saving'].includes(stage);
@@ -169,7 +186,8 @@
   g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,0,W,H);panel(14,15,356,259);
   const record=reviewRecord||book.entries[viewIndex];text(record?'Diary  /  '+record.date:'Diary',26,23);
   if(!record){text('No saved days yet.',26,53);text('Your three joys will be kept here.',26,73);}else{const lines=record.joys.flatMap((joy,i)=>[(i+1)+'. '+labels[i],...wrap(joy,41),'']);diaryScroll=Math.max(0,Math.min(diaryScroll,Math.max(0,lines.length-12)));lines.slice(diaryScroll,diaryScroll+12).forEach((line,i)=>text(line,26,47+i*15));}
-  text('Left/Right: days  Up/Down: scroll',26,249);text('Esc: return',26,261);
+  text('Left/Right: days  Up/Down: scroll',26,249);text(record&&!reviewRecord?'Delete: remove day   Esc: return':'Esc: return',26,261);
+  if(deleteDayId){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,W,H);panel(30,86,324,106);text('Delete '+record.date+'?',44,98);text('Removes all three saved joys.',44,120);text('Enter: delete this day',44,146);text('Esc: keep this day',44,168);}
  }
  function drawSpring(now){
   FarmSpring.draw();drawHud();const spring=FarmSpring.status();
@@ -187,7 +205,7 @@
   if(phase==='title'){oldClick(e);return;}
   const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height;
   if(stage==='diaryMenu'){if(x>=17&&x<=262&&y>=44&&y<115){menuIndex=Math.max(0,Math.min(2,Math.floor((y-44)/23)));chooseMenu();}return;}
-  if(stage==='viewDiary'){closeDiary();return;}if(scene==='spring')return;
+  if(stage==='viewDiary'){if(deleteDayId){deleteDayId=null;diaryHelp();}else closeDiary();return;}if(scene==='spring')return;
   const dog=animals.find(a=>a.id==='dog');
   if(dog&&Math.abs(dog.x-x)<dog.radius+6&&y<dog.y+7&&y>dog.y-IM[dog.key].height){if(['watering','joy'].includes(stage)){interrupt();stage='dogApproach';pendingJoy=null;keys.clear();visit(dog);updateControls();}return;}
   interrupt();if(y>=211){input.focus();return;}oldClick(e);
@@ -196,12 +214,23 @@
  document.addEventListener('keydown',e=>{
   if(phase==='title'||e.target.closest?.('.farm-volume-crate'))return;
   if(stage==='diaryMenu'){if(e.key==='ArrowUp'||e.key==='ArrowDown'){menuIndex=(menuIndex+(e.key==='ArrowUp'?2:1))%3;engine?.play('menu_cursor',.3);}else if(e.key==='Enter')chooseMenu();else if(e.key==='Escape'){engine?.play('menu_cancel_close',.3);beginJoy();}else return;e.preventDefault();e.stopImmediatePropagation();return;}
-  if(stage==='viewDiary'){if(e.key==='ArrowLeft'){viewIndex=Math.max(0,viewIndex-1);diaryScroll=0;}else if(e.key==='ArrowRight'){viewIndex=Math.min(book.entries.length-1,viewIndex+1);diaryScroll=0;}else if(e.key==='ArrowUp')diaryScroll=Math.max(0,diaryScroll-1);else if(e.key==='ArrowDown')diaryScroll++;else if(e.key==='Escape'||e.key==='Enter')closeDiary();else return;e.preventDefault();e.stopImmediatePropagation();return;}
+  if(stage==='viewDiary'){
+   if(e.isComposing||e.target.closest?.('input,textarea,[contenteditable="true"]'))return;
+   if(e.target!==canvas&&e.key!=='Escape')return;
+   if(deleteDayId){if(e.key==='Escape'){deleteDayId=null;diaryHelp();}else if(e.key==='Enter'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey)deleteViewedDay();}
+   else if(e.key==='Delete'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey)requestDeleteDay();
+   else if(e.key==='ArrowLeft'){viewIndex=Math.max(0,viewIndex-1);diaryScroll=0;diaryHelp();}
+   else if(e.key==='ArrowRight'){viewIndex=Math.max(0,Math.min(book.entries.length-1,viewIndex+1));diaryScroll=0;diaryHelp();}
+   else if(e.key==='ArrowUp')diaryScroll=Math.max(0,diaryScroll-1);
+   else if(e.key==='ArrowDown')diaryScroll++;
+   else if(e.key==='Escape'||e.key==='Enter')closeDiary();else return;
+   e.preventDefault();e.stopImmediatePropagation();return;
+  }
   if(scene==='spring'){if(e.key==='Enter'){openDiary();e.preventDefault();e.stopImmediatePropagation();}return;}
   if(e.key.startsWith('Arrow')||e.key==='Enter'){interrupt();}
  },true);
  start.onclick=()=>phase==='title'?playTitle():logJoy();
- window.FarmDay={status:()=>({ready:FarmActors.status().ready,stage,scene,bgmVolume,joyIndex,joys:[...joys],done:[...draft().done],entries:book.entries.filter(e=>!e.temporary).map(e=>({id:e.id,date:e.date,joys:[...e.joys]})),savedEntry:savedEntry?.id||null,tick,horsePresent:animals.some(a=>a.id==='horse'),pickupFrame:care?.kind==='hen'?care.frame:null,waterPose:stage==='watering'?hooks.petePose?.key:null,springTime:FarmSpring.status().time,springPaused:!FarmSpring.status().started,springScene:FarmSpring.status(),springSounds,saveError,storageKey:JOURNAL}),saveDay,readDiary:openDiary,newEntry,exportDiary};
+ window.FarmDay={status:()=>({ready:FarmActors.status().ready,stage,scene,bgmVolume,joyIndex,joys:[...joys],done:[...draft().done],entries:book.entries.filter(e=>!e.temporary).map(e=>({id:e.id,date:e.date,joys:[...e.joys]})),savedEntry:savedEntry?.id||null,diaryView:{entryId:stage==='viewDiary'&&!reviewRecord?book.entries[viewIndex]?.id||null:null,confirmingDelete:deleteDayId},tick,horsePresent:animals.some(a=>a.id==='horse'),pickupFrame:care?.kind==='hen'?care.frame:null,waterPose:stage==='watering'?hooks.petePose?.key:null,springTime:FarmSpring.status().time,springPaused:!FarmSpring.status().started,springScene:FarmSpring.status(),springSounds,saveError,storageKey:JOURNAL}),saveDay,readDiary:openDiary,newEntry,exportDiary};
  async function boot(){while(!IM.glossy_heart||!IM.day_diary_ui)await new Promise(resolve=>requestAnimationFrame(resolve));makeIcons();while(!FarmActors.status().ready)await new Promise(resolve=>requestAnimationFrame(resolve));refreshStart();updateControls();if(phase!=='title')setHelp('Your farm is ready.');}
  boot();
 })();

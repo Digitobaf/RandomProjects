@@ -6,7 +6,7 @@ repo=Path(__file__).resolve().parents[2];data=json.loads((repo/'assets/apps/grat
 with sync_playwright()as p:
  b=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox']);pg=b.new_page(viewport={'width':1100,'height':900});pg.on('pageerror',lambda e:errors.append(str(e)))
  pg.add_init_script('''(()=>{function sample(){const r=document.querySelector('#farmWindow'),c=r?.querySelector('.farm-titlebar canvas');if(c&&getComputedStyle(r).visibility==='visible'){const px=c.getContext('2d').getImageData(0,0,20,20).data;window.firstVisibleTitleHeart=[...px].filter((v,i)=>i%4===3&&v>128).length;return;}requestAnimationFrame(sample);}requestAnimationFrame(sample);})();''')
- for name,path in [('heart',data['images']['glossy_heart']),('cow','/assets/gratitude-farm/images/33db0804116d0dd982bbcf15.png')]:
+ for name,path in [('heart',data['images']['glossy_heart']),('cow',data['images']['calm_cow_3'])]:
   def intercept(route,request,name=name):
    if '/Gratitude-Farm.html' not in route.request.frame.url:route.continue_();return
    held[name]=route

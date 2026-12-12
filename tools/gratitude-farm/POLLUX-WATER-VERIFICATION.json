@@ -30,7 +30,7 @@
   },
   "settled": true,
   "heartPixels": 144,
-  "uploadedFarmSha256": "42e426732ca17b79a41bb539d6103eef9b11405b7b55ae90ce1e40e894e4a29f",
+  "workingFarmSha256": "e29c2ebf34d8e9e2762dc93eea17395e53b3fb33effee9f72c2b5e3eb55ec3cc",
   "onlyWaterColoredPixelsRepainted": true,
   "solidPixelColors": true,
   "noPageErrors": true

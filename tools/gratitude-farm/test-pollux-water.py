@@ -19,5 +19,5 @@ with sync_playwright()as p:
   samples=report['animation'][kind];assert len(samples)==16 and len(set(s['hash']for s in samples))>10 and all(s['count']>100 for s in samples),report
   report['animation'][kind]={'framesSampled':len(samples),'distinctLayers':len(set(s['hash']for s in samples)),'minAnimatedPixels':min(s['count']for s in samples),'maxAnimatedPixels':max(s['count']for s in samples)}
  assert not errors,errors;b.close()
-report['uploadedFarmSha256']=hashlib.sha256((repo/'assets/apps/gratitude-farm/farm.js').read_bytes()).hexdigest();report['onlyWaterColoredPixelsRepainted']=True;report['solidPixelColors']=True;report['noPageErrors']=True
+report['workingFarmSha256']=hashlib.sha256((repo/'assets/apps/gratitude-farm/farm.js').read_bytes()).hexdigest();report['onlyWaterColoredPixelsRepainted']=True;report['solidPixelColors']=True;report['noPageErrors']=True
 (repo/'tools/gratitude-farm/POLLUX-WATER-VERIFICATION.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
