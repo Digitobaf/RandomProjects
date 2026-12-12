@@ -20,7 +20,7 @@ Use app code and inventory from the same repository revision as this handoff. Me
 - `TheScore.woff2` → `assets/corkboard/fonts/6107b152db2d653b2116fa1f.woff2`
 - `SilenceBear.woff2` → `assets/corkboard/fonts/049e63527112ed68c13c9bd8.woff2`
 
-The complete inventory is **153 files / 76,070,131 bytes**. Those are app code and assets, separate from the following five selective merges.
+The complete inventory is **153 files / 76,070,365 bytes**. Those are app code and assets, separate from the following five selective merges.
 
 ## Merge these code changes
 

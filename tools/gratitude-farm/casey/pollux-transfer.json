@@ -1,7 +1,7 @@
 {
   "format": "casey-pollux-transfer-v1",
   "fileCount": 153,
-  "totalBytes": 76070131,
+  "totalBytes": 76070365,
   "files": [
     {
       "path": "assets/apps/gratitude-farm-host.js",
@@ -19,8 +19,8 @@
     },
     {
       "path": "assets/apps/gratitude-farm/farm.js",
-      "bytes": 107699,
-      "sha256": "fd5f192133b7664407c3c6d351e3b8cb0fa223cad088611dc180302952e2d856",
+      "bytes": 107933,
+      "sha256": "ad64a46b98c12948b56612349e3b1b25080c8c2c5a5a1eb75d139fda1966bd79",
       "mime": "text/javascript",
       "group": "new-app-code"
     },

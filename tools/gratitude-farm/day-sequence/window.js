@@ -2,6 +2,8 @@
 (()=>{
  'use strict';
  const root=document.querySelector('main'),box=document.querySelector('.display'),toolbar=document.querySelector('nav'),help=document.querySelector('#help');
+ // Reveal the XP chrome only after its real heart has been painted.
+ root.style.visibility='hidden';
  const style=document.createElement('style');style.textContent=`
  body{display:block;min-height:100dvh;height:100dvh;overflow:hidden;background:#3a6ea5;font:13px/1.25 Tahoma,"Segoe UI",Arial,sans-serif;color:#000}
  #farmWindow{position:absolute;display:flex;flex-direction:column;box-sizing:border-box;max-width:none;min-width:min(280px,100vw);min-height:min(240px,100dvh);padding:3px;border:1px solid #003eb1;border-radius:8px 8px 0 0;background:#0755d8;box-shadow:2px 4px 12px #0008;user-select:none;isolation:isolate}
@@ -56,7 +58,7 @@
  size({left:Math.max(0,Math.round((innerWidth-Math.min(790,innerWidth-16))/2)),top:Math.max(0,Math.round((innerHeight-Math.min(685,innerHeight-24))/2)),width:Math.max(1,Math.min(790,innerWidth-16)),height:Math.max(1,Math.min(685,innerHeight-24))});
  new ResizeObserver(fitWindow).observe(view);
  addEventListener('resize',()=>{if(root.hidden)return;if(!maximized){const r=rect();r.width=Math.min(r.width,innerWidth-8);r.height=Math.min(r.height,innerHeight-8);r.left=Math.max(0,Math.min(r.left,innerWidth-r.width));r.top=Math.max(0,Math.min(r.top,innerHeight-r.height));size(r);}fitWindow();});
- function paintIcons(){if(!IM.heartGlyph)return;const glyph=IM.heartGlyph;for(const c of document.querySelectorAll('.farm-app-icon')){const q=c.getContext('2d'),scale=Math.min(16/glyph.width,16/glyph.height),w=glyph.width*scale,h=glyph.height*scale;q.clearRect(0,0,c.width,c.height);q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(glyph,Math.round((c.width-w)/2),Math.round((c.height-h)/2),w,h);}}
+ function paintIcons(){if(!IM.heartGlyph)return;const glyph=IM.heartGlyph;for(const c of document.querySelectorAll('.farm-app-icon')){const q=c.getContext('2d'),scale=Math.min(16/glyph.width,16/glyph.height),w=glyph.width*scale,h=glyph.height*scale;q.clearRect(0,0,c.width,c.height);q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(glyph,Math.round((c.width-w)/2),Math.round((c.height-h)/2),w,h);}root.style.visibility='visible';}
  addEventListener('farm-icons-ready',paintIcons);paintIcons();
  function pauseWindow(){pausedAt=performance.now();playing=new Set([...document.querySelectorAll('video,audio')].filter(v=>!v.paused&&!v.ended));for(const v of playing)v.pause();resumeAudio=engine?.ctx?.state==='running';if(resumeAudio)engine.ctx.suspend().catch(()=>{});keys.clear();}
  function show(){const elapsed=pausedAt?performance.now()-pausedAt:0;if(care?.at)care.at+=elapsed;if(reaction?.at)reaction.at+=elapsed;titleAt+=elapsed;last=performance.now();pausedAt=0;mode='open';root.hidden=false;task.hidden=true;shortcut.hidden=true;if(resumeAudio)engine?.ctx?.resume().catch(()=>{});for(const v of playing)v.play().catch(()=>{});playing.clear();fitWindow();if(FarmDay.status().stage==='joy')input.focus();else canvas.focus();}

@@ -202,6 +202,6 @@
  },true);
  start.onclick=()=>phase==='title'?playTitle():logJoy();
  window.FarmDay={status:()=>({ready:FarmActors.status().ready,stage,scene,bgmVolume,joyIndex,joys:[...joys],done:[...draft().done],entries:book.entries.filter(e=>!e.temporary).map(e=>({id:e.id,date:e.date,joys:[...e.joys]})),savedEntry:savedEntry?.id||null,tick,horsePresent:animals.some(a=>a.id==='horse'),pickupFrame:care?.kind==='hen'?care.frame:null,waterPose:stage==='watering'?hooks.petePose?.key:null,springTime:FarmSpring.status().time,springPaused:!FarmSpring.status().started,springScene:FarmSpring.status(),springSounds,saveError,storageKey:JOURNAL}),saveDay,readDiary:openDiary,newEntry,exportDiary};
- async function boot(){while(!FarmActors.status().ready)await new Promise(resolve=>requestAnimationFrame(resolve));makeIcons();refreshStart();updateControls();if(phase!=='title')setHelp('Your farm is ready.');}
+ async function boot(){while(!IM.glossy_heart||!IM.day_diary_ui)await new Promise(resolve=>requestAnimationFrame(resolve));makeIcons();while(!FarmActors.status().ready)await new Promise(resolve=>requestAnimationFrame(resolve));refreshStart();updateControls();if(phase!=='title')setHelp('Your farm is ready.');}
  boot();
 })();

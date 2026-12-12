@@ -33,7 +33,13 @@ icon={'src':'/assets/gratitude-farm/images/'+cow['sha256'][:24]+'.png','rect':[5
 app=repo/'assets/apps/gratitude-farm';app.mkdir(parents=True,exist_ok=True);data['caseyMedia']=[{k:r[k]for k in ['path','bytes']}for r in records.values()if r['preload']];(app/'data.json').write_text(json.dumps(data,separators=(',',':'))+'\n');(app/'icon.json').write_text(json.dumps(icon,indent=2)+'\n')
 css=re.search(r'<style>(.*?)</style>',raw,re.S).group(1);(app/'farm.css').write_text(css.strip()+'\n')
 markup=raw[:raw.index('<script>')];markup=re.sub(r'<meta http-equiv="Content-Security-Policy".*?>','<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data: blob:; media-src \'self\' blob:; style-src \'self\' \'unsafe-inline\'; script-src \'self\'; connect-src \'self\'; base-uri \'none\'">',markup);markup=re.sub(r'<style>.*?</style>','<link rel="stylesheet" href="farm.css">',markup,flags=re.S).replace('<body>','<body style="visibility:hidden">');(app/'Gratitude-Farm.html').write_text(markup+'<script src="farm.js" defer></script>\n</body></html>\n')
-code=raw[raw.rfind('<script>')+8:raw.rfind('</script>')];line=next(l for l in code.splitlines()if l.startswith('function decode64(s)'))
+code=raw[raw.rfind('<script>')+8:raw.rfind('</script>')]
+# Keep the title heart independent of actor/video readiness in older reviewed inputs.
+for change in json.loads((repo/'updates/gratitude-farm-title-heart-v1/patches.json').read_text())['changes']:
+ if change['after'] in code:continue
+ assert code.count(change['before'])==1,'Unrecognized title-heart initialization'
+ code=code.replace(change['before'],change['after'])
+line=next(l for l in code.splitlines()if l.startswith('function decode64(s)'))
 code=code.replace(line,"function decode64(s){const bytes=FARM_MEDIA.get(s);if(!bytes)throw Error('A local farm asset is unavailable.');return bytes.slice();}")
 code=code.replace("if(e.target!==resize||!['ArrowLeft'","if(parent!==window)return;if(e.target!==resize||!['ArrowLeft'")
 code=code.replace('indices=atob(DATA.fontIndices)','indices=decode64(DATA.fontIndices)').replace('const n=indices.charCodeAt(i)','const n=indices[i]')
