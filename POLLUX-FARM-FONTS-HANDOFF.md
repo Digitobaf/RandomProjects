@@ -20,7 +20,7 @@ Use app code and inventory from the same repository revision as this handoff. Me
 - `TheScore.woff2` → `assets/corkboard/fonts/6107b152db2d653b2116fa1f.woff2`
 - `SilenceBear.woff2` → `assets/corkboard/fonts/049e63527112ed68c13c9bd8.woff2`
 
-The complete inventory is **153 files / 76,070,365 bytes**. Those are app code and assets, separate from the following five selective merges.
+The complete inventory is **153 files / 76,077,104 bytes**. Those are app code and assets, separate from the following five selective merges.
 
 ## Merge these code changes
 
@@ -63,3 +63,5 @@ Loose media filenames used by this build (already embedded files can be reused i
 The rejected dog-pickup reference video and `loop_clean.mp3` are not required. `loop2.mp3` is the current hot-spring loop. Dog visits are heart-only; the three logged joys still lead to the diary and nighttime hot spring. The confirmation panel contains only “A joy remembered.”
 
 For an already integrated farm, the icon correction is only the three files listed in `POLLUX-FARM-ICON-FIX.md`. Do not repeat the full integration or font transfer.
+
+The current farm includes Pollux water animation v4 and the startup title-heart fix. See `GRATITUDE-FARM-WATER-HANDOFF.md`; retain both in later updates.

@@ -77,7 +77,86 @@
    g.strokeStyle='rgba(230,240,235,'+(a*.24)+')';g.lineWidth=2.5+t;g.stroke();g.restore();
   }
  }
- function draw(){prepareBackground();g.drawImage(background,0,0);steam();const open=doorAmount();doorInterior(open);doorLeaves(open);drawJump();drawBath();drawPete();drawDog();if(phase()==='entering_hut')doorLeaves(open,1);}
+ function draw(){prepareBackground();g.drawImage(background,0,0);water();steam();const open=doorAmount();doorInterior(open);doorLeaves(open);drawJump();drawBath();drawPete();drawDog();if(phase()==='entering_hut')doorLeaves(open,1);}
  function status(){const d=distance(),p=along(cfg.route,d),dog=along(dogPath,dogTravel);return{started,time,phase:phase(),settled:time>=times.bath,settledAt:times.bath,doorOpen:doorAmount(),doorPanels:doorPanels(doorAmount()).map(p=>p.target),fade:0,sounds:cues,rendering:'night_background_and_game_sprites',videoPlayback:false,pete:{x:p.x,y:p.y,hiddenInHut:time>=times.close&&time<times.jump,pose:poseKey},jump:jumpPosition(),bathPosition:[...cfg.poolPoint],dog:{x:dog.x,y:dog.y,waiting:dogTravel>=dogLength-.01,pose:dogPoseKey,activity:dogMode,restTime:dogRestTime}};}
+ /* ==== POLLUX WATER ANIMATION v4 — begin (additive, visuals only; no save, audio, or sprite changes) ====
+    Animates the hot spring pool and the background river by recolouring only the
+    water-coloured pixels of the existing background inside cfg.poolPolygon and
+    cfg.riverPolygon. Pool: stepped at 8 fps. River: every game frame, eased 5-shade fades, 1 px drift steps.
+    To remove: delete this block and the single "water();" call in draw(). */
+ let waterRegions=null,waterStep=-1,waterFrames=0;
+ const waterHash=n=>{n=(n^61)^(n>>>16);n=Math.imul(n,9);n^=n>>>4;n=Math.imul(n,0x27d4eb2d);n^=n>>>15;return(n>>>0)/4294967296;};
+ const waterMix=(c,t,k)=>[c[0]+(t[0]-c[0])*k,c[1]+(t[1]-c[1])*k,c[2]+(t[2]-c[2])*k];
+ function buildWater(){
+  const src=background.getContext('2d').getImageData(0,0,W,H).data;
+  waterRegions=[['pool',cfg.poolPolygon],['river',cfg.riverPolygon]].filter(r=>Array.isArray(r[1])&&r[1].length>2).map(([kind,poly])=>{
+   const x0=Math.max(0,Math.floor(Math.min(...poly.map(p=>p[0])))),y0=Math.max(0,Math.floor(Math.min(...poly.map(p=>p[1])))),x1=Math.min(W,Math.ceil(Math.max(...poly.map(p=>p[0])))),y1=Math.min(H,Math.ceil(Math.max(...poly.map(p=>p[1])))),w=x1-x0,h=y1-y0;
+   const layer=document.createElement('canvas');layer.width=w;layer.height=h;const q=layer.getContext('2d',{willReadFrequently:true});q.beginPath();poly.forEach(([x,y],i)=>i?q.lineTo(x-x0,y-y0):q.moveTo(x-x0,y-y0));q.closePath();q.fill();
+   const inside=q.getImageData(0,0,w,h).data,pixels=[];
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(inside[i+3]<128)continue;const o=((y+y0)*W+x+x0)*4,r=src[o],gr=src[o+1],b=src[o+2];if(b>r+25&&b>=gr-12)pixels.push([i,x+x0,y+y0,r,gr,b]);}
+   q.clearRect(0,0,w,h);return{kind,x0,y0,layer,q,image:q.createImageData(w,h),pixels};
+  });
+ }
+ function shadePool(px,t){
+  const [,x,y,r,gr,b]=px,base=[r,gr,b],light=(r+gr+b)/3;let c=null;
+  // Slow interfering swells give soft, blocky caustic patches on the pale water.
+  const wave=Math.sin(x*.23+y*.51-t*2.1)+Math.sin(x*.12-y*.33+t*1.4);
+  if(wave>1.5)c=waterMix(base,[240,252,255],.55);else if(wave<-1.55)c=waterMix(base,[92,168,224],.38);
+  // Rings: gentle bubbling over each steam vent, plus Pete's ripples while he soaks.
+  const rings=cfg.steam.map((s,i)=>({x:s.source[0],y:s.source[1]+4,period:2.9+i*.4,offset:i*.37,max:13}));
+  if(time>=times.land)rings.push({x:cfg.poolPoint[0],y:cfg.poolPoint[1]+2,period:2.3,offset:0,max:30},{x:cfg.poolPoint[0],y:cfg.poolPoint[1]+2,period:2.3,offset:.5,max:30});
+  for(const ring of rings){const p=(t/ring.period+ring.offset)%1,radius=2+p*ring.max,d=Math.hypot(x-ring.x,(y-ring.y)*2.2);if(Math.abs(d-radius)<.8&&p<.85)c=waterMix(c||base,[58,138,204],Math.min(.75,1.05*(1-p)));else if(Math.abs(d-radius+1.7)<.65&&p<.75)c=waterMix(c||base,[248,254,255],.8*(1-p));}
+  // Sparse twinkles on the brightest water.
+  if(light>185&&((waterHash(x*977+y*131)+t*.45)%1)<.012)c=[246,254,255];
+  return c;
+ }
+ // River v4: dense, thin, broken ripple lines (4-11 px) along the current. Each line eases in
+ // and out where it is (sine fade, 5 shades between the river's own colour and the
+ // peak); the whole texture drifts downstream exactly 1 px at a time at an even
+ // cadence (3.75 px/s). Glints ease in and out in place. Per-pixel constants and
+ // colour ramps are cached, and the river redraws on every game frame.
+ const RIVER_DRIFT=3.75,RIVER_LEVELS=5,GLINT_LEVELS=5;
+ function prepareRiver(region){
+  const n=region.pixels.length,ramp=new Uint8Array(n*(RIVER_LEVELS*2+GLINT_LEVELS)*3),meta=new Float32Array(n*6);
+  const tint=(k,base,target,amount,levels)=>{for(let l=1;l<=levels;l++){const c=waterMix(base,target,amount*l/levels),o=k+(l-1)*3;ramp[o]=Math.round(c[0]);ramp[o+1]=Math.round(c[1]);ramp[o+2]=Math.round(c[2]);}};
+  region.pixels.forEach(([,x,y,r,gr,b],i)=>{
+   const base=[r,gr,b],k=i*(RIVER_LEVELS*2+GLINT_LEVELS)*3,v=-x*.29+y*.96,row=Math.floor(v),lane=row>>1;
+   tint(k,base,[206,246,246],.62,RIVER_LEVELS);tint(k+RIVER_LEVELS*3,base,[0,36,54],.5,RIVER_LEVELS);tint(k+RIVER_LEVELS*6,base,[226,252,252],.85,GLINT_LEVELS);
+   const m=i*6;meta[m]=x*.96+y*.29;meta[m+1]=lane;meta[m+2]=row&1;meta[m+3]=6+Math.floor(waterHash(lane*613+7)*8);meta[m+4]=waterHash(lane*7919+3)*60;meta[m+5]=waterHash(x*389+y*1543)<.05?waterHash(x*211+y*733):-1;
+  });
+  region.ramp=ramp;region.meta=meta;region.riverTime=null;
+ }
+ function paintRiver(region,t){
+  if(!region.meta)prepareRiver(region);
+  const data=region.image.data,meta=region.meta,ramp=region.ramp,stride=(RIVER_LEVELS*2+GLINT_LEVELS)*3,shift=Math.floor(t*RIVER_DRIFT),frac=t*RIVER_DRIFT-shift;data.fill(0);
+  for(let i=0;i<region.pixels.length;i++){
+   const m=i*6,u=meta[m]-shift,lane=meta[m+1],len=meta[m+3],cell=u+meta[m+4],seg=Math.floor(cell/len),pos=cell-seg*len,vis=len-2-Math.floor(waterHash(lane*271+9)*2),id=lane*4099+seg,kind=waterHash(id*53+11);let o=-1;
+   // Sub-step edge blending: between 1 px steps the downstream end pixel fades in and the upstream end fades out.
+   const cover=pos<1?1-frac:pos<vis?1:pos<vis+1?frac:0;
+   // Odd rows only light up for occasional two-pixel-thick pairs.
+   if(cover>0&&(!meta[m+2]||kind<.22)){
+    const p=(t/(1.3+waterHash(id*31+1)*1.4)+waterHash(id*17+5))%1;
+    if(p<.46){const level=Math.round(Math.sin(Math.PI*p/.46)*RIVER_LEVELS*cover);if(level>0)o=i*stride+(kind<.72?0:RIVER_LEVELS*3)+(level-1)*3;}
+   }
+   const glint=meta[m+5];
+   if(glint>=0){const q=(glint+t/2.6)%1;if(q<.14){const level=Math.round(Math.sin(Math.PI*q/.14)*GLINT_LEVELS);if(level>0)o=i*stride+RIVER_LEVELS*6+(level-1)*3;}}
+   if(o<0)continue;const d=region.pixels[i][0];data[d]=ramp[o];data[d+1]=ramp[o+1];data[d+2]=ramp[o+2];data[d+3]=255;
+  }
+  region.q.putImageData(region.image,0,0);
+ }
+ function water(){
+  if(!background)return;if(!waterRegions)buildWater();
+  // The pool keeps its original 8 fps stepping; the river follows continuous game time.
+  const step=Math.floor(time*8),t=step/8,poolDue=step!==waterStep;if(poolDue){waterStep=step;waterFrames++;}
+  for(const region of waterRegions){
+   if(region.kind==='pool'){if(poolDue){const data=region.image.data;data.fill(0);
+    for(const px of region.pixels){const c=shadePool(px,t);if(!c)continue;const i=px[0];data[i]=Math.round(c[0]);data[i+1]=Math.round(c[1]);data[i+2]=Math.round(c[2]);data[i+3]=255;}
+    region.q.putImageData(region.image,0,0);}}
+   else if(region.riverTime!==time){region.riverTime=time;paintRiver(region,time);}
+  }
+  for(const region of waterRegions)g.drawImage(region.layer,region.x0,region.y0);
+ }
+ window.FarmWater={status:()=>({version:4,regions:waterRegions?waterRegions.map(r=>({kind:r.kind,pixels:r.pixels.length})):[],frames:waterFrames})};
+ /* ==== POLLUX WATER ANIMATION v4 — end ==== */
  window.FarmSpring={begin,advance,draw,captureArrival,drawArrival,status,settle:()=>begin(true)};
 })();

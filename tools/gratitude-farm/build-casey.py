@@ -35,9 +35,9 @@ css=re.search(r'<style>(.*?)</style>',raw,re.S).group(1);(app/'farm.css').write_
 markup=raw[:raw.index('<script>')];markup=re.sub(r'<meta http-equiv="Content-Security-Policy".*?>','<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data: blob:; media-src \'self\' blob:; style-src \'self\' \'unsafe-inline\'; script-src \'self\'; connect-src \'self\'; base-uri \'none\'">',markup);markup=re.sub(r'<style>.*?</style>','<link rel="stylesheet" href="farm.css">',markup,flags=re.S).replace('<body>','<body style="visibility:hidden">');(app/'Gratitude-Farm.html').write_text(markup+'<script src="farm.js" defer></script>\n</body></html>\n')
 code=raw[raw.rfind('<script>')+8:raw.rfind('</script>')]
 # Keep the title heart independent of actor/video readiness in older reviewed inputs.
-for change in json.loads((repo/'updates/gratitude-farm-title-heart-v1/patches.json').read_text())['changes']:
+for change in [c for name in ['gratitude-farm-title-heart-v1','gratitude-farm-water-v4'] for c in json.loads((repo/'updates'/name/'patches.json').read_text())['changes']]:
  if change['after'] in code:continue
- assert code.count(change['before'])==1,'Unrecognized title-heart initialization'
+ assert code.count(change['before'])==1,'Unrecognized farm initialization'
  code=code.replace(change['before'],change['after'])
 line=next(l for l in code.splitlines()if l.startswith('function decode64(s)'))
 code=code.replace(line,"function decode64(s){const bytes=FARM_MEDIA.get(s);if(!bytes)throw Error('A local farm asset is unavailable.');return bytes.slice();}")
