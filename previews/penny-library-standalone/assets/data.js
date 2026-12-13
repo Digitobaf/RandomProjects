@@ -19,6 +19,8 @@ window.PENNY_LIBRARY_DATA = {
     "Field Notes from the Marsh", "The Village Embroiderer", "A Cabinet of Curiosities",
     "The Paper Boat", "Songs for a Rainy Afternoon", "The Station Cat"
   ],
+  // Optional title-to-author mapping; an unknown author stays blank on the slip.
+  bookAuthors: {},
   checkedOutTitles: [
     "A Winter by the Sea", "The Sunday Baker", "The Paper Boat", "The Violet Notebook"
   ],

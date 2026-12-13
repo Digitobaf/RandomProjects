@@ -36,7 +36,7 @@ The booth is the exact 1192 × 1320 PNG supplied in `tamp (4).7z`, preserved byt
 
 On a small screen, tap the terminal glass to enlarge its controls. Completing APPROVED or DENIED returns to the full booth so you can click the brass stamp. There is no additional confirmation keypress.
 
-The request slip floats over the entire UI. It opens with each patron, can be dragged by its small top bar, and can be closed with × or Escape. Click the brass bell or **Request slip** to reopen it at any point. Desktop typing remains available while the slip is open. Its paper appearance and the simple customer shapes remain placeholders for the artwork you are preparing. The slip's handwriting and stamp are code overlays so each request can change without replacing the paper artwork.
+The request slip floats over the entire UI. It opens with each patron, can be dragged by its small top bar, and can be closed with × or Escape. Click the brass bell or **Request slip** to reopen it at any point. Desktop typing remains available while the slip is open. The paper is your supplied `card.png`, preserved at its original 1182 × 802 proportions. The simple customer shapes remain placeholders for the sprites you are preparing. The slip's handwriting and stamp are code overlays so each request can change without replacing the paper artwork. Name, card number, title and signature are fitted to the printed lines; a known author can be supplied through the optional `bookAuthors` mapping in `assets/data.js`. Unknown authors stay blank. Approval or denial is stamped inside the ornamental box at the bottom right.
 
 All artwork filenames remain in **assets/config.js → art**. Currently active image slots are:
 
@@ -46,10 +46,14 @@ All artwork filenames remain in **assets/config.js → art**. Currently active i
 | `windowScenes` | Four supplied 1254 × 1254 outside views, in chronological order |
 | `windowScene` | Single-view fallback if the ordered list is omitted |
 | `patrons` | Transparent customer images, bottom anchored within the window |
-| `slipPaper` | Separate floating paper background; handwriting uses a 520 × 390 logical canvas |
+| `slipPaper` | Supplied 1182 × 802 paper background; handwriting uses matching logical coordinates |
 | `penny` | Coin shown during an approval, moving toward the penny count |
 
 The old SVG placeholder files and their unused config slots are retained. The terminal casing, lamp, flowers, mouse, stamp and bell now belong to the supplied composite artwork. The penny count stays below the booth rather than placing another placeholder object on the marble. No generated replacement artwork is used. The locally bundled Kalam handwriting font retains its original SIL Open Font License.
+
+## Real-book catalog research
+
+`assets/catalog/` contains cleaned, editable title/author CSVs from the CC0-licensed [Temporal Communities 1001 Books dataset](https://github.com/temporal-communities/1001-books). The all-editions CSV has 1,318 distinct title/author pairs; the 2012-edition CSV has 1,001. These are mainly literary-fiction selections, not a ranked universal top 1,000. They are prepared for import; the existing fictional game catalog in `assets/data.js` remains active. See the catalog folder's README, provenance record and included CC0 license for sources and selection details.
 
 ## Replace sounds
 

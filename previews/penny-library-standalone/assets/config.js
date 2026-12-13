@@ -14,7 +14,7 @@ window.PENNY_LIBRARY_CONFIG = {
     patrons: ["assets/art/patron-olive.svg", "assets/art/patron-clay.svg", "assets/art/patron-ink.svg", "assets/art/patron-plum.svg"],
     counter: "assets/art/counter.svg",
     terminalFrame: "assets/art/terminal-frame.svg",
-    slipPaper: "assets/art/slip-paper.svg",
+    slipPaper: "assets/art/slip-original/card.png",
     stamp: "assets/art/stamp.svg",
     penny: "assets/art/penny.svg",
     pennyTin: "assets/art/penny-tin.svg"
