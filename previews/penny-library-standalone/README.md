@@ -36,7 +36,7 @@ The booth is the exact 1192 × 1320 PNG supplied in `tamp (4).7z`, preserved byt
 
 On a small screen, tap the terminal glass to enlarge its controls. Completing APPROVED or DENIED returns to the full booth so you can click the brass stamp. There is no additional confirmation keypress.
 
-The request slip floats over the entire UI. It opens with each patron, can be dragged by its small top bar, and can be closed with × or Escape. Click the brass bell or **Request slip** to reopen it at any point. Desktop typing remains available while the slip is open. The paper is your supplied `card.png`, preserved at its original 1182 × 802 proportions. The simple customer shapes remain placeholders for the sprites you are preparing. The slip's handwriting and stamp are code overlays so each request can change without replacing the paper artwork. Name, card number, title and signature are fitted to the printed lines; a known author can be supplied through the optional `bookAuthors` mapping in `assets/data.js`. Unknown authors stay blank. Approval or denial is stamped inside the ornamental box at the bottom right.
+The request slip floats over the entire UI. It opens with each patron, can be dragged by its small top bar, and can be closed with × or Escape. Click the brass bell or **Request slip** to reopen it at any point. Desktop typing remains available while the slip is open. The paper is your supplied `card.png`, preserved at its original 1182 × 802 proportions. The first 25 named customer portraits are installed from `Character Sprites.7z`. The slip's handwriting and stamp are code overlays so each request can change without replacing the paper artwork. Name, card number, title and signature are fitted to the printed lines; a known author can be supplied through the optional `bookAuthors` mapping in `assets/data.js`. Unknown authors stay blank. Approval or denial is stamped inside the ornamental box at the bottom right.
 
 All artwork filenames remain in **assets/config.js → art**. Currently active image slots are:
 
@@ -51,6 +51,18 @@ All artwork filenames remain in **assets/config.js → art**. Currently active i
 
 The old SVG placeholder files and their unused config slots are retained. The terminal casing, lamp, flowers, mouse, stamp and bell now belong to the supplied composite artwork. The penny count stays below the booth rather than placing another placeholder object on the marble. No generated replacement artwork is used. The locally bundled Kalam handwriting font retains its original SIL Open Font License.
 
+## Customer portraits and heights
+
+The 25 supplied PNGs are stored unchanged under `assets/art/patrons-original/Character Sprites/`. Their filenames supply the identities; the matching editable names are in `assets/data.js → patronNames`, in the same order as `assets/config.js → art.patrons`.
+
+Each ten-patron day draws ten distinct characters from the roster. Portrait and name stay paired, including after a reload. New artwork is assigned to waiting patrons in an existing day while retaining the book/card drafts, completed decisions and pennies. Future batches can be appended to the two lists; stable character IDs retain the existing portraits.
+
+**Individual sizing:** `assets/config.js → patronLayout` holds a `visibleHeight` fraction for each character and the original image size/content bounds. These values account for transparent padding and align the visible lower edge with the counter. Charlotte, Liam and Harry have lower heights; adults also vary. The original aspect ratios are preserved. `review/patron-height-review.html` shows all 25 against the same booth for comparison.
+
+Alex Foster's source PNG has an opaque black background. A fitted SVG display clip hides the outside background in the app; the original RGB file and drawing remain unchanged. The other 24 PNGs use their supplied transparency. Portraits reveal after loading and the next visitor's image preloads during the current request.
+
+Source checksums and the individual fitting metadata are recorded in `review/patron-import.json`.
+
 ## Real-book catalog research
 
 `assets/catalog/` contains cleaned, editable title/author CSVs from the CC0-licensed [Temporal Communities 1001 Books dataset](https://github.com/temporal-communities/1001-books). The all-editions CSV has 1,318 distinct title/author pairs; the 2012-edition CSV has 1,001. These are mainly literary-fiction selections, not a ranked universal top 1,000. They are prepared for import; the existing fictional game catalog in `assets/data.js` remains active. See the catalog folder's README, provenance record and included CC0 license for sources and selection details.
@@ -63,4 +75,4 @@ In **assets/config.js → sounds**, replace `null` with a local file path, for e
 
 Casey's main HTML, other programs, shared assets, menus and storage have not been edited. No existing files have been renamed, removed or backed up. This program may be placed in its own new folder beside Casey, but hooking it into the desktop still requires the user's approval.
 
-Developer verification is recorded separately in `review/verification.json`, `review/outside-views.json`, `review/booth-verification.json` and `review/local-launcher-audio.json` in the source workspace. The portable ZIP contains only the program, its assets, launcher and this documentation.
+Developer verification is recorded separately in `review/verification.json`, `review/outside-views.json`, `review/booth-verification.json`, `review/patron-verification.json` and `review/local-launcher-audio.json` in the source workspace. The portable ZIP contains only the program, its assets, launcher and this documentation.

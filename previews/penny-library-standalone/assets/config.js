@@ -11,13 +11,393 @@ window.PENNY_LIBRARY_CONFIG = {
       { name: "Late afternoon", src: "assets/art/outside/late-afternoon.png" },
       { name: "Evening", src: "assets/art/outside/evening.png" }
     ],
-    patrons: ["assets/art/patron-olive.svg", "assets/art/patron-clay.svg", "assets/art/patron-ink.svg", "assets/art/patron-plum.svg"],
+    patrons: [
+          "assets/art/patrons-original/Character Sprites/Abigail Lovell.png",
+          "assets/art/patrons-original/Character Sprites/Alex Foster.png",
+          "assets/art/patrons-original/Character Sprites/Alice Gilliam.png",
+          "assets/art/patrons-original/Character Sprites/Arthur Sudworth.png",
+          "assets/art/patrons-original/Character Sprites/Audrey Ramirez.png",
+          "assets/art/patrons-original/Character Sprites/Caroline Radcliff.png",
+          "assets/art/patrons-original/Character Sprites/Charlotte Wainwright.png",
+          "assets/art/patrons-original/Character Sprites/Curtis Thatch.png",
+          "assets/art/patrons-original/Character Sprites/Elizabeth Heikens.png",
+          "assets/art/patrons-original/Character Sprites/Emma Powell.png",
+          "assets/art/patrons-original/Character Sprites/Evangeline Warren.png",
+          "assets/art/patrons-original/Character Sprites/Grace Collins.png",
+          "assets/art/patrons-original/Character Sprites/Harry Gable.png",
+          "assets/art/patrons-original/Character Sprites/Liam York.png",
+          "assets/art/patrons-original/Character Sprites/Lian Zhang.png",
+          "assets/art/patrons-original/Character Sprites/Libby Talbot.png",
+          "assets/art/patrons-original/Character Sprites/Oliver Dunn.png",
+          "assets/art/patrons-original/Character Sprites/Quinn Abbott.png",
+          "assets/art/patrons-original/Character Sprites/Rosie Dawkins.png",
+          "assets/art/patrons-original/Character Sprites/Ruby Bartlett.png",
+          "assets/art/patrons-original/Character Sprites/Rufus Abney.png",
+          "assets/art/patrons-original/Character Sprites/Sitara Noakes.png",
+          "assets/art/patrons-original/Character Sprites/Thomas Cavendish.png",
+          "assets/art/patrons-original/Character Sprites/Veronica Teasley.png",
+          "assets/art/patrons-original/Character Sprites/Winnie Hansard.png"
+    ],
     counter: "assets/art/counter.svg",
     terminalFrame: "assets/art/terminal-frame.svg",
     slipPaper: "assets/art/slip-original/card.png",
     stamp: "assets/art/stamp.svg",
     penny: "assets/art/penny.svg",
     pennyTin: "assets/art/penny-tin.svg"
+  },
+  // Visible heights are fractions of the service opening; padding is accounted for.
+  patronLayout: {
+      "abigail-lovell": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              159,
+              12,
+              1112,
+              1200
+          ],
+          "visibleHeight": 0.73,
+          "child": false
+      },
+      "alex-foster": {
+          "size": [
+              1122,
+              1402
+          ],
+          "bounds": [
+              40,
+              16,
+              1063,
+              1402
+          ],
+          "visibleHeight": 0.82,
+          "child": false,
+          "clip": "alex-foster-outline"
+      },
+      "alice-gilliam": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              3,
+              9,
+              1086,
+              1448
+          ],
+          "visibleHeight": 0.78,
+          "child": false
+      },
+      "arthur-sudworth": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              8,
+              17,
+              1081,
+              1448
+          ],
+          "visibleHeight": 0.78,
+          "child": false
+      },
+      "audrey-ramirez": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              199,
+              20,
+              1112,
+              1200
+          ],
+          "visibleHeight": 0.65,
+          "child": false
+      },
+      "caroline-radcliff": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              229,
+              8,
+              905,
+              1448
+          ],
+          "visibleHeight": 0.68,
+          "child": false
+      },
+      "charlotte-wainwright": {
+          "size": [
+              1122,
+              1402
+          ],
+          "bounds": [
+              291,
+              521,
+              821,
+              1310
+          ],
+          "visibleHeight": 0.46,
+          "child": true
+      },
+      "curtis-thatch": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              53,
+              11,
+              1248,
+              1200
+          ],
+          "visibleHeight": 0.75,
+          "child": false
+      },
+      "elizabeth-heikens": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              131,
+              12,
+              932,
+              1448
+          ],
+          "visibleHeight": 0.79,
+          "child": false
+      },
+      "emma-powell": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              235,
+              16,
+              1120,
+              1200
+          ],
+          "visibleHeight": 0.72,
+          "child": false
+      },
+      "evangeline-warren": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              71,
+              5,
+              1041,
+              1448
+          ],
+          "visibleHeight": 0.8,
+          "child": false
+      },
+      "grace-collins": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              235,
+              17,
+              1054,
+              1200
+          ],
+          "visibleHeight": 0.7,
+          "child": false
+      },
+      "harry-gable": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              4,
+              12,
+              1079,
+              1448
+          ],
+          "visibleHeight": 0.65,
+          "child": true
+      },
+      "liam-york": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              146,
+              15,
+              899,
+              1448
+          ],
+          "visibleHeight": 0.6,
+          "child": true
+      },
+      "lian-zhang": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              122,
+              13,
+              935,
+              1448
+          ],
+          "visibleHeight": 0.76,
+          "child": false
+      },
+      "libby-talbot": {
+          "size": [
+              1122,
+              1402
+          ],
+          "bounds": [
+              54,
+              28,
+              1067,
+              1402
+          ],
+          "visibleHeight": 0.74,
+          "child": false
+      },
+      "oliver-dunn": {
+          "size": [
+              1122,
+              1402
+          ],
+          "bounds": [
+              3,
+              16,
+              1120,
+              1402
+          ],
+          "visibleHeight": 0.84,
+          "child": false
+      },
+      "quinn-abbott": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              70,
+              5,
+              942,
+              1448
+          ],
+          "visibleHeight": 0.79,
+          "child": false
+      },
+      "rosie-dawkins": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              95,
+              39,
+              976,
+              1448
+          ],
+          "visibleHeight": 0.74,
+          "child": false
+      },
+      "ruby-bartlett": {
+          "size": [
+              1199,
+              1312
+          ],
+          "bounds": [
+              52,
+              19,
+              1148,
+              1312
+          ],
+          "visibleHeight": 0.75,
+          "child": false
+      },
+      "rufus-abney": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              7,
+              42,
+              1307,
+              1200
+          ],
+          "visibleHeight": 0.65,
+          "child": false
+      },
+      "sitara-noakes": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              72,
+              71,
+              1003,
+              1448
+          ],
+          "visibleHeight": 0.78,
+          "child": false
+      },
+      "thomas-cavendish": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              0,
+              13,
+              1086,
+              1448
+          ],
+          "visibleHeight": 0.85,
+          "child": false
+      },
+      "veronica-teasley": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              22,
+              20,
+              972,
+              1448
+          ],
+          "visibleHeight": 0.79,
+          "child": false
+      },
+      "winnie-hansard": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              156,
+              19,
+              905,
+              1448
+          ],
+          "visibleHeight": 0.77,
+          "child": false
+      }
   },
   // Set a path to use your recording. null uses a quiet synthesized placeholder.
   sounds: { key: null, stamp: null, penny: null },

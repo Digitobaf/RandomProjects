@@ -2,12 +2,33 @@
    A title not in bookTitles is not in the catalog. Keep card numbers in quotes
    so their leading zeroes survive. Books/cards not in a status list are available/valid. */
 window.PENNY_LIBRARY_DATA = {
+  // Names follow the sprite filenames in assets/config.js.
   patronNames: [
-    "Mabel Finch", "Arthur Bell", "Nora Moss", "Edith Vale", "Samuel Reed",
-    "June Alder", "Florence Pike", "Theo Wren", "Iris Cole", "Basil Hart",
-    "Ada Whitby", "Elsie Green", "Peter Ash", "Rose Linden", "Clara Brook",
-    "Hugo Wells", "Agnes Hill", "Milo Thorne", "Olive Ward", "Celia Marsh",
-    "Henry Lane", "Bea Rowan", "Walter Fern", "Lottie Webb"
+      "Abigail Lovell",
+      "Alex Foster",
+      "Alice Gilliam",
+      "Arthur Sudworth",
+      "Audrey Ramirez",
+      "Caroline Radcliff",
+      "Charlotte Wainwright",
+      "Curtis Thatch",
+      "Elizabeth Heikens",
+      "Emma Powell",
+      "Evangeline Warren",
+      "Grace Collins",
+      "Harry Gable",
+      "Liam York",
+      "Lian Zhang",
+      "Libby Talbot",
+      "Oliver Dunn",
+      "Quinn Abbott",
+      "Rosie Dawkins",
+      "Ruby Bartlett",
+      "Rufus Abney",
+      "Sitara Noakes",
+      "Thomas Cavendish",
+      "Veronica Teasley",
+      "Winnie Hansard"
   ],
   bookTitles: [
     "The House on Briar Lane", "A Pocket Guide to Moths", "Letters from the Orchard",
