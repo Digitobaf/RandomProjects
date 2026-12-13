@@ -1,0 +1,42 @@
+{
+  "tenPatronDay": true,
+  "exactTitleAndCardTranscription": true,
+  "leadingZeroCardsRetained": true,
+  "availableCheckedOutRestrictedUnknownMisspelledAndExpiredCases": true,
+  "registerNeedsExactUppercase": true,
+  "noExtraEnterBeforeStamp": true,
+  "wrongApprovalStillCollectsPenny": true,
+  "wrongDenialCollectsNone": true,
+  "summary": {
+    "served": 10,
+    "correct": 8,
+    "pennies": 3
+  },
+  "doubleStampDoesNotDoubleCharge": true,
+  "reloadDuringStampAndCoinDoesNotDuplicate": true,
+  "daySummaryPersists": true,
+  "newDayResetsDailyCounts": true,
+  "seededProceduralVariety": true,
+  "noDeadlineWhileWaiting": true,
+  "portraitWidths": [
+    [
+      550,
+      1000
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      740
+    ]
+  ],
+  "allArtworkAndHandwritingFontLoad": true,
+  "soundToggle": true,
+  "normalStampAndPennyAnimations": true,
+  "unrelatedStorageUnchanged": true,
+  "noExternalRuntimeRequests": true,
+  "noPageErrors": true,
+  "fileUrlTest": "Cloud Chromium blocks file URLs by administrator policy; no browser policy was changed."
+}

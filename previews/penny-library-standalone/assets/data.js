@@ -1,0 +1,44 @@
+/* The library's plain, editable lists. Titles and card numbers are exact strings.
+   A title not in bookTitles is not in the catalog. Keep card numbers in quotes
+   so their leading zeroes survive. Books/cards not in a status list are available/valid. */
+window.PENNY_LIBRARY_DATA = {
+  patronNames: [
+    "Mabel Finch", "Arthur Bell", "Nora Moss", "Edith Vale", "Samuel Reed",
+    "June Alder", "Florence Pike", "Theo Wren", "Iris Cole", "Basil Hart",
+    "Ada Whitby", "Elsie Green", "Peter Ash", "Rose Linden", "Clara Brook",
+    "Hugo Wells", "Agnes Hill", "Milo Thorne", "Olive Ward", "Celia Marsh",
+    "Henry Lane", "Bea Rowan", "Walter Fern", "Lottie Webb"
+  ],
+  bookTitles: [
+    "The House on Briar Lane", "A Pocket Guide to Moths", "Letters from the Orchard",
+    "The Smallest Garden", "An Atlas of Quiet Places", "The Sunday Baker",
+    "The Beekeeper's Almanac", "A Winter by the Sea", "The Secret Life of Ferns",
+    "The Clockmaker's Daughter", "A Bowl of Pears", "The Book of Little Birds",
+    "Moonlight over Mill Street", "A History of the Old Bridge", "The Violet Notebook",
+    "Tea at Half Past Four", "The Lantern in the Window", "The Last Summer Rose",
+    "Field Notes from the Marsh", "The Village Embroiderer", "A Cabinet of Curiosities",
+    "The Paper Boat", "Songs for a Rainy Afternoon", "The Station Cat"
+  ],
+  checkedOutTitles: [
+    "A Winter by the Sea", "The Sunday Baker", "The Paper Boat", "The Violet Notebook"
+  ],
+  restrictedTitles: [
+    "A Cabinet of Curiosities", "A History of the Old Bridge", "The Beekeeper's Almanac"
+  ],
+  cardNumbers: [
+    "001427", "004892", "010638", "012540", "018263", "021459",
+    "025701", "030864", "034218", "041726", "047083", "050392",
+    "058124", "063507", "068932", "071245", "075816", "082493",
+    "086107", "090654", "093281", "095470", "097613", "099028"
+  ],
+  expiredCards: ["004892", "025701", "047083", "071245", "093281"],
+  // These occasional requests have no catalog entry.
+  unknownTitles: ["The Orchard at Midnight", "A Map of Lost Buttons", "The Blue Teapot", "A Summer of Small Things"],
+  greetings: [
+    "Good afternoon. May I borrow this?",
+    "A little reading for the evening, please.",
+    "Hello there. I wrote it all down for you.",
+    "It's lovely and quiet here today.",
+    "No hurry. Take your time, dear."
+  ]
+};
