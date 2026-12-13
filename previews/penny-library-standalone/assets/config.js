@@ -2,7 +2,7 @@
    Paths are relative to The-Penny-Library.html. No other file needs editing. */
 window.PENNY_LIBRARY_CONFIG = {
   art: {
-    booth: "assets/art/booth.svg",
+    booth: "assets/art/booth-original/tamp (4).png",
     windowScene: "assets/art/outside/early-morning.png", // Fallback for a single fixed view.
     // These progress with patrons served, not elapsed time. Keep this order.
     windowScenes: [

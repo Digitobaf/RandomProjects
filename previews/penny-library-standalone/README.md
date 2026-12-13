@@ -28,25 +28,28 @@ After editing the lists, refresh the page. A new day draws new requests from tho
 
 The four supplied images are preserved unchanged in `assets/art/outside/`. Each ten-patron day progresses through early morning (patrons 1–3), noon (4–5), late afternoon (6–8), and evening (9–10 and the closing summary). A new day starts in early morning. The view follows saved progress and does not advance while you pause. Changes crossfade after the next image loads; reduced-motion settings make them immediate.
 
-The ordered filenames are editable under `assets/config.js → art.windowScenes`. The older `windowScene` slot is the fallback if the list is removed. This step installs the outside views in the standalone prototype; the revised illustrated booth remains the layout reference for the later art pass.
+The ordered filenames are editable under `assets/config.js → art.windowScenes`. The older `windowScene` slot is the fallback if the list is removed. The views are clipped into the arched opening of the supplied booth, behind the foreground monitor and brass bell.
 
-## Replace artwork
+## Booth and artwork
 
-All image filenames are in one place: **assets/config.js → art**. Point those entries to your own PNG, WebP or SVG files. Transparent PNGs work for patrons, the stamp and coins. Every placeholder is a separate SVG layer. The slip's lettering and ink stamp are drawn by code over the separate paper image; they aren't baked into your artwork.
+The booth is the exact 1192 × 1320 PNG supplied in `tamp (4).7z`, preserved byte for byte in `assets/art/booth-original/tamp (4).png`. Its warm tone, terminal, mouse, bell, hydrangeas, lamp and stamp stay in their original positions. A fitted vector clip places the outside views and customers in the window without altering the source image. The terminal controls sit inside the pictured screen; click the pictured brass stamp to stamp a checked request.
 
-| Config slot | Placeholder dimensions / placement |
+On a small screen, tap the terminal glass to enlarge its controls. Completing APPROVED or DENIED returns to the full booth so you can click the brass stamp. There is no additional confirmation keypress.
+
+The request slip floats over the entire UI. It opens with each patron, can be dragged by its small top bar, and can be closed with × or Escape. Click the brass bell or **Request slip** to reopen it at any point. Desktop typing remains available while the slip is open. Its paper appearance and the simple customer shapes remain placeholders for the artwork you are preparing. The slip's handwriting and stamp are code overlays so each request can change without replacing the paper artwork.
+
+All artwork filenames remain in **assets/config.js → art**. Currently active image slots are:
+
+| Slot | Artwork / placement |
 | --- | --- |
-| `booth` | 620 × 1000; full portrait backdrop |
-| `windowScene` | 620 × 250; outside view, cropped to the window |
-| `patrons` | 230 × 230 each; transparent, anchored at the bottom of the window |
-| `counter` | 620 × 650; counter backdrop |
-| `terminalFrame` | 600 × 360; stretches behind the terminal controls |
-| `slipPaper` | 520 × 390; text uses this logical coordinate space |
-| `stamp` | 160 × 128; transparent wooden stamp |
-| `penny` | 48 × 48; transparent coin |
-| `pennyTin` | 150 × 140; transparent tin |
+| `booth` | Supplied 1192 × 1320 composite booth, shown in its original proportions |
+| `windowScenes` | Four supplied 1254 × 1254 outside views, in chronological order |
+| `windowScene` | Single-view fallback if the ordered list is omitted |
+| `patrons` | Transparent customer images, bottom anchored within the window |
+| `slipPaper` | Separate floating paper background; handwriting uses a 520 × 390 logical canvas |
+| `penny` | Coin shown during an approval, moving toward the penny count |
 
-The bundled art is intentionally simple placeholder geometry. The layout uses dark wood, deep green, warm cream, fine brass lines and afternoon light. `assets/fonts/Kalam-Regular.ttf` supplies the handwritten slip font. Its original SIL Open Font License is included in the same folder; no outside font request is made.
+The old SVG placeholder files and their unused config slots are retained. The terminal casing, lamp, flowers, mouse, stamp and bell now belong to the supplied composite artwork. The penny count stays below the booth rather than placing another placeholder object on the marble. No generated replacement artwork is used. The locally bundled Kalam handwriting font retains its original SIL Open Font License.
 
 ## Replace sounds
 
@@ -56,4 +59,4 @@ In **assets/config.js → sounds**, replace `null` with a local file path, for e
 
 Casey's main HTML, other programs, shared assets, menus and storage have not been edited. No existing files have been renamed, removed or backed up. This program may be placed in its own new folder beside Casey, but hooking it into the desktop still requires the user's approval.
 
-Developer verification is recorded separately in `review/verification.json` and `review/local-launcher-audio.json` in the source workspace. The portable ZIP contains only the program, its assets, launcher and this documentation.
+Developer verification is recorded separately in `review/verification.json`, `review/outside-views.json`, `review/booth-verification.json` and `review/local-launcher-audio.json` in the source workspace. The portable ZIP contains only the program, its assets, launcher and this documentation.

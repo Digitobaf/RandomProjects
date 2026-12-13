@@ -35,16 +35,16 @@ with sync_playwright() as p:
     page.wait_for_selector('#summary:not([hidden])')
     assert page.locator('.window').get_attribute('data-time-of-day')=='Evening'
     page.reload();page.wait_for_selector('.library[data-ready="true"]')
-    page.wait_for_function('document.querySelector(".window").dataset.timeOfDay==="Evening"')
+    page.wait_for_function('()=>document.querySelector(".window").dataset.timeOfDay==="Evening"')
     page.locator('#new-day').click()
-    page.wait_for_function('document.querySelector(".window").dataset.timeOfDay==="Early morning"')
+    page.wait_for_function('()=>document.querySelector(".window").dataset.timeOfDay==="Early morning"')
     assert page.evaluate('PennyLibrary.getState().day')==2
     context.close()
     # Normal-motion crossfade decodes the replacement before switching layers.
     context=browser.new_context(viewport={'width':390,'height':844})
     page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://127.0.0.1:3000/The-Penny-Library.html');page.wait_for_selector('.library[data-ready="true"]')
-    page.wait_for_function('document.querySelector(".window").dataset.timeOfDay==="Early morning"')
+    page.wait_for_function('()=>document.querySelector(".window").dataset.timeOfDay==="Early morning"')
     assert page.locator('.window-scene').first.evaluate('n=>getComputedStyle(n).transitionDuration')=='1.2s'
     page.wait_for_timeout(1250)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
