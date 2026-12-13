@@ -1,0 +1,24 @@
+{
+  "sourcePngBytesUnchanged": true,
+  "patronPhases": [
+    "Early morning",
+    "Early morning",
+    "Early morning",
+    "Noon",
+    "Noon",
+    "Late afternoon",
+    "Late afternoon",
+    "Late afternoon",
+    "Evening",
+    "Evening"
+  ],
+  "progressFollowsPatronsNotElapsedTime": true,
+  "reloadKeepsPhase": true,
+  "summaryStaysEvening": true,
+  "newDayStartsMorning": true,
+  "decodeBeforeCrossfade": true,
+  "normalMotionCrossfadeSeconds": 1.2,
+  "reducedMotionImmediate": true,
+  "mobileHasNoHorizontalOverflow": true,
+  "pageErrors": []
+}

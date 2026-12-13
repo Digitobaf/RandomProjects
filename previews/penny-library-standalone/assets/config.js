@@ -3,7 +3,14 @@
 window.PENNY_LIBRARY_CONFIG = {
   art: {
     booth: "assets/art/booth.svg",
-    windowScene: "assets/art/window-scene.svg",
+    windowScene: "assets/art/outside/early-morning.png", // Fallback for a single fixed view.
+    // These progress with patrons served, not elapsed time. Keep this order.
+    windowScenes: [
+      { name: "Early morning", src: "assets/art/outside/early-morning.png" },
+      { name: "Noon", src: "assets/art/outside/noon.png" },
+      { name: "Late afternoon", src: "assets/art/outside/late-afternoon.png" },
+      { name: "Evening", src: "assets/art/outside/evening.png" }
+    ],
     patrons: ["assets/art/patron-olive.svg", "assets/art/patron-clay.svg", "assets/art/patron-ink.svg", "assets/art/patron-plum.svg"],
     counter: "assets/art/counter.svg",
     terminalFrame: "assets/art/terminal-frame.svg",

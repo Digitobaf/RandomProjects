@@ -24,6 +24,12 @@ Open **assets/data.js** in a text editor. The plain lists contain patron names, 
 
 After editing the lists, refresh the page. A new day draws new requests from those lists. Existing in-progress request slips are retained until the day finishes.
 
+## Outside views
+
+The four supplied images are preserved unchanged in `assets/art/outside/`. Each ten-patron day progresses through early morning (patrons 1–3), noon (4–5), late afternoon (6–8), and evening (9–10 and the closing summary). A new day starts in early morning. The view follows saved progress and does not advance while you pause. Changes crossfade after the next image loads; reduced-motion settings make them immediate.
+
+The ordered filenames are editable under `assets/config.js → art.windowScenes`. The older `windowScene` slot is the fallback if the list is removed. This step installs the outside views in the standalone prototype; the revised illustrated booth remains the layout reference for the later art pass.
+
 ## Replace artwork
 
 All image filenames are in one place: **assets/config.js → art**. Point those entries to your own PNG, WebP or SVG files. Transparent PNGs work for patrons, the stamp and coins. Every placeholder is a separate SVG layer. The slip's lettering and ink stamp are drawn by code over the separate paper image; they aren't baked into your artwork.
