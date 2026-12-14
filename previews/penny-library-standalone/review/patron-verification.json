@@ -1,9 +1,9 @@
 {
-  "originalPngChecksumsVerified": 25,
-  "all25ImagesLoad": true,
+  "originalPngChecksumsVerified": 50,
+  "all50ImagesLoad": true,
   "nameAndPortraitStayPaired": true,
   "tenDistinctPatronsPerDayOver200Seeds": true,
-  "all25AppearInGeneratedDays": true,
+  "all50AppearInGeneratedDays": true,
   "seededGenerationRemainsDeterministic": true,
   "childrenHaveLowerVisibleHeights": true,
   "adultsHaveVariedHeights": true,

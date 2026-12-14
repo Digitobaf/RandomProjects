@@ -39,7 +39,32 @@ window.PENNY_LIBRARY_CONFIG = {
           "assets/art/patrons-original/Character Sprites/Sitara Noakes.png",
           "assets/art/patrons-original/Character Sprites/Thomas Cavendish.png",
           "assets/art/patrons-original/Character Sprites/Veronica Teasley.png",
-          "assets/art/patrons-original/Character Sprites/Winnie Hansard.png"
+          "assets/art/patrons-original/Character Sprites/Winnie Hansard.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Adam Nealey.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Angus Moorhouse.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Anthony Lampkin.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Bernard Caldwell.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Celeste Campbell.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Gabrielle Faber.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Graham Irving.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Jane Exton.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Louis Mayhew.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Madeline Albrecht.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Margaret Digby.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Matteo Russo.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 1/Neville Greene.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Olive Mortimer.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Oscar Watkins.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Pepper Dodd.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Phoebe Ogilvy.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Poppy Vernon.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Sadie Meriweather.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Silvina Palacios.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Sophia Paget.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Stella Glasco.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Victoria Herbert.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Vivienne Towry.png",
+          "assets/art/patrons-second-batch/Next Character Sprites 2/Walter Chu.png"
     ],
     // Transparent book cutouts, in row order: left then right, top to bottom.
     loanBooks: {
@@ -406,6 +431,356 @@ window.PENNY_LIBRARY_CONFIG = {
               1448
           ],
           "visibleHeight": 0.77,
+          "child": false
+      },
+      "adam-nealey": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              124,
+              33,
+              960,
+              1448
+          ],
+          "visibleHeight": 0.72,
+          "child": false
+      },
+      "angus-moorhouse": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              87,
+              5,
+              1212,
+              1200
+          ],
+          "visibleHeight": 0.75,
+          "child": false
+      },
+      "anthony-lampkin": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              12,
+              49,
+              1079,
+              1448
+          ],
+          "visibleHeight": 0.77,
+          "child": false
+      },
+      "bernard-caldwell": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              132,
+              6,
+              1210,
+              1200
+          ],
+          "visibleHeight": 0.76,
+          "child": false
+      },
+      "celeste-campbell": {
+          "size": [
+              1122,
+              1402
+          ],
+          "bounds": [
+              97,
+              23,
+              1006,
+              1402
+          ],
+          "visibleHeight": 0.83,
+          "child": false
+      },
+      "gabrielle-faber": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              219,
+              20,
+              1174,
+              1200
+          ],
+          "visibleHeight": 0.7,
+          "child": false
+      },
+      "graham-irving": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              2,
+              9,
+              1309,
+              1200
+          ],
+          "visibleHeight": 0.69,
+          "child": false
+      },
+      "jane-exton": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              105,
+              15,
+              1182,
+              1200
+          ],
+          "visibleHeight": 0.54,
+          "child": true
+      },
+      "louis-mayhew": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              17,
+              31,
+              1058,
+              1448
+          ],
+          "visibleHeight": 0.83,
+          "child": false
+      },
+      "madeline-albrecht": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              260,
+              6,
+              1083,
+              1200
+          ],
+          "visibleHeight": 0.71,
+          "child": false
+      },
+      "margaret-digby": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              64,
+              18,
+              1023,
+              1448
+          ],
+          "visibleHeight": 0.74,
+          "child": false
+      },
+      "matteo-russo": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              1,
+              18,
+              1310,
+              1200
+          ],
+          "visibleHeight": 0.7,
+          "child": false
+      },
+      "neville-greene": {
+          "size": [
+              1122,
+              1402
+          ],
+          "bounds": [
+              138,
+              25,
+              987,
+              1389
+          ],
+          "visibleHeight": 0.78,
+          "child": false
+      },
+      "olive-mortimer": {
+          "size": [
+              1122,
+              1402
+          ],
+          "bounds": [
+              88,
+              10,
+              996,
+              1402
+          ],
+          "visibleHeight": 0.78,
+          "child": false
+      },
+      "oscar-watkins": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              202,
+              51,
+              881,
+              1448
+          ],
+          "visibleHeight": 0.59,
+          "child": true
+      },
+      "pepper-dodd": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              116,
+              48,
+              954,
+              1448
+          ],
+          "visibleHeight": 0.75,
+          "child": false
+      },
+      "phoebe-ogilvy": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              112,
+              121,
+              976,
+              1448
+          ],
+          "visibleHeight": 0.76,
+          "child": false
+      },
+      "poppy-vernon": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              155,
+              14,
+              1117,
+              1200
+          ],
+          "visibleHeight": 0.67,
+          "child": false
+      },
+      "sadie-meriweather": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              122,
+              12,
+              1155,
+              1200
+          ],
+          "visibleHeight": 0.73,
+          "child": false
+      },
+      "silvina-palacios": {
+          "size": [
+              1293,
+              1217
+          ],
+          "bounds": [
+              9,
+              4,
+              1189,
+              1217
+          ],
+          "visibleHeight": 0.77,
+          "child": false
+      },
+      "sophia-paget": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              177,
+              3,
+              1161,
+              1200
+          ],
+          "visibleHeight": 0.76,
+          "child": false
+      },
+      "stella-glasco": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              126,
+              1,
+              1181,
+              1200
+          ],
+          "visibleHeight": 0.72,
+          "child": false
+      },
+      "victoria-herbert": {
+          "size": [
+              1087,
+              1447
+          ],
+          "bounds": [
+              56,
+              59,
+              909,
+              1447
+          ],
+          "visibleHeight": 0.69,
+          "child": false
+      },
+      "vivienne-towry": {
+          "size": [
+              1310,
+              1200
+          ],
+          "bounds": [
+              72,
+              11,
+              1234,
+              1200
+          ],
+          "visibleHeight": 0.72,
+          "child": false
+      },
+      "walter-chu": {
+          "size": [
+              1086,
+              1448
+          ],
+          "bounds": [
+              3,
+              34,
+              1084,
+              1448
+          ],
+          "visibleHeight": 0.82,
           "child": false
       }
   },

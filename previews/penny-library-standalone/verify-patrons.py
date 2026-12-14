@@ -4,7 +4,8 @@ from playwright.sync_api import sync_playwright
 import hashlib,json,shutil
 root=Path(__file__).resolve().parent
 manifest=json.loads((root/'review/patron-import.json').read_text())
-assert len(manifest['sprites'])==25
+manifest['sprites']+=json.loads((root/'review/patron-second-batch-import.json').read_text())['sprites']
+assert len(manifest['sprites'])==50
 for sprite in manifest['sprites']:
     assert hashlib.sha256((root/sprite['file']).read_bytes()).hexdigest()==sprite['sha256']
 errors=[]
@@ -22,7 +23,7 @@ with sync_playwright() as p:
       }
       return{count:roster.length,unique,matched,seen:seen.size,deterministic:JSON.stringify(PennyLibrary.generateDay(3,91))===JSON.stringify(PennyLibrary.generateDay(3,91))};
     }''')
-    assert gen=={'count':25,'unique':True,'matched':True,'seen':25,'deterministic':True},gen
+    assert gen=={'count':50,'unique':True,'matched':True,'seen':50,'deterministic':True},gen
     # Upgrade an actual waiting legacy request with a partially typed card number.
     fixture=page.evaluate('PennyLibrary.getState()');fixture['day']=4;fixture['index']=1
     fixture['results']=[{'index':0,'decision':'APPROVED','correct':True,'penny':1}]
@@ -50,7 +51,7 @@ with sync_playwright() as p:
     page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://127.0.0.1:3000/review/patron-height-review.html')
     page.wait_for_function('()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0)')
-    assert page.locator('figure').count()==25 and page.locator('.patron').count()==25
+    assert page.locator('figure').count()==50 and page.locator('.patron').count()==50
     silhouettes=page.locator('.patron').evaluate_all('''ns=>ns.map((n,i)=>{
        const p=Object.values(PENNY_LIBRARY_CONFIG.patronLayout)[i],r=n.getBoundingClientRect(),w=n.parentElement.getBoundingClientRect();
        return{name:n.alt,height:r.height*(p.bounds[3]-p.bounds[1])/p.size[1]/w.height,bottom:(r.top+r.height*p.bounds[3]/p.size[1]-w.top)/w.height,aspect:r.width/r.height,native:n.naturalWidth/n.naturalHeight};
@@ -58,11 +59,13 @@ with sync_playwright() as p:
     by_name={r['name']:r for r in silhouettes}
     assert by_name['Charlotte Wainwright']['height']<by_name['Liam York']['height']<by_name['Alex Foster']['height']
     assert by_name['Harry Gable']['height']<by_name['Thomas Cavendish']['height']
+    assert by_name['Jane Exton']['height']<by_name['Oscar Watkins']['height']<by_name['Walter Chu']['height']
+    assert by_name['Victoria Herbert']['height']<by_name['Celeste Campbell']['height']
     assert len({round(r['height'],2) for r in silhouettes})>8
     assert all(abs(r['bottom']-1)<.005 and abs(r['aspect']-r['native'])<.005 for r in silhouettes)
     alex=page.locator('.patron[alt="Alex Foster"]')
     assert 'alex-foster-outline' in alex.evaluate('n=>getComputedStyle(n).clipPath')
     assert not errors,errors
     context.close();browser.close()
-report={'originalPngChecksumsVerified':25,'all25ImagesLoad':True,'nameAndPortraitStayPaired':True,'tenDistinctPatronsPerDayOver200Seeds':True,'all25AppearInGeneratedDays':True,'seededGenerationRemainsDeterministic':True,'childrenHaveLowerVisibleHeights':True,'adultsHaveVariedHeights':True,'allPortraitsPreserveAspectRatio':True,'allVisibleBottomEdgesMeetCounter':True,'alexOpaqueBackgroundDisplayClippedWithoutFileChanges':True,'legacyWaitingRequestsGainPortraitsWithoutLosingBookCardOrDraft':True,'completedNamesAndDecisionsPreserved':True,'reloadKeepsPortraitIdentities':True,'unrelatedStorageUnchanged':True,'pageErrors':errors}
+report={'originalPngChecksumsVerified':50,'all50ImagesLoad':True,'nameAndPortraitStayPaired':True,'tenDistinctPatronsPerDayOver200Seeds':True,'all50AppearInGeneratedDays':True,'seededGenerationRemainsDeterministic':True,'childrenHaveLowerVisibleHeights':True,'adultsHaveVariedHeights':True,'allPortraitsPreserveAspectRatio':True,'allVisibleBottomEdgesMeetCounter':True,'alexOpaqueBackgroundDisplayClippedWithoutFileChanges':True,'legacyWaitingRequestsGainPortraitsWithoutLosingBookCardOrDraft':True,'completedNamesAndDecisionsPreserved':True,'reloadKeepsPortraitIdentities':True,'unrelatedStorageUnchanged':True,'pageErrors':errors}
 (root/'review/patron-verification.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
