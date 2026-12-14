@@ -2,6 +2,7 @@
   "originalBoothRestoredWithoutRadio": true,
   "tenTransparentBookCutouts": true,
   "bookScaleRelativeToBell": 2,
+  "terminalAndCrankOccludeBookPixels": true,
   "bookBehindTerminalOnLedgeThenClippedInsideWindow": true,
   "bookLeavesWithPatronAtSamePace": true,
   "tenApprovedBooksCycleInOrder": true,

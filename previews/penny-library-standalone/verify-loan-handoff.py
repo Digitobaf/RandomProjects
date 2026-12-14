@@ -2,6 +2,8 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json,shutil,hashlib
+from io import BytesIO
+from PIL import Image
 root=Path(__file__).resolve().parent;errors=[]
 def ready(pg):
  pg.wait_for_selector('.library[data-ready="true"]')
@@ -40,6 +42,15 @@ with sync_playwright() as p:
  approve(pg);pg.wait_for_function('()=>document.querySelector("#loan-book").dataset.phase==="ledge"')
  book=pg.locator('#loan-book').bounding_box();stage=pg.locator('.booth-stage').bounding_box();bell=pg.locator('#bell').bounding_box();assert abs(book['width']/stage['width']-.18)<.002 and 1.9<book['width']/bell['width']<2.1
  assert pg.locator('#loan-book').evaluate('n=>n.parentElement.classList.contains("booth-stage")')
+ # Compare foreground pixels with/without the book, while the stamp is paused.
+ pg.locator('#slip').evaluate('n=>n.getAnimations().forEach(a=>a.pause())')
+ foreground=Image.open(BytesIO(pg.locator('.booth-stage').screenshot())).convert('RGB')
+ pg.locator('#loan-book').evaluate('n=>n.setAttribute("hidden","")')
+ background=Image.open(BytesIO(pg.locator('.booth-stage').screenshot())).convert('RGB')
+ def sample(im,x,y):return im.getpixel((round(x/1192*im.width),round(y/1320*im.height)))
+ assert sample(foreground,501,782)==sample(background,501,782) and sample(foreground,560,782)==sample(background,560,782)
+ assert sample(foreground,620,782)!=sample(background,620,782)
+ pg.locator('#loan-book').evaluate('n=>n.removeAttribute("hidden")');pg.locator('#slip').evaluate('n=>n.getAnimations().forEach(a=>a.play())')
  pg.screenshot(path=str(root/'review/loan-book-ledge.png'),full_page=True)
  pg.wait_for_function('()=>document.querySelector("#loan-book").dataset.phase==="leaving"');assert pg.locator('#loan-book').evaluate('n=>n.parentElement.classList.contains("window")')
  before=pg.evaluate('[document.querySelector("#loan-book").getBoundingClientRect().x,document.querySelector("#patron-art").getBoundingClientRect().x]');pg.wait_for_timeout(180);after=pg.evaluate('[document.querySelector("#loan-book").getBoundingClientRect().x,document.querySelector("#patron-art").getBoundingClientRect().x]');assert abs((after[0]-before[0])-(after[1]-before[1]))<3,(before,after)
@@ -59,5 +70,5 @@ with sync_playwright() as p:
  distribution=pg.evaluate('''()=>{let count=0,unknown=0,typos=0,repairable=true;for(let seed=0;seed<1000;seed++)for(const p of PennyLibrary.generateDay(2,seed)){count++;if(p.kind==='unknown')unknown++;if(p.kind==='misspelling'){typos++;repairable&&=Boolean(p.correctTitle)&&PennyLibrary.lookupBook(p.correctTitle)!=='NOT IN CATALOG';}}return{count,unknown,typos,repairable,fraction:unknown/count};}''');assert .235<distribution['fraction']<.265 and distribution['repairable'],distribution
  assert not errors,errors;ctx.close();b.close()
 assert hashlib.sha256((root/'assets/art/booth-original/tamp (4).png').read_bytes()).hexdigest()=='50d34b823c15a442abe89cdf127be3722d0ed1bf350ac31e62efc49aff24e757'
-report={'originalBoothRestoredWithoutRadio':True,'tenTransparentBookCutouts':True,'bookScaleRelativeToBell':2,'bookBehindTerminalOnLedgeThenClippedInsideWindow':True,'bookLeavesWithPatronAtSamePace':True,'tenApprovedBooksCycleInOrder':True,'denialsDoNotProduceOrConsumeBooks':True,'bookSequenceWrapsOnNextDay':True,'reloadDuringHandoffDoesNotRepeatPaymentOrBook':True,'slipWaitsForPatronArrival':True,'backslashRingsBellWithoutTypingCharacter':True,'rightShiftStampsOnlyWhenApprovalReady':True,'clickPatronCorrectsTypoAndResetsStaleLookup':True,'correctedCardPersists':True,'genuineUnknownStaysUnknown':True,'generatedRequestDistribution':distribution,'pageErrors':errors}
+report={'originalBoothRestoredWithoutRadio':True,'tenTransparentBookCutouts':True,'bookScaleRelativeToBell':2,'terminalAndCrankOccludeBookPixels':True,'bookBehindTerminalOnLedgeThenClippedInsideWindow':True,'bookLeavesWithPatronAtSamePace':True,'tenApprovedBooksCycleInOrder':True,'denialsDoNotProduceOrConsumeBooks':True,'bookSequenceWrapsOnNextDay':True,'reloadDuringHandoffDoesNotRepeatPaymentOrBook':True,'slipWaitsForPatronArrival':True,'backslashRingsBellWithoutTypingCharacter':True,'rightShiftStampsOnlyWhenApprovalReady':True,'clickPatronCorrectsTypoAndResetsStaleLookup':True,'correctedCardPersists':True,'genuineUnknownStaysUnknown':True,'generatedRequestDistribution':distribution,'pageErrors':errors}
 (root/'review/loan-handoff.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

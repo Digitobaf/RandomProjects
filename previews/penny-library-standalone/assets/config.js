@@ -3,14 +3,14 @@
 window.PENNY_LIBRARY_CONFIG = {
   art: {
     booth: "assets/art/booth-original/tamp (4).png",
-    windowScene: "assets/art/outside/evening.png", // Fallback for a single fixed view.
+    windowScene: "assets/art/outside-labeled/EARLY MORNING.png", // Fallback for a single fixed view.
     // These progress with approvals, not elapsed time. Keep this order.
-    // The legacy early-morning/evening filenames were inverted at import; source files stay unchanged.
+    // Use the filenames supplied in WINDOW VIEWS.zip, starting with EARLY MORNING.
     windowScenes: [
-      { name: "Early morning", src: "assets/art/outside/evening.png" },
-      { name: "Noon", src: "assets/art/outside/noon.png" },
-      { name: "Late afternoon", src: "assets/art/outside/late-afternoon.png" },
-      { name: "Evening", src: "assets/art/outside/early-morning.png" }
+      { name: "Early morning", src: "assets/art/outside-labeled/EARLY MORNING.png" },
+      { name: "Noon", src: "assets/art/outside-labeled/NOON.png" },
+      { name: "Late afternoon", src: "assets/art/outside-labeled/AFTERNOON.png" },
+      { name: "Evening", src: "assets/art/outside-labeled/EVENING.png" }
     ],
     patrons: [
           "assets/art/patrons-original/Character Sprites/Abigail Lovell.png",
