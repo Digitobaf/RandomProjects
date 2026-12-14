@@ -163,7 +163,7 @@ function render(enter=false){
  renderWindowScene();const t=totals(),finished=state.completed,waiting=waitingForBell();$('#day-label').textContent='Day '+state.day;
  $('#patron-count').textContent=finished?'Day complete':t.approved+' / '+target+' approved · '+(waiting?'Awaiting bell':'Visitor '+(state.index+1));
  $('#sound').textContent=state.sound?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',String(state.sound));$('#tin-count').textContent=t.pennies+' '+(t.pennies===1?'penny':'pennies');
- $('#play-area').hidden=finished;$('#summary').hidden=!finished;$('#bell').disabled=finished||busy;$('#read-slip').disabled=finished||waiting||busy;$('#monitor-open').disabled=waiting||busy;
+ $('#play-area').hidden=finished;$('#summary').hidden=!finished;$('#end-of-day-tea').hidden=!finished;$('#bell').disabled=finished||busy;$('#read-slip').disabled=finished||waiting||busy;$('#monitor-open').disabled=waiting||busy;
  for(const field of [title,card,decision,renewName])field.disabled=waiting||finished||busy;
  if(finished||waiting){
   closeSlip();clearLoanBook();$('.terminal').classList.remove('is-expanded');portraitRequest++;patronArriving=false;patronArt.hidden=true;$('#greeting').hidden=true;$('#patron-name').textContent=finished?'Until tomorrow':'';stamp.disabled=true;

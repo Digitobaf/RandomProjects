@@ -3,6 +3,7 @@
 window.PENNY_LIBRARY_CONFIG = {
   art: {
     booth: "assets/art/booth-original/tamp (4).png",
+    endOfDayTea: "assets/art/end-of-day/tea.png",
     windowScene: "assets/art/outside-labeled/EARLY MORNING.png", // Fallback for a single fixed view.
     // These progress with approvals, not elapsed time. Keep this order.
     // Use the filenames supplied in WINDOW VIEWS.zip, starting with EARLY MORNING.
