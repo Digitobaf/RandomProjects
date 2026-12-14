@@ -414,6 +414,18 @@ window.PENNY_LIBRARY_CONFIG = {
       "key": null,
       "stamp": "assets/sounds/deeper.mp3",
       "bell": "assets/sounds/bell_short.mp3",
+      "afterStamp": [
+        "assets/sounds/after-stamp/AS 1.mp3",
+        "assets/sounds/after-stamp/AS 2.mp3",
+        "assets/sounds/after-stamp/AS 3.mp3",
+        "assets/sounds/after-stamp/AS 4.mp3",
+        "assets/sounds/after-stamp/AS 5.mp3",
+        "assets/sounds/after-stamp/AS 6.mp3",
+        "assets/sounds/after-stamp/AS 7.mp3",
+        "assets/sounds/after-stamp/AS 8.mp3",
+        "assets/sounds/after-stamp/AS 9.mp3",
+        "assets/sounds/after-stamp/AS 10.mp3"
+      ],
       "closing": {
         "first": "assets/sounds/closing/close 1.mp3",
         "second": "assets/sounds/closing/close 2.mp3",
@@ -449,6 +461,7 @@ window.PENNY_LIBRARY_CONFIG = {
   volume: 0.45,
   approvalsPerDay: 10,
   patronDistanceScale: 1.12,
+  afterStampProbability: 0.35,
   authorProbability: 0.5,
   notInCatalogProbability: 0.25,
   typoProbability: 0.1,
