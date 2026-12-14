@@ -6,7 +6,7 @@ from io import BytesIO
 import json,shutil,hashlib
 root=Path(__file__).resolve().parent;errors=[];sequences=[]
 files={p.stat().st_size:p.name for p in (root/'assets/sounds/closing').glob('*.mp3')}
-instrument='''window.__closingTrace=[];window.__fastClosing=false;const names=FILE_NAMES,decoded=new WeakMap(),decode=BaseAudioContext.prototype.decodeAudioData;BaseAudioContext.prototype.decodeAudioData=function(bytes,...args){const name=names[bytes.byteLength];return decode.call(this,bytes,...args).then(buffer=>{if(name)decoded.set(buffer,name);return buffer;});};const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){const name=decoded.get(this.buffer);if(name){const row={name,at:performance.now(),end:null,fast:__fastClosing};__closingTrace.push(row);this.addEventListener('ended',()=>row.end=performance.now(),{once:true});if(__fastClosing)return start.call(this,args[0]||0,args[1]||0,.025);}return start.apply(this,args);};'''.replace('FILE_NAMES',json.dumps(files))
+instrument='''window.__closingTrace=[];window.__fastClosing=false;const names=FILE_NAMES,decoded=new WeakMap(),decode=BaseAudioContext.prototype.decodeAudioData;BaseAudioContext.prototype.decodeAudioData=function(bytes,...args){const name=names[bytes.byteLength];return decode.call(this,bytes,...args).then(buffer=>{if(name)decoded.set(buffer,name);return buffer;});};const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){const name=decoded.get(this.buffer);if(name){const row={name,at:performance.now(),end:null,fast:__fastClosing,teaHidden:document.querySelector('#end-of-day-tea').hidden};__closingTrace.push(row);this.addEventListener('ended',()=>row.end=performance.now(),{once:true});if(__fastClosing)return start.call(this,args[0]||0,args[1]||0,.025);}return start.apply(this,args);};'''.replace('FILE_NAMES',json.dumps(files))
 def ready(pg):
  pg.wait_for_selector('.library[data-ready="true"]')
  if pg.evaluate('!["waiting","summary"].includes(PennyLibrary.getState().stage)'):pg.wait_for_function('()=>document.querySelector("#slip-popup").open')
@@ -23,10 +23,10 @@ def trace(pg):return pg.evaluate('window.__closingTrace')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox']);ctx=b.new_context(viewport={'width':900,'height':1100});ctx.add_init_script(instrument);pg=ctx.new_page();pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto('http://127.0.0.1:3000/The-Penny-Library.html?v=11');ready(pg)
  assert pg.locator('#closing-doors').is_hidden() and pg.locator('#end-of-day-tea').is_hidden()
- last_patron(pg,False);wait_complete(pg);first=trace(pg);assert [r['name'] for r in first]==['close 1.mp3','close 2.mp3','close 3 a.mp3'] and all(r['end'] and not r['fast'] for r in first)
+ last_patron(pg,False);assert pg.locator('#end-of-day-tea').is_hidden();wait_complete(pg);first=trace(pg);assert first[0]['teaHidden'] and not first[1]['teaHidden'] and not first[2]['teaHidden'];assert [r['name'] for r in first]==['close 1.mp3','close 2.mp3','close 3 a.mp3'] and all(r['end'] and not r['fast'] for r in first)
  assert first[1]['at']>=first[0]['end']-5 and first[2]['at']>=first[1]['end']-5;sequences.append([r['name'] for r in first]);assert state(pg)['closingCursor']==1
  assert pg.locator('#closing-doors').is_visible() and pg.locator('#end-of-day-tea').is_visible()
- assert pg.locator('#new-day').evaluate('n=>n.parentElement.classList.contains("meta")')
+ assert pg.locator('#new-day').evaluate('n=>n.parentElement.classList.contains("booth-stage")')
  assert pg.locator('#summary').evaluate('n=>getComputedStyle(n).backgroundColor')=='rgba(0, 0, 0, 0)'
  # Evening pixels remain visible through the actual transparent panes.
  pg.wait_for_function('()=>document.querySelector(".window").dataset.timeOfDay==="Evening"');pg.evaluate('async()=>{const i=new Image();i.src=PENNY_LIBRARY_CONFIG.art.closingDoors.src;await i.decode()}')

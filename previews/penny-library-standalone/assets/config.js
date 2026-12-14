@@ -414,6 +414,7 @@ window.PENNY_LIBRARY_CONFIG = {
       "key": null,
       "stamp": "assets/sounds/deeper.mp3",
       "bell": "assets/sounds/bell_short.mp3",
+      "paper": "assets/sounds/slip/card_flip_%234-1797225415650.mp3",
       "afterStamp": [
         "assets/sounds/after-stamp/AS 1.mp3",
         "assets/sounds/after-stamp/AS 2.mp3",

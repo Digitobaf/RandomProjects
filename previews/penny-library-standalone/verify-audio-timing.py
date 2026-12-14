@@ -15,11 +15,11 @@ with sync_playwright() as p:
   requests.append(route.request.url);time.sleep(.15);route.continue_()
  pg.route('**/assets/sounds/**',delay_sound)
  pg.goto('http://127.0.0.1:3000/The-Penny-Library.html?v=3');pg.wait_for_selector('.library[data-ready="true"]')
- assert len(requests)==5+pg.evaluate("PENNY_LIBRARY_CONFIG.sounds.confirm.length+PENNY_LIBRARY_CONFIG.sounds.afterStamp.length+2+PENNY_LIBRARY_CONFIG.sounds.closing.variants.length")
+ assert len(requests)==6+pg.evaluate("PENNY_LIBRARY_CONFIG.sounds.confirm.length+PENNY_LIBRARY_CONFIG.sounds.afterStamp.length+2+PENNY_LIBRARY_CONFIG.sounds.closing.variants.length")
  pg.locator('#bell').click();pg.locator('#bell').click();pg.locator('#bell').click();pg.wait_for_timeout(50)
  starts=pg.evaluate('__soundStarts.filter(s=>s.kind==="bell")');assert len(starts)==3 and all(0<=s['delay']<25 for s in starts),starts
  assert all(s['contextState']=='running' for s in starts),starts
- assert len(requests)==5+pg.evaluate("PENNY_LIBRARY_CONFIG.sounds.confirm.length+PENNY_LIBRARY_CONFIG.sounds.afterStamp.length+2+PENNY_LIBRARY_CONFIG.sounds.closing.variants.length")
+ assert len(requests)==6+pg.evaluate("PENNY_LIBRARY_CONFIG.sounds.confirm.length+PENNY_LIBRARY_CONFIG.sounds.afterStamp.length+2+PENNY_LIBRARY_CONFIG.sounds.closing.variants.length")
  pg.locator('#sound').click();pg.locator('#bell').click();assert len(pg.evaluate('__soundStarts'))==3
  pg.locator('#sound').click();pg.locator('#bell').click();assert len(pg.evaluate('__soundStarts'))==4
  # An expired fixture: the sound starts on RENEW, before any name has been entered.

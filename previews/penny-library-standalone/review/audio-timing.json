@@ -2,13 +2,13 @@
   "bellDecodedBeforeFirstClickOnColdLoad": true,
   "firstAndRepeatedBellStartDelaysMs": [
     0.4000000059604645,
-    0.20000000298023224,
-    0.10000000894069672
+    0.09999999403953552,
+    0.09999999403953552
   ],
   "noAudioFetchDuringClick": true,
   "mutingAndUnmutingPreserved": true,
   "renewalStartsOnRENEWBeforeName": true,
-  "renewalStartDelayMs": 1,
+  "renewalStartDelayMs": 0.7000000029802322,
   "fullNameCommitsCardWithoutSecondSound": true,
   "stampSoundAndInkMatchClick": true,
   "stampStartDelayMs": 1.800000011920929,
