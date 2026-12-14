@@ -41,29 +41,29 @@ window.PENNY_LIBRARY_CONFIG = {
           "assets/art/patrons-original/Character Sprites/Veronica Teasley.png",
           "assets/art/patrons-original/Character Sprites/Winnie Hansard.png",
           "assets/art/patrons-second-batch/Next Character Sprites 1/Adam Nealey.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 1/Angus Moorhouse.png",
+          "assets/art/patrons-extended/Angus Moorhouse.svg",
           "assets/art/patrons-second-batch/Next Character Sprites 1/Anthony Lampkin.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 1/Bernard Caldwell.png",
+          "assets/art/patrons-extended/Bernard Caldwell.svg",
           "assets/art/patrons-second-batch/Next Character Sprites 1/Celeste Campbell.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 1/Gabrielle Faber.png",
+          "assets/art/patrons-extended/Gabrielle Faber.svg",
           "assets/art/patrons-second-batch/Next Character Sprites 1/Graham Irving.png",
           "assets/art/patrons-second-batch/Next Character Sprites 1/Jane Exton.png",
           "assets/art/patrons-second-batch/Next Character Sprites 1/Louis Mayhew.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 1/Madeline Albrecht.png",
+          "assets/art/patrons-extended/Madeline Albrecht.svg",
           "assets/art/patrons-second-batch/Next Character Sprites 1/Margaret Digby.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 1/Matteo Russo.png",
+          "assets/art/patrons-extended/Matteo Russo.svg",
           "assets/art/patrons-second-batch/Next Character Sprites 1/Neville Greene.png",
           "assets/art/patrons-second-batch/Next Character Sprites 2/Olive Mortimer.png",
           "assets/art/patrons-second-batch/Next Character Sprites 2/Oscar Watkins.png",
           "assets/art/patrons-second-batch/Next Character Sprites 2/Pepper Dodd.png",
           "assets/art/patrons-second-batch/Next Character Sprites 2/Phoebe Ogilvy.png",
           "assets/art/patrons-second-batch/Next Character Sprites 2/Poppy Vernon.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 2/Sadie Meriweather.png",
+          "assets/art/patrons-extended/Sadie Meriweather.svg",
           "assets/art/patrons-second-batch/Next Character Sprites 2/Silvina Palacios.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 2/Sophia Paget.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 2/Stella Glasco.png",
+          "assets/art/patrons-extended/Sophia Paget.svg",
+          "assets/art/patrons-extended/Stella Glasco.svg",
           "assets/art/patrons-second-batch/Next Character Sprites 2/Victoria Herbert.png",
-          "assets/art/patrons-second-batch/Next Character Sprites 2/Vivienne Towry.png",
+          "assets/art/patrons-extended/Vivienne Towry.svg",
           "assets/art/patrons-second-batch/Next Character Sprites 2/Walter Chu.png"
     ],
     // Transparent book cutouts, in row order: left then right, top to bottom.
@@ -449,18 +449,18 @@ window.PENNY_LIBRARY_CONFIG = {
       },
       "angus-moorhouse": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              87,
-              5,
-              1212,
-              1200
+                    87.0,
+                    5,
+                    1212.0,
+                    1600
           ],
-          "visibleHeight": 0.75,
+          "visibleHeight": 0.83,
           "child": false
-      },
+},
       "anthony-lampkin": {
           "size": [
               1086,
@@ -477,18 +477,18 @@ window.PENNY_LIBRARY_CONFIG = {
       },
       "bernard-caldwell": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              132,
-              6,
-              1210,
-              1200
+                    132.0,
+                    6,
+                    1210.0,
+                    1600
           ],
-          "visibleHeight": 0.76,
+          "visibleHeight": 0.84,
           "child": false
-      },
+},
       "celeste-campbell": {
           "size": [
               1122,
@@ -505,18 +505,18 @@ window.PENNY_LIBRARY_CONFIG = {
       },
       "gabrielle-faber": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              219,
-              20,
-              1174,
-              1200
+                    219.0,
+                    20,
+                    1174.0,
+                    1600
           ],
-          "visibleHeight": 0.7,
+          "visibleHeight": 0.77,
           "child": false
-      },
+},
       "graham-irving": {
           "size": [
               1310,
@@ -561,18 +561,18 @@ window.PENNY_LIBRARY_CONFIG = {
       },
       "madeline-albrecht": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              260,
-              6,
-              1083,
-              1200
+                    260.0,
+                    6,
+                    1083.0,
+                    1600
           ],
-          "visibleHeight": 0.71,
+          "visibleHeight": 0.78,
           "child": false
-      },
+},
       "margaret-digby": {
           "size": [
               1086,
@@ -589,18 +589,18 @@ window.PENNY_LIBRARY_CONFIG = {
       },
       "matteo-russo": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              1,
-              18,
-              1310,
-              1200
+                    1.0,
+                    18,
+                    1310.0,
+                    1600
           ],
-          "visibleHeight": 0.7,
+          "visibleHeight": 0.77,
           "child": false
-      },
+},
       "neville-greene": {
           "size": [
               1122,
@@ -687,18 +687,18 @@ window.PENNY_LIBRARY_CONFIG = {
       },
       "sadie-meriweather": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              122,
-              12,
-              1155,
-              1200
+                    122.0,
+                    12,
+                    1155.0,
+                    1600
           ],
-          "visibleHeight": 0.73,
+          "visibleHeight": 0.8,
           "child": false
-      },
+},
       "silvina-palacios": {
           "size": [
               1293,
@@ -715,32 +715,32 @@ window.PENNY_LIBRARY_CONFIG = {
       },
       "sophia-paget": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              177,
-              3,
-              1161,
-              1200
+                    177.0,
+                    3,
+                    1161.0,
+                    1600
           ],
-          "visibleHeight": 0.76,
+          "visibleHeight": 0.84,
           "child": false
-      },
+},
       "stella-glasco": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              126,
-              1,
-              1181,
-              1200
+                    126.0,
+                    1,
+                    1181.0,
+                    1600
           ],
-          "visibleHeight": 0.72,
+          "visibleHeight": 0.79,
           "child": false
-      },
+},
       "victoria-herbert": {
           "size": [
               1087,
@@ -757,18 +757,18 @@ window.PENNY_LIBRARY_CONFIG = {
       },
       "vivienne-towry": {
           "size": [
-              1310,
-              1200
+                    1310,
+                    1600
           ],
           "bounds": [
-              72,
-              11,
-              1234,
-              1200
+                    72.0,
+                    11,
+                    1234.0,
+                    1600
           ],
-          "visibleHeight": 0.72,
+          "visibleHeight": 0.79,
           "child": false
-      },
+},
       "walter-chu": {
           "size": [
               1086,
@@ -790,6 +790,20 @@ window.PENNY_LIBRARY_CONFIG = {
       "stamp": "assets/sounds/deeper.mp3",
       "bell": "assets/sounds/bell_short.mp3",
       "paper": "assets/sounds/slip/card_flip_%234-1797225415650.mp3",
+      "notInCatalog": [
+        "assets/sounds/not-in-catalog/ElevenLabs_2026-12-14T07_17_06_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp91_s18_sb0_se85_m2.mp3",
+        "assets/sounds/not-in-catalog/ElevenLabs_2026-12-14T07_18_39_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp96_s18_sb0_se85_m2.mp3",
+        "assets/sounds/not-in-catalog/ElevenLabs_2026-12-14T07_20_18_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp96_s18_sb0_se85_m2%20%281%29.mp3",
+        "assets/sounds/not-in-catalog/ElevenLabs_2026-12-14T07_41_28_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp96_s7_sb0_se85_m2.mp3",
+        "assets/sounds/not-in-catalog/ElevenLabs_2026-12-14T07_42_03_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp96_s7_sb0_se85_m2.mp3"
+],
+      "checkedOut": [
+        "assets/sounds/checked-out/ElevenLabs_2026-12-13T23_37_01_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
+        "assets/sounds/checked-out/ElevenLabs_2026-12-13T23_38_22_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
+        "assets/sounds/checked-out/ElevenLabs_2026-12-14T07_45_52_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp96_s7_sb0_se85_m2.mp3",
+        "assets/sounds/checked-out/ElevenLabs_2026-12-14T07_47_16_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp96_s7_sb0_se85_m2.mp3",
+        "assets/sounds/checked-out/ElevenLabs_2026-12-14T07_49_45_Amelia%20-%20Enthusiastic%20and%20Expressive_pvc_sp96_s7_sb0_se85_m2.mp3"
+],
       "afterStamp": [
         "assets/sounds/after-stamp/AS 1.mp3",
         "assets/sounds/after-stamp/AS 2.mp3",
@@ -822,14 +836,6 @@ window.PENNY_LIBRARY_CONFIG = {
                 "assets/sounds/renew/renew 1.mp3",
                 "assets/sounds/renew/renew 2.mp3",
                 "assets/sounds/renew/renew 3.mp3"
-      ],
-      "denied": [
-          "assets/sounds/denied/ElevenLabs_2026-12-13T23_35_09_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
-          "assets/sounds/denied/ElevenLabs_2026-12-13T23_35_38_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
-          "assets/sounds/denied/ElevenLabs_2026-12-13T23_35_56_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
-          "assets/sounds/denied/ElevenLabs_2026-12-13T23_36_24_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
-          "assets/sounds/denied/ElevenLabs_2026-12-13T23_37_01_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
-          "assets/sounds/denied/ElevenLabs_2026-12-13T23_38_22_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3"
       ]
   },
   // Skip only the quiet lead-in in the supplied stamp recording; the file stays unchanged.

@@ -10,7 +10,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Tale of Genji",
-    "author": "Murasaki, Shikibu"
+    "author": "Murasaki, Shikibu",
+    "year": "before c. 1021"
   },
   {
     "title": "Romance of the Three Kingdoms",
@@ -128,7 +129,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The History of Rasselas, Prince of Abissinia",
-    "author": "Johnson, Samuel"
+    "author": "Johnson, Samuel",
+    "year": "1759"
   },
   {
     "title": "Julie; or, the New Eloise",
@@ -197,7 +199,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Justine (Sade, Marquis de)",
-    "author": "Sade, Marquis de"
+    "author": "Sade, Marquis de",
+    "year": "1791"
   },
   {
     "title": "A Dream of Red Mansions",
@@ -1036,7 +1039,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Artamonov Business",
-    "author": "Gorky, Maxim"
+    "author": "Gorky, Maxim",
+    "year": "1925"
   },
   {
     "title": "The Trial",
@@ -1185,11 +1189,13 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Her Privates We",
-    "author": "Manning, Frederic"
+    "author": "Manning, Frederic",
+    "year": "1930"
   },
   {
     "title": "Monica",
-    "author": "Lewis, Saunders"
+    "author": "Lewis, Saunders",
+    "year": "1930"
   },
   {
     "title": "The Waves",
@@ -1278,7 +1284,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "On the Heights of Despair",
-    "author": "Cioran, Emil"
+    "author": "Cioran, Emil",
+    "year": "1934"
   },
   {
     "title": "The Bells of Basel",
@@ -1342,7 +1349,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "In Parenthesis",
-    "author": "Jones, David"
+    "author": "Jones, David",
+    "year": "1937"
   },
   {
     "title": "Ferdydurke",
@@ -1376,7 +1384,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "U.S.A.",
-    "author": "Dos Passos, John"
+    "author": "Dos Passos, John",
+    "year": "1930"
   },
   {
     "title": "Brighton Rock",
@@ -1635,7 +1644,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Case of Comrade Tulayev",
-    "author": "Serge, Victor"
+    "author": "Serge, Victor",
+    "year": "1949"
   },
   {
     "title": "I, Robot",
@@ -1659,7 +1669,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Gormenghast",
-    "author": "Peake, Mervyn"
+    "author": "Peake, Mervyn",
+    "year": "1950"
   },
   {
     "title": "The 13 Clocks",
@@ -1878,7 +1889,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Floating Opera",
-    "author": "Barth, John"
+    "author": "Barth, John",
+    "year": "1956"
   },
   {
     "title": "Giovanni’s Room",
@@ -1887,7 +1899,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Justine (Durrell, Lawrence)",
-    "author": "Durrell, Lawrence"
+    "author": "Durrell, Lawrence",
+    "year": "1957"
   },
   {
     "title": "Doctor Zhivago",
@@ -2041,7 +2054,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Faces in the Water",
-    "author": "Frame, Janet"
+    "author": "Frame, Janet",
+    "year": "1961"
   },
   {
     "title": "Memoirs of a Peasant Boy",
@@ -2105,7 +2119,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Third Wedding",
-    "author": "Taktsis, Costas"
+    "author": "Taktsis, Costas",
+    "year": "1962"
   },
   {
     "title": "The Bell Jar",
@@ -2239,7 +2254,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Pilgrimage",
-    "author": "Richardson, Dorothy"
+    "author": "Richardson, Dorothy",
+    "year": "1915–1967"
   },
   {
     "title": "The Manor",
@@ -2338,7 +2354,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Case Worker",
-    "author": "Konrad, Gyorgy"
+    "author": "Konrad, Gyorgy",
+    "year": "1969"
   },
   {
     "title": "Moscow Stations",
@@ -2347,7 +2364,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Heartbreak Tango",
-    "author": "Puig, Manuel"
+    "author": "Puig, Manuel",
+    "year": "1969"
   },
   {
     "title": "Here's to You, Jesusa",
@@ -2566,7 +2584,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Engineer of Human Souls",
-    "author": "Skvorecky, Josef"
+    "author": "Skvorecky, Josef",
+    "year": "1977"
   },
   {
     "title": "Quartet in Autumn",
@@ -2630,7 +2649,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Back Room",
-    "author": "Martin Gaite, Carmen"
+    "author": "Martin Gaite, Carmen",
+    "year": "1978"
   },
   {
     "title": "The Virgin in the Garden",
@@ -2809,7 +2829,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Witness",
-    "author": "Saer, Juan Jose"
+    "author": "Saer, Juan Jose",
+    "year": "1983"
   },
   {
     "title": "Shame",
@@ -2878,7 +2899,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Reasons to Live",
-    "author": "Hempel, Amy"
+    "author": "Hempel, Amy",
+    "year": "1985"
   },
   {
     "title": "The Handmaid’s Tale",
@@ -2942,7 +2964,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Anagrams",
-    "author": "Moore, Lorrie"
+    "author": "Moore, Lorrie",
+    "year": "1986"
   },
   {
     "title": "Lost Language of Cranes",
@@ -3001,7 +3024,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Cigarettes",
-    "author": "Mathews, Harry"
+    "author": "Mathews, Harry",
+    "year": "1987"
   },
   {
     "title": "Nervous Conditions",
@@ -3080,7 +3104,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Like Life",
-    "author": "Moore, Lorrie"
+    "author": "Moore, Lorrie",
+    "year": "1990"
   },
   {
     "title": "The Buddha of Suburbia",
@@ -3089,7 +3114,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Shadow Lines",
-    "author": "Ghosh, Amitav"
+    "author": "Ghosh, Amitav",
+    "year": "1988"
   },
   {
     "title": "The Things They Carried",
@@ -3098,7 +3124,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Stone Junction",
-    "author": "Dodge, Jim"
+    "author": "Dodge, Jim",
+    "year": "1990"
   },
   {
     "title": "Amongst Women",
@@ -3362,15 +3389,18 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "As If I Am Not There",
-    "author": "Drakulić, Slavenka"
+    "author": "Drakulić, Slavenka",
+    "year": "1999"
   },
   {
     "title": "The Museum of Unconditional Surrender",
-    "author": "Ugresic, Dubravka"
+    "author": "Ugresic, Dubravka",
+    "year": "1997"
   },
   {
     "title": "Bartleby and Co.",
-    "author": "Vila-Matas, Enrique"
+    "author": "Vila-Matas, Enrique",
+    "year": "2000"
   },
   {
     "title": "The Human Stain",
@@ -3544,7 +3574,8 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "Nemesis",
-    "author": "Roth, Philip"
+    "author": "Roth, Philip",
+    "year": "2010"
   },
   {
     "title": "The Sense of an Ending",
@@ -3575,311 +3606,388 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Prince",
-    "author": "Niccolò Machiavelli"
+    "author": "Niccolò Machiavelli",
+    "year": "1532"
   },
   {
     "title": "On Liberty",
-    "author": "John Stuart Mill"
+    "author": "John Stuart Mill",
+    "year": "1859"
   },
   {
     "title": "Common Sense",
-    "author": "Thomas Paine"
+    "author": "Thomas Paine",
+    "year": "1776"
   },
   {
     "title": "The Wealth of Nations",
-    "author": "Adam Smith"
+    "author": "Adam Smith",
+    "year": "1776"
   },
   {
     "title": "The Federalist Papers",
-    "author": "Alexander Hamilton, James Madison and John Jay"
+    "author": "Alexander Hamilton, James Madison and John Jay",
+    "year": "1787"
   },
   {
     "title": "The Origin of Species",
-    "author": "Charles Darwin"
+    "author": "Charles Darwin",
+    "year": "1859"
   },
   {
     "title": "The Descent of Man",
-    "author": "Charles Darwin"
+    "author": "Charles Darwin",
+    "year": "1871"
   },
   {
     "title": "The Voyage of the Beagle",
-    "author": "Charles Darwin"
+    "author": "Charles Darwin",
+    "year": "1839"
   },
   {
     "title": "A Brief History of Time",
-    "author": "Stephen Hawking"
+    "author": "Stephen Hawking",
+    "year": "1988"
   },
   {
     "title": "Cosmos",
-    "author": "Carl Sagan"
+    "author": "Carl Sagan",
+    "year": "1980"
   },
   {
     "title": "Pale Blue Dot",
-    "author": "Carl Sagan"
+    "author": "Carl Sagan",
+    "year": "1994"
   },
   {
     "title": "The Demon-Haunted World",
-    "author": "Carl Sagan"
+    "author": "Carl Sagan",
+    "year": "1995"
   },
   {
     "title": "The Selfish Gene",
-    "author": "Richard Dawkins"
+    "author": "Richard Dawkins",
+    "year": "1976"
   },
   {
     "title": "Silent Spring",
-    "author": "Rachel Carson"
+    "author": "Rachel Carson",
+    "year": "1962"
   },
   {
     "title": "A Sand County Almanac",
-    "author": "Aldo Leopold"
+    "author": "Aldo Leopold",
+    "year": "1949"
   },
   {
     "title": "The Immense Journey",
-    "author": "Loren Eiseley"
+    "author": "Loren Eiseley",
+    "year": "1957"
   },
   {
     "title": "Pilgrim at Tinker Creek",
-    "author": "Annie Dillard"
+    "author": "Annie Dillard",
+    "year": "1974"
   },
   {
     "title": "Braiding Sweetgrass",
-    "author": "Robin Wall Kimmerer"
+    "author": "Robin Wall Kimmerer",
+    "year": "2013"
   },
   {
     "title": "Gathering Moss",
-    "author": "Robin Wall Kimmerer"
+    "author": "Robin Wall Kimmerer",
+    "year": "2003"
   },
   {
     "title": "The Hidden Life of Trees",
-    "author": "Peter Wohlleben"
+    "author": "Peter Wohlleben",
+    "year": "2015"
   },
   {
     "title": "The Soul of an Octopus",
-    "author": "Sy Montgomery"
+    "author": "Sy Montgomery",
+    "year": "2015"
   },
   {
     "title": "An Immense World",
-    "author": "Ed Yong"
+    "author": "Ed Yong",
+    "year": "2022"
   },
   {
     "title": "The Book of Delights",
-    "author": "Ross Gay"
+    "author": "Ross Gay",
+    "year": "2019"
   },
   {
     "title": "The Comfort Book",
-    "author": "Matt Haig"
+    "author": "Matt Haig",
+    "year": "2021"
   },
   {
     "title": "The Anthropocene Reviewed",
-    "author": "John Green"
+    "author": "John Green",
+    "year": "2021"
   },
   {
     "title": "The Art of Stillness",
-    "author": "Pico Iyer"
+    "author": "Pico Iyer",
+    "year": "2014"
   },
   {
     "title": "A Field Guide to Getting Lost",
-    "author": "Rebecca Solnit"
+    "author": "Rebecca Solnit",
+    "year": "2005"
   },
   {
     "title": "The Faraway Nearby",
-    "author": "Rebecca Solnit"
+    "author": "Rebecca Solnit",
+    "year": "2013"
   },
   {
     "title": "A Walk in the Woods",
-    "author": "Bill Bryson"
+    "author": "Bill Bryson",
+    "year": "1998"
   },
   {
     "title": "Notes from a Small Island",
-    "author": "Bill Bryson"
+    "author": "Bill Bryson",
+    "year": "1995"
   },
   {
     "title": "At Home",
-    "author": "Bill Bryson"
+    "author": "Bill Bryson",
+    "year": "2010"
   },
   {
     "title": "The Body",
-    "author": "Bill Bryson"
+    "author": "Bill Bryson",
+    "year": "2019"
   },
   {
     "title": "The Library Book",
-    "author": "Susan Orlean"
+    "author": "Susan Orlean",
+    "year": "2018"
   },
   {
     "title": "The Orchid Thief",
-    "author": "Susan Orlean"
+    "author": "Susan Orlean",
+    "year": "1998"
   },
   {
     "title": "The Feather Thief",
-    "author": "Kirk Wallace Johnson"
+    "author": "Kirk Wallace Johnson",
+    "year": "2018"
   },
   {
     "title": "The Hare with Amber Eyes",
-    "author": "Edmund de Waal"
+    "author": "Edmund de Waal",
+    "year": "2010"
   },
   {
     "title": "84, Charing Cross Road",
-    "author": "Helene Hanff"
+    "author": "Helene Hanff",
+    "year": "1970"
   },
   {
     "title": "The Year of Magical Thinking",
-    "author": "Joan Didion"
+    "author": "Joan Didion",
+    "year": "2005"
   },
   {
     "title": "Just Kids",
-    "author": "Patti Smith"
+    "author": "Patti Smith",
+    "year": "2010"
   },
   {
     "title": "Educated",
-    "author": "Tara Westover"
+    "author": "Tara Westover",
+    "year": "2018"
   },
   {
     "title": "Becoming",
-    "author": "Michelle Obama"
+    "author": "Michelle Obama",
+    "year": "2018"
   },
   {
     "title": "Born a Crime",
-    "author": "Trevor Noah"
+    "author": "Trevor Noah",
+    "year": "2016"
   },
   {
     "title": "The Glass Castle",
-    "author": "Jeannette Walls"
+    "author": "Jeannette Walls",
+    "year": "2005"
   },
   {
     "title": "When Breath Becomes Air",
-    "author": "Paul Kalanithi"
+    "author": "Paul Kalanithi",
+    "year": "2016"
   },
   {
     "title": "The Man Who Mistook His Wife for a Hat",
-    "author": "Oliver Sacks"
+    "author": "Oliver Sacks",
+    "year": "1985"
   },
   {
     "title": "Musicophilia",
-    "author": "Oliver Sacks"
+    "author": "Oliver Sacks",
+    "year": "2007"
   },
   {
     "title": "Awakenings",
-    "author": "Oliver Sacks"
+    "author": "Oliver Sacks",
+    "year": "1973"
   },
   {
     "title": "The Gift of Therapy",
-    "author": "Irvin D. Yalom"
+    "author": "Irvin D. Yalom",
+    "year": "2001–2002"
   },
   {
     "title": "Man’s Search for Meaning",
-    "author": "Viktor E. Frankl"
+    "author": "Viktor E. Frankl",
+    "year": "1946"
   },
   {
     "title": "The Art of Loving",
-    "author": "Erich Fromm"
+    "author": "Erich Fromm",
+    "year": "1956"
   },
   {
     "title": "The Road Less Traveled",
-    "author": "M. Scott Peck"
+    "author": "M. Scott Peck",
+    "year": "1978"
   },
   {
     "title": "The Uses of Enchantment",
-    "author": "Bruno Bettelheim"
+    "author": "Bruno Bettelheim",
+    "year": "1976"
   },
   {
     "title": "The Power of Myth",
-    "author": "Joseph Campbell and Bill Moyers"
+    "author": "Joseph Campbell and Bill Moyers",
+    "year": "1988"
   },
   {
     "title": "The Hero with a Thousand Faces",
-    "author": "Joseph Campbell"
+    "author": "Joseph Campbell",
+    "year": "1949"
   },
   {
     "title": "A Room of One’s Own",
-    "author": "Virginia Woolf"
+    "author": "Virginia Woolf",
+    "year": "1929"
   },
   {
     "title": "The Second Sex",
-    "author": "Simone de Beauvoir"
+    "author": "Simone de Beauvoir",
+    "year": "1949"
   },
   {
     "title": "Ways of Seeing",
-    "author": "John Berger"
+    "author": "John Berger",
+    "year": "1972"
   },
   {
     "title": "On Photography",
-    "author": "Susan Sontag"
+    "author": "Susan Sontag",
+    "year": "1977"
   },
   {
     "title": "Camera Lucida",
-    "author": "Roland Barthes"
+    "author": "Roland Barthes",
+    "year": "1980"
   },
   {
     "title": "The Elements of Style",
-    "author": "William Strunk Jr. and E. B. White"
+    "author": "William Strunk Jr. and E. B. White",
+    "year": "1918"
   },
   {
     "title": "On Writing",
-    "author": "Stephen King"
+    "author": "Stephen King",
+    "year": "2000"
   },
   {
     "title": "Bird by Bird",
-    "author": "Anne Lamott"
+    "author": "Anne Lamott",
+    "year": "1994"
   },
   {
     "title": "Writing Down the Bones",
-    "author": "Natalie Goldberg"
+    "author": "Natalie Goldberg",
+    "year": "1986"
   },
   {
     "title": "The Artist’s Way",
-    "author": "Julia Cameron"
+    "author": "Julia Cameron",
+    "year": "1992"
   },
   {
     "title": "Big Magic",
-    "author": "Elizabeth Gilbert"
+    "author": "Elizabeth Gilbert",
+    "year": "2015"
   },
   {
     "title": "A Swim in a Pond in the Rain",
-    "author": "George Saunders"
+    "author": "George Saunders",
+    "year": "2021"
   },
   {
     "title": "The Writing Life",
-    "author": "Annie Dillard"
+    "author": "Annie Dillard",
+    "year": "1989"
   },
   {
     "title": "The Art of Memoir",
-    "author": "Mary Karr"
+    "author": "Mary Karr",
+    "year": "2015"
   },
   {
     "title": "The Creative Habit",
-    "author": "Twyla Tharp"
+    "author": "Twyla Tharp",
+    "year": "2003"
   },
   {
     "title": "Letters to a Young Poet",
-    "author": "Rainer Maria Rilke"
+    "author": "Rainer Maria Rilke",
+    "year": "1929"
   },
   {
     "title": "The Poetry Handbook",
-    "author": "John Lennard"
+    "author": "John Lennard",
+    "year": "1996"
   },
   {
     "title": "The Lives of a Cell",
-    "author": "Lewis Thomas"
+    "author": "Lewis Thomas",
+    "year": "1974"
   },
   {
     "title": "The Gene",
-    "author": "Siddhartha Mukherjee"
+    "author": "Siddhartha Mukherjee",
+    "year": "2016"
   },
   {
     "title": "The Emperor of All Maladies",
-    "author": "Siddhartha Mukherjee"
+    "author": "Siddhartha Mukherjee",
+    "year": "2010"
   },
   {
     "title": "The Immortal Life of Henrietta Lacks",
-    "author": "Rebecca Skloot"
+    "author": "Rebecca Skloot",
+    "year": "2010"
   },
   {
     "title": "Entangled Life",
-    "author": "Merlin Sheldrake"
+    "author": "Merlin Sheldrake",
+    "year": "2020"
   },
   {
     "title": "The Order of Time",
-    "author": "Carlo Rovelli"
+    "author": "Carlo Rovelli",
+    "year": "2017"
   },
   {
     "title": "Aesop’s Fables",
@@ -3891,802 +3999,1002 @@ window.PENNY_LIBRARY_BOOKS = [
   },
   {
     "title": "The Pilgrim’s Progress",
-    "author": "Bunyan, John"
+    "author": "Bunyan, John",
+    "year": "1678"
   },
   {
     "title": "A Tale of a Tub",
-    "author": "Swift, Jonathan"
+    "author": "Swift, Jonathan",
+    "year": "1704"
   },
   {
     "title": "Roxana",
-    "author": "Defoe, Daniel"
+    "author": "Defoe, Daniel",
+    "year": "1724"
   },
   {
     "title": "Roderick Random",
-    "author": "Smollett, Tobias George"
+    "author": "Smollett, Tobias George",
+    "year": "1748"
   },
   {
     "title": "Amelia",
-    "author": "Fielding, Henry"
+    "author": "Fielding, Henry",
+    "year": "1751"
   },
   {
     "title": "Cecilia",
-    "author": "Burney, Fanny"
+    "author": "Burney, Fanny",
+    "year": "1782"
   },
   {
     "title": "Justine",
-    "author": "Durrell, Lawrence"
+    "author": "Durrell, Lawrence",
+    "year": "1957"
   },
   {
     "title": "The Absentee",
-    "author": "Edgeworth, Maria"
+    "author": "Edgeworth, Maria",
+    "year": "1812"
   },
   {
     "title": "Ormond",
-    "author": "Edgeworth, Maria"
+    "author": "Edgeworth, Maria",
+    "year": "1817"
   },
   {
     "title": "Persuasion",
-    "author": "Austen, Jane"
+    "author": "Austen, Jane",
+    "year": "1817"
   },
   {
     "title": "Northanger Abbey",
-    "author": "Austen, Jane"
+    "author": "Austen, Jane",
+    "year": "1818"
   },
   {
     "title": "The Monastery",
-    "author": "Scott, Sir Walter"
+    "author": "Scott, Sir Walter",
+    "year": "1820"
   },
   {
     "title": "The Life and Adventures of Nicholas Nickleby",
-    "author": "Dickens, Charles"
+    "author": "Dickens, Charles",
+    "year": "1839"
   },
   {
     "title": "A Christmas Carol",
-    "author": "Dickens, Charles"
+    "author": "Dickens, Charles",
+    "year": "1843"
   },
   {
     "title": "Martin Chuzzlewit",
-    "author": "Dickens, Charles"
+    "author": "Dickens, Charles",
+    "year": "1844"
   },
   {
     "title": "The Purloined Letter",
-    "author": "Poe, Edgar Allan"
+    "author": "Poe, Edgar Allan",
+    "year": "1844"
   },
   {
     "title": "Queen Margot",
-    "author": "Dumas, Alexandre"
+    "author": "Dumas, Alexandre",
+    "year": "1845"
   },
   {
     "title": "Agnes Grey",
-    "author": "Brontë, Anne"
+    "author": "Brontë, Anne",
+    "year": "1847"
   },
   {
     "title": "Mary Barton",
-    "author": "Gaskell, Elizabeth"
+    "author": "Gaskell, Elizabeth",
+    "year": "1848"
   },
   {
     "title": "Shirley",
-    "author": "Brontë, Charlotte"
+    "author": "Brontë, Charlotte",
+    "year": "1849"
   },
   {
     "title": "The Blithedale Romance",
-    "author": "Hawthorne, Nathaniel"
+    "author": "Hawthorne, Nathaniel",
+    "year": "1852"
   },
   {
     "title": "Villette",
-    "author": "Brontë, Charlotte"
+    "author": "Brontë, Charlotte",
+    "year": "1853"
   },
   {
     "title": "Hard Times",
-    "author": "Dickens, Charles"
+    "author": "Dickens, Charles",
+    "year": "1854"
   },
   {
     "title": "A Tale of Two Cities",
-    "author": "Dickens, Charles"
+    "author": "Dickens, Charles",
+    "year": "1859"
   },
   {
     "title": "Castle Richmond",
-    "author": "Trollope, Anthony"
+    "author": "Trollope, Anthony",
+    "year": "1860"
   },
   {
     "title": "On the Eve",
-    "author": "Turgenev, Ivan"
+    "author": "Turgenev, Ivan",
+    "year": "1860"
   },
   {
     "title": "The Marble Faun",
-    "author": "Hawthorne, Nathaniel"
+    "author": "Hawthorne, Nathaniel",
+    "year": "1860"
   },
   {
     "title": "Our Mutual Friend",
-    "author": "Dickens, Charles"
+    "author": "Dickens, Charles",
+    "year": "1864"
   },
   {
     "title": "He Knew He Was Right",
-    "author": "Trollope, Anthony"
+    "author": "Trollope, Anthony",
+    "year": "1869"
   },
   {
     "title": "The Temptation of Saint Anthony",
-    "author": "Flaubert, Gustave"
+    "author": "Flaubert, Gustave",
+    "year": "1874"
   },
   {
     "title": "The Hand of Ethelberta",
-    "author": "Hardy, Thomas"
+    "author": "Hardy, Thomas",
+    "year": "1876"
   },
   {
     "title": "Daniel Deronda",
-    "author": "Eliot, George"
+    "author": "Eliot, George",
+    "year": "1876"
   },
   {
     "title": "Virgin Soil",
-    "author": "Turgenev, Ivan"
+    "author": "Turgenev, Ivan",
+    "year": "1877"
   },
   {
     "title": "Return of the Native",
-    "author": "Hardy, Thomas"
+    "author": "Hardy, Thomas",
+    "year": "1878"
   },
   {
     "title": "The Brothers Karamazov",
-    "author": "Dostoevsky, Fyodor"
+    "author": "Dostoevsky, Fyodor",
+    "year": "1880"
   },
   {
     "title": "Kidnapped",
-    "author": "Stevenson, Robert Louis"
+    "author": "Stevenson, Robert Louis",
+    "year": "1886"
   },
   {
     "title": "The Mayor of Casterbridge",
-    "author": "Hardy, Thomas"
+    "author": "Hardy, Thomas",
+    "year": "1886"
   },
   {
     "title": "The Woodlanders",
-    "author": "Hardy, Thomas"
+    "author": "Hardy, Thomas",
+    "year": "1887"
   },
   {
     "title": "Fortunata y Jacinta",
-    "author": "Pérez Galdós, Benito"
+    "author": "Pérez Galdós, Benito",
+    "year": "1887"
   },
   {
     "title": "The Master of Ballantrae",
-    "author": "Stevenson, Robert Louis"
+    "author": "Stevenson, Robert Louis",
+    "year": "1889"
   },
   {
     "title": "Born in Exile",
-    "author": "Gissing, George"
+    "author": "Gissing, George",
+    "year": "1892"
   },
   {
     "title": "The Yellow Wallpaper",
-    "author": "Gilman, Charlotte Perkins"
+    "author": "Gilman, Charlotte Perkins",
+    "year": "1892"
   },
   {
     "title": "The Invisible Man",
-    "author": "Wells, H.G."
+    "author": "Wells, H.G.",
+    "year": "1897"
   },
   {
     "title": "The Turn of the Screw",
-    "author": "James, Henry"
+    "author": "James, Henry",
+    "year": "1898"
   },
   {
     "title": "The Golden Bowl",
-    "author": "James, Henry"
+    "author": "James, Henry",
+    "year": "1904"
   },
   {
     "title": "Where Angels Fear to Tread",
-    "author": "Forster, E.M."
+    "author": "Forster, E.M.",
+    "year": "1905"
   },
   {
     "title": "The Iron Heel",
-    "author": "London, Jack"
+    "author": "London, Jack",
+    "year": "1908"
   },
   {
     "title": "Tono-Bungay",
-    "author": "Wells, H.G."
+    "author": "Wells, H.G.",
+    "year": "1909"
   },
   {
     "title": "Martin Eden",
-    "author": "London, Jack"
+    "author": "London, Jack",
+    "year": "1909"
   },
   {
     "title": "Three Lives",
-    "author": "Stein, Gertrude"
+    "author": "Stein, Gertrude",
+    "year": "1909"
   },
   {
     "title": "Rosshalde",
-    "author": "Hesse, Hermann"
+    "author": "Hesse, Hermann",
+    "year": "1914"
   },
   {
     "title": "The Voyage Out",
-    "author": "Woolf, Virginia"
+    "author": "Woolf, Virginia",
+    "year": "1915"
   },
   {
     "title": "Bunner Sisters",
-    "author": "Wharton, Edith"
+    "author": "Wharton, Edith",
+    "year": "1916"
   },
   {
     "title": "Summer",
-    "author": "Wharton, Edith"
+    "author": "Wharton, Edith",
+    "year": "1917"
   },
   {
     "title": "Night and Day",
-    "author": "Woolf, Virginia"
+    "author": "Woolf, Virginia",
+    "year": "1919"
   },
   {
     "title": "The Fox",
-    "author": "Lawrence, D.H."
+    "author": "Lawrence, D.H.",
+    "year": "1922"
   },
   {
     "title": "Aaron’s Rod",
-    "author": "Lawrence, D.H."
+    "author": "Lawrence, D.H.",
+    "year": "1922"
   },
   {
     "title": "The Last Days of Humanity",
-    "author": "Kraus, Karl"
+    "author": "Kraus, Karl",
+    "year": "1922"
   },
   {
     "title": "The Glimpses of the Moon",
-    "author": "Wharton, Edith"
+    "author": "Wharton, Edith",
+    "year": "1922"
   },
   {
     "title": "Jacob’s Room",
-    "author": "Woolf, Virginia"
+    "author": "Woolf, Virginia",
+    "year": "1922"
   },
   {
     "title": "The Garden Party",
-    "author": "Mansfield, Katherine"
+    "author": "Mansfield, Katherine",
+    "year": "1922"
   },
   {
     "title": "Antic Hay",
-    "author": "Huxley, Aldous"
+    "author": "Huxley, Aldous",
+    "year": "1923"
   },
   {
     "title": "Cane",
-    "author": "Toomer, Jean"
+    "author": "Toomer, Jean",
+    "year": "1923"
   },
   {
     "title": "Billy Budd, Foretopman",
-    "author": "Melville, Herman"
+    "author": "Melville, Herman",
+    "year": "1924"
   },
   {
     "title": "The Plumed Serpent",
-    "author": "Lawrence, D.H."
+    "author": "Lawrence, D.H.",
+    "year": "1926"
   },
   {
     "title": "Quartet",
-    "author": "Rhys, Jean"
+    "author": "Rhys, Jean",
+    "year": "1928"
   },
   {
     "title": "The Sound and the Fury",
-    "author": "Faulkner, William"
+    "author": "Faulkner, William",
+    "year": "1929"
   },
   {
     "title": "The Red Harvest",
-    "author": "Hammett, Dashiell"
+    "author": "Hammett, Dashiell",
+    "year": "1927"
   },
   {
     "title": "Vile Bodies",
-    "author": "Waugh, Evelyn"
+    "author": "Waugh, Evelyn",
+    "year": "1930"
   },
   {
     "title": "Cakes and Ale",
-    "author": "Maugham, W. Somerset"
+    "author": "Maugham, W. Somerset",
+    "year": "1930"
   },
   {
     "title": "The Glass Key",
-    "author": "Hammett, Dashiell"
+    "author": "Hammett, Dashiell",
+    "year": "1931"
   },
   {
     "title": "Sunset Song",
-    "author": "Gibbon, Lewis Grassic"
+    "author": "Gibbon, Lewis Grassic",
+    "year": "1932"
   },
   {
     "title": "A Handful of Dust",
-    "author": "Waugh, Evelyn"
+    "author": "Waugh, Evelyn",
+    "year": "1934"
   },
   {
     "title": "Threepenny Novel",
-    "author": "Brecht, Bertolt"
+    "author": "Brecht, Bertolt",
+    "year": "1934"
   },
   {
     "title": "Burmese Days",
-    "author": "Orwell, George"
+    "author": "Orwell, George",
+    "year": "1934"
   },
   {
     "title": "England Made Me",
-    "author": "Greene, Graham"
+    "author": "Greene, Graham",
+    "year": "1935"
   },
   {
     "title": "To Have and Have Not",
-    "author": "Hemingway, Ernest"
+    "author": "Hemingway, Ernest",
+    "year": "1937"
   },
   {
     "title": "The Years",
-    "author": "Woolf, Virginia"
+    "author": "Woolf, Virginia",
+    "year": "1937"
   },
   {
     "title": "Coming Up for Air",
-    "author": "Orwell, George"
+    "author": "Orwell, George",
+    "year": "1939"
   },
   {
     "title": "Tropic of Capricorn",
-    "author": "Miller, Henry"
+    "author": "Miller, Henry",
+    "year": "1939"
   },
   {
     "title": "Farewell My Lovely",
-    "author": "Chandler, Raymond"
+    "author": "Chandler, Raymond",
+    "year": "1940"
   },
   {
     "title": "The Hamlet",
-    "author": "Faulkner, William"
+    "author": "Faulkner, William",
+    "year": "1940"
   },
   {
     "title": "Between the Acts",
-    "author": "Woolf, Virginia"
+    "author": "Woolf, Virginia",
+    "year": "1941"
   },
   {
     "title": "Hangover Square",
-    "author": "Hamilton, Patrick"
+    "author": "Hamilton, Patrick",
+    "year": "1941"
   },
   {
     "title": "The Poor Mouth",
-    "author": "O'Brien, Flann"
+    "author": "O'Brien, Flann",
+    "year": "1941"
   },
   {
     "title": "Go Down, Moses",
-    "author": "Faulkner, William"
+    "author": "Faulkner, William",
+    "year": "1942"
   },
   {
     "title": "Ficciones",
-    "author": "Borges, Jorge Luis"
+    "author": "Borges, Jorge Luis",
+    "year": "1944"
   },
   {
     "title": "The Pursuit of Love",
-    "author": "Mitford, Nancy"
+    "author": "Mitford, Nancy",
+    "year": "1945"
   },
   {
     "title": "Cannery Row",
-    "author": "Steinbeck, John"
+    "author": "Steinbeck, John",
+    "year": "1945"
   },
   {
     "title": "The Victim",
-    "author": "Bellow, Saul"
+    "author": "Bellow, Saul",
+    "year": "1947"
   },
   {
     "title": "The Heart of the Matter",
-    "author": "Greene, Graham"
+    "author": "Greene, Graham",
+    "year": "1948"
   },
   {
     "title": "The Third Man",
-    "author": "Greene, Graham"
+    "author": "Greene, Graham",
+    "year": "1950"
   },
   {
     "title": "The Killer Inside Me",
-    "author": "Thompson, Jim"
+    "author": "Thompson, Jim",
+    "year": "1952"
   },
   {
     "title": "The Adventures of Augie March",
-    "author": "Bellow, Saul"
+    "author": "Bellow, Saul",
+    "year": "1953"
   },
   {
     "title": "Watt",
-    "author": "Beckett, Samuel"
+    "author": "Beckett, Samuel",
+    "year": "1953"
   },
   {
     "title": "The Unnamable",
-    "author": "Beckett, Samuel"
+    "author": "Beckett, Samuel",
+    "year": "1953"
   },
   {
     "title": "Seize the Day",
-    "author": "Bellow, Saul"
+    "author": "Bellow, Saul",
+    "year": "1956"
   },
   {
     "title": "The Wonderful “O”",
-    "author": "Thurber, James"
+    "author": "Thurber, James",
+    "year": "1957"
   },
   {
     "title": "The End of the Road",
-    "author": "Barth, John"
+    "author": "Barth, John",
+    "year": "1958"
   },
   {
     "title": "Mrs. ‘Arris Goes to Paris",
-    "author": "Gallico, Paul"
+    "author": "Gallico, Paul",
+    "year": "1958"
   },
   {
     "title": "Memento Mori",
-    "author": "Spark, Muriel"
+    "author": "Spark, Muriel",
+    "year": "1959"
   },
   {
     "title": "Henderson the Rain King",
-    "author": "Bellow, Saul"
+    "author": "Bellow, Saul",
+    "year": "1959"
   },
   {
     "title": "Our Ancestors",
-    "author": "Calvino, Italo"
+    "author": "Calvino, Italo",
+    "year": "1960"
   },
   {
     "title": "How It Is",
-    "author": "Beckett, Samuel"
+    "author": "Beckett, Samuel",
+    "year": "1961"
   },
   {
     "title": "The Violent Bear it Away",
-    "author": "O'Connor, Flannery"
+    "author": "O'Connor, Flannery",
+    "year": "1960"
   },
   {
     "title": "The Drowned World",
-    "author": "Ballard, J.G."
+    "author": "Ballard, J.G.",
+    "year": "1962"
   },
   {
     "title": "The Collector",
-    "author": "Fowles, John"
+    "author": "Fowles, John",
+    "year": "1963"
   },
   {
     "title": "Albert Angelo",
-    "author": "Johnson, B.S."
+    "author": "Johnson, B.S.",
+    "year": "1964"
   },
   {
     "title": "Come Back, Dr. Caligari",
-    "author": "Barthelme, Donald"
+    "author": "Barthelme, Donald",
+    "year": "1964"
   },
   {
     "title": "God Bless You, Mr. Rosewater",
-    "author": "Vonnegut, Kurt"
+    "author": "Vonnegut, Kurt",
+    "year": "1965"
   },
   {
     "title": "August is a Wicked Month",
-    "author": "O'Brien, Edna"
+    "author": "O'Brien, Edna",
+    "year": "1965"
   },
   {
     "title": "A Man Asleep",
-    "author": "Perec, Georges"
+    "author": "Perec, Georges",
+    "year": "1967"
   },
   {
     "title": "The Joke",
-    "author": "Kundera, Milan"
+    "author": "Kundera, Milan",
+    "year": "1967"
   },
   {
     "title": "Chocky",
-    "author": "Wyndham, John"
+    "author": "Wyndham, John",
+    "year": "1968"
   },
   {
     "title": "Dark as the Grave Wherein My Friend is Laid",
-    "author": "Lowry, Malcolm"
+    "author": "Lowry, Malcolm",
+    "year": "1968"
   },
   {
     "title": "The Atrocity Exhibition",
-    "author": "Ballard, J.G."
+    "author": "Ballard, J.G.",
+    "year": "1970"
   },
   {
     "title": "Mercier and Camier",
-    "author": "Beckett, Samuel"
+    "author": "Beckett, Samuel",
+    "year": "1970"
   },
   {
     "title": "The Ogre",
-    "author": "Tournier, Michael"
+    "author": "Tournier, Michael",
+    "year": "1970"
   },
   {
     "title": "The Driver’s Seat",
-    "author": "Spark, Muriel"
+    "author": "Spark, Muriel",
+    "year": "1970"
   },
   {
     "title": "The Breast",
-    "author": "Roth, Philip"
+    "author": "Roth, Philip",
+    "year": "1972"
   },
   {
     "title": "Sula",
-    "author": "Morrison, Toni"
+    "author": "Morrison, Toni",
+    "year": "1973"
   },
   {
     "title": "The Black Prince",
-    "author": "Murdoch, Iris"
+    "author": "Murdoch, Iris",
+    "year": "1973"
   },
   {
     "title": "Breakfast of Champions",
-    "author": "Vonnegut, Kurt"
+    "author": "Vonnegut, Kurt",
+    "year": "1973"
   },
   {
     "title": "Tinker Tailor Soldier Spy",
-    "author": "Le Carré, John"
+    "author": "Le Carré, John",
+    "year": "1974"
   },
   {
     "title": "High Rise",
-    "author": "Ballard, J.G."
+    "author": "Ballard, J.G.",
+    "year": "1975"
   },
   {
     "title": "Grimus",
-    "author": "Rushdie, Salman"
+    "author": "Rushdie, Salman",
+    "year": "1975"
   },
   {
     "title": "The Public Burning",
-    "author": "Coover, Robert"
+    "author": "Coover, Robert",
+    "year": "1977"
   },
   {
     "title": "Ratner’s Star",
-    "author": "DeLillo, Don"
+    "author": "DeLillo, Don",
+    "year": "1976"
   },
   {
     "title": "The Passion of New Eve",
-    "author": "Carter, Angela"
+    "author": "Carter, Angela",
+    "year": "1977"
   },
   {
     "title": "The World According to Garp",
-    "author": "Irving, John"
+    "author": "Irving, John",
+    "year": "1978"
   },
   {
     "title": "Yes",
-    "author": "Bernhard, Thomas"
+    "author": "Bernhard, Thomas",
+    "year": "1978"
   },
   {
     "title": "Shikasta",
-    "author": "Lessing, Doris"
+    "author": "Lessing, Doris",
+    "year": "1979"
   },
   {
     "title": "City Primeval",
-    "author": "Leonard, Elmore"
+    "author": "Leonard, Elmore",
+    "year": "1980"
   },
   {
     "title": "Rites of Passage",
-    "author": "Golding, William"
+    "author": "Golding, William",
+    "year": "1980"
   },
   {
     "title": "The Names",
-    "author": "DeLillo, Don"
+    "author": "DeLillo, Don",
+    "year": "1982"
   },
   {
     "title": "Concrete",
-    "author": "Bernhard, Thomas"
+    "author": "Bernhard, Thomas",
+    "year": "1982"
   },
   {
     "title": "The Comfort of Strangers",
-    "author": "McEwan, Ian"
+    "author": "McEwan, Ian",
+    "year": "1981"
   },
   {
     "title": "The Newton Letter",
-    "author": "Banville, John"
+    "author": "Banville, John",
+    "year": "1982"
   },
   {
     "title": "The Diary of Jane Somers",
-    "author": "Lessing, Doris"
+    "author": "Lessing, Doris",
+    "year": "1984"
   },
   {
     "title": "Fools of Fortune",
-    "author": "Trevor, William"
+    "author": "Trevor, William",
+    "year": "2009"
   },
   {
     "title": "Worstward Ho",
-    "author": "Beckett, Samuel"
+    "author": "Beckett, Samuel",
+    "year": "1983"
   },
   {
     "title": "Old Masters",
-    "author": "Bernhard, Thomas"
+    "author": "Bernhard, Thomas",
+    "year": "1985"
   },
   {
     "title": "Less Than Zero",
-    "author": "Ellis, Bret Easton"
+    "author": "Ellis, Bret Easton",
+    "year": "1985"
   },
   {
     "title": "A Maggot",
-    "author": "Fowles, John"
+    "author": "Fowles, John",
+    "year": "1985"
   },
   {
     "title": "Oranges Are Not the Only Fruit",
-    "author": "Winterson, Jeanette"
+    "author": "Winterson, Jeanette",
+    "year": "1985"
   },
   {
     "title": "Foe",
-    "author": "Coetzee, J.M."
+    "author": "Coetzee, J.M.",
+    "year": "1986"
   },
   {
     "title": "Marya",
-    "author": "Oates, Joyce Carol"
+    "author": "Oates, Joyce Carol",
+    "year": "1986"
   },
   {
     "title": "The Passion",
-    "author": "Winterson, Jeanette"
+    "author": "Winterson, Jeanette",
+    "year": "1987"
   },
   {
     "title": "The Long Dark Teatime of the Soul",
-    "author": "Adams, Douglas"
+    "author": "Adams, Douglas",
+    "year": "1988"
   },
   {
     "title": "The Child in Time",
-    "author": "McEwan, Ian"
+    "author": "McEwan, Ian",
+    "year": "1987"
   },
   {
     "title": "The Player of Games",
-    "author": "Banks, Iain M."
+    "author": "Banks, Iain M.",
+    "year": "1988"
   },
   {
     "title": "Libra",
-    "author": "DeLillo, Don"
+    "author": "DeLillo, Don",
+    "year": "1988"
   },
   {
     "title": "The Beautiful Room is Empty",
-    "author": "White, Edmund"
+    "author": "White, Edmund",
+    "year": "1988"
   },
   {
     "title": "Cat’s Eye",
-    "author": "Atwood, Margaret"
+    "author": "Atwood, Margaret",
+    "year": "1988"
   },
   {
     "title": "The Book of Evidence",
-    "author": "Banville, John"
+    "author": "Banville, John",
+    "year": "1989"
   },
   {
     "title": "The Temple of My Familiar",
-    "author": "Walker, Alice"
+    "author": "Walker, Alice",
+    "year": "1989"
   },
   {
     "title": "A Home at the End of the World",
-    "author": "Cunningham, Michael"
+    "author": "Cunningham, Michael",
+    "year": "1990"
   },
   {
     "title": "Possession",
-    "author": "Byatt, A.S."
+    "author": "Byatt, A.S.",
+    "year": "1990"
   },
   {
     "title": "The Music of Chance",
-    "author": "Auster, Paul"
+    "author": "Auster, Paul",
+    "year": "1990"
   },
   {
     "title": "Wise Children",
-    "author": "Carter, Angela"
+    "author": "Carter, Angela",
+    "year": "1991"
   },
   {
     "title": "Señor Vivo and the Coca Lord",
-    "author": "De Bernières, Louis"
+    "author": "De Bernières, Louis",
+    "year": "1991"
   },
   {
     "title": "Vineland",
-    "author": "Pynchon, Thomas"
+    "author": "Pynchon, Thomas",
+    "year": "1990"
   },
   {
     "title": "Black Dogs",
-    "author": "McEwan, Ian"
+    "author": "McEwan, Ian",
+    "year": "1992"
   },
   {
     "title": "Black Water",
-    "author": "Oates, Joyce Carol"
+    "author": "Oates, Joyce Carol",
+    "year": "1992"
   },
   {
     "title": "Jazz",
-    "author": "Morrison, Toni"
+    "author": "Morrison, Toni",
+    "year": "1992"
   },
   {
     "title": "A Heart So White",
-    "author": "Marias, Javier"
+    "author": "Marias, Javier",
+    "year": "1992"
   },
   {
     "title": "The Emigrants",
-    "author": "Sebald, W.G."
+    "author": "Sebald, W.G.",
+    "year": "1992"
   },
   {
     "title": "The Robber Bride",
-    "author": "Atwood, Margaret"
+    "author": "Atwood, Margaret",
+    "year": "1993"
   },
   {
     "title": "Complicity",
-    "author": "Banks, Iain"
+    "author": "Banks, Iain",
+    "year": "1993"
   },
   {
     "title": "Operation Shylock",
-    "author": "Roth, Philip"
+    "author": "Roth, Philip",
+    "year": "1993"
   },
   {
     "title": "Trainspotting",
-    "author": "Welsh, Irvine"
+    "author": "Welsh, Irvine",
+    "year": "1993"
   },
   {
     "title": "The Master of Petersburg",
-    "author": "Coetzee, J.M."
+    "author": "Coetzee, J.M.",
+    "year": "1994"
   },
   {
     "title": "The Folding Star",
-    "author": "Hollinghurst, Alan"
+    "author": "Hollinghurst, Alan",
+    "year": "1994"
   },
   {
     "title": "Mr. Vertigo",
-    "author": "Auster, Paul"
+    "author": "Auster, Paul",
+    "year": "1994"
   },
   {
     "title": "The Rings of Saturn",
-    "author": "Sebald, W.G."
+    "author": "Sebald, W.G.",
+    "year": "1995"
   },
   {
     "title": "Sabbath’s Theater",
-    "author": "Roth, Philip"
+    "author": "Roth, Philip",
+    "year": "1995"
   },
   {
     "title": "The Moor’s Last Sigh",
-    "author": "Rushdie, Salman"
+    "author": "Rushdie, Salman",
+    "year": "1995"
   },
   {
     "title": "The Ghost Road",
-    "author": "Barker, Pat"
+    "author": "Barker, Pat",
+    "year": "1995"
   },
   {
     "title": "Cocaine Nights",
-    "author": "Ballard, J.G."
+    "author": "Ballard, J.G.",
+    "year": "1996"
   },
   {
     "title": "The Untouchable",
-    "author": "Banville, John"
+    "author": "Banville, John",
+    "year": "1997"
   },
   {
     "title": "American Pastoral",
-    "author": "Roth, Philip"
+    "author": "Roth, Philip",
+    "year": "1997"
   },
   {
     "title": "Mason & Dixon",
-    "author": "Pynchon, Thomas"
+    "author": "Pynchon, Thomas",
+    "year": "1997"
   },
   {
     "title": "Jack Maggs",
-    "author": "Carey, Peter"
+    "author": "Carey, Peter",
+    "year": "1997"
   },
   {
     "title": "Enduring Love",
-    "author": "McEwan, Ian"
+    "author": "McEwan, Ian",
+    "year": "1997"
   },
   {
     "title": "Glamorama",
-    "author": "Ellis, Bret Easton"
+    "author": "Ellis, Bret Easton",
+    "year": "1998"
   },
   {
     "title": "Tipping the Velvet",
-    "author": "Waters, Sarah"
+    "author": "Waters, Sarah",
+    "year": "1998"
   },
   {
     "title": "Amsterdam",
-    "author": "McEwan, Ian"
+    "author": "McEwan, Ian",
+    "year": "1998"
   },
   {
     "title": "Intimacy",
-    "author": "Kureishi, Hanif"
+    "author": "Kureishi, Hanif",
+    "year": "1998"
   },
   {
     "title": "Sputnik Sweetheart",
-    "author": "Murakami, Haruki"
+    "author": "Murakami, Haruki",
+    "year": "1999"
   },
   {
     "title": "The Ground Beneath Her Feet",
-    "author": "Rushdie, Salman"
+    "author": "Rushdie, Salman",
+    "year": "1999"
   },
   {
     "title": "Cryptonomicon",
-    "author": "Stephenson, Neal"
+    "author": "Stephenson, Neal",
+    "year": "1999"
   },
   {
     "title": "Timbuktu",
-    "author": "Auster, Paul"
+    "author": "Auster, Paul",
+    "year": "1999"
   },
   {
     "title": "Pastoralia",
-    "author": "Saunders, George"
+    "author": "Saunders, George",
+    "year": "2000"
   },
   {
     "title": "Blonde",
-    "author": "Oates, Joyce Carol"
+    "author": "Oates, Joyce Carol",
+    "year": "2000"
   },
   {
     "title": "House of Leaves",
-    "author": "Danielewski, Mark Z."
+    "author": "Danielewski, Mark Z.",
+    "year": "2000"
   },
   {
     "title": "Super-Cannes",
-    "author": "Ballard, J.G."
+    "author": "Ballard, J.G.",
+    "year": "2000"
   },
   {
     "title": "Nineteen Seventy Seven",
-    "author": "Peace, David"
+    "author": "Peace, David",
+    "year": "2000"
   },
   {
     "title": "Ignorance",
-    "author": "Kundera, Milan"
+    "author": "Kundera, Milan",
+    "year": "2000"
   },
   {
     "title": "After the Quake",
-    "author": "Murakami, Haruki"
+    "author": "Murakami, Haruki",
+    "year": "2000"
   },
   {
     "title": "The Blind Assassin",
-    "author": "Atwood, Margaret"
+    "author": "Atwood, Margaret",
+    "year": "2000"
   }
 ];

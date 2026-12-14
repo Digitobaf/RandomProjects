@@ -103,9 +103,9 @@ with sync_playwright() as p:
     for i in range(4):
         p,_=lookup(pg);renew(pg,p);assert state(pg)['renewals'][-1]['soundIndex']==i%3
         wait(pg,'window.__buffers.filter(m=>m.duration>2).at(-1)?.ended')
-        assert len(state(pg)['results'])==i and pg.evaluate('PennyLibrary.totals().pennies')==0
+        assert len(state(pg)['results'])==i and pg.evaluate('PennyLibrary.totals().pennies')==i
         assert state(pg)['deck'][i]['patronId']==p['patronId']
-        pg.locator('#sound').click();pg.locator('#decision-input').fill('DENIED');pg.locator('#decision-input').press('Enter');idle(pg);pg.locator('#sound').click()
+        pg.locator('#sound').click();pg.locator('#decision-input').fill('APPROVED');pg.locator('#stamp').click();idle(pg);pg.locator('#sound').click()
     played=pg.evaluate('window.__buffers.filter(m=>m.duration>2)');assert len(played)==4 and all(m['playing'] and m['ended'] for m in played),played
     assert abs(played[0]['duration']-played[3]['duration'])<.001 and played[0]['duration']>played[1]['duration']>played[2]['duration']
     # Reload during renewal must not charge, replay or advance the cursor twice.

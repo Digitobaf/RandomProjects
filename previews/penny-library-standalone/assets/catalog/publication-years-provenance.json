@@ -6399,9 +6399,2716 @@
       "wikidata": "Q1248760",
       "date": "1925-01-01T00:00:00Z",
       "year": "1925"
+    },
+    {
+      "title": "The Pilgrim’s Progress",
+      "author": "Bunyan, John",
+      "wikidata": "Q268211",
+      "date": "1678-01-01T00:00:00Z",
+      "year": "1678",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q268211"
+    },
+    {
+      "title": "A Tale of a Tub",
+      "author": "Swift, Jonathan",
+      "wikidata": "Q2353123",
+      "date": "1704-01-01T00:00:00Z",
+      "year": "1704",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2353123"
+    },
+    {
+      "title": "Roxana",
+      "author": "Defoe, Daniel",
+      "wikidata": "Q3825485",
+      "date": "1724-01-01T00:00:00Z",
+      "year": "1724",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3825485"
+    },
+    {
+      "title": "Roderick Random",
+      "author": "Smollett, Tobias George",
+      "wikidata": "Q7712626",
+      "date": "1748-01-01T00:00:00Z",
+      "year": "1748",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7712626"
+    },
+    {
+      "title": "Amelia",
+      "author": "Fielding, Henry",
+      "wikidata": "Q2842656",
+      "date": "1751-01-01T00:00:00Z",
+      "year": "1751",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2842656"
+    },
+    {
+      "title": "Cecilia",
+      "author": "Burney, Fanny",
+      "wikidata": "Q3233990",
+      "date": "1782-01-01T00:00:00Z",
+      "year": "1782",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3233990"
+    },
+    {
+      "title": "Justine",
+      "author": "Durrell, Lawrence",
+      "wikidata": "Q2749203",
+      "date": "1957-01-01T00:00:00Z",
+      "year": "1957",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2749203"
+    },
+    {
+      "title": "The Absentee",
+      "author": "Edgeworth, Maria",
+      "wikidata": "Q7712149",
+      "date": "1812-01-01T00:00:00Z",
+      "year": "1812",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7712149"
+    },
+    {
+      "title": "Persuasion",
+      "author": "Austen, Jane",
+      "wikidata": "Q333179",
+      "date": "1817-01-01T00:00:00Z",
+      "year": "1817",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q333179"
+    },
+    {
+      "title": "Northanger Abbey",
+      "author": "Austen, Jane",
+      "wikidata": "Q477508",
+      "date": "1818-12-01T00:00:00Z",
+      "year": "1818",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q477508"
+    },
+    {
+      "title": "The Monastery",
+      "author": "Scott, Sir Walter",
+      "wikidata": "Q3224650",
+      "date": "1820-01-01T00:00:00Z",
+      "year": "1820",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3224650"
+    },
+    {
+      "title": "The Life and Adventures of Nicholas Nickleby",
+      "author": "Dickens, Charles",
+      "wikidata": "Q847642",
+      "date": "1839-01-01T00:00:00Z",
+      "year": "1839",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q847642"
+    },
+    {
+      "title": "A Christmas Carol",
+      "author": "Dickens, Charles",
+      "wikidata": "Q62879",
+      "date": "1843-12-19T00:00:00Z",
+      "year": "1843",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q62879"
+    },
+    {
+      "title": "Martin Chuzzlewit",
+      "author": "Dickens, Charles",
+      "wikidata": "Q1903609",
+      "date": "1844-01-01T00:00:00Z",
+      "year": "1844",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1903609"
+    },
+    {
+      "title": "The Purloined Letter",
+      "author": "Poe, Edgar Allan",
+      "wikidata": "Q733448",
+      "date": "1844-12-01T00:00:00Z",
+      "year": "1844",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q733448"
+    },
+    {
+      "title": "Queen Margot",
+      "author": "Dumas, Alexandre",
+      "wikidata": "Q2020094",
+      "date": "1845-01-01T00:00:00Z",
+      "year": "1845",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2020094"
+    },
+    {
+      "title": "Agnes Grey",
+      "author": "Brontë, Anne",
+      "wikidata": "Q517172",
+      "date": "1847-01-01T00:00:00Z",
+      "year": "1847",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q517172"
+    },
+    {
+      "title": "Mary Barton",
+      "author": "Gaskell, Elizabeth",
+      "wikidata": "Q2607078",
+      "date": "1848-01-01T00:00:00Z",
+      "year": "1848",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2607078"
+    },
+    {
+      "title": "Shirley",
+      "author": "Brontë, Charlotte",
+      "wikidata": "Q615175",
+      "date": "1849-01-01T00:00:00Z",
+      "year": "1849",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q615175"
+    },
+    {
+      "title": "The Blithedale Romance",
+      "author": "Hawthorne, Nathaniel",
+      "wikidata": "Q4007947",
+      "date": "1852-01-01T00:00:00Z",
+      "year": "1852",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4007947"
+    },
+    {
+      "title": "Villette",
+      "author": "Brontë, Charlotte",
+      "wikidata": "Q2449570",
+      "date": "1853-01-01T00:00:00Z",
+      "year": "1853",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2449570"
+    },
+    {
+      "title": "Hard Times",
+      "author": "Dickens, Charles",
+      "wikidata": "Q1340493",
+      "date": "1854-01-01T00:00:00Z",
+      "year": "1854",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1340493"
+    },
+    {
+      "title": "A Tale of Two Cities",
+      "author": "Dickens, Charles",
+      "wikidata": "Q308918",
+      "date": "1859-01-01T00:00:00Z",
+      "year": "1859",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q308918"
+    },
+    {
+      "title": "Castle Richmond",
+      "author": "Trollope, Anthony",
+      "wikidata": "Q5050241",
+      "date": "1860-05-10T00:00:00Z",
+      "year": "1860",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q5050241"
+    },
+    {
+      "title": "On the Eve",
+      "author": "Turgenev, Ivan",
+      "wikidata": "Q144547",
+      "date": "1860-01-01T00:00:00Z",
+      "year": "1860",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q144547"
+    },
+    {
+      "title": "The Marble Faun",
+      "author": "Hawthorne, Nathaniel",
+      "wikidata": "Q3222702",
+      "date": "1860-01-01T00:00:00Z",
+      "year": "1860",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3222702"
+    },
+    {
+      "title": "Our Mutual Friend",
+      "author": "Dickens, Charles",
+      "wikidata": "Q1557935",
+      "date": "1864-01-01T00:00:00Z",
+      "year": "1864",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1557935"
+    },
+    {
+      "title": "He Knew He Was Right",
+      "author": "Trollope, Anthony",
+      "wikidata": "Q5688834",
+      "date": "1869-01-01T00:00:00Z",
+      "year": "1869",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q5688834"
+    },
+    {
+      "title": "The Temptation of Saint Anthony",
+      "author": "Flaubert, Gustave",
+      "wikidata": "Q1217245",
+      "date": "1874-01-01T00:00:00Z",
+      "year": "1874",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1217245"
+    },
+    {
+      "title": "The Hand of Ethelberta",
+      "author": "Hardy, Thomas",
+      "wikidata": "Q2661231",
+      "date": "1876-01-01T00:00:00Z",
+      "year": "1876",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2661231"
+    },
+    {
+      "title": "Daniel Deronda",
+      "author": "Eliot, George",
+      "wikidata": "Q552238",
+      "date": "1876-01-01T00:00:00Z",
+      "year": "1876",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q552238"
+    },
+    {
+      "title": "Virgin Soil",
+      "author": "Turgenev, Ivan",
+      "wikidata": "Q3518729",
+      "date": "1877-01-01T00:00:00Z",
+      "year": "1877",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3518729"
+    },
+    {
+      "title": "Return of the Native",
+      "author": "Hardy, Thomas",
+      "wikidata": "Q141568",
+      "date": "1878-01-01T00:00:00Z",
+      "year": "1878",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q141568"
+    },
+    {
+      "title": "The Brothers Karamazov",
+      "author": "Dostoevsky, Fyodor",
+      "wikidata": "Q183157",
+      "date": "1880-01-01T00:00:00Z",
+      "year": "1880",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q183157"
+    },
+    {
+      "title": "Kidnapped",
+      "author": "Stevenson, Robert Louis",
+      "wikidata": "Q2349094",
+      "date": "1886-01-01T00:00:00Z",
+      "year": "1886",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2349094"
+    },
+    {
+      "title": "The Mayor of Casterbridge",
+      "author": "Hardy, Thomas",
+      "wikidata": "Q2343169",
+      "date": "1886-01-01T00:00:00Z",
+      "year": "1886",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2343169"
+    },
+    {
+      "title": "The Woodlanders",
+      "author": "Hardy, Thomas",
+      "wikidata": "Q2254480",
+      "date": "1887-01-01T00:00:00Z",
+      "year": "1887",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2254480"
+    },
+    {
+      "title": "Fortunata y Jacinta",
+      "author": "Pérez Galdós, Benito",
+      "wikidata": "Q3815979",
+      "date": "1887-01-01T00:00:00Z",
+      "year": "1887",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3815979"
+    },
+    {
+      "title": "The Master of Ballantrae",
+      "author": "Stevenson, Robert Louis",
+      "wikidata": "Q2615930",
+      "date": "1889-01-01T00:00:00Z",
+      "year": "1889",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2615930"
+    },
+    {
+      "title": "Born in Exile",
+      "author": "Gissing, George",
+      "wikidata": "Q4945890",
+      "date": "1892-01-01T00:00:00Z",
+      "year": "1892",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4945890"
+    },
+    {
+      "title": "The Yellow Wallpaper",
+      "author": "Gilman, Charlotte Perkins",
+      "wikidata": "Q462373",
+      "date": "1892-01-01T00:00:00Z",
+      "year": "1892",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q462373"
+    },
+    {
+      "title": "The Invisible Man",
+      "author": "Wells, H.G.",
+      "wikidata": "Q1539509",
+      "date": "1897-01-01T00:00:00Z",
+      "year": "1897",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1539509"
+    },
+    {
+      "title": "The Turn of the Screw",
+      "author": "James, Henry",
+      "wikidata": "Q625923",
+      "date": "1898-01-01T00:00:00Z",
+      "year": "1898",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q625923"
+    },
+    {
+      "title": "The Golden Bowl",
+      "author": "James, Henry",
+      "wikidata": "Q1248585",
+      "date": "1904-01-01T00:00:00Z",
+      "year": "1904",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1248585"
+    },
+    {
+      "title": "Where Angels Fear to Tread",
+      "author": "Forster, E.M.",
+      "wikidata": "Q7993159",
+      "date": "1905-01-01T00:00:00Z",
+      "year": "1905",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7993159"
+    },
+    {
+      "title": "The Iron Heel",
+      "author": "London, Jack",
+      "wikidata": "Q2465752",
+      "date": "1908-01-01T00:00:00Z",
+      "year": "1908",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2465752"
+    },
+    {
+      "title": "Tono-Bungay",
+      "author": "Wells, H.G.",
+      "wikidata": "Q1535422",
+      "date": "1909-01-01T00:00:00Z",
+      "year": "1909",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1535422"
+    },
+    {
+      "title": "Martin Eden",
+      "author": "London, Jack",
+      "wikidata": "Q1317839",
+      "date": "1909-09-01T00:00:00Z",
+      "year": "1909",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1317839"
+    },
+    {
+      "title": "Three Lives",
+      "author": "Stein, Gertrude",
+      "wikidata": "Q7797597",
+      "date": "1909-01-01T00:00:00Z",
+      "year": "1909",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7797597"
+    },
+    {
+      "title": "Rosshalde",
+      "author": "Hesse, Hermann",
+      "wikidata": "Q2171354",
+      "date": "1914-01-01T00:00:00Z",
+      "year": "1914",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2171354"
+    },
+    {
+      "title": "The Voyage Out",
+      "author": "Woolf, Virginia",
+      "wikidata": "Q599198",
+      "date": "1915-01-01T00:00:00Z",
+      "year": "1915",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q599198"
+    },
+    {
+      "title": "Summer",
+      "author": "Wharton, Edith",
+      "wikidata": "Q7637251",
+      "date": "1917-01-01T00:00:00Z",
+      "year": "1917",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7637251"
+    },
+    {
+      "title": "Night and Day",
+      "author": "Woolf, Virginia",
+      "wikidata": "Q1610831",
+      "date": "1919-01-01T00:00:00Z",
+      "year": "1919",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1610831"
+    },
+    {
+      "title": "Aaron’s Rod",
+      "author": "Lawrence, D.H.",
+      "wikidata": "Q4661765",
+      "date": "1922-01-01T00:00:00Z",
+      "year": "1922",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4661765"
+    },
+    {
+      "title": "The Last Days of Humanity",
+      "author": "Kraus, Karl",
+      "wikidata": "Q1218953",
+      "date": "1922-01-01T00:00:00Z",
+      "year": "1922",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1218953"
+    },
+    {
+      "title": "The Glimpses of the Moon",
+      "author": "Wharton, Edith",
+      "wikidata": "Q30717034",
+      "date": "1922-01-01T00:00:00Z",
+      "year": "1922",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q30717034"
+    },
+    {
+      "title": "Jacob’s Room",
+      "author": "Woolf, Virginia",
+      "wikidata": "Q1677745",
+      "date": "1922-01-01T00:00:00Z",
+      "year": "1922",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1677745"
+    },
+    {
+      "title": "Antic Hay",
+      "author": "Huxley, Aldous",
+      "wikidata": "Q4774579",
+      "date": "1923-01-01T00:00:00Z",
+      "year": "1923",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4774579"
+    },
+    {
+      "title": "Cane",
+      "author": "Toomer, Jean",
+      "wikidata": "Q3655399",
+      "date": "1923-01-01T00:00:00Z",
+      "year": "1923",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3655399"
+    },
+    {
+      "title": "Billy Budd, Foretopman",
+      "author": "Melville, Herman",
+      "wikidata": "Q863037",
+      "date": "1924-01-01T00:00:00Z",
+      "year": "1924",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q863037"
+    },
+    {
+      "title": "The Plumed Serpent",
+      "author": "Lawrence, D.H.",
+      "wikidata": "Q17017955",
+      "date": "1926-01-01T00:00:00Z",
+      "year": "1926",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q17017955"
+    },
+    {
+      "title": "Quartet",
+      "author": "Rhys, Jean",
+      "wikidata": "Q97359041",
+      "date": "1928-01-01T00:00:00Z",
+      "year": "1928",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q97359041"
+    },
+    {
+      "title": "The Sound and the Fury",
+      "author": "Faulkner, William",
+      "wikidata": "Q135515",
+      "date": "1929-01-01T00:00:00Z",
+      "year": "1929",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q135515"
+    },
+    {
+      "title": "The Red Harvest",
+      "author": "Hammett, Dashiell",
+      "wikidata": "Q1935469",
+      "date": "1927-11-01T00:00:00Z",
+      "year": "1927",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1935469"
+    },
+    {
+      "title": "Vile Bodies",
+      "author": "Waugh, Evelyn",
+      "wikidata": "Q7271018",
+      "date": "1930-01-01T00:00:00Z",
+      "year": "1930",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7271018"
+    },
+    {
+      "title": "Cakes and Ale",
+      "author": "Maugham, W. Somerset",
+      "wikidata": "Q2266873",
+      "date": "1930-01-01T00:00:00Z",
+      "year": "1930",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2266873"
+    },
+    {
+      "title": "The Glass Key",
+      "author": "Hammett, Dashiell",
+      "wikidata": "Q6035197",
+      "date": "1931-01-01T00:00:00Z",
+      "year": "1931",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q6035197"
+    },
+    {
+      "title": "Sunset Song",
+      "author": "Gibbon, Lewis Grassic",
+      "wikidata": "Q3655833",
+      "date": "1932-01-01T00:00:00Z",
+      "year": "1932",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3655833"
+    },
+    {
+      "title": "A Handful of Dust",
+      "author": "Waugh, Evelyn",
+      "wikidata": "Q4004281",
+      "date": "1934-01-01T00:00:00Z",
+      "year": "1934",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4004281"
+    },
+    {
+      "title": "Threepenny Novel",
+      "author": "Brecht, Bertolt",
+      "wikidata": "Q7798044",
+      "date": "1934-01-01T00:00:00Z",
+      "year": "1934",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7798044"
+    },
+    {
+      "title": "Burmese Days",
+      "author": "Orwell, George",
+      "wikidata": "Q1762079",
+      "date": "1934-10-01T00:00:00Z",
+      "year": "1934",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1762079"
+    },
+    {
+      "title": "To Have and Have Not",
+      "author": "Hemingway, Ernest",
+      "wikidata": "Q538390",
+      "date": "1937-01-01T00:00:00Z",
+      "year": "1937",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q538390"
+    },
+    {
+      "title": "The Years",
+      "author": "Woolf, Virginia",
+      "wikidata": "Q1616684",
+      "date": "1937-01-01T00:00:00Z",
+      "year": "1937",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1616684"
+    },
+    {
+      "title": "Coming Up for Air",
+      "author": "Orwell, George",
+      "wikidata": "Q967866",
+      "date": "1939-06-12T00:00:00Z",
+      "year": "1939",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q967866"
+    },
+    {
+      "title": "Tropic of Capricorn",
+      "author": "Miller, Henry",
+      "wikidata": "Q663887",
+      "date": "1939-01-01T00:00:00Z",
+      "year": "1939",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q663887"
+    },
+    {
+      "title": "Farewell My Lovely",
+      "author": "Chandler, Raymond",
+      "wikidata": "Q4459778",
+      "date": "1940-01-01T00:00:00Z",
+      "year": "1940",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4459778"
+    },
+    {
+      "title": "The Hamlet",
+      "author": "Faulkner, William",
+      "wikidata": "Q3223464",
+      "date": "1940-01-01T00:00:00Z",
+      "year": "1940",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3223464"
+    },
+    {
+      "title": "Between the Acts",
+      "author": "Woolf, Virginia",
+      "wikidata": "Q2342630",
+      "date": "1941-01-01T00:00:00Z",
+      "year": "1941",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2342630"
+    },
+    {
+      "title": "Hangover Square",
+      "author": "Hamilton, Patrick",
+      "wikidata": "Q5648081",
+      "date": "1941-01-01T00:00:00Z",
+      "year": "1941",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q5648081"
+    },
+    {
+      "title": "The Poor Mouth",
+      "author": "O'Brien, Flann",
+      "wikidata": "Q3776389",
+      "date": "1941-01-01T00:00:00Z",
+      "year": "1941",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3776389"
+    },
+    {
+      "title": "Go Down, Moses",
+      "author": "Faulkner, William",
+      "wikidata": "Q2065524",
+      "date": "1942-01-01T00:00:00Z",
+      "year": "1942",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2065524"
+    },
+    {
+      "title": "Ficciones",
+      "author": "Borges, Jorge Luis",
+      "wikidata": "Q2483432",
+      "date": "1944-01-01T00:00:00Z",
+      "year": "1944",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2483432"
+    },
+    {
+      "title": "The Pursuit of Love",
+      "author": "Mitford, Nancy",
+      "wikidata": "Q3576797",
+      "date": "1945-01-01T00:00:00Z",
+      "year": "1945",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3576797"
+    },
+    {
+      "title": "Cannery Row",
+      "author": "Steinbeck, John",
+      "wikidata": "Q1216542",
+      "date": "1945-01-01T00:00:00Z",
+      "year": "1945",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1216542"
+    },
+    {
+      "title": "The Victim",
+      "author": "Bellow, Saul",
+      "wikidata": "Q7772533",
+      "date": "1947-01-01T00:00:00Z",
+      "year": "1947",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7772533"
+    },
+    {
+      "title": "The Heart of the Matter",
+      "author": "Greene, Graham",
+      "wikidata": "Q1168936",
+      "date": "1948-01-01T00:00:00Z",
+      "year": "1948",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1168936"
+    },
+    {
+      "title": "The Third Man",
+      "author": "Greene, Graham",
+      "wikidata": "Q3227851",
+      "date": "1950-01-01T00:00:00Z",
+      "year": "1950",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3227851"
+    },
+    {
+      "title": "The Killer Inside Me",
+      "author": "Thompson, Jim",
+      "wikidata": "Q2275587",
+      "date": "1952-01-01T00:00:00Z",
+      "year": "1952",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2275587"
+    },
+    {
+      "title": "The Adventures of Augie March",
+      "author": "Bellow, Saul",
+      "wikidata": "Q1771746",
+      "date": "1953-09-18T00:00:00Z",
+      "year": "1953",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1771746"
+    },
+    {
+      "title": "Watt",
+      "author": "Beckett, Samuel",
+      "wikidata": "Q1770069",
+      "date": "1953-01-01T00:00:00Z",
+      "year": "1953",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1770069"
+    },
+    {
+      "title": "The Unnamable",
+      "author": "Beckett, Samuel",
+      "wikidata": "Q264451",
+      "date": "1953-01-01T00:00:00Z",
+      "year": "1953",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q264451"
+    },
+    {
+      "title": "Seize the Day",
+      "author": "Bellow, Saul",
+      "wikidata": "Q2907590",
+      "date": "1956-01-01T00:00:00Z",
+      "year": "1956",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2907590"
+    },
+    {
+      "title": "The Wonderful “O”",
+      "author": "Thurber, James",
+      "wikidata": "Q7775666",
+      "date": "1957-01-01T00:00:00Z",
+      "year": "1957",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7775666"
+    },
+    {
+      "title": "The End of the Road",
+      "author": "Barth, John",
+      "wikidata": "Q7732133",
+      "date": "1958-01-01T00:00:00Z",
+      "year": "1958",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7732133"
+    },
+    {
+      "title": "Mrs. ‘Arris Goes to Paris",
+      "author": "Gallico, Paul",
+      "wikidata": "Q3797497",
+      "date": "1958-01-01T00:00:00Z",
+      "year": "1958",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3797497"
+    },
+    {
+      "title": "Memento Mori",
+      "author": "Spark, Muriel",
+      "wikidata": "Q6815201",
+      "date": "1959-01-01T00:00:00Z",
+      "year": "1959",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q6815201"
+    },
+    {
+      "title": "Henderson the Rain King",
+      "author": "Bellow, Saul",
+      "wikidata": "Q3795484",
+      "date": "1959-02-23T00:00:00Z",
+      "year": "1959",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3795484"
+    },
+    {
+      "title": "Our Ancestors",
+      "author": "Calvino, Italo",
+      "wikidata": "Q3791080",
+      "date": "1960-01-01T00:00:00Z",
+      "year": "1960",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3791080"
+    },
+    {
+      "title": "How It Is",
+      "author": "Beckett, Samuel",
+      "wikidata": "Q498529",
+      "date": "1961-01-01T00:00:00Z",
+      "year": "1961",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q498529"
+    },
+    {
+      "title": "The Violent Bear it Away",
+      "author": "O'Connor, Flannery",
+      "wikidata": "Q7772743",
+      "date": "1960-01-01T00:00:00Z",
+      "year": "1960",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7772743"
+    },
+    {
+      "title": "The Drowned World",
+      "author": "Ballard, J.G.",
+      "wikidata": "Q2519711",
+      "date": "1962-01-01T00:00:00Z",
+      "year": "1962",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2519711"
+    },
+    {
+      "title": "The Collector",
+      "author": "Fowles, John",
+      "wikidata": "Q1196602",
+      "date": "1963-01-01T00:00:00Z",
+      "year": "1963",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1196602"
+    },
+    {
+      "title": "Albert Angelo",
+      "author": "Johnson, B.S.",
+      "wikidata": "Q4709639",
+      "date": "1964-01-01T00:00:00Z",
+      "year": "1964",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4709639"
+    },
+    {
+      "title": "God Bless You, Mr. Rosewater",
+      "author": "Vonnegut, Kurt",
+      "wikidata": "Q2637474",
+      "date": "1965-01-01T00:00:00Z",
+      "year": "1965",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2637474"
+    },
+    {
+      "title": "August is a Wicked Month",
+      "author": "O'Brien, Edna",
+      "wikidata": "Q16154411",
+      "date": "1965-01-01T00:00:00Z",
+      "year": "1965",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q16154411"
+    },
+    {
+      "title": "A Man Asleep",
+      "author": "Perec, Georges",
+      "wikidata": "Q245847",
+      "date": "1967-01-01T00:00:00Z",
+      "year": "1967",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q245847"
+    },
+    {
+      "title": "The Joke",
+      "author": "Kundera, Milan",
+      "wikidata": "Q1156065",
+      "date": "1967-01-01T00:00:00Z",
+      "year": "1967",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1156065"
+    },
+    {
+      "title": "Chocky",
+      "author": "Wyndham, John",
+      "wikidata": "Q1148208",
+      "date": "1968-01-01T00:00:00Z",
+      "year": "1968",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1148208"
+    },
+    {
+      "title": "The Atrocity Exhibition",
+      "author": "Ballard, J.G.",
+      "wikidata": "Q1083082",
+      "date": "1970-01-01T00:00:00Z",
+      "year": "1970",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1083082"
+    },
+    {
+      "title": "Mercier and Camier",
+      "author": "Beckett, Samuel",
+      "wikidata": "Q6818495",
+      "date": "1970-01-01T00:00:00Z",
+      "year": "1970",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q6818495"
+    },
+    {
+      "title": "The Ogre",
+      "author": "Tournier, Michael",
+      "wikidata": "Q3226565",
+      "date": "1970-09-09T00:00:00Z",
+      "year": "1970",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3226565"
+    },
+    {
+      "title": "The Driver’s Seat",
+      "author": "Spark, Muriel",
+      "wikidata": "Q3791807",
+      "date": "1970-01-01T00:00:00Z",
+      "year": "1970",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3791807"
+    },
+    {
+      "title": "The Breast",
+      "author": "Roth, Philip",
+      "wikidata": "Q2467604",
+      "date": "1972-01-01T00:00:00Z",
+      "year": "1972",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2467604"
+    },
+    {
+      "title": "Sula",
+      "author": "Morrison, Toni",
+      "wikidata": "Q3503405",
+      "date": "1973-11-01T00:00:00Z",
+      "year": "1973",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3503405"
+    },
+    {
+      "title": "The Black Prince",
+      "author": "Murdoch, Iris",
+      "wikidata": "Q7718418",
+      "date": "1973-02-01T00:00:00Z",
+      "year": "1973",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7718418"
+    },
+    {
+      "title": "Breakfast of Champions",
+      "author": "Vonnegut, Kurt",
+      "wikidata": "Q788777",
+      "date": "1973-01-01T00:00:00Z",
+      "year": "1973",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q788777"
+    },
+    {
+      "title": "Tinker Tailor Soldier Spy",
+      "author": "Le Carré, John",
+      "wikidata": "Q582811",
+      "date": "1974-06-01T00:00:00Z",
+      "year": "1974",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q582811"
+    },
+    {
+      "title": "High Rise",
+      "author": "Ballard, J.G.",
+      "wikidata": "Q2249908",
+      "date": "1975-01-01T00:00:00Z",
+      "year": "1975",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2249908"
+    },
+    {
+      "title": "Grimus",
+      "author": "Rushdie, Salman",
+      "wikidata": "Q224965",
+      "date": "1975-01-01T00:00:00Z",
+      "year": "1975",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q224965"
+    },
+    {
+      "title": "The Public Burning",
+      "author": "Coover, Robert",
+      "wikidata": "Q7758686",
+      "date": "1977-01-01T00:00:00Z",
+      "year": "1977",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7758686"
+    },
+    {
+      "title": "Ratner’s Star",
+      "author": "DeLillo, Don",
+      "wikidata": "Q16991530",
+      "date": "1976-01-01T00:00:00Z",
+      "year": "1976",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q16991530"
+    },
+    {
+      "title": "The Passion of New Eve",
+      "author": "Carter, Angela",
+      "wikidata": "Q3823481",
+      "date": "1977-01-01T00:00:00Z",
+      "year": "1977",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3823481"
+    },
+    {
+      "title": "The World According to Garp",
+      "author": "Irving, John",
+      "wikidata": "Q2507282",
+      "date": "1978-01-01T00:00:00Z",
+      "year": "1978",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2507282"
+    },
+    {
+      "title": "Yes",
+      "author": "Bernhard, Thomas",
+      "wikidata": "Q1676734",
+      "date": "1978-01-01T00:00:00Z",
+      "year": "1978",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1676734"
+    },
+    {
+      "title": "Shikasta",
+      "author": "Lessing, Doris",
+      "wikidata": "Q1463723",
+      "date": "1979-01-01T00:00:00Z",
+      "year": "1979",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1463723"
+    },
+    {
+      "title": "City Primeval",
+      "author": "Leonard, Elmore",
+      "wikidata": "Q5123382",
+      "date": "1980-01-01T00:00:00Z",
+      "year": "1980",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q5123382"
+    },
+    {
+      "title": "Rites of Passage",
+      "author": "Golding, William",
+      "wikidata": "Q3937279",
+      "date": "1980-01-01T00:00:00Z",
+      "year": "1980",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3937279"
+    },
+    {
+      "title": "The Names",
+      "author": "DeLillo, Don",
+      "wikidata": "Q7753069",
+      "date": "1982-09-12T00:00:00Z",
+      "year": "1982",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7753069"
+    },
+    {
+      "title": "Concrete",
+      "author": "Bernhard, Thomas",
+      "wikidata": "Q19571335",
+      "date": "1982-01-01T00:00:00Z",
+      "year": "1982",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q19571335"
+    },
+    {
+      "title": "The Comfort of Strangers",
+      "author": "McEwan, Ian",
+      "wikidata": "Q1754953",
+      "date": "1981-01-01T00:00:00Z",
+      "year": "1981",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1754953"
+    },
+    {
+      "title": "The Newton Letter",
+      "author": "Banville, John",
+      "wikidata": "Q16387303",
+      "date": "1982-01-01T00:00:00Z",
+      "year": "1982",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q16387303"
+    },
+    {
+      "title": "Fools of Fortune",
+      "author": "Trevor, William",
+      "wikidata": "Q6691694",
+      "date": "2009-01-01T00:00:00Z",
+      "year": "2009",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q6691694"
+    },
+    {
+      "title": "Worstward Ho",
+      "author": "Beckett, Samuel",
+      "wikidata": "Q2937128",
+      "date": "1983-01-01T00:00:00Z",
+      "year": "1983",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2937128"
+    },
+    {
+      "title": "Old Masters",
+      "author": "Bernhard, Thomas",
+      "wikidata": "Q435977",
+      "date": "1985-01-01T00:00:00Z",
+      "year": "1985",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q435977"
+    },
+    {
+      "title": "Less Than Zero",
+      "author": "Ellis, Bret Easton",
+      "wikidata": "Q1815659",
+      "date": "1985-01-01T00:00:00Z",
+      "year": "1985",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1815659"
+    },
+    {
+      "title": "A Maggot",
+      "author": "Fowles, John",
+      "wikidata": "Q4120895",
+      "date": "1985-01-01T00:00:00Z",
+      "year": "1985",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4120895"
+    },
+    {
+      "title": "Oranges Are Not the Only Fruit",
+      "author": "Winterson, Jeanette",
+      "wikidata": "Q4843750",
+      "date": "1985-03-21T00:00:00Z",
+      "year": "1985",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4843750"
+    },
+    {
+      "title": "Foe",
+      "author": "Coetzee, J.M.",
+      "wikidata": "Q3746976",
+      "date": "1986-01-01T00:00:00Z",
+      "year": "1986",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3746976"
+    },
+    {
+      "title": "Marya",
+      "author": "Oates, Joyce Carol",
+      "wikidata": "Q42192715",
+      "date": "1986-01-01T00:00:00Z",
+      "year": "1986",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q42192715"
+    },
+    {
+      "title": "The Passion",
+      "author": "Winterson, Jeanette",
+      "wikidata": "Q25183747",
+      "date": "1987-01-01T00:00:00Z",
+      "year": "1987",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q25183747"
+    },
+    {
+      "title": "The Long Dark Teatime of the Soul",
+      "author": "Adams, Douglas",
+      "wikidata": "Q1199348",
+      "date": "1988-01-01T00:00:00Z",
+      "year": "1988",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1199348"
+    },
+    {
+      "title": "The Child in Time",
+      "author": "McEwan, Ian",
+      "wikidata": "Q1747269",
+      "date": "1987-01-01T00:00:00Z",
+      "year": "1987",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1747269"
+    },
+    {
+      "title": "The Player of Games",
+      "author": "Banks, Iain M.",
+      "wikidata": "Q467139",
+      "date": "1988-08-01T00:00:00Z",
+      "year": "1988",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q467139"
+    },
+    {
+      "title": "Libra",
+      "author": "DeLillo, Don",
+      "wikidata": "Q1093807",
+      "date": "1988-08-15T00:00:00Z",
+      "year": "1988",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1093807"
+    },
+    {
+      "title": "The Beautiful Room is Empty",
+      "author": "White, Edmund",
+      "wikidata": "Q4237749",
+      "date": "1988-01-01T00:00:00Z",
+      "year": "1988",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4237749"
+    },
+    {
+      "title": "Cat’s Eye",
+      "author": "Atwood, Margaret",
+      "wikidata": "Q1736876",
+      "date": "1988-09-01T00:00:00Z",
+      "year": "1988",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1736876"
+    },
+    {
+      "title": "The Book of Evidence",
+      "author": "Banville, John",
+      "wikidata": "Q3824337",
+      "date": "1989-01-01T00:00:00Z",
+      "year": "1989",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3824337"
+    },
+    {
+      "title": "The Temple of My Familiar",
+      "author": "Walker, Alice",
+      "wikidata": "Q7768366",
+      "date": "1989-01-01T00:00:00Z",
+      "year": "1989",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7768366"
+    },
+    {
+      "title": "A Home at the End of the World",
+      "author": "Cunningham, Michael",
+      "wikidata": "Q15056790",
+      "date": "1990-11-07T00:00:00Z",
+      "year": "1990",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q15056790"
+    },
+    {
+      "title": "Possession",
+      "author": "Byatt, A.S.",
+      "wikidata": "Q428581",
+      "date": "1990-01-01T00:00:00Z",
+      "year": "1990",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q428581"
+    },
+    {
+      "title": "The Music of Chance",
+      "author": "Auster, Paul",
+      "wikidata": "Q1214916",
+      "date": "1990-01-01T00:00:00Z",
+      "year": "1990",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1214916"
+    },
+    {
+      "title": "Wise Children",
+      "author": "Carter, Angela",
+      "wikidata": "Q3744835",
+      "date": "1991-01-01T00:00:00Z",
+      "year": "1991",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3744835"
+    },
+    {
+      "title": "Señor Vivo and the Coca Lord",
+      "author": "De Bernières, Louis",
+      "wikidata": "Q17020356",
+      "date": "1991-06-01T00:00:00Z",
+      "year": "1991",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q17020356"
+    },
+    {
+      "title": "Vineland",
+      "author": "Pynchon, Thomas",
+      "wikidata": "Q2738674",
+      "date": "1990-01-01T00:00:00Z",
+      "year": "1990",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2738674"
+    },
+    {
+      "title": "Black Dogs",
+      "author": "McEwan, Ian",
+      "wikidata": "Q1704438",
+      "date": "1992-07-01T00:00:00Z",
+      "year": "1992",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1704438"
+    },
+    {
+      "title": "Black Water",
+      "author": "Oates, Joyce Carol",
+      "wikidata": "Q3423065",
+      "date": "1992-01-01T00:00:00Z",
+      "year": "1992",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3423065"
+    },
+    {
+      "title": "Jazz",
+      "author": "Morrison, Toni",
+      "wikidata": "Q3163324",
+      "date": "1992-01-01T00:00:00Z",
+      "year": "1992",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3163324"
+    },
+    {
+      "title": "A Heart So White",
+      "author": "Marias, Javier",
+      "wikidata": "Q1917901",
+      "date": "1992-01-01T00:00:00Z",
+      "year": "1992",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1917901"
+    },
+    {
+      "title": "The Emigrants",
+      "author": "Sebald, W.G.",
+      "wikidata": "Q1211151",
+      "date": "1992-01-01T00:00:00Z",
+      "year": "1992",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1211151"
+    },
+    {
+      "title": "The Robber Bride",
+      "author": "Atwood, Margaret",
+      "wikidata": "Q264182",
+      "date": "1993-09-01T00:00:00Z",
+      "year": "1993",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q264182"
+    },
+    {
+      "title": "Complicity",
+      "author": "Banks, Iain",
+      "wikidata": "Q5156663",
+      "date": "1993-01-01T00:00:00Z",
+      "year": "1993",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q5156663"
+    },
+    {
+      "title": "Operation Shylock",
+      "author": "Roth, Philip",
+      "wikidata": "Q2892749",
+      "date": "1993-01-01T00:00:00Z",
+      "year": "1993",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2892749"
+    },
+    {
+      "title": "Trainspotting",
+      "author": "Welsh, Irvine",
+      "wikidata": "Q11279562",
+      "date": "1993-01-01T00:00:00Z",
+      "year": "1993",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q11279562"
+    },
+    {
+      "title": "The Master of Petersburg",
+      "author": "Coetzee, J.M.",
+      "wikidata": "Q2070594",
+      "date": "1994-11-01T00:00:00Z",
+      "year": "1994",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2070594"
+    },
+    {
+      "title": "The Folding Star",
+      "author": "Hollinghurst, Alan",
+      "wikidata": "Q629646",
+      "date": "1994-05-19T00:00:00Z",
+      "year": "1994",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q629646"
+    },
+    {
+      "title": "Mr. Vertigo",
+      "author": "Auster, Paul",
+      "wikidata": "Q1951470",
+      "date": "1994-04-05T00:00:00Z",
+      "year": "1994",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1951470"
+    },
+    {
+      "title": "The Rings of Saturn",
+      "author": "Sebald, W.G.",
+      "wikidata": "Q7760819",
+      "date": "1995-01-01T00:00:00Z",
+      "year": "1995",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7760819"
+    },
+    {
+      "title": "Sabbath’s Theater",
+      "author": "Roth, Philip",
+      "wikidata": "Q3795983",
+      "date": "1995-01-01T00:00:00Z",
+      "year": "1995",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3795983"
+    },
+    {
+      "title": "The Moor’s Last Sigh",
+      "author": "Rushdie, Salman",
+      "wikidata": "Q1139328",
+      "date": "1995-01-01T00:00:00Z",
+      "year": "1995",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1139328"
+    },
+    {
+      "title": "The Ghost Road",
+      "author": "Barker, Pat",
+      "wikidata": "Q3987215",
+      "date": "1995-01-01T00:00:00Z",
+      "year": "1995",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3987215"
+    },
+    {
+      "title": "Cocaine Nights",
+      "author": "Ballard, J.G.",
+      "wikidata": "Q600448",
+      "date": "1996-01-01T00:00:00Z",
+      "year": "1996",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q600448"
+    },
+    {
+      "title": "The Untouchable",
+      "author": "Banville, John",
+      "wikidata": "Q3641765",
+      "date": "1997-01-01T00:00:00Z",
+      "year": "1997",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3641765"
+    },
+    {
+      "title": "American Pastoral",
+      "author": "Roth, Philip",
+      "wikidata": "Q470057",
+      "date": "1997-01-01T00:00:00Z",
+      "year": "1997",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q470057"
+    },
+    {
+      "title": "Mason & Dixon",
+      "author": "Pynchon, Thomas",
+      "wikidata": "Q1536968",
+      "date": "1997-01-01T00:00:00Z",
+      "year": "1997",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1536968"
+    },
+    {
+      "title": "Jack Maggs",
+      "author": "Carey, Peter",
+      "wikidata": "Q4160095",
+      "date": "1997-01-01T00:00:00Z",
+      "year": "1997",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4160095"
+    },
+    {
+      "title": "Enduring Love",
+      "author": "McEwan, Ian",
+      "wikidata": "Q2920448",
+      "date": "1997-01-01T00:00:00Z",
+      "year": "1997",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2920448"
+    },
+    {
+      "title": "Glamorama",
+      "author": "Ellis, Bret Easton",
+      "wikidata": "Q2668869",
+      "date": "1998-12-29T00:00:00Z",
+      "year": "1998",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2668869"
+    },
+    {
+      "title": "Tipping the Velvet",
+      "author": "Waters, Sarah",
+      "wikidata": "Q2915079",
+      "date": "1998-01-01T00:00:00Z",
+      "year": "1998",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2915079"
+    },
+    {
+      "title": "Amsterdam",
+      "author": "McEwan, Ian",
+      "wikidata": "Q478433",
+      "date": "1998-12-01T00:00:00Z",
+      "year": "1998",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q478433"
+    },
+    {
+      "title": "Intimacy",
+      "author": "Kureishi, Hanif",
+      "wikidata": "Q15052538",
+      "date": "1998-01-01T00:00:00Z",
+      "year": "1998",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q15052538"
+    },
+    {
+      "title": "Sputnik Sweetheart",
+      "author": "Murakami, Haruki",
+      "wikidata": "Q930228",
+      "date": "1999-04-20T00:00:00Z",
+      "year": "1999",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q930228"
+    },
+    {
+      "title": "The Ground Beneath Her Feet",
+      "author": "Rushdie, Salman",
+      "wikidata": "Q3321978",
+      "date": "1999-04-01T00:00:00Z",
+      "year": "1999",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3321978"
+    },
+    {
+      "title": "Cryptonomicon",
+      "author": "Stephenson, Neal",
+      "wikidata": "Q534975",
+      "date": "1999-05-01T00:00:00Z",
+      "year": "1999",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q534975"
+    },
+    {
+      "title": "Timbuktu",
+      "author": "Auster, Paul",
+      "wikidata": "Q492991",
+      "date": "1999-05-01T00:00:00Z",
+      "year": "1999",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q492991"
+    },
+    {
+      "title": "Pastoralia",
+      "author": "Saunders, George",
+      "wikidata": "Q7143062",
+      "date": "2000-06-01T00:00:00Z",
+      "year": "2000",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q7143062"
+    },
+    {
+      "title": "Blonde",
+      "author": "Oates, Joyce Carol",
+      "wikidata": "Q1580112",
+      "date": "2000-01-01T00:00:00Z",
+      "year": "2000",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1580112"
+    },
+    {
+      "title": "House of Leaves",
+      "author": "Danielewski, Mark Z.",
+      "wikidata": "Q521688",
+      "date": "2000-03-07T00:00:00Z",
+      "year": "2000",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q521688"
+    },
+    {
+      "title": "Super-Cannes",
+      "author": "Ballard, J.G.",
+      "wikidata": "Q4446225",
+      "date": "2000-01-01T00:00:00Z",
+      "year": "2000",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q4446225"
+    },
+    {
+      "title": "Nineteen Seventy Seven",
+      "author": "Peace, David",
+      "wikidata": "Q109046366",
+      "date": "2000-01-01T00:00:00Z",
+      "year": "2000",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q109046366"
+    },
+    {
+      "title": "Ignorance",
+      "author": "Kundera, Milan",
+      "wikidata": "Q3048945",
+      "date": "2000-01-01T00:00:00Z",
+      "year": "2000",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q3048945"
+    },
+    {
+      "title": "After the Quake",
+      "author": "Murakami, Haruki",
+      "wikidata": "Q2111334",
+      "date": "2000-02-25T00:00:00Z",
+      "year": "2000",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q2111334"
+    },
+    {
+      "title": "The Blind Assassin",
+      "author": "Atwood, Margaret",
+      "wikidata": "Q1198405",
+      "date": "2000-09-02T00:00:00Z",
+      "year": "2000",
+      "retrieved": "2026-12-14",
+      "source": "https://www.wikidata.org/wiki/Q1198405"
+    },
+    {
+      "title": "The Tale of Genji",
+      "author": "Murasaki, Shikibu",
+      "year": "before c. 1021",
+      "source": "https://en.wikipedia.org/wiki/The_Tale_of_Genji",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The History of Rasselas, Prince of Abissinia",
+      "author": "Johnson, Samuel",
+      "year": "1759",
+      "source": "https://en.wikipedia.org/wiki/The_History_of_Rasselas%2C_Prince_of_Abissinia",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Justine (Sade, Marquis de)",
+      "author": "Sade, Marquis de",
+      "year": "1791",
+      "source": "https://en.wikipedia.org/wiki/Justine_%28de_Sade_novel%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Artamonov Business",
+      "author": "Gorky, Maxim",
+      "year": "1925",
+      "source": "https://en.wikipedia.org/wiki/The_Artamonov_Business",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Her Privates We",
+      "author": "Manning, Frederic",
+      "year": "1930",
+      "source": "https://en.wikipedia.org/wiki/Frederic_Manning",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Monica",
+      "author": "Lewis, Saunders",
+      "year": "1930",
+      "source": "https://en.wikipedia.org/wiki/Saunders_Lewis",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "On the Heights of Despair",
+      "author": "Cioran, Emil",
+      "year": "1934",
+      "source": "https://en.wikipedia.org/wiki/On_the_Heights_of_Despair",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "In Parenthesis",
+      "author": "Jones, David",
+      "year": "1937",
+      "source": "https://en.wikipedia.org/wiki/In_Parenthesis",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "U.S.A.",
+      "author": "Dos Passos, John",
+      "year": "1930",
+      "source": "https://en.wikipedia.org/wiki/U.S.A._%28trilogy%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Case of Comrade Tulayev",
+      "author": "Serge, Victor",
+      "year": "1949",
+      "source": "https://en.wikipedia.org/wiki/Victor_Serge",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "1951"
+    },
+    {
+      "title": "Gormenghast",
+      "author": "Peake, Mervyn",
+      "year": "1950",
+      "source": "https://en.wikipedia.org/wiki/Gormenghast_%28novel%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Floating Opera",
+      "author": "Barth, John",
+      "year": "1956",
+      "source": "https://en.wikipedia.org/wiki/The_Floating_Opera",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Justine (Durrell, Lawrence)",
+      "author": "Durrell, Lawrence",
+      "year": "1957",
+      "source": "https://en.wikipedia.org/wiki/Justine_%28Durrell_novel%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Faces in the Water",
+      "author": "Frame, Janet",
+      "year": "1961",
+      "source": "https://en.wikipedia.org/wiki/Janet_Frame",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Third Wedding",
+      "author": "Taktsis, Costas",
+      "year": "1962",
+      "source": "https://en.wikipedia.org/wiki/Costas_Taktsis",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "1967"
+    },
+    {
+      "title": "Pilgrimage",
+      "author": "Richardson, Dorothy",
+      "year": "1915–1967",
+      "source": "https://en.wikipedia.org/wiki/Dorothy_Richardson",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "1938"
+    },
+    {
+      "title": "The Case Worker",
+      "author": "Konrad, Gyorgy",
+      "year": "1969",
+      "source": "https://en.wikipedia.org/wiki/Gy%C3%B6rgy_Konr%C3%A1d",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Heartbreak Tango",
+      "author": "Puig, Manuel",
+      "year": "1969",
+      "source": "https://en.wikipedia.org/wiki/Manuel_Puig",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "1973"
+    },
+    {
+      "title": "The Engineer of Human Souls",
+      "author": "Skvorecky, Josef",
+      "year": "1977",
+      "source": "https://en.wikipedia.org/wiki/Josef_%C5%A0kvoreck%C3%BD",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "1969"
+    },
+    {
+      "title": "The Back Room",
+      "author": "Martin Gaite, Carmen",
+      "year": "1978",
+      "source": "https://en.wikipedia.org/wiki/Carmen_Mart%C3%ADn_Gaite",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Witness",
+      "author": "Saer, Juan Jose",
+      "year": "1983",
+      "source": "https://en.wikipedia.org/wiki/Juan_Jos%C3%A9_Saer",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "1990"
+    },
+    {
+      "title": "Reasons to Live",
+      "author": "Hempel, Amy",
+      "year": "1985",
+      "source": "https://en.wikipedia.org/wiki/Amy_Hempel",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Anagrams",
+      "author": "Moore, Lorrie",
+      "year": "1986",
+      "source": "https://en.wikipedia.org/wiki/Lorrie_Moore",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Cigarettes",
+      "author": "Mathews, Harry",
+      "year": "1987",
+      "source": "https://en.wikipedia.org/wiki/Harry_Mathews",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Like Life",
+      "author": "Moore, Lorrie",
+      "year": "1990",
+      "source": "https://en.wikipedia.org/wiki/Lorrie_Moore",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Shadow Lines",
+      "author": "Ghosh, Amitav",
+      "year": "1988",
+      "source": "https://en.wikipedia.org/wiki/The_Shadow_Lines",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Stone Junction",
+      "author": "Dodge, Jim",
+      "year": "1990",
+      "source": "https://en.wikipedia.org/wiki/Jim_Dodge",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "As If I Am Not There",
+      "author": "Drakulić, Slavenka",
+      "year": "1999",
+      "source": "https://en.wikipedia.org/wiki/Slavenka_Drakuli%C4%87",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Museum of Unconditional Surrender",
+      "author": "Ugresic, Dubravka",
+      "year": "1997",
+      "source": "https://en.wikipedia.org/wiki/Dubravka_Ugre%C5%A1i%C4%87",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Bartleby and Co.",
+      "author": "Vila-Matas, Enrique",
+      "year": "2000",
+      "source": "https://en.wikipedia.org/wiki/Bartleby_%26_Co.",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Nemesis",
+      "author": "Roth, Philip",
+      "year": "2010",
+      "source": "https://en.wikipedia.org/wiki/Nemesis_%28Roth_novel%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Prince",
+      "author": "Niccolò Machiavelli",
+      "year": "1532",
+      "source": "https://en.wikipedia.org/wiki/The_Prince",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "On Liberty",
+      "author": "John Stuart Mill",
+      "year": "1859",
+      "source": "https://en.wikipedia.org/wiki/On_Liberty",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Common Sense",
+      "author": "Thomas Paine",
+      "year": "1776",
+      "source": "https://en.wikipedia.org/wiki/Common_Sense",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Wealth of Nations",
+      "author": "Adam Smith",
+      "year": "1776",
+      "source": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Federalist Papers",
+      "author": "Alexander Hamilton, James Madison and John Jay",
+      "year": "1787",
+      "source": "https://en.wikipedia.org/wiki/The_Federalist_Papers",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Origin of Species",
+      "author": "Charles Darwin",
+      "year": "1859",
+      "source": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Descent of Man",
+      "author": "Charles Darwin",
+      "year": "1871",
+      "source": "https://en.wikipedia.org/wiki/The_Descent_of_Man%2C_and_Selection_in_Relation_to_Sex",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Voyage of the Beagle",
+      "author": "Charles Darwin",
+      "year": "1839",
+      "source": "https://en.wikipedia.org/wiki/The_Voyage_of_the_Beagle",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "year": "1988",
+      "source": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Cosmos",
+      "author": "Carl Sagan",
+      "year": "1980",
+      "source": "https://en.wikipedia.org/wiki/Cosmos_%28Sagan_book%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Pale Blue Dot",
+      "author": "Carl Sagan",
+      "year": "1994",
+      "source": "https://en.wikipedia.org/wiki/Pale_Blue_Dot_%28book%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Demon-Haunted World",
+      "author": "Carl Sagan",
+      "year": "1995",
+      "source": "https://en.wikipedia.org/wiki/The_Demon-Haunted_World",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Selfish Gene",
+      "author": "Richard Dawkins",
+      "year": "1976",
+      "source": "https://en.wikipedia.org/wiki/The_Selfish_Gene",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Silent Spring",
+      "author": "Rachel Carson",
+      "year": "1962",
+      "source": "https://en.wikipedia.org/wiki/Silent_Spring",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "A Sand County Almanac",
+      "author": "Aldo Leopold",
+      "year": "1949",
+      "source": "https://en.wikipedia.org/wiki/Aldo_Leopold",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "1964"
+    },
+    {
+      "title": "The Immense Journey",
+      "author": "Loren Eiseley",
+      "year": "1957",
+      "source": "https://en.wikipedia.org/wiki/Loren_Eiseley",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Pilgrim at Tinker Creek",
+      "author": "Annie Dillard",
+      "year": "1974",
+      "source": "https://en.wikipedia.org/wiki/Annie_Dillard",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Braiding Sweetgrass",
+      "author": "Robin Wall Kimmerer",
+      "year": "2013",
+      "source": "https://en.wikipedia.org/wiki/Braiding_Sweetgrass",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Gathering Moss",
+      "author": "Robin Wall Kimmerer",
+      "year": "2003",
+      "source": "https://en.wikipedia.org/wiki/Robin_Wall_Kimmerer",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Hidden Life of Trees",
+      "author": "Peter Wohlleben",
+      "year": "2015",
+      "source": "https://en.wikipedia.org/wiki/The_Hidden_Life_of_Trees",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Soul of an Octopus",
+      "author": "Sy Montgomery",
+      "year": "2015",
+      "source": "https://en.wikipedia.org/wiki/Sy_Montgomery",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "An Immense World",
+      "author": "Ed Yong",
+      "year": "2022",
+      "source": "https://en.wikipedia.org/wiki/An_Immense_World",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Book of Delights",
+      "author": "Ross Gay",
+      "year": "2019",
+      "source": "https://en.wikipedia.org/wiki/Ross_Gay",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Comfort Book",
+      "author": "Matt Haig",
+      "year": "2021",
+      "source": "https://en.wikipedia.org/wiki/Matt_Haig",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Anthropocene Reviewed",
+      "author": "John Green",
+      "year": "2021",
+      "source": "https://en.wikipedia.org/wiki/John_Green",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "2019"
+    },
+    {
+      "title": "The Art of Stillness",
+      "author": "Pico Iyer",
+      "year": "2014",
+      "source": "https://en.wikipedia.org/wiki/Pico_Iyer",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "A Field Guide to Getting Lost",
+      "author": "Rebecca Solnit",
+      "year": "2005",
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Solnit",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Faraway Nearby",
+      "author": "Rebecca Solnit",
+      "year": "2013",
+      "source": "https://en.wikipedia.org/wiki/The_Faraway_Nearby",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "A Walk in the Woods",
+      "author": "Bill Bryson",
+      "year": "1998",
+      "source": "https://en.wikipedia.org/wiki/A_Walk_in_the_Woods_%28book%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Notes from a Small Island",
+      "author": "Bill Bryson",
+      "year": "1995",
+      "source": "https://en.wikipedia.org/wiki/Notes_from_a_Small_Island",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "At Home",
+      "author": "Bill Bryson",
+      "year": "2010",
+      "source": "https://en.wikipedia.org/wiki/At_Home%3A_A_Short_History_of_Private_Life",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Body",
+      "author": "Bill Bryson",
+      "year": "2019",
+      "source": "https://en.wikipedia.org/wiki/The_Body%3A_A_Guide_for_Occupants",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Library Book",
+      "author": "Susan Orlean",
+      "year": "2018",
+      "source": "https://en.wikipedia.org/wiki/The_Library_Book",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Orchid Thief",
+      "author": "Susan Orlean",
+      "year": "1998",
+      "source": "https://en.wikipedia.org/wiki/The_Orchid_Thief",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Feather Thief",
+      "author": "Kirk Wallace Johnson",
+      "year": "2018",
+      "source": "https://en.wikipedia.org/wiki/Kirk_W._Johnson",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Hare with Amber Eyes",
+      "author": "Edmund de Waal",
+      "year": "2010",
+      "source": "https://en.wikipedia.org/wiki/The_Hare_with_Amber_Eyes",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "84, Charing Cross Road",
+      "author": "Helene Hanff",
+      "year": "1970",
+      "source": "https://en.wikipedia.org/wiki/84%2C_Charing_Cross_Road",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Year of Magical Thinking",
+      "author": "Joan Didion",
+      "year": "2005",
+      "source": "https://en.wikipedia.org/wiki/The_Year_of_Magical_Thinking",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Just Kids",
+      "author": "Patti Smith",
+      "year": "2010",
+      "source": "https://en.wikipedia.org/wiki/Just_Kids",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Educated",
+      "author": "Tara Westover",
+      "year": "2018",
+      "source": "https://en.wikipedia.org/wiki/Educated_%28memoir%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Becoming",
+      "author": "Michelle Obama",
+      "year": "2018",
+      "source": "https://en.wikipedia.org/wiki/Becoming_%28book%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Born a Crime",
+      "author": "Trevor Noah",
+      "year": "2016",
+      "source": "https://en.wikipedia.org/wiki/Born_a_Crime",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Glass Castle",
+      "author": "Jeannette Walls",
+      "year": "2005",
+      "source": "https://en.wikipedia.org/wiki/The_Glass_Castle",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "When Breath Becomes Air",
+      "author": "Paul Kalanithi",
+      "year": "2016",
+      "source": "https://en.wikipedia.org/wiki/When_Breath_Becomes_Air",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Man Who Mistook His Wife for a Hat",
+      "author": "Oliver Sacks",
+      "year": "1985",
+      "source": "https://en.wikipedia.org/wiki/The_Man_Who_Mistook_His_Wife_for_a_Hat",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Musicophilia",
+      "author": "Oliver Sacks",
+      "year": "2007",
+      "source": "https://en.wikipedia.org/wiki/Musicophilia",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Awakenings",
+      "author": "Oliver Sacks",
+      "year": "1973",
+      "source": "https://en.wikipedia.org/wiki/Awakenings_%28book%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Gift of Therapy",
+      "author": "Irvin D. Yalom",
+      "year": "2001–2002",
+      "source": "https://en.wikipedia.org/wiki/Irvin_D._Yalom",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "2002"
+    },
+    {
+      "title": "Man’s Search for Meaning",
+      "author": "Viktor E. Frankl",
+      "year": "1946",
+      "source": "https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Art of Loving",
+      "author": "Erich Fromm",
+      "year": "1956",
+      "source": "https://en.wikipedia.org/wiki/The_Art_of_Loving",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Road Less Traveled",
+      "author": "M. Scott Peck",
+      "year": "1978",
+      "source": "https://en.wikipedia.org/wiki/M._Scott_Peck",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Uses of Enchantment",
+      "author": "Bruno Bettelheim",
+      "year": "1976",
+      "source": "https://en.wikipedia.org/wiki/The_Uses_of_Enchantment",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Power of Myth",
+      "author": "Joseph Campbell and Bill Moyers",
+      "year": "1988",
+      "source": "https://en.wikipedia.org/wiki/Joseph_Campbell_and_Bill_Moyers",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Hero with a Thousand Faces",
+      "author": "Joseph Campbell",
+      "year": "1949",
+      "source": "https://en.wikipedia.org/wiki/The_Hero_with_a_Thousand_Faces",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "A Room of One’s Own",
+      "author": "Virginia Woolf",
+      "year": "1929",
+      "source": "https://en.wikipedia.org/wiki/A_Room_of_One%27s_Own",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Second Sex",
+      "author": "Simone de Beauvoir",
+      "year": "1949",
+      "source": "https://en.wikipedia.org/wiki/The_Second_Sex",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Ways of Seeing",
+      "author": "John Berger",
+      "year": "1972",
+      "source": "https://en.wikipedia.org/wiki/Ways_of_Seeing",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "On Photography",
+      "author": "Susan Sontag",
+      "year": "1977",
+      "source": "https://en.wikipedia.org/wiki/On_Photography",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Camera Lucida",
+      "author": "Roland Barthes",
+      "year": "1980",
+      "source": "https://en.wikipedia.org/wiki/Camera_Lucida_%28book%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Elements of Style",
+      "author": "William Strunk Jr. and E. B. White",
+      "year": "1918",
+      "source": "https://en.wikipedia.org/wiki/The_Elements_of_Style",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "On Writing",
+      "author": "Stephen King",
+      "year": "2000",
+      "source": "https://en.wikipedia.org/wiki/On_Writing%3A_A_Memoir_of_the_Craft",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Bird by Bird",
+      "author": "Anne Lamott",
+      "year": "1994",
+      "source": "https://en.wikipedia.org/wiki/Anne_Lamott",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Writing Down the Bones",
+      "author": "Natalie Goldberg",
+      "year": "1986",
+      "source": "https://en.wikipedia.org/wiki/Natalie_Goldberg",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Artist’s Way",
+      "author": "Julia Cameron",
+      "year": "1992",
+      "source": "https://en.wikipedia.org/wiki/The_Artist%27s_Way",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Big Magic",
+      "author": "Elizabeth Gilbert",
+      "year": "2015",
+      "source": "https://en.wikipedia.org/wiki/Elizabeth_Gilbert",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "2014"
+    },
+    {
+      "title": "A Swim in a Pond in the Rain",
+      "author": "George Saunders",
+      "year": "2021",
+      "source": "https://en.wikipedia.org/wiki/A_Swim_in_a_Pond_in_the_Rain",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Writing Life",
+      "author": "Annie Dillard",
+      "year": "1989",
+      "source": "https://en.wikipedia.org/wiki/Annie_Dillard",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Art of Memoir",
+      "author": "Mary Karr",
+      "year": "2015",
+      "source": "https://en.wikipedia.org/wiki/Mary_Karr",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Creative Habit",
+      "author": "Twyla Tharp",
+      "year": "2003",
+      "source": "https://en.wikipedia.org/wiki/Twyla_Tharp",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Letters to a Young Poet",
+      "author": "Rainer Maria Rilke",
+      "year": "1929",
+      "source": "https://en.wikipedia.org/wiki/Letters_to_a_Young_Poet",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Poetry Handbook",
+      "author": "John Lennard",
+      "year": "1996",
+      "source": "https://en.wikipedia.org/wiki/John_Lennard",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Lives of a Cell",
+      "author": "Lewis Thomas",
+      "year": "1974",
+      "source": "https://en.wikipedia.org/wiki/The_Lives_of_a_Cell%3A_Notes_of_a_Biology_Watcher",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Gene",
+      "author": "Siddhartha Mukherjee",
+      "year": "2016",
+      "source": "https://en.wikipedia.org/wiki/The_Gene%3A_An_Intimate_History",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Emperor of All Maladies",
+      "author": "Siddhartha Mukherjee",
+      "year": "2010",
+      "source": "https://en.wikipedia.org/wiki/The_Emperor_of_All_Maladies",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Immortal Life of Henrietta Lacks",
+      "author": "Rebecca Skloot",
+      "year": "2010",
+      "source": "https://en.wikipedia.org/wiki/The_Immortal_Life_of_Henrietta_Lacks",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Entangled Life",
+      "author": "Merlin Sheldrake",
+      "year": "2020",
+      "source": "https://en.wikipedia.org/wiki/Entangled_Life",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Order of Time",
+      "author": "Carlo Rovelli",
+      "year": "2017",
+      "source": "https://en.wikipedia.org/wiki/The_Order_of_Time_%28book%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Ormond",
+      "author": "Edgeworth, Maria",
+      "year": "1817",
+      "source": "https://en.wikipedia.org/wiki/Ormond_%28novel%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "Bunner Sisters",
+      "author": "Wharton, Edith",
+      "year": "1916",
+      "source": "https://en.wikipedia.org/wiki/Edith_Wharton",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "2000"
+    },
+    {
+      "title": "The Garden Party",
+      "author": "Mansfield, Katherine",
+      "year": "1922",
+      "source": "https://en.wikipedia.org/wiki/The_Garden_Party_%28short_story_collection%29",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "England Made Me",
+      "author": "Greene, Graham",
+      "year": "1935",
+      "source": "https://en.wikipedia.org/wiki/Graham_Greene",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable.",
+      "rejectedSearchYear": "1951"
+    },
+    {
+      "title": "Come Back, Dr. Caligari",
+      "author": "Barthelme, Donald",
+      "year": "1964",
+      "source": "https://en.wikipedia.org/wiki/Donald_Barthelme",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "Dark as the Grave Wherein My Friend is Laid",
+      "author": "Lowry, Malcolm",
+      "year": "1968",
+      "source": "https://en.wikipedia.org/wiki/Malcolm_Lowry",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed author bibliography and matching work metadata; translation, omnibus and later-edition dates corrected where applicable."
+    },
+    {
+      "title": "The Diary of Jane Somers",
+      "author": "Lessing, Doris",
+      "year": "1984",
+      "source": "https://en.wikipedia.org/wiki/The_Diaries_of_Jane_Somers",
+      "retrieved": "2026-12-14",
+      "method": "Reviewed work article publication field; original-language date preferred to a later English edition."
+    },
+    {
+      "title": "The Fox",
+      "author": "Lawrence, D.H.",
+      "year": "1922",
+      "source": "https://en.wikipedia.org/wiki/The_Fox_(novella)",
+      "retrieved": "2026-12-14",
+      "method": "First serial appearance in The Dial in 1922; the later collected book edition was 1923."
     }
   ],
-  "activeCollectionYearCount": 685,
-  "activeCollectionMissingYears": 316,
-  "scope": "Original date retrieval, preserved for both lending and missing works after reclassification"
+  "activeCollectionYearCount": 993,
+  "activeCollectionMissingYears": 8,
+  "scope": "Original date retrieval, preserved for both lending and missing works after reclassification",
+  "supplementarySources": [
+    "Wikidata work P577 records",
+    "Wikipedia work articles and author bibliographies",
+    "Open Library exact author/title metadata, reviewed rather than accepted blindly"
+  ],
+  "unresolvedYears": [
+    {
+      "title": "The Thousand and One Nights",
+      "author": "Anonymous"
+    },
+    {
+      "title": "The Tale of the Bamboo Cutter",
+      "author": "Anonymous"
+    },
+    {
+      "title": "The Golden Ass",
+      "author": "Apuleius, Lucius"
+    },
+    {
+      "title": "The Art of War",
+      "author": "Sun Tzu"
+    },
+    {
+      "title": "Meditations",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "title": "The Republic",
+      "author": "Plato"
+    },
+    {
+      "title": "Aesop’s Fables",
+      "author": "Aesopus"
+    },
+    {
+      "title": "Metamorphoses",
+      "author": "Ovid"
+    }
+  ]
 }
