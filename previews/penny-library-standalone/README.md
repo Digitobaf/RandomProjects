@@ -1,6 +1,6 @@
 # The Penny Library
 
-A calm standalone typing game for a one-person lending booth. Its HTML, code, artwork, fonts, sounds and lists live together in this folder. Casey integration remains separate.
+A calm standalone typing game for a one-person lending booth. Its HTML, code, artwork, fonts, sounds and lists live together in this folder. The standalone remains independent; the approved Casey integration is also installed under `assets/apps/penny-library/`.
 
 ## Open it
 
@@ -67,10 +67,10 @@ Progress remains under `thePennyLibrary.standalone.v1`. Its data format is migra
 
 Run `python verify.py` with the standalone server on port 3000 for the full rules, media and layout checks. Additional checks are `verify-update.py`, `verify-window.py`, `verify-denial-reasons.py`, `verify-patrons.py`, `verify-booth.py`, `verify-outside-views.py`, `verify-audio-timing.py`, `verify-loan-handoff.py`, `verify-confirmation.py`, `verify-title-typography.py`, `verify-day-boundary.py`, `verify-request-variety.py`, `verify-title-pool.mjs`, and `verify-pool-persistence.py`. Reports are in `review/`; test browser contexts are separate from the user's browser data.
 
-## Prepared Casey window (not connected)
+## Casey window
 
-`Penny-Library-Window.html` uses the supplied brick frame unchanged, with invisible controls over its prepared minimize/close circles and a draggable roof/header. The entire booth fills the inner opening edge to edge, without the former footer or reserved margins. `Casey-Penny-Preview.html` is an isolated desktop mock to review it. `assets/host/penny-library-host.js` is an optional, explicitly loaded adapter: it adds the program icon and taskbar entry, keeps one live iframe across minimize/close/reopen, and mutes active game audio when hidden. Its only extra setting is the window-position key `caseysRoomPennyLibrary.window.v1`. Game progress stays in its existing key on the same origin.
+`Penny-Library-Window.html` uses the supplied brick frame unchanged, with invisible controls over its prepared minimize/close circles and a draggable roof/header. The entire booth fills the inner opening edge to edge, without the former footer or reserved margins. `Casey-Penny-Preview.html` is an isolated desktop mock to review it. `assets/host/penny-library-host.js` is the Casey adapter: it adds the program icon and taskbar entry, keeps one live iframe across minimize/close/reopen, and mutes active game audio when hidden. Its only extra setting is the window-position key `caseysRoomPennyLibrary.window.v1`. Game progress stays in its existing key on the same origin.
 
-After the user approves integration, place this owned folder at `assets/apps/penny-library/` in the existing Casey installation and load its adapter, for example `<script src="/assets/apps/penny-library/assets/host/penny-library-host.js?v=22"></script>`. Casey’s existing public assets route can serve that location; no new launcher or origin is needed. The adapter resolves its own assets relative to its URL. It expects Casey's existing `screen`, `icons` and `taskbar` elements; `tray` is optional. A separate desktop icon can replace the temporary brick-frame icon later.
+The approved integration places the runtime at `assets/apps/penny-library/` in the existing Casey installation and load its adapter, for example `<script src="/assets/apps/penny-library/assets/host/penny-library-host.js?v=22"></script>`. Casey’s existing public assets route can serve that location; no new launcher or origin is needed. The adapter resolves its own assets relative to its URL. It expects Casey's existing `screen`, `icons` and `taskbar` elements; `tray` is optional. A separate desktop icon can replace the temporary brick-frame icon later.
 
-Casey's main HTML, other programs, shared loader, desktop menus, server and storage have not been changed. Hooking this standalone program into Casey still requires the user's approval.
+Casey's main HTML, other program code, server and existing storage remain unchanged. One appended block in its shared loader adds Penny Library to the desktop, Start menu and taskbar. `previews/Caseys-Room-Penny-Library.zip` installs this connection selectively; see `PENNY-LIBRARY-INTEGRATION.md` in the repository root.

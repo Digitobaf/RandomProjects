@@ -128,3 +128,9 @@ Cork Board is isolated in `assets/apps/corkboard.js`, `corkboard.css` and `corkb
 ## Crystal Ball retirement and farmhouse repair
 
 Use `Caseys-Room-House-and-Crystal-Archive.zip` for the requested removal and farmhouse return correction. Run **Apply Casey House and Archive Update.cmd**, then Ctrl+F5. The updater archives the actual installed Crystal Ball blocks before removing only their style/script IDs from the actual main HTML. It retains shared media, all unrelated main code, local metadata and browser data. The farm correction recognizes a saved day while a new or unfinished draft is open and resumes that draft after a visit to the hot spring. Both components back up actual changed files; no replacement main HTML is distributed. See `CASEY-HOUSE-AND-ARCHIVE-UPDATE.md`.
+
+## Penny Library
+
+Penny Library runs independently under `assets/apps/penny-library/` with the supplied brick frame and no footer. Its only shared hook is one appended Penny Library block in `assets/runtime/asset-loader.js`; main HTML and other apps remain unchanged. See `PENNY-LIBRARY-INTEGRATION.md` for sources, window/storage behavior and checks.
+
+Extract the small `previews/Caseys-Room-Penny-Library.zip` into the existing Casey folder, run **Add Penny Library to Casey.cmd**, then Ctrl+F5 in Casey. The selective installer reuses matching local media and downloads only missing reviewed files from a pinned commit, verifies checksums before writes, merges only its manifest entries, preserves actual unrelated loader bytes and is safe to rerun. It creates no backup copies and never replaces a main HTML, helper, launcher, private file or browser save. Runtime media is installed once and the game then works locally offline.
