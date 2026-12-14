@@ -140,7 +140,7 @@ function needsRenewal(){return state.checks.title&&!bookUnavailable()&&state.che
 function readyChoice(choice){return canRegister()&&(choice==='DENIED'||choice==='APPROVED'&&!needsRenewal());}
 function terminalStep(){if(waitingForBell()||state.completed)return 'idle';if(!state.checks.title)return 'title';if(bookUnavailable())return 'decision';if(!state.checks.card)return 'card';if(state.stage==='renew-name')return 'renew-name';return 'decision';}
 function updateTerminal(){
- const step=terminalStep();for(const name of ['title','card','decision','renew-name'])$('#'+name+'-form').hidden=name!==step;
+ const step=terminalStep();for(const name of ['title','card','decision','renew-name']){const form=$('#'+name+'-form'),hidden=name!==step;if(form.hidden!==hidden)form.hidden=hidden;}
  if(step==='idle'){$('#terminal-history').textContent='LOCAL CATALOG\nWindow is quiet';$('.terminal-note').textContent='RING THE BELL';return;}
  const found=state.checks.title&&catalog.find(b=>titleKey(b.title)===titleKey(current()?.title)),metadata=found?[found.author?'AUTHOR: '+found.author:'',found.year?'PUBLISHED: '+found.year:''].filter(Boolean):[];
  $('#terminal-history').textContent=(state.checks.title?[...metadata,'BOOK: '+bookStatus(current()?.title)].join('\n'):'LOCAL CATALOG\nAwaiting request')+(state.checks.card&&!bookUnavailable()?'\nCARD: '+cardStatus(current()?.card):'');
@@ -185,9 +185,9 @@ function render(enter=false){
  $('#work-status').textContent=needsRenewal()?'Type RENEW, then the patron’s full name.':!state.checks.title?'Begin with the title on the request slip.':bookUnavailable()?'The card check is skipped. Enter your decision.':'Continue at the terminal.';
  drawSlip();updateTerminal();
 }
-function saveDraft(){
+function saveDraft(event){
  state.draft={title:title.value,card:card.value,decision:decision.value,renewName:renewName.value};if(canRegister()&&!['renew-name','renewing'].includes(state.stage))state.stage=readyChoice(decision.value)?'ready':'decision';
- persist();stamp.disabled=!(readyChoice(decision.value)&&decision.value==='APPROVED')||busy;outcome('#decision-result',decisionHint());updateTerminal();
+ persist();stamp.disabled=!(readyChoice(decision.value)&&decision.value==='APPROVED')||busy;if(!event||event.target===decision){outcome('#decision-result',decisionHint());updateTerminal();}
  if(decision.value==='APPROVED'&&state.stage==='ready'&&$('.terminal').classList.contains('is-expanded')){$('.terminal').classList.remove('is-expanded');decision.blur();}
 }
 for(const input of [title,card,decision,renewName])input.addEventListener('input',saveDraft);
