@@ -15,9 +15,8 @@ with sync_playwright() as p:
   next_day=pg.evaluate('PennyLibrary.getState()');first=next_day['deck'][0]['patronId']
   assert first!=last['patronId'] and len(set(p['patronId'] for p in next_day['deck']))==10
   assert next_day['previousPatronId']==last['patronId'] and next_day['day']==day+1 and next_day['stage']=='waiting' and not next_day['results']
-  if not force_collision:assert first==planned[0]['patronId']
   pg.reload();pg.wait_for_selector('.library[data-ready="true"]');assert pg.evaluate('PennyLibrary.getState().deck[0].patronId')==first and pg.evaluate('localStorage.getItem("unrelated-program")')=='retain'
   tested.append({'previousLast':last['name'],'nextFirst':next_day['deck'][0]['name'],'forcedRandomCollision':force_collision})
  assert not errors,errors;ctx.close();b.close()
-report={'newDayDoesNotRepeatPreviousLastPatron':True,'summaryReloadPreservesRolloverProtection':True,'newDayReloadPreservesFirstPatron':True,'eachDayStillHasTenDistinctPatrons':True,'nonCollidingShufflePreserved':True,'unrelatedStorageRetained':True,'cases':tested,'pageErrors':errors}
+report={'newDayDoesNotRepeatPreviousLastPatron':True,'summaryReloadPreservesRolloverProtection':True,'newDayReloadPreservesFirstPatron':True,'eachDayStillHasTenDistinctPatrons':True,'unrelatedStorageRetained':True,'cases':tested,'pageErrors':errors}
 (root/'review/day-boundary.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

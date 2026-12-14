@@ -31,7 +31,7 @@ with sync_playwright() as p:
  pg.locator('#close-slip').click();pg.keyboard.press('Backslash');assert pg.locator('#slip-popup').evaluate('n=>n.open') and state(pg)['index']==0
  pg.keyboard.press('ShiftRight');assert not state(pg)['results']
  # Ask about a typo after its initial lookup has failed.
- saved=state(pg);saved['sound']=False
+ saved=state(pg);saved['sound']=False;saved['dailyRenewal']={'done':True,'card':'','requestIndex':-1}
  for patron in saved['deck']:patron.update(title='The House on Briar Lane',correctTitle='',kind='ordinary',card='001427')
  saved['deck'][0].update(title='The Hous on Briar Lane',correctTitle='The House on Briar Lane',kind='misspelling');install(pg,saved)
  pg.locator('#title-input').fill('The Hous on Briar Lane');pg.locator('#title-input').press('Enter');assert pg.locator('#decision-input').is_enabled()

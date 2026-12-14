@@ -42,7 +42,7 @@ def decide(pg,choice):
     return p
 
 def make_fixture(pg,sound=False):
-    s=state(pg);s.update(version=3,day=3,index=0,results=[],checks={'title':False,'card':False},draft={'title':'','card':'','decision':'','renewName':''},stage='waiting',completed=False,sound=sound,denialCursor=0,renewalCursor=0,renewedCards=[],renewals=[])
+    s=state(pg);s.update(version=3,day=3,index=0,results=[],checks={'title':False,'card':False},draft={'title':'','card':'','decision':'','renewName':''},stage='waiting',completed=False,sound=sound,denialCursor=0,renewalCursor=0,renewedCards=[],renewals=[],dailyRenewal={'done':True,'card':'','requestIndex':-1})
     s['deck']=pg.evaluate('PennyLibrary.generateDay(3,42)')
     for i,p in enumerate(s['deck']):p.update(title='The House on Briar Lane',card='001427',author='',slipSeed=1000+i)
     return s

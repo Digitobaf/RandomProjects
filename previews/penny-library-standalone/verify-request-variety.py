@@ -12,7 +12,7 @@ def lookup(pg):
  p=pg.evaluate('PennyLibrary.getState().deck[PennyLibrary.getState().index]');pg.locator('#title-input').fill(p['title']);pg.locator('#title-input').press('Enter');return p
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox']);ctx=b.new_context(viewport={'width':900,'height':1100},reduced_motion='reduce');pg=ctx.new_page();pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto('http://127.0.0.1:3000/The-Penny-Library.html?v=6');ready(pg)
- base=state(pg);base['sound']=False;base['stage']='title';base['deck'][0].update(title='The House on Briar Lane',card='001427',kind='ordinary',correctTitle='');install(pg,base);patron=lookup(pg)
+ base=state(pg);base['sound']=False;base['dailyRenewal']={'done':True,'card':'','requestIndex':-1};base['stage']='title';base['deck'][0].update(title='The House on Briar Lane',card='001427',kind='ordinary',correctTitle='');install(pg,base);patron=lookup(pg)
  pg.locator('#card-input').fill('Wrong Name');pg.locator('#card-input').press('Enter');assert not state(pg)['checks']['card']
  pg.locator('#card-input').fill(patron['name']);pg.reload();ready(pg);assert pg.locator('#card-input').input_value()==patron['name'];pg.locator('#card-input').press('Enter');assert pg.locator('#card-result').inner_text()=='VALID'
  pg.locator('#decision-input').fill('APPROVED');pg.keyboard.press('ShiftRight');pg.wait_for_function('()=>PennyLibrary.getState().stage==="waiting"');assert state(pg)['results'][0]['correct']

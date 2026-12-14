@@ -1,5 +1,8 @@
 {
   "keyboardApostropheRecognizesKingSolomonsMines": true,
+  "plainKeyboardThereseRaquinAccepted": true,
+  "acuteGraveAndDecomposedAccentsAccepted": true,
+  "wrongLettersStillRejectedWithAccentFolding": true,
   "straightAndCurlyAcceptedInBothDirections": true,
   "checkedOutClassificationPreservedAcrossQuoteStyles": true,
   "straightAndCurlyDoubleQuotesAccepted": true,

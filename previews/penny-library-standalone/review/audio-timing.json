@@ -1,17 +1,17 @@
 {
   "bellDecodedBeforeFirstClickOnColdLoad": true,
   "firstAndRepeatedBellStartDelaysMs": [
-    0.7999999970197678,
-    0.20000000298023224,
-    0
+    0.29999999701976776,
+    0.09999999403953552,
+    0.20000000298023224
   ],
   "noAudioFetchDuringClick": true,
   "mutingAndUnmutingPreserved": true,
   "renewalStartsOnRENEWBeforeName": true,
-  "renewalStartDelayMs": 1.4000000059604645,
+  "renewalStartDelayMs": 0.4000000059604645,
   "fullNameCommitsCardWithoutSecondSound": true,
   "stampSoundAndInkMatchClick": true,
-  "stampStartDelayMs": 2.199999988079071,
+  "stampStartDelayMs": 1.5999999940395355,
   "stampQuietLeadInSkippedWithoutChangingFile": true,
   "pageErrors": []
 }

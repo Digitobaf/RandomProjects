@@ -5,33 +5,39 @@
   "sixDaysEachHaveAvailableBookAndExpiredCard": [
     {
       "day": 1,
-      "patron": "Alex Foster",
-      "card": "004892"
+      "patron": "Winnie Hansard",
+      "card": "021459",
+      "position": 1
     },
     {
       "day": 2,
       "patron": "Harry Gable",
-      "card": "025701"
+      "card": "012540",
+      "position": 0
     },
     {
       "day": 3,
-      "patron": "Audrey Ramirez",
-      "card": "047083"
+      "patron": "Sitara Noakes",
+      "card": "097613",
+      "position": 7
     },
     {
       "day": 4,
-      "patron": "Evangeline Warren",
-      "card": "071245"
+      "patron": "Emma Powell",
+      "card": "010638",
+      "position": 8
     },
     {
       "day": 5,
-      "patron": "Harry Gable",
-      "card": "093281"
+      "patron": "Evangeline Warren",
+      "card": "034218",
+      "position": 1
     },
     {
       "day": 6,
-      "patron": "Emma Powell",
-      "card": "004892"
+      "patron": "Grace Collins",
+      "card": "093281",
+      "position": 0
     }
   ],
   "dailyExpiryAndCompletedRenewalSurviveReload": true,

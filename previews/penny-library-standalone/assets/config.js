@@ -4,6 +4,7 @@ window.PENNY_LIBRARY_CONFIG = {
   art: {
     booth: "assets/art/booth-original/tamp (4).png",
     endOfDayTea: "assets/art/end-of-day/tea.png",
+    closingDoors: { src: "assets/art/closing-doors/doors-handles.png", size: [1313,1198], bounds: [50,62,1214,1075] },
     windowScene: "assets/art/outside-labeled/EARLY MORNING.png", // Fallback for a single fixed view.
     // These progress with approvals, not elapsed time. Keep this order.
     // Use the filenames supplied in WINDOW VIEWS.zip, starting with EARLY MORNING.
@@ -413,6 +414,17 @@ window.PENNY_LIBRARY_CONFIG = {
       "key": null,
       "stamp": "assets/sounds/deeper.mp3",
       "bell": "assets/sounds/bell_short.mp3",
+      "closing": {
+        "first": "assets/sounds/closing/close 1.mp3",
+        "second": "assets/sounds/closing/close 2.mp3",
+        "variants": [
+          "assets/sounds/closing/close 3 a.mp3",
+          "assets/sounds/closing/close 3 b.mp3",
+          "assets/sounds/closing/close 3 c.mp3",
+          "assets/sounds/closing/close 3 d.mp3",
+          "assets/sounds/closing/close 3 e.mp3"
+        ]
+      },
       "confirm": [
         "assets/sounds/confirm/ElevenLabs_2026-12-14T02_14_21_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb0_se85_m2.mp3",
         "assets/sounds/confirm/ElevenLabs_2026-12-14T02_15_28_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb0_se85_m2.mp3",

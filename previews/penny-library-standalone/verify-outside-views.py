@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://127.0.0.1:3000/The-Penny-Library.html')
     page.wait_for_selector('.library[data-ready="true"]')
-    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False
+    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False;saved['dailyRenewal']={'done':True,'card':'','requestIndex':-1}
     for patron in saved['deck']:patron.update(title='The House on Briar Lane',card='001427')
     page.evaluate('(s)=>localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(s))',saved);page.reload();page.wait_for_selector('.library[data-ready="true"]')
     assert page.evaluate('PENNY_LIBRARY_CONFIG.art.windowScenes[0].src.endsWith("/EARLY MORNING.png")&&PENNY_LIBRARY_CONFIG.art.windowScenes[3].src.endsWith("/EVENING.png")')
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.locator('.window').screenshot(path=str(root/'review/outside-morning.png'))
     # Move from morning to noon in normal motion; the outgoing image stays opaque.
-    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False;saved['index']=2
+    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False;saved['dailyRenewal']={'done':True,'card':'','requestIndex':-1};saved['index']=2
     saved['results']=[{'index':i,'decision':'APPROVED','correct':True,'penny':1} for i in range(2)]
     for patron in saved['deck']:patron.update(title='The House on Briar Lane',card='001427')
     page.evaluate('(s)=>localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(s))',saved);page.reload();page.wait_for_selector('.library[data-ready="true"]')

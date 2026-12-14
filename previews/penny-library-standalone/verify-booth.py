@@ -12,7 +12,7 @@ with sync_playwright() as p:
     page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://127.0.0.1:3000/The-Penny-Library.html');page.wait_for_selector('.library[data-ready="true"]')
     page.wait_for_function('()=>document.querySelector(".window").dataset.timeOfDay')
-    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False
+    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False;saved['dailyRenewal']={'done':True,'card':'','requestIndex':-1}
     for patron in saved['deck']:patron.update(title='The House on Briar Lane',card='001427')
     page.evaluate('(s)=>localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(s))',saved);page.reload();page.wait_for_selector('.library[data-ready="true"]')
     assert page.locator('.booth-image').first.evaluate('n=>n.complete&&n.naturalWidth===1192&&n.naturalHeight===1320')
