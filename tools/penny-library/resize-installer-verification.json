@@ -1,4 +1,8 @@
 {
+  "actualExtractedFixZipCommandInstalledSuccessfully": true,
+  "activeServedCopyMatchAndMismatchDetected": true,
+  "previousResizeReleaseAlsoUpgradesOffline": true,
+  "correctedBatchArgumentsRunFromPathWithSpacesAndApostrophe": true,
   "fiveKnownV1WindowFilesUpgradeOffline": true,
   "onlyOwnFiveFilesAndManifestChanged": true,
   "noMediaOrNetworkNeeded": true,

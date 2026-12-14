@@ -19803,7 +19803,7 @@
     },
     {
       "path": "assets/apps/penny-library/Penny-Library-Window.html",
-      "sha256": "20cc00f66c53087cd1dc8c60afb4190b3c8df2edea0077b940e0e1932e600e84",
+      "sha256": "f80b503c2195b42cd6973cc49279841543613a9bd172f9c9e0d27c7a725b2390",
       "bytes": 1326,
       "mime": "text/html"
     },
@@ -20301,14 +20301,14 @@
     },
     {
       "path": "assets/apps/penny-library/assets/host/penny-library-host.css",
-      "sha256": "9b0d6198c5c9829c0d701142584c8abac52d5298d2f38058976ce3c78bbf99e1",
-      "bytes": 1025,
+      "sha256": "db647832085b881d9536136b70ad71335d85e7b355b1e051c9d0f296debbfa35",
+      "bytes": 2040,
       "mime": "text/css"
     },
     {
       "path": "assets/apps/penny-library/assets/host/penny-library-host.js",
-      "sha256": "505ad85c4e5a265bdcb4d190172e89a671e2b14159bace5a69b59ef22a9738ba",
-      "bytes": 7939,
+      "sha256": "9759418ae911b72f68e8743c3bc4d57e8696dcf4bb57dcc8651c4de69753eba6",
+      "bytes": 9622,
       "mime": "text/javascript"
     },
     {
@@ -20535,8 +20535,8 @@
     },
     {
       "path": "assets/apps/penny-library/assets/window/window.css",
-      "sha256": "21dabeda2f51d61e838f16b7105c944f6dd1020fb42cbf61cdbceec69f5551e2",
-      "bytes": 1598,
+      "sha256": "fda0d545393d04854208a4ec11008a8a021e9461eae63b48848d46635e7c25fc",
+      "bytes": 1720,
       "mime": "text/css"
     },
     {

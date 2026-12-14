@@ -1,4 +1,9 @@
 {
+  "outwardDragFromDefaultMaximumNowGrows": true,
+  "visibleGripHitPointActuallyDragged": true,
+  "enlargedSceneScrollsWithMouseWheel": true,
+  "draggingInwardShrinksAgain": true,
+  "firstOutwardGrowthPx": 91.3,
   "escapesTransformedAndClippedDesktop": true,
   "preUpdateWindowOpensLargerOnce": true,
   "titleDoubleClickExpandsAndRestores": true,

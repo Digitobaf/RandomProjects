@@ -12,4 +12,5 @@ with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
 with zipfile.ZipFile(dest) as z:
  assert z.testzip() is None
  for n,p in entries.items():assert hashlib.sha256(z.read(n)).digest()==hashlib.sha256(p.read_bytes()).digest()
+(repo/'previews/Caseys-Room-Penny-Library-Resize-Fix.zip').write_bytes(dest.read_bytes())
 print(json.dumps({'changedProgramFiles':len(files),'zipBytes':dest.stat().st_size,'noArtworkOrSoundFiles':True}))
