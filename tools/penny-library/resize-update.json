@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "sourceCommit": "10388c0434676c397113ea4fd33c499f7e292c5c",
+  "downloadBase": "https://raw.githubusercontent.com/Digitobaf/RandomProjects/10388c0434676c397113ea4fd33c499f7e292c5c/previews/penny-library-standalone/",
+  "loaderSha256": "b1349eb12ec8c8864a91a821ef0ba699d01a9b3b86ef051366835f8dc03035ec",
+  "files": [
+    {
+      "path": "assets/apps/penny-library/Penny-Library-Window.html",
+      "source": "Penny-Library-Window.html",
+      "sha256": "20cc00f66c53087cd1dc8c60afb4190b3c8df2edea0077b940e0e1932e600e84",
+      "bytes": 1326,
+      "mime": "text/html",
+      "bundled": true,
+      "allowed": [
+        {
+          "sha256": "05e934d58363384f01ca3e9456e1bb2f471e3ed6335be710152ac2625cabce88",
+          "bytes": 1035,
+          "mime": "text/html"
+        }
+      ]
+    },
+    {
+      "path": "assets/apps/penny-library/assets/host/penny-library-host.css",
+      "source": "assets/host/penny-library-host.css",
+      "sha256": "9b0d6198c5c9829c0d701142584c8abac52d5298d2f38058976ce3c78bbf99e1",
+      "bytes": 1025,
+      "mime": "text/css",
+      "bundled": true,
+      "allowed": [
+        {
+          "sha256": "c4585a9ae639b4bad12b919b1b740106075fc73d01d68924d1c97b3b8f6f17a0",
+          "bytes": 807,
+          "mime": "text/css"
+        }
+      ]
+    },
+    {
+      "path": "assets/apps/penny-library/assets/host/penny-library-host.js",
+      "source": "assets/host/penny-library-host.js",
+      "sha256": "505ad85c4e5a265bdcb4d190172e89a671e2b14159bace5a69b59ef22a9738ba",
+      "bytes": 7939,
+      "mime": "text/javascript",
+      "bundled": true,
+      "allowed": [
+        {
+          "sha256": "5ffde758a1824b357cfb18893a6098d7b0186389e5ec634160eea6089c9e9caa",
+          "bytes": 5593,
+          "mime": "text/javascript"
+        }
+      ]
+    },
+    {
+      "path": "assets/apps/penny-library/assets/window/window.css",
+      "source": "assets/window/window.css",
+      "sha256": "21dabeda2f51d61e838f16b7105c944f6dd1020fb42cbf61cdbceec69f5551e2",
+      "bytes": 1598,
+      "mime": "text/css",
+      "bundled": true,
+      "allowed": [
+        {
+          "sha256": "b8eeb07d8c2b5c45e0f8290179bd3ca0a32fb4f6c1521879fb8635d05bbd5aaf",
+          "bytes": 1116,
+          "mime": "text/css"
+        }
+      ]
+    },
+    {
+      "path": "assets/apps/penny-library/assets/window/window.js",
+      "source": "assets/window/window.js",
+      "sha256": "315e98e5773e12039c156fe5539ebfe78b6a2e96e64e9807246ef19d263303d2",
+      "bytes": 2862,
+      "mime": "text/javascript",
+      "bundled": true,
+      "allowed": [
+        {
+          "sha256": "84b056fdbb15c36f8a0f7d406df347b762c9e10957187a3cd80fd81120674f0b",
+          "bytes": 2005,
+          "mime": "text/javascript"
+        }
+      ]
+    }
+  ],
+  "updateOnly": true
+}

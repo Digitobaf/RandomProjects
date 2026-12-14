@@ -19,6 +19,9 @@ def prepare():
  paths.update(str(p.relative_to(SOURCE)) for p in (SOURCE/'assets/fonts').iterdir() if p.suffix.lower() in {'.txt','.md'})
  paths.add('assets/art/brick-frame-original/brick frame.png')
  paths.update({'assets/catalog/CC0-1.0.txt','assets/catalog/README.md','assets/catalog/catalog-provenance.json'})
+ try:previous=json.loads(subprocess.check_output(['git','show','HEAD:tools/penny-library/install.json'],cwd=ROOT,text=True))
+ except subprocess.CalledProcessError:previous={'files':[]}
+ prior={r['path']:r for r in previous['files']}
  files=[]
  for rel in sorted(paths):
   source=SOURCE/rel;assert source.is_file(),rel;target=ROOT/(PREFIX+rel);target.parent.mkdir(parents=True,exist_ok=True)
@@ -27,7 +30,12 @@ def prepare():
   else:os.link(source,target)
   mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.ttf':'font/ttf','.mp3':'audio/mpeg','.txt':'text/plain','.md':'text/plain'}.get(source.suffix,mimetypes.guess_type(rel)[0] or 'application/octet-stream')
   code=source.suffix in {'.html','.css','.js','.json','.txt','.md'}
-  files.append({'path':PREFIX+rel,'source':rel,'sha256':digest(source),'bytes':source.stat().st_size,'mime':mime,'bundled':code})
+  record={'path':PREFIX+rel,'source':rel,'sha256':digest(source),'bytes':source.stat().st_size,'mime':mime,'bundled':code}
+  old=prior.get(record['path'])
+  if code and old:
+   history=[{k:v[k] for k in ['sha256','bytes','mime']} for v in [old,*old.get('allowed',[])] if v['sha256']!=record['sha256']]
+   if history:record['allowed']=list({v['sha256']:v for v in history}.values())
+  files.append(record)
  block=(TOOLS/'loader.js').read_bytes();loader=ROOT/'assets/runtime/asset-loader.js';before=loader.read_bytes()
  if block not in before:
   assert b'BEGIN CASEY PENNY LIBRARY MODULE' not in before
