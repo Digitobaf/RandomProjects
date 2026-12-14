@@ -42,6 +42,7 @@ window.PENNY_LIBRARY_CONFIG = {
     terminalFrame: "assets/art/terminal-frame.svg",
     slipPaper: "assets/art/slip-original/card.png",
     stamp: "assets/art/stamp.svg",
+    approvalInk: "assets/art/approval-original/Approved.png",
     penny: "assets/art/penny.svg",
     pennyTin: "assets/art/penny-tin.svg"
   },
@@ -400,8 +401,23 @@ window.PENNY_LIBRARY_CONFIG = {
       }
   },
   // Set a path to use your recording. null uses a quiet synthesized placeholder.
-  sounds: { key: null, stamp: null, penny: null },
+  sounds: {
+      "key": null,
+      "stamp": "assets/sounds/deeper.mp3",
+      "penny": null,
+      "bell": "assets/sounds/bell_short.mp3",
+      "denied": [
+          "assets/sounds/denied/ElevenLabs_2026-12-13T23_35_09_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
+          "assets/sounds/denied/ElevenLabs_2026-12-13T23_35_38_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
+          "assets/sounds/denied/ElevenLabs_2026-12-13T23_35_56_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
+          "assets/sounds/denied/ElevenLabs_2026-12-13T23_36_24_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
+          "assets/sounds/denied/ElevenLabs_2026-12-13T23_37_01_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
+          "assets/sounds/denied/ElevenLabs_2026-12-13T23_38_22_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3"
+      ]
+  },
   volume: 0.45,
-  patronsPerDay: 10,
+  approvalsPerDay: 10,
+  authorProbability: 0.5,
+  handwritingFonts: ["PennyHand", "PennyCaveat", "PennyPatrick", "PennyHandlee", "PennyIndie", "PennyShadows"],
   storageKey: "thePennyLibrary.standalone.v1"
 };

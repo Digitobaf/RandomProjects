@@ -1,42 +1,77 @@
 {
-  "tenPatronDay": true,
-  "exactTitleAndCardTranscription": true,
-  "leadingZeroCardsRetained": true,
-  "availableCheckedOutRestrictedUnknownMisspelledAndExpiredCases": true,
-  "registerNeedsExactUppercase": true,
-  "noExtraEnterBeforeStamp": true,
-  "wrongApprovalStillCollectsPenny": true,
-  "wrongDenialCollectsNone": true,
-  "summary": {
-    "served": 10,
-    "correct": 8,
-    "pennies": 3
-  },
-  "doubleStampDoesNotDoubleCharge": true,
-  "reloadDuringStampAndCoinDoesNotDuplicate": true,
-  "daySummaryPersists": true,
-  "newDayResetsDailyCounts": true,
-  "seededProceduralVariety": true,
-  "noDeadlineWhileWaiting": true,
-  "portraitWidths": [
-    [
-      550,
-      1000
-    ],
+  "halfSizeSlipWidths": [
     [
       390,
-      844
+      175.5
     ],
     [
       320,
-      740
+      144
+    ],
+    [
+      640,
+      198.95
+    ],
+    [
+      900,
+      270
     ]
   ],
-  "allArtworkAndHandwritingFontLoad": true,
-  "soundToggle": true,
-  "normalStampAndPennyAnimations": true,
-  "unrelatedStorageUnchanged": true,
-  "noExternalRuntimeRequests": true,
-  "noPageErrors": true,
-  "fileUrlTest": "Cloud Chromium blocks file URLs by administrator policy; no browser policy was changed."
+  "noSlipTitleBar": true,
+  "paperDragEscapeBellAndViewportBounds": true,
+  "noTypingBoxHighlightAndCaretRetained": true,
+  "sixLocalHandwritingFontsLoad": [
+    [
+      "PennyHand",
+      true
+    ],
+    [
+      "PennyCaveat",
+      true
+    ],
+    [
+      "PennyPatrick",
+      true
+    ],
+    [
+      "PennyHandlee",
+      true
+    ],
+    [
+      "PennyIndie",
+      true
+    ],
+    [
+      "PennyShadows",
+      true
+    ]
+  ],
+  "25StableDistinctHandwritingProfiles": true,
+  "realBookCount": 1001,
+  "authorLineSampling": {
+    "n": 2000,
+    "filled": 950,
+    "matching": true
+  },
+  "restrictedStatusRemoved": true,
+  "twoDenialsThenTenApprovals": {
+    "served": 12,
+    "approved": 10,
+    "denied": 2,
+    "correct": 5,
+    "pennies": 10
+  },
+  "denialsAddReplacementsAndNeverStamp": true,
+  "wrongApprovalsStillCollectAndCountTowardTen": true,
+  "tenRandomBlueStampAnglesInsideBox": true,
+  "stampAndBellFilesActuallyPlay": true,
+  "sixDenialFilesPlayInOrderAndWrap": true,
+  "denialCursorPersistsAcrossDaysAndReloads": true,
+  "muteCancelsVoiceWithoutReplay": true,
+  "reloadCannotDuplicateDecisionOrPenny": true,
+  "legacyDraftAndCompletedDayPreserved": true,
+  "normalStampAndCoinAnimation": true,
+  "unrelatedStorageRetained": true,
+  "pageErrors": [],
+  "26DenialsExtendQueueBeyondRosterAndReloadCorrectly": true
 }

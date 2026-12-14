@@ -8,7 +8,8 @@
   "typingWorksWithSlipOpen": true,
   "physicalBrassStampWorks": true,
   "smallScreenTerminalExpansion": true,
-  "mobileReadyDecisionReturnsToPhysicalStampWithoutExtraEnter": true,
+  "mobileApprovalReturnsToPhysicalStampWithoutExtraEnter": true,
+  "mobileDenialUsesEnterWithoutStamp": true,
   "popupStaysInViewportAfterResize": true,
   "noHorizontalOverflow": true,
   "pageErrors": []

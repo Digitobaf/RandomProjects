@@ -22,7 +22,7 @@ with sync_playwright() as p:
     assert in_window(600,500) and in_window(400,240)
     assert not in_window(300,600) and not in_window(760,720) and not in_window(240,250)
     page.locator('#bell').click();assert page.locator('#slip-popup').evaluate('n=>n.open')
-    before=page.locator('#slip-popup').bounding_box();handle=page.locator('#slip-handle').bounding_box()
+    before=page.locator('#slip-popup').bounding_box();handle=page.locator('#slip-popup').bounding_box()
     page.mouse.move(handle['x']+70,handle['y']+10);page.mouse.down();page.mouse.move(handle['x']-70,handle['y']+65,steps=6);page.mouse.up()
     after=page.locator('#slip-popup').bounding_box();assert abs(after['x']-before['x'])>60
     page.keyboard.press('Escape');assert not page.locator('#slip-popup').evaluate('n=>n.open')
@@ -49,10 +49,20 @@ with sync_playwright() as p:
     page.locator('#title-input').fill(patron['title']);page.locator('#title-input').press('Enter')
     page.locator('#card-input').fill(patron['card']);page.locator('#card-input').press('Enter')
     page.locator('#decision-input').fill('DENIED')
-    assert not page.locator('.terminal').evaluate('n=>n.classList.contains("is-expanded")')
-    # No additional Enter is needed to reach the physical stamp on mobile.
-    page.locator('#stamp').click();page.wait_for_function('()=>PennyLibrary.getState().index===2 && PennyLibrary.getState().stage!=="served"')
+    assert page.locator('#stamp').is_disabled()
+    page.locator('#decision-input').press('Enter')
+    page.wait_for_function('()=>PennyLibrary.getState().index===2 && PennyLibrary.getState().stage!=="served"')
     assert page.evaluate('PennyLibrary.totals().pennies')==1
+    # Approval still returns to the physical stamp without another Enter.
+    page.locator('#close-slip').click();page.locator('#monitor-open').click()
+    patron=page.evaluate('PennyLibrary.getState().deck[2]')
+    page.locator('#title-input').fill(patron['title']);page.locator('#title-input').press('Enter')
+    page.locator('#card-input').fill(patron['card']);page.locator('#card-input').press('Enter')
+    page.locator('#decision-input').fill('APPROVED')
+    assert not page.locator('.terminal').evaluate('n=>n.classList.contains("is-expanded")')
+    page.locator('#stamp').click()
+    page.wait_for_function('()=>PennyLibrary.getState().index===3 && PennyLibrary.getState().stage!=="served"')
+    assert page.evaluate('PennyLibrary.totals().pennies')==2
     for width,height in [(320,740),(640,360),(1200,900)]:
         page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(60)
         r=page.locator('#slip-popup').bounding_box()
@@ -64,6 +74,6 @@ with sync_playwright() as p:
     assert not errors,errors
     context.close();browser.close()
 assert hashlib.sha256(booth.read_bytes()).hexdigest()==expected_hash
-report={'boothSha256':expected_hash,'original1192x1320ImageUntouched':True,'originalAspectRatio':True,'windowClipPreservesForegroundMonitorAndBell':True,'floatingSlipIsNonModalAndDraggable':True,'slipCloseEscapeAndReopenBell':True,'typingWorksWithSlipOpen':True,'physicalBrassStampWorks':True,'smallScreenTerminalExpansion':True,'mobileReadyDecisionReturnsToPhysicalStampWithoutExtraEnter':True,'popupStaysInViewportAfterResize':True,'noHorizontalOverflow':True,'pageErrors':errors}
+report={'boothSha256':expected_hash,'original1192x1320ImageUntouched':True,'originalAspectRatio':True,'windowClipPreservesForegroundMonitorAndBell':True,'floatingSlipIsNonModalAndDraggable':True,'slipCloseEscapeAndReopenBell':True,'typingWorksWithSlipOpen':True,'physicalBrassStampWorks':True,'smallScreenTerminalExpansion':True,'mobileApprovalReturnsToPhysicalStampWithoutExtraEnter':True,'mobileDenialUsesEnterWithoutStamp':True,'popupStaysInViewportAfterResize':True,'noHorizontalOverflow':True,'pageErrors':errors}
 (root/'review/booth-verification.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))

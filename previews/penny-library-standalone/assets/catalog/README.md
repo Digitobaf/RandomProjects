@@ -1,6 +1,6 @@
 # Literary catalog source
 
-These are clean title/author CSVs prepared for The Penny Library. They are not activated in the game yet.
+These are clean title/author CSVs prepared for The Penny Library. The 2012 edition is activated for new requests through the local `assets/real-books.js` file.
 
 - `literary-canon-all-editions.csv`: 1,318 distinct title/author pairs across the source editions.
 - `literary-canon-2012.csv`: the 1,001 entries marked as included in the 2012 edition.
@@ -11,6 +11,6 @@ This is mainly a literary-fiction reading canon. It is a curated selection, not 
 
 Only titles and authors are included in the CSVs. Changes are limited to trimming surrounding whitespace and normalizing Unicode to NFC. Original punctuation and accents remain. No descriptions or book text are included. There are no missing titles/authors and no duplicate title/author pairs. Some distinct works share a title: an eventual import must retain author/work identity rather than silently merging these works by title.
 
-The raw source SHA-256 and retrieval date are in `catalog-provenance.json`. Editing the CSV does not currently change the game's existing fictional catalog. `assets/data.js` remains the active editable catalog until this real-book selection is chosen for import.
+The raw source SHA-256 and retrieval date are in `catalog-provenance.json`. `assets/real-books.js` contains the active new-request title/author records. Edit that plain JavaScript data file to change the runtime catalog. The original fictional titles in `assets/data.js` remain accepted as compatibility entries for saved requests; editable availability and card rules also remain in that file.
 
 For a broader fiction/nonfiction ranking, [The Greatest Books](https://thegreatestbooks.org/) aggregates best-of lists (759 lists shown when checked on 2026-12-13). It is a useful discovery source; this handoff does not redistribute its ranked database.

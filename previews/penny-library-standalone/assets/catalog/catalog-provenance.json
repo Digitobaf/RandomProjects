@@ -10,5 +10,7 @@
   "duplicateTitleAuthorPairs": 0,
   "titlesWithMultipleAuthors": 1,
   "selectionIsRanked": false,
-  "activeInGame": false
+  "activeInGame": true,
+  "activeEdition": "2012",
+  "runtimeFile": "assets/real-books.js"
 }

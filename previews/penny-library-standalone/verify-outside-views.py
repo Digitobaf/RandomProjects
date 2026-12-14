@@ -31,7 +31,7 @@ with sync_playwright() as p:
         patron=page.evaluate('PennyLibrary.getState().deck[PennyLibrary.getState().index]')
         page.locator('#title-input').fill(patron['title']);page.locator('#title-input').press('Enter')
         page.locator('#card-input').fill(patron['card']);page.locator('#card-input').press('Enter')
-        page.locator('#decision-input').fill('DENIED');page.locator('#stamp').click()
+        page.locator('#decision-input').fill('APPROVED');page.locator('#stamp').click()
     page.wait_for_selector('#summary:not([hidden])')
     assert page.locator('.window').get_attribute('data-time-of-day')=='Evening'
     page.reload();page.wait_for_selector('.library[data-ready="true"]')
@@ -51,6 +51,6 @@ with sync_playwright() as p:
     page.locator('.window').screenshot(path=str(root/'review/outside-morning.png'))
     assert not errors,errors
     context.close();browser.close()
-report={'sourcePngBytesUnchanged':True,'patronPhases':seen,'progressFollowsPatronsNotElapsedTime':True,'reloadKeepsPhase':True,'summaryStaysEvening':True,'newDayStartsMorning':True,'decodeBeforeCrossfade':True,'normalMotionCrossfadeSeconds':1.2,'reducedMotionImmediate':True,'mobileHasNoHorizontalOverflow':True,'pageErrors':errors}
+report={'sourcePngBytesUnchanged':True,'approvalPhases':seen,'progressFollowsApprovalsNotElapsedTime':True,'reloadKeepsPhase':True,'summaryStaysEvening':True,'newDayStartsMorning':True,'decodeBeforeCrossfade':True,'normalMotionCrossfadeSeconds':1.2,'reducedMotionImmediate':True,'mobileHasNoHorizontalOverflow':True,'pageErrors':errors}
 (root/'review/outside-views.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))

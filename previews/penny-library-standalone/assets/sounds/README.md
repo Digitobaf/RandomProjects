@@ -1,10 +1,9 @@
-# Your sound files go here
+# The Penny Library sounds
 
-Set their paths in ../config.js. The three slots are:
+Configure all paths and volume in `../config.js`.
 
-- key: a short, quiet typing click
-- stamp: a wooden/rubber stamp thunk
-- penny: a coin clink as the penny drops into the tin
+- `deeper.mp3`: original supplied stamp sound.
+- `bell_short.mp3`: original supplied bell sound.
+- `denied/`: six original supplied denial clips. Their timestamp order is retained in the configuration and wraps after the sixth clip.
 
-MP3, WAV and OGG work in current browsers. null keeps the synthesized placeholder.
-There is no background music or network audio dependency.
+Typing and penny sounds remain quiet synthesized placeholders until custom files are supplied. Supplied recordings are used without trimming or processing. Each denial consumes the next track even when sound is muted, keeping the sequence tied to decisions. Playback position in that sequence persists across days and reloads.
