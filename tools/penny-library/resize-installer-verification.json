@@ -1,4 +1,6 @@
 {
+  "workingResizeFixAlsoUpgrades": true,
+  "actualExtractedWindowLiftZipInstalledSuccessfully": true,
   "actualExtractedFixZipCommandInstalledSuccessfully": true,
   "activeServedCopyMatchAndMismatchDetected": true,
   "previousResizeReleaseAlsoUpgradesOffline": true,
