@@ -14,3 +14,5 @@ Only titles and authors are included in the CSVs. Changes are limited to trimmin
 The raw source SHA-256 and retrieval date are in `catalog-provenance.json`. `assets/real-books.js` contains the active new-request title/author records. Edit that plain JavaScript data file to change the runtime catalog. The original fictional titles in `assets/data.js` remain accepted as compatibility entries for saved requests; editable availability and card rules also remain in that file.
 
 For a broader fiction/nonfiction ranking, [The Greatest Books](https://thegreatestbooks.org/) aggregates best-of lists (759 lists shown when checked on 2026-12-13). It is a useful discovery source; this handoff does not redistribute its ranked database.
+
+The active missing-book pool now contains 334 titles outside the 2012 collection: 80 previously editable selections and 254 distinct works from this all-editions CSV. `missing-pool-provenance.json` records the added works and their authors. These remain outside the lending catalog. Together with the 1,001 active catalog titles, they form a 1,335-title persistent draw cycle; requests are not reused before that cycle is exhausted.

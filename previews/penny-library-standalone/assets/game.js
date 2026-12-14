@@ -2,14 +2,15 @@
 const C=window.PENNY_LIBRARY_CONFIG,D=window.PENNY_LIBRARY_DATA,$=s=>document.querySelector(s),clone=v=>JSON.parse(JSON.stringify(v));
 if(!C||!D?.cardNumbers?.length||!C.art.patrons?.length){$('#work-status').textContent='The library lists could not load.';return;}
 const target=C.approvalsPerDay??C.patronsPerDay??10;
-const catalog=(window.PENNY_LIBRARY_BOOKS?.length?window.PENNY_LIBRARY_BOOKS:D.bookTitles.map(title=>({title,author:D.bookAuthors?.[title]||''})));
+if(!Array.isArray(window.PENNY_LIBRARY_BOOKS)||!window.PENNY_LIBRARY_BOOKS.length){$('#work-status').textContent='The book catalog could not load. Please refresh the library.';return;}
+const catalog=window.PENNY_LIBRARY_BOOKS;
 const titleKey=t=>String(t??'').normalize('NFC').replace(/[‘’＇]/g,"'").replace(/[“”＂]/g,'"');
 const books=new Set([...catalog.map(b=>b.title),...(D.bookTitles||[])]),checked=new Set((D.checkedOutTitles||[]).map(titleKey)),cards=new Set(D.cardNumbers),expired=new Set(D.expiredCards||[]);
 const bookKeys=new Set([...books].map(titleKey));
-let renewedCards=new Set();
+let renewedCards=new Set(),dailyExpiredCards=new Set();
 const authorOf=t=>D.bookAuthors?.[t]??catalog.find(b=>titleKey(b.title)===titleKey(t))?.author??'';
 const bookStatus=t=>!bookKeys.has(titleKey(t))?'NOT IN CATALOG':checked.has(titleKey(t))?'CHECKED OUT':'AVAILABLE';
-const cardStatus=n=>!cards.has(n)?'NOT VALID':expired.has(n)&&!renewedCards.has(n)?'EXPIRED':'VALID';
+const cardStatus=n=>!cards.has(n)?'NOT VALID':(dailyExpiredCards.has(n)||expired.has(n)&&!renewedCards.has(n))?'EXPIRED':'VALID';
 const correctDecision=p=>bookStatus(p.title)==='AVAILABLE'&&cardStatus(p.card)==='VALID'?'APPROVED':'DENIED';
 function random(seed){return()=>{let t=seed+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 function hash(text){let h=2166136261;for(const ch of String(text))h=Math.imul(h^ch.codePointAt(0),16777619);return h>>>0;}
@@ -17,19 +18,29 @@ function shuffle(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(
 const pick=(a,r)=>a[Math.floor(r()*a.length)];
 const characters=C.art.patrons.map((src,art)=>{const filename=decodeURIComponent(src.split('/').pop()).replace(/\.[^.]+$/,'');const id=filename.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return{id,src,art,name:D.patronNames[art]||filename,...C.patronLayout?.[id]};});
 const characterById=new Map(characters.map(p=>[p.id,p]));
-function requestFor(person,r,book=pick(catalog,r),card=pick(D.cardNumbers,r),intro=false,blocked=new Set()){
- if(blocked.has(titleKey(book.title))){const pool=catalog.filter(b=>!blocked.has(titleKey(b.title)));if(pool.length)book=pick(pool,r);}
- let title=book.title,sourceTitle=title,kind='ordinary';
- const outside=(D.unknownTitles||[]).filter(t=>!bookKeys.has(titleKey(t))&&!blocked.has(titleKey(t)));
- if(!intro){if(r()<(C.notInCatalogProbability??.25)&&outside.length){title=pick(outside,r);sourceTitle='';kind='unknown';}else if(r()<(C.typoProbability??.1)&&title.length>4){const at=1+Math.floor(r()*(title.length-2));title=title.slice(0,at)+title.slice(at+1);kind='misspelling';while(bookKeys.has(titleKey(title)))title+='?';}}
- if(intro){book=pick(catalog.filter(b=>bookStatus(b.title)==='AVAILABLE'&&!blocked.has(titleKey(b.title))),r);title=sourceTitle=book.title;card=pick(D.cardNumbers.filter(n=>cardStatus(n)==='VALID'),r);}
+const outsideTitles=[...new Map((D.unknownTitles||[]).filter(t=>!bookKeys.has(titleKey(t))).map(t=>[titleKey(t),t])).values()];
+const drawTitleKeys=new Set([...catalog.map(b=>titleKey(b.title)),...outsideTitles.map(titleKey)]);
+function restoreTitlePool(saved){const used=new Set((Array.isArray(saved?.used)?saved.used:[]).filter(k=>typeof k==='string').map(titleKey));used.cycle=Number.isSafeInteger(saved?.cycle)&&saved.cycle>0?saved.cycle:1;return used;}
+function snapshotTitlePool(used){return{version:1,cycle:used.cycle||1,used:[...used]};}
+function requestFor(person,r,book=pick(catalog,r),card=pick(D.cardNumbers,r),intro=false,used=restoreTitlePool(),pending=new Set(),forceAvailable=false,outsideChance=C.notInCatalogProbability??.25){
+ let remainingKnown=catalog.filter(b=>!used.has(titleKey(b.title))),remainingOutside=outsideTitles.filter(t=>!used.has(titleKey(t)));
+ if(!remainingKnown.length&&!remainingOutside.length){used.clear();used.cycle=(used.cycle||1)+1;remainingKnown=catalog;remainingOutside=outsideTitles;}
+ let known=remainingKnown.filter(b=>!pending.has(titleKey(b.title))),outside=remainingOutside.filter(t=>!pending.has(titleKey(t)));
+ const available=known.filter(b=>bookStatus(b.title)==='AVAILABLE'),force=forceAvailable&&available.length>0,otherKnown=known.filter(b=>bookStatus(b.title)!=='AVAILABLE');
+ if(force){known=available;outside=[];}else if(available.length<=Math.ceil((remainingKnown.length+remainingOutside.length)/target)&&(otherKnown.length||outside.length))known=otherKnown;
+ const chooseOutside=outside.length&&(!known.length||!intro&&r()<outsideChance);
+ let title,sourceTitle='',kind='ordinary';
+ if(chooseOutside){title=pick(outside,r);kind='unknown';}
+ else{if(!known.some(b=>titleKey(b.title)===titleKey(book.title)))book=pick(known,r);if(intro){const available=known.filter(b=>bookStatus(b.title)==='AVAILABLE');if(available.length)book=pick(available,r);card=pick(D.cardNumbers.filter(n=>cardStatus(n)==='VALID'),r);}title=sourceTitle=book.title;if(!intro&&!force&&r()<(C.typoProbability??.1)&&title.length>4){const at=1+Math.floor(r()*(title.length-2));title=title.slice(0,at)+title.slice(at+1);kind='misspelling';while(bookKeys.has(titleKey(title)))title+='?';}}
  const author=r()<(C.authorProbability??.5)?authorOf(sourceTitle):'';
- return{name:person.name,patronId:person.id,art:person.art,title,correctTitle:kind==='misspelling'?sourceTitle:'',card,author,kind,slipSeed:Math.floor(r()*0xffffffff),greeting:pick(D.greetings?.length?D.greetings:['Hello. May I borrow this?'],r)};
+ return{name:person.name,patronId:person.id,art:person.art,title,correctTitle:kind==='misspelling'?sourceTitle:'',titleCycle:used.cycle||1,dailyRenewalCandidate:Boolean(force),card,author,kind,slipSeed:Math.floor(r()*0xffffffff),greeting:pick(D.greetings?.length?D.greetings:['Hello. May I borrow this?'],r)};
 }
 const requestTitleKey=p=>titleKey(p.correctTitle||p.title);
-function makeDay(day,seed,previousPatronId='',recentTitleKeys=[]){const r=random(seed),people=shuffle(characters,r),titles=shuffle(catalog,r),numbers=shuffle(D.cardNumbers,r);if(people[0]?.id===previousPatronId&&people.length>1)[people[0],people[1]]=[people[1],people[0]];const blocked=new Set(recentTitleKeys);return Array.from({length:target},(_,i)=>{const p=requestFor(people[i%people.length],r,titles[i%titles.length],numbers[i%numbers.length],day===1&&i===0,blocked);blocked.add(requestTitleKey(p));return p;});}
+function makeDay(day,seed,previousPatronId='',used=restoreTitlePool()){const r=random(seed),people=shuffle(characters,r),titles=shuffle(catalog,r),numbers=shuffle(D.cardNumbers,r);if(people[0]?.id===previousPatronId&&people.length>1)[people[0],people[1]]=[people[1],people[0]];const pending=new Set();let renewalPlanned=false;return Array.from({length:target},(_,i)=>{const intro=day===1&&i===0,p=requestFor(people[i%people.length],r,titles[i%titles.length],numbers[i%numbers.length],intro,used,pending,!renewalPlanned&&!intro,Math.min(1,(C.notInCatalogProbability??.25)*target/Math.max(1,target-1)));renewalPlanned||=p.dailyRenewalCandidate;used.add(requestTitleKey(p));pending.add(requestTitleKey(p));return p;});}
 const seed=()=>Math.floor(Math.random()*0xffffffff);
-function fresh(day=1,sound=true,denialCursor=0,renewalCursor=0,renewed=[],confirmCursor=0,previousPatronId='',recentTitleKeys=[]){const deck=makeDay(day,seed(),previousPatronId,recentTitleKeys);return{version:3,day,previousPatronId,requestPolicyVersion:1,recentTitleKeys:[...new Set([...recentTitleKeys,...deck.map(requestTitleKey)])].slice(-120),deck,index:0,results:[],checks:{title:false,card:false},draft:{title:'',card:'',decision:'',renewName:''},stage:'waiting',sound,denialCursor,renewalCursor,confirmCursor,renewalSound:null,renewedCards:[...renewed],renewals:[],completed:false};}
+function fresh(day=1,sound=true,denialCursor=0,renewalCursor=0,renewed=[],confirmCursor=0,previousPatronId='',priorTitlePool=null){const used=restoreTitlePool(priorTitlePool),deck=makeDay(day,seed(),previousPatronId,used);const renewalIndex=deck.findIndex(p=>p.dailyRenewalCandidate),dailyRenewal=renewalIndex<0?null:dailyRenewalFor(deck,renewalIndex,day);return{version:3,day,previousPatronId,dailyRenewal,requestPolicyVersion:2,requestTitlePool:snapshotTitlePool(used),recentTitleKeys:[...used].slice(-120),deck,index:0,results:[],checks:{title:false,card:false},draft:{title:'',card:'',decision:'',renewName:''},stage:'waiting',sound,denialCursor,renewalCursor,confirmCursor,renewalSound:null,renewedCards:[...renewed],renewals:[],completed:false};}
+function dailyRenewalFor(deck,index,day){const pool=(D.expiredCards||[]).filter(n=>cards.has(n)),card=pool.length?pool[(day-1)%pool.length]:deck[index].card;deck[index].card=card;return{requestIndex:index,patronId:deck[index].patronId,card,done:false};}
+function syncDailyRenewal(){dailyExpiredCards=new Set(state.dailyRenewal&&!state.dailyRenewal.done?[state.dailyRenewal.card]:[]);}
 let state;
 try{const saved=JSON.parse(localStorage.getItem(C.storageKey));if([1,2,3].includes(saved?.version)&&Number.isInteger(saved.day)&&saved.day>0&&Array.isArray(saved.deck)&&saved.deck.length&&saved.deck.every(p=>p&&typeof p.name==='string'&&typeof p.title==='string'&&typeof p.card==='string')&&Array.isArray(saved.results)&&saved.results.length<=saved.deck.length&&saved.results.every((r,i)=>r.index===i&&['APPROVED','DENIED'].includes(r.decision)&&typeof r.correct==='boolean'))state=saved;}catch{}
 state=state||fresh();
@@ -39,7 +50,7 @@ state.denialCursor=Number.isSafeInteger(state.denialCursor)&&state.denialCursor>
 state.confirmCursor=Number.isSafeInteger(state.confirmCursor)&&state.confirmCursor>=0?state.confirmCursor:0;
 state.renewalCursor=Number.isSafeInteger(state.renewalCursor)&&state.renewalCursor>=0?state.renewalCursor:0;
 state.renewedCards=Array.isArray(state.renewedCards)?state.renewedCards.filter(n=>typeof n==='string'&&cards.has(n)):[];
-renewedCards=new Set(state.renewedCards);state.renewals=Array.isArray(state.renewals)?state.renewals:[];
+renewedCards=new Set(state.renewedCards);syncDailyRenewal();state.renewals=Array.isArray(state.renewals)?state.renewals:[];
 state.checks=state.checks||{title:false,card:false};state.draft={title:'',card:'',decision:'',renewName:'',...state.draft};state.sound=state.sound!==false;
 if(state.stage==='served'){state.checks={title:false,card:false};state.draft={title:'',card:'',decision:'',renewName:''};state.stage='waiting';}
 if(state.stage==='renewing'){state.stage='decision';state.draft.decision='';}
@@ -55,19 +66,22 @@ if(state.completed)state.stage='summary';else if(state.stage==='summary')state.s
   if(!Object.hasOwn(p,'author'))p.author=random(hash('author:'+p.slipSeed))()<(C.authorProbability??.5)?authorOf(p.title):'';
  }
 }
-state.recentTitleKeys=Array.isArray(state.recentTitleKeys)?state.recentTitleKeys.filter(k=>typeof k==='string').slice(-120):[];
-if(state.requestPolicyVersion!==1&&!state.completed){const start=state.index+(state.stage==='waiting'?0:1),today=new Set(state.deck.slice(0,start).map(requestTitleKey));for(const p of state.deck.slice(start)){if(today.has(requestTitleKey(p))){const replacement=requestFor(characterById.get(p.patronId)||characters[0],random((p.slipSeed+101)>>>0),undefined,p.card,false,new Set([...state.recentTitleKeys,...today]));for(const key of ['title','correctTitle','author','kind'])p[key]=replacement[key];}today.add(requestTitleKey(p));}}state.requestPolicyVersion=1;
-state.recentTitleKeys=[...new Set([...state.recentTitleKeys,...state.deck.map(requestTitleKey)])].slice(-120);
+// Preserve all known used titles. Older saves seed the pool from their retained history.
+const loadedTitlePool=restoreTitlePool(state.requestTitlePool||{used:state.recentTitleKeys});
+for(const p of state.deck){if(p.kind==='misspelling'&&!p.correctTitle)p.correctTitle=correctionFor(p);if(!Number.isSafeInteger(p.titleCycle))p.titleCycle=loadedTitlePool.cycle;if(p.titleCycle===loadedTitlePool.cycle)loadedTitlePool.add(requestTitleKey(p));}
+if(state.requestPolicyVersion!==2&&!state.completed){const start=state.index+(state.stage==='waiting'?0:1),today=new Set(state.deck.slice(0,start).map(requestTitleKey));for(const p of state.deck.slice(start)){if(today.has(requestTitleKey(p))){const replacement=requestFor(characterById.get(p.patronId)||characters[0],random((p.slipSeed+101)>>>0),undefined,p.card,false,loadedTitlePool,today);for(const key of ['title','correctTitle','author','kind','titleCycle'])p[key]=replacement[key];loadedTitlePool.add(requestTitleKey(p));}today.add(requestTitleKey(p));}}
+state.requestPolicyVersion=2;state.requestTitlePool=snapshotTitlePool(loadedTitlePool);state.recentTitleKeys=[...loadedTitlePool].slice(-120);
 const approved=()=>state.results.filter(r=>r.decision==='APPROVED').length;
 function ensureWaiting(){
- if(state.completed)return;
- const blocked=new Set([...state.recentTitleKeys,...state.deck.map(requestTitleKey)]);
- while(state.deck.length-state.results.length<target-approved()){
-  const r=random(hash(state.day+':'+state.deck[0].slipSeed+':'+state.deck.length)),used=new Set(state.deck.map(p=>p.patronId));
-  const unused=characters.filter(p=>!used.has(p.id)),pool=unused.length?unused:characters.filter(p=>p.id!==state.deck.at(-1).patronId);
-  const request=requestFor(pick(pool.length?pool:characters,r),r,undefined,undefined,false,blocked);state.deck.push(request);blocked.add(requestTitleKey(request));
+ const usedTitles=restoreTitlePool(state.requestTitlePool);for(const p of state.deck)if(p.titleCycle===usedTitles.cycle)usedTitles.add(requestTitleKey(p));
+ if(!state.completed)while(state.deck.length-state.results.length<target-approved()){
+  const r=random(hash(state.day+':'+state.deck[0].slipSeed+':'+state.deck.length)),usedPeople=new Set(state.deck.map(p=>p.patronId));
+  const unused=characters.filter(p=>!usedPeople.has(p.id)),people=unused.length?unused:characters.filter(p=>p.id!==state.deck.at(-1).patronId);
+  const request=requestFor(pick(people.length?people:characters,r),r,undefined,undefined,false,usedTitles,new Set(state.deck.slice(state.index).map(requestTitleKey)));state.deck.push(request);usedTitles.add(requestTitleKey(request));
  }
- state.recentTitleKeys=[...new Set([...state.recentTitleKeys,...state.deck.map(requestTitleKey)])].slice(-120);
+ if(!state.completed&&!state.dailyRenewal&&!state.renewals.length){const start=Math.max(state.results.length,state.index+(state.stage==='waiting'?0:1)),index=state.deck.findIndex((p,i)=>i>=start&&bookStatus(p.title)==='AVAILABLE');if(index>=0)state.dailyRenewal=dailyRenewalFor(state.deck,index,state.day);}
+ syncDailyRenewal();
+ state.requestTitlePool=snapshotTitlePool(usedTitles);state.recentTitleKeys=[...usedTitles].slice(-120);
 }
 ensureWaiting();
 let busy=false,storageFailed=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -190,7 +204,7 @@ $('#renew-name-form').addEventListener('submit',e=>{e.preventDefault();if(busy||
 function renewCard(){
  if(busy||state.stage!=='renew-name'||!needsRenewal()||renewName.value!==current().name)return;
  const p=current(),record={requestIndex:state.index,patronId:p.patronId,name:p.name,card:p.card,soundIndex:state.renewalSound?.requestIndex===state.index?state.renewalSound.soundIndex:null};
- state.renewals.push(record);renewedCards.add(p.card);state.renewedCards=[...renewedCards];state.renewalSound=null;state.stage='decision';state.draft.decision='';decision.value='';persist();render(false);$('#work-status').textContent='Card renewed. Type APPROVED and stamp the slip.';focusField();
+ state.renewals.push(record);renewedCards.add(p.card);if(state.dailyRenewal?.card===p.card){state.dailyRenewal.done=true;state.dailyRenewal.renewedByRequestIndex=state.index;}syncDailyRenewal();state.renewedCards=[...renewedCards];state.renewalSound=null;state.stage='decision';state.draft.decision='';decision.value='';persist();render(false);$('#work-status').textContent='Card renewed. Type APPROVED and stamp the slip.';focusField();
 }
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function clearLoanBook(){for(const animation of loanBook.getAnimations())animation.cancel();loanBook.setAttribute('hidden','');loanBook.dataset.phase='';loanBook.removeAttribute('style');$('.booth-stage').insertBefore(loanBook,$('.terminal-foreground'));}
@@ -214,10 +228,10 @@ async function serve(choice){if(busy||state.stage!=='ready'||!readyChoice(choice
  }finally{state.index=state.results.length;state.checks={title:false,card:false};state.draft={title:'',card:'',decision:'',renewName:''};state.stage=state.completed?'summary':'waiting';busy=false;ensureWaiting();persist();render(false);if(state.completed&&document.hasFocus())$('#new-day').focus({preventScroll:true});}
 }
 stamp.addEventListener('click',()=>{if(!stamp.disabled)serve('APPROVED');});
-$('#new-day').addEventListener('click',()=>{if(!state.completed)return;const lastPatron=state.deck[state.results.at(-1)?.index??state.index-1],previousPatronId=lastPatron?.patronId||characters.find(p=>p.name===lastPatron?.name)?.id||'';state=fresh(state.day+1,state.sound,state.denialCursor,state.renewalCursor,state.renewedCards,state.confirmCursor,previousPatronId,state.recentTitleKeys);persist();render(true);});
+$('#new-day').addEventListener('click',()=>{if(!state.completed)return;const lastPatron=state.deck[state.results.at(-1)?.index??state.index-1],previousPatronId=lastPatron?.patronId||characters.find(p=>p.name===lastPatron?.name)?.id||'';state=fresh(state.day+1,state.sound,state.denialCursor,state.renewalCursor,state.renewedCards,state.confirmCursor,previousPatronId,state.requestTitlePool);syncDailyRenewal();persist();render(true);});
 $('#sound').addEventListener('click',()=>{state.sound=!state.sound;if(state.sound)sounds.unlock();else sounds.mute();persist();$('#sound').textContent=state.sound?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',String(state.sound));});
 addEventListener('focus',()=>{if(document.activeElement===document.body)focusField();});
-window.PennyLibrary=Object.freeze({getState:()=>clone(state),getCharacters:()=>clone(characters),getHandwritingProfile:id=>clone(handwriting(id)),generateDay:(day,seed)=>clone(makeDay(day,seed)),lookupBook:bookStatus,lookupCard:cardStatus,totals:()=>clone(totals())});
+window.PennyLibrary=Object.freeze({getCatalogInfo:()=>({catalogTitles:catalog.length,missingBookTitles:outsideTitles.length,totalTitles:drawTitleKeys.size,cycle:state.requestTitlePool.cycle,drawnInCycle:state.requestTitlePool.used.filter(k=>drawTitleKeys.has(k)).length}),getState:()=>clone(state),getCharacters:()=>clone(characters),getHandwritingProfile:id=>clone(handwriting(id)),generateDay:(day,seed)=>clone(makeDay(day,seed)),lookupBook:bookStatus,lookupCard:cardStatus,totals:()=>clone(totals())});
 persist();const ready=()=>{render(true);$('.library').dataset.ready='true';};
 Promise.allSettled([sounds.ready,bookReady,...(C.handwritingFonts||['PennyHand']).map(f=>document.fonts.load('36px '+f)),approvalArt.decode().catch(()=>{})]).then(ready);
 })();

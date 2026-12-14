@@ -1,0 +1,37 @@
+{
+  "catalogDistinctTitles": 1001,
+  "outsideDistinctTitles": 334,
+  "totalDistinctTitles": 1335,
+  "requestsGenerated": 4100,
+  "completeCyclesWithoutRepeats": 3,
+  "serializationReloads": 136,
+  "perCycle": [
+    {
+      "cycle": 1,
+      "distinctTitles": 1335,
+      "known": 1001,
+      "unknown": 334
+    },
+    {
+      "cycle": 2,
+      "distinctTitles": 1335,
+      "known": 1001,
+      "unknown": 334
+    },
+    {
+      "cycle": 3,
+      "distinctTitles": 1335,
+      "known": 1001,
+      "unknown": 334
+    },
+    {
+      "cycle": 4,
+      "distinctTitles": 95,
+      "known": 72,
+      "unknown": 23
+    }
+  ],
+  "dayBoundaryPatronRulePreserved": true,
+  "guaranteedRenewalCandidateOnEveryGeneratedDay": true,
+  "typoUsesOriginalTitleIdentity": true
+}

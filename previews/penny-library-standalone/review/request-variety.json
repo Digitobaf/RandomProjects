@@ -12,9 +12,9 @@
   "generatedRequests": {
     "unique": true,
     "count": 5000,
-    "unknown": 1270,
-    "rate": 0.254,
-    "missingPool": 80,
+    "unknown": 1299,
+    "rate": 0.2598,
+    "missingPool": 334,
     "catalog": 1001
   },
   "pageErrors": []
