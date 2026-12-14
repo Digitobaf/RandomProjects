@@ -3,7 +3,6 @@
 window.PENNY_LIBRARY_CONFIG = {
   art: {
     booth: "assets/art/booth-original/tamp (4).png",
-    radio: "assets/art/radio/radio.png",
     windowScene: "assets/art/outside/evening.png", // Fallback for a single fixed view.
     // These progress with approvals, not elapsed time. Keep this order.
     // The legacy early-morning/evening filenames were inverted at import; source files stay unchanged.
@@ -40,6 +39,12 @@ window.PENNY_LIBRARY_CONFIG = {
           "assets/art/patrons-original/Character Sprites/Veronica Teasley.png",
           "assets/art/patrons-original/Character Sprites/Winnie Hansard.png"
     ],
+    // Transparent book cutouts, in row order: left then right, top to bottom.
+    loanBooks: {
+      src: "assets/art/loan-books/book-cutouts.png",
+      size: [1671, 941],
+      frames: [[16,28,807,158],[846,29,812,157],[13,217,810,161],[847,218,810,157],[17,407,805,138],[848,407,811,138],[15,578,807,143],[846,579,812,141],[13,754,811,154],[849,752,808,159]]
+    },
     counter: "assets/art/counter.svg",
     terminalFrame: "assets/art/terminal-frame.svg",
     slipPaper: "assets/art/card-revised/card.png",
@@ -407,6 +412,11 @@ window.PENNY_LIBRARY_CONFIG = {
       "key": null,
       "stamp": "assets/sounds/deeper.mp3",
       "bell": "assets/sounds/bell_short.mp3",
+      "confirm": [
+        "assets/sounds/confirm/ElevenLabs_2026-12-14T02_14_21_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb0_se85_m2.mp3",
+        "assets/sounds/confirm/ElevenLabs_2026-12-14T02_15_28_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb0_se85_m2.mp3",
+        "assets/sounds/confirm/ElevenLabs_2026-12-14T02_16_00_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb0_se85_m2.mp3"
+],
       "renew": [
                 "assets/sounds/renew/renew 1.mp3",
                 "assets/sounds/renew/renew 2.mp3",
@@ -427,6 +437,8 @@ window.PENNY_LIBRARY_CONFIG = {
   approvalsPerDay: 10,
   patronDistanceScale: 1.12,
   authorProbability: 0.5,
+  notInCatalogProbability: 0.25,
+  typoProbability: 0.1,
   handwritingFonts: ["PennyHand", "PennyCaveat", "PennyPatrick", "PennyHandlee", "PennyIndie", "PennyShadows"],
   storageKey: "thePennyLibrary.standalone.v1"
 };

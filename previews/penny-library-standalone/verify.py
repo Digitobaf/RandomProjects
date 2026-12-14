@@ -3,11 +3,14 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json,shutil,math,urllib.parse
 root=Path(__file__).resolve().parent;url='http://127.0.0.1:3000/The-Penny-Library.html?v=3';errors=[]
-def ready(pg):pg.wait_for_selector('.library[data-ready="true"]')
+def ready(pg):
+    pg.wait_for_selector('.library[data-ready="true"]')
+    if pg.evaluate('!['+'"waiting","summary"'+'].includes(PennyLibrary.getState().stage)'):pg.wait_for_function('()=>document.querySelector("#slip-popup").open')
 def wait(pg,s,timeout=12000):pg.wait_for_function('()=>('+s+')',timeout=timeout)
 def state(pg):return pg.evaluate('PennyLibrary.getState()')
 def arrive(pg):
-    if state(pg)['stage']=='waiting':pg.locator('#bell').click()
+    if state(pg)['stage']=='waiting':
+        pg.locator('#bell').click();pg.wait_for_function('()=>document.querySelector("#slip-popup").open')
     return pg.evaluate('PennyLibrary.getState().deck[PennyLibrary.getState().index]')
 def idle(pg):
     wait(pg,'PennyLibrary.getState().stage!=="served"')
@@ -121,14 +124,14 @@ with sync_playwright() as p:
     idle(pg);assert pg.evaluate('window.__oscillators')==0 and not pg.evaluate('Object.hasOwn(PENNY_LIBRARY_CONFIG.sounds,"penny")')
     audio=pg.evaluate('window.__buffers');assert any(.4<a['duration']<.9 and a['playing'] and a['ended'] for a in audio)
     pg.screenshot(path=str(root/'review/round3-waiting.png'),full_page=True)
-    pg.wait_for_timeout(250);idle(pg);pg.locator('#bell').click();assert state(pg)['index']==1 and pg.locator('#slip-popup').evaluate('n=>n.open')
+    pg.wait_for_timeout(250);idle(pg);pg.locator('#bell').click();pg.wait_for_function('()=>document.querySelector("#slip-popup").open');assert state(pg)['index']==1 and pg.locator('#slip-popup').evaluate('n=>n.open')
     pg.wait_for_function('()=>document.querySelector("#patron-art").complete');pg.wait_for_timeout(700);pg.screenshot(path=str(root/'review/round3-current.png'),full_page=True)
     ctx.close()
     # Mobile renewal, approval and a bell-controlled next patron.
     ctx=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce');pg=ctx.new_page();pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto(url);ready(pg)
     s=make_fixture(pg);s['deck'][0]['card']='004892';install(pg,s);arrive(pg);pg.locator('#close-slip').click();pg.locator('#monitor-open').click()
     p,_=lookup(pg);renew(pg,p);pg.locator('#decision-input').fill('APPROVED');assert not pg.locator('.terminal').evaluate('n=>n.classList.contains("is-expanded")');pg.locator('#stamp').click();idle(pg)
-    pg.locator('#bell').click();assert pg.locator('#slip-popup').evaluate('n=>n.open')
+    pg.locator('#bell').click();pg.wait_for_function('()=>document.querySelector("#slip-popup").open');assert pg.locator('#slip-popup').evaluate('n=>n.open')
     for w,h in [(320,740),(640,360),(390,844)]:
         pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(60);r=pg.locator('#slip-popup').bounding_box();assert r['x']>=0 and r['x']+r['width']<=w+1 and r['y']>=0 and r['y']+r['height']<=h+1;assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
     ctx.close();b.close()
