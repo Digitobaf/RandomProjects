@@ -8,7 +8,7 @@ vm.createContext(context);
 for(const file of ['config.js','data.js','real-books.js'])vm.runInContext(fs.readFileSync(path.join(root,'assets',file),'utf8'),context);
 const source=fs.readFileSync(path.join(root,'assets/game.js'),'utf8');
 // Exercise the production generator in isolation, before browser/audio setup.
-vm.runInContext(source.replace('let state;','window.poolTest={makeDay,requestFor,characters,random,restoreTitlePool,snapshotTitlePool,requestTitleKey,drawTitleKeys};return;let state;'),context);
+vm.runInContext(source.replace('let state;','window.poolTest={makeDay,requestFor,characters,random,restoreTitlePool,snapshotTitlePool,requestTitleKey,drawTitleKeys,bookStatus};return;let state;'),context);
 const api=context.window.poolTest,canonical=s=>s.normalize('NFC').replace(/[‘’＇]/g,"'").replace(/[“”＂]/g,'"');
 const main=new Set(context.window.PENNY_LIBRARY_BOOKS.map(b=>canonical(b.title))),outside=new Set(context.window.PENNY_LIBRARY_DATA.unknownTitles.map(canonical));
 assert.equal(main.size,1001);assert.equal(outside.size,334);assert.equal([...outside].filter(t=>main.has(t)).length,0);assert.equal(api.drawTitleKeys.size,1335);
@@ -22,5 +22,13 @@ assert.equal(renewalPositions.size,10);
 for(const cycle of [1,2,3]){assert.equal(cycles.get(cycle).size,1335);assert.deepEqual(byKind.get(cycle),{known:1001,unknown:334});}
 // A typo and its correction count as one book; card/person identity is unchanged.
 assert.equal(api.requestTitleKey({title:'The Hous on Briar Lane',correctTitle:'The House on Briar Lane'}),'The House on Briar Lane');
-const report={catalogDistinctTitles:1001,outsideDistinctTitles:334,totalDistinctTitles:1335,requestsGenerated:requests,completeCyclesWithoutRepeats:3,serializationReloads:serializedReloads,perCycle:[...cycles].map(([cycle,seen])=>({cycle,distinctTitles:seen.size,...byKind.get(cycle)})),dayBoundaryPatronRulePreserved:true,guaranteedRenewalCandidateOnEveryGeneratedDay:true,renewalPositions:[...renewalPositions].sort((a,b)=>a-b),titleCyclesStayInPresentationOrder:true,typoUsesOriginalTitleIdentity:true};
+let fairPool=api.restoreTitlePool(),patronHistory={},previousPatron='';
+for(let day=1;day<=400;day++){
+ const deck=api.makeDay(day,day*93,previousPatron,fairPool,patronHistory);
+ assert(deck.some(p=>p.dailyRenewalCandidate),`Fair rotation lost renewal on day ${day}`);
+ assert.notEqual(deck[0].patronId,previousPatron);assert.equal(new Set(deck.map(p=>p.patronId)).size,10);
+ for(const p of deck){const unavailable=api.bookStatus(p.correctTitle||p.title)!=='AVAILABLE';if(patronHistory[p.patronId]?.needsAvailable)assert.equal(api.bookStatus(p.title),'AVAILABLE',`Next visit still has an unavailable or misspelled title for ${p.name}`);assert(!(patronHistory[p.patronId]?.needsAvailable&&unavailable),`Back-to-back unavailable books for ${p.name}`);patronHistory[p.patronId]={needsAvailable:unavailable};}
+ previousPatron=deck.at(-1).patronId;
+}
+const report={catalogDistinctTitles:1001,outsideDistinctTitles:334,totalDistinctTitles:1335,requestsGenerated:requests,fairPatronRotationDays:400,noConsecutiveUnavailableBooksForPatron:true,dailyRenewalSurvivesFairRotation:true,completeCyclesWithoutRepeats:3,serializationReloads:serializedReloads,perCycle:[...cycles].map(([cycle,seen])=>({cycle,distinctTitles:seen.size,...byKind.get(cycle)})),dayBoundaryPatronRulePreserved:true,guaranteedRenewalCandidateOnEveryGeneratedDay:true,renewalPositions:[...renewalPositions].sort((a,b)=>a-b),titleCyclesStayInPresentationOrder:true,typoUsesOriginalTitleIdentity:true};
 fs.writeFileSync(path.join(root,'review/title-pool.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

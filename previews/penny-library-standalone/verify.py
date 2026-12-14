@@ -44,11 +44,14 @@ def decide(pg,choice):
 def make_fixture(pg,sound=False):
     s=state(pg);s.update(version=3,day=3,index=0,results=[],checks={'title':False,'card':False},draft={'title':'','card':'','decision':'','renewName':''},stage='waiting',completed=False,sound=sound,denialCursor=0,renewalCursor=0,renewedCards=[],renewals=[],dailyRenewal={'done':True,'card':'','requestIndex':-1})
     s['deck']=pg.evaluate('PennyLibrary.generateDay(3,42)')
-    for i,p in enumerate(s['deck']):p.update(title='The House on Briar Lane',card='001427',author='',slipSeed=1000+i)
+    available=pg.evaluate('PENNY_LIBRARY_BOOKS.filter(b=>PennyLibrary.lookupBook(b.title)==="AVAILABLE").slice(0,9).map(b=>b.title)')
+    for i,p in enumerate(s['deck']):p.update(title='The House on Briar Lane' if i==0 else available[i-1],correctTitle='',kind='ordinary',card='001427',author='',slipSeed=1000+i)
+    s['requestTitlePool']={'version':1,'cycle':1,'used':[],'served':[]};s['patronLoanHistory']={};s['_resetTitleHistory']=True
     return s
 
 def install(pg,s):
-    pg.evaluate('(s)=>{localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(s));localStorage.setItem("unrelated-program","retain");}',s);pg.reload();ready(pg)
+    reset=s.pop('_resetTitleHistory',False)
+    pg.evaluate('(p)=>{if(p.reset)localStorage.removeItem(PENNY_LIBRARY_CONFIG.storageKey+".titleHistory.v1");localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(p.s));localStorage.setItem("unrelated-program","retain");}',{'s':s,'reset':reset});pg.reload();ready(pg)
 
 media_script='''window.__buffers=[];const originalStart=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){const row={duration:this.buffer?.duration,playing:true,ended:false};__buffers.push(row);this.addEventListener('ended',()=>row.ended=true,{once:true});return originalStart.apply(this,a);};window.__media=[];window.__oscillators=0;const oldPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...a){const r={src:this.src,playing:false,ended:false,rejected:false};__media.push(r);this.addEventListener('playing',()=>r.playing=true,{once:true});this.addEventListener('ended',()=>r.ended=true,{once:true});const p=oldPlay.apply(this,a);p?.catch(()=>r.rejected=true);return p;};const oldOsc=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(...a){__oscillators++;return oldOsc.apply(this,a);};'''
 with sync_playwright() as p:
@@ -59,7 +62,7 @@ with sync_playwright() as p:
     first=arrive(pg);pg.locator('#bell').click();assert state(pg)['index']==0 and state(pg)['deck'][0]['patronId']==first['patronId']
     assert pg.locator('#slip-popup').evaluate('n=>n.open')
     assert pg.locator('#title-input').evaluate('n=>getComputedStyle(n).outlineStyle')=='none'
-    s=make_fixture(pg);s['deck'][1].update(title='A Winter by the Sea',card='004892');s['deck'][2]['title']='Not In This Library';s['deck'][3]['card']='004892';s['deck'][4]['title']='A Winter by the Sea';install(pg,s)
+    s=make_fixture(pg);s['deck'][1].update(title='A Winter by the Sea',card='004892');s['deck'][2]['title']='Not In This Library';s['deck'][3]['card']='004892';s['deck'][4]['title']='The Sunday Baker';install(pg,s)
     # Approve once, then wait indefinitely for the bell before another request.
     decide(pg,'APPROVED');pose=state(pg)['results'][0]['stampPose'];assert pose['size']==360 and math.radians(4)<=abs(pose['angle'])<=math.radians(14)
     idle(pg);pg.wait_for_timeout(350);assert state(pg)['index']==1 and state(pg)['stage']=='waiting'

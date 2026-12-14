@@ -1,20 +1,15 @@
-# Literary catalog source
+# Literary catalog sources and active collection
 
-These are clean title/author CSVs prepared for The Penny Library. The 2012 edition is activated for new requests through the local `assets/real-books.js` file.
+The original CSVs are unchanged reference data: `literary-canon-2012.csv` contains 1,001 title/author records in the 2012 source edition, and `literary-canon-all-editions.csv` contains 1,318 pairs across editions. They are not an objective popularity ranking.
 
-- `literary-canon-all-editions.csv`: 1,318 distinct title/author pairs across the source editions.
-- `literary-canon-2012.csv`: the 1,001 entries marked as included in the 2012 edition.
+Source: [Temporal Communities — 1001 Books](https://github.com/temporal-communities/1001-books), compiled by Jonas Rohe, Viktor J. Illmer, Lisa Poggel and Frank Fischer from Peter Boxall’s reading-list editions. The metadata is CC0 1.0; the original license is in `CC0-1.0.txt`, and retrieval/checksum details remain in `catalog-provenance.json`.
 
-Source: [Temporal Communities — 1001 Books](https://github.com/temporal-communities/1001-books), compiled by Jonas Rohe, Viktor J. Illmer, Lisa Poggel and Frank Fischer. Their metadata project draws on Peter Boxall's *1001 Books You Must Read Before You Die*. The repository licenses its dataset under CC0 1.0; the original license is included as `CC0-1.0.txt`.
+The active collection is now editorial rather than the exact 2012 subset. `assets/real-books.js` has 1,001 lending titles. `assets/data.js` has 334 less familiar missing-book titles. The combined 1,335 title identities are unchanged, so catalog reclassification does not reset draw history. All 80 earlier nonfiction selections and familiar literary authors are protected in the lending collection. Source list positions break ties when choosing the remaining less familiar missing works. Familiarity is subjective; the lists are plain and editable.
 
-This is mainly a literary-fiction reading canon. It is a curated selection, not an objective importance ranking. Order is retained from the source and is not a rank. The all-editions file includes works added to or removed from different editions. The 2018 flag marks 1,003 rows in the source, so it is not presented here as an exact 1,001-book subset.
+`collection-balance.json` records promoted/demoted works, protected titles, checked-out titles and missing-work author metadata. Bibliographic author names for the original 80 nonfiction selections are manually curated; no publication date is invented where one was not already sourced. The original fictional compatibility titles remain accepted for older saved requests. They are not used as a small fallback draw catalog.
 
-Only titles and authors are included in the CSVs. Changes are limited to trimming surrounding whitespace and normalizing Unicode to NFC. Original punctuation and accents remain. No descriptions or book text are included. There are no missing titles/authors and no duplicate title/author pairs. Some distinct works share a title: an eventual import must retain author/work identity rather than silently merging these works by title.
+`missing-pool-provenance.json` documents the previous missing list and is retained as historical provenance; `collection-balance.json` defines the current list. The source CSVs and all original title/author identities are preserved.
 
-The raw source SHA-256 and retrieval date are in `catalog-provenance.json`. `assets/real-books.js` contains the active new-request title/author records. Edit that plain JavaScript data file to change the runtime catalog. The original fictional titles in `assets/data.js` remain accepted as compatibility entries for saved requests; editable availability and card rules also remain in that file.
+`publication-years-provenance.json` retains the work IDs and dates retrieved from Wikidata P577 on 2026-12-14. These use the earliest recorded publication date, which can reflect an edition or serialization; they have not all been independently verified. The known Thérèse Raquin later-edition discrepancy is corrected to the original 1867 publication. Dates follow their works when collections change; missing years remain blank. The provenance file records current active date coverage separately from its original retrieval scope.
 
-For a broader fiction/nonfiction ranking, [The Greatest Books](https://thegreatestbooks.org/) aggregates best-of lists (759 lists shown when checked on 2026-12-13). It is a useful discovery source; this handoff does not redistribute its ranked database.
-
-The active missing-book pool now contains 334 titles outside the 2012 collection: 80 previously editable selections and 254 distinct works from this all-editions CSV. `missing-pool-provenance.json` records the added works and their authors. These remain outside the lending catalog. Together with the 1,001 active catalog titles, they form a 1,335-title persistent draw cycle; requests are not reused before that cycle is exhausted.
-
-Publication years were added to 913 active records from the Wikidata work IDs on 2026-12-14. `publication-years-provenance.json` records each returned date, work ID and correction. These use the earliest recorded P577 date, which can reflect an edition or serialization and has not been independently checked for every work. The known Thérèse Raquin later-edition discrepancy is corrected to its original 1867 publication. The other 88 years remain blank rather than invented. Titles, authors, availability rules and the draw pool are unchanged.
+All metadata ships locally. There are no runtime catalog queries or AI requests.

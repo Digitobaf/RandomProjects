@@ -6400,5 +6400,8 @@
       "date": "1925-01-01T00:00:00Z",
       "year": "1925"
     }
-  ]
+  ],
+  "activeCollectionYearCount": 685,
+  "activeCollectionMissingYears": 316,
+  "scope": "Original date retrieval, preserved for both lending and missing works after reclassification"
 }

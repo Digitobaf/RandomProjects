@@ -1022,5 +1022,8 @@
       "title": "The Blind Assassin",
       "author": "Atwood, Margaret"
     }
-  ]
+  ],
+  "active": false,
+  "scope": "Historical missing list before the familiar-title rebalance",
+  "currentDefinition": "collection-balance.json"
 }

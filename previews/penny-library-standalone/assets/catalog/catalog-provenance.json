@@ -11,6 +11,8 @@
   "titlesWithMultipleAuthors": 1,
   "selectionIsRanked": false,
   "activeInGame": true,
-  "activeEdition": "2012",
-  "runtimeFile": "assets/real-books.js"
+  "activeEdition": null,
+  "runtimeFile": "assets/real-books.js",
+  "baseEdition": "2012",
+  "activeCollection": "Editorial familiar-title collection; see collection-balance.json"
 }
