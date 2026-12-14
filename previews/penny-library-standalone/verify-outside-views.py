@@ -16,6 +16,10 @@ with sync_playwright() as p:
     page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://127.0.0.1:3000/The-Penny-Library.html')
     page.wait_for_selector('.library[data-ready="true"]')
+    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False
+    for patron in saved['deck']:patron.update(title='The House on Briar Lane',card='001427')
+    page.evaluate('(s)=>localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(s))',saved);page.reload();page.wait_for_selector('.library[data-ready="true"]')
+    assert page.evaluate('PENNY_LIBRARY_CONFIG.art.windowScenes[0].src.endsWith("/evening.png")&&PENNY_LIBRARY_CONFIG.art.windowScenes[3].src.endsWith("/early-morning.png")')
     for i,phase in enumerate(phases):
         page.wait_for_function('(index)=>PennyLibrary.getState().index===index && PennyLibrary.getState().stage!=="served"',arg=i)
         page.wait_for_function('(phase)=>document.querySelector(".window").dataset.timeOfDay===phase',arg=phase)
@@ -28,6 +32,7 @@ with sync_playwright() as p:
         if i==0:
             page.wait_for_timeout(1300)
             assert page.locator('.window').get_attribute('data-time-of-day')=='Early morning'
+        page.locator('#bell').click()
         patron=page.evaluate('PennyLibrary.getState().deck[PennyLibrary.getState().index]')
         page.locator('#title-input').fill(patron['title']);page.locator('#title-input').press('Enter')
         page.locator('#card-input').fill(patron['card']);page.locator('#card-input').press('Enter')
@@ -45,12 +50,23 @@ with sync_playwright() as p:
     page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://127.0.0.1:3000/The-Penny-Library.html');page.wait_for_selector('.library[data-ready="true"]')
     page.wait_for_function('()=>document.querySelector(".window").dataset.timeOfDay==="Early morning"')
-    assert page.locator('.window-scene').first.evaluate('n=>getComputedStyle(n).transitionDuration')=='1.2s'
+    assert page.locator('.window-scene').first.evaluate('n=>getComputedStyle(n).transitionDuration')=='4s'
     page.wait_for_timeout(1250)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.locator('.window').screenshot(path=str(root/'review/outside-morning.png'))
+    # Move from morning to noon in normal motion; the outgoing image stays opaque.
+    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False;saved['index']=2
+    saved['results']=[{'index':i,'decision':'APPROVED','correct':True,'penny':1} for i in range(2)]
+    for patron in saved['deck']:patron.update(title='The House on Briar Lane',card='001427')
+    page.evaluate('(s)=>localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(s))',saved);page.reload();page.wait_for_selector('.library[data-ready="true"]')
+    page.locator('#bell').click();page.locator('#close-slip').click();page.locator('#monitor-open').click()
+    page.locator('#title-input').fill('The House on Briar Lane');page.locator('#title-input').press('Enter');page.locator('#card-input').fill('001427');page.locator('#card-input').press('Enter');page.locator('#decision-input').fill('APPROVED');page.locator('#stamp').click()
+    page.wait_for_function('()=>document.querySelector(".window").dataset.timeOfDay==="Noon"');page.wait_for_timeout(600)
+    opacities=page.locator('.window-scene').evaluate_all('ns=>ns.map(n=>Number(getComputedStyle(n).opacity))')
+    assert max(opacities)==1 and 0<min(opacities)<1,opacities
+
     assert not errors,errors
     context.close();browser.close()
-report={'sourcePngBytesUnchanged':True,'approvalPhases':seen,'progressFollowsApprovalsNotElapsedTime':True,'reloadKeepsPhase':True,'summaryStaysEvening':True,'newDayStartsMorning':True,'decodeBeforeCrossfade':True,'normalMotionCrossfadeSeconds':1.2,'reducedMotionImmediate':True,'mobileHasNoHorizontalOverflow':True,'pageErrors':errors}
+report={'sourcePngBytesUnchanged':True,'morningAndEveningImageAssignmentsCorrected':True,'approvalPhases':seen,'progressFollowsApprovalsNotElapsedTime':True,'reloadKeepsPhase':True,'summaryStaysEvening':True,'newDayStartsMorning':True,'decodeBeforeCrossfade':True,'outgoingImageStaysOpaqueDuringBlend':True,'normalMotionCrossfadeSeconds':4,'reducedMotionImmediate':True,'mobileHasNoHorizontalOverflow':True,'pageErrors':errors}
 (root/'review/outside-views.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))

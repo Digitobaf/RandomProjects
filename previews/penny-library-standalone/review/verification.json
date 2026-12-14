@@ -1,77 +1,31 @@
 {
-  "halfSizeSlipWidths": [
-    [
-      390,
-      175.5
-    ],
-    [
-      320,
-      144
-    ],
-    [
-      640,
-      198.95
-    ],
-    [
-      900,
-      270
-    ]
-  ],
-  "noSlipTitleBar": true,
-  "paperDragEscapeBellAndViewportBounds": true,
-  "noTypingBoxHighlightAndCaretRetained": true,
-  "sixLocalHandwritingFontsLoad": [
-    [
-      "PennyHand",
-      true
-    ],
-    [
-      "PennyCaveat",
-      true
-    ],
-    [
-      "PennyPatrick",
-      true
-    ],
-    [
-      "PennyHandlee",
-      true
-    ],
-    [
-      "PennyIndie",
-      true
-    ],
-    [
-      "PennyShadows",
-      true
-    ]
-  ],
-  "25StableDistinctHandwritingProfiles": true,
-  "realBookCount": 1001,
-  "authorLineSampling": {
-    "n": 2000,
-    "filled": 950,
-    "matching": true
-  },
-  "restrictedStatusRemoved": true,
-  "twoDenialsThenTenApprovals": {
+  "bellRequiredForInitialAndEveryNextVisitor": true,
+  "completedSlipAndPatronDisappear": true,
+  "waitingAndActiveDraftSurviveReload": true,
+  "ringingDuringRequestReopensSameSlip": true,
+  "checkedOutAndMissingBooksSkipCardEntry": true,
+  "expiredCardRequiresRenewAndExactPatronName": true,
+  "wrongRenewalNameDoesNotCommit": true,
+  "partialRenewalNameSurvivesReload": true,
+  "renewalChangesCardToValidWithoutLoanOrFee": true,
+  "renewedCardsAndSoundCursorPersistAcrossDays": true,
+  "threeRenewalFilesActuallyPlayAndWrap": true,
+  "reloadDuringRenewalSoundDoesNotReplayOrCommitCard": true,
+  "largerBlueStampOverlapsBox": true,
+  "noPennyPlinkWithCoinAnimationRetained": true,
+  "stampSoundRetained": true,
+  "closerPortraitsPreserveNativeAspectAndCounterBaseline": true,
+  "twoDenialsAndTenApprovals": {
     "served": 12,
     "approved": 10,
     "denied": 2,
-    "correct": 5,
+    "correct": 11,
     "pennies": 10
   },
-  "denialsAddReplacementsAndNeverStamp": true,
-  "wrongApprovalsStillCollectAndCountTowardTen": true,
-  "tenRandomBlueStampAnglesInsideBox": true,
-  "stampAndBellFilesActuallyPlay": true,
-  "sixDenialFilesPlayInOrderAndWrap": true,
-  "denialCursorPersistsAcrossDaysAndReloads": true,
-  "muteCancelsVoiceWithoutReplay": true,
-  "reloadCannotDuplicateDecisionOrPenny": true,
-  "legacyDraftAndCompletedDayPreserved": true,
-  "normalStampAndCoinAnimation": true,
+  "wrongApprovalStillCollectsPenny": true,
+  "mobileRenewalAndBellFlow": true,
+  "viewportBounds": true,
+  "legacyDraftAndCommittedFeePreserved": true,
   "unrelatedStorageRetained": true,
-  "pageErrors": [],
-  "26DenialsExtendQueueBeyondRosterAndReloadCorrectly": true
+  "pageErrors": []
 }

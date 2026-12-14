@@ -12,7 +12,11 @@ with sync_playwright() as p:
     page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://127.0.0.1:3000/The-Penny-Library.html');page.wait_for_selector('.library[data-ready="true"]')
     page.wait_for_function('()=>document.querySelector(".window").dataset.timeOfDay')
-    assert page.locator('.booth-image').evaluate('n=>n.complete&&n.naturalWidth===1192&&n.naturalHeight===1320')
+    saved=page.evaluate('PennyLibrary.getState()');saved['sound']=False
+    for patron in saved['deck']:patron.update(title='The House on Briar Lane',card='001427')
+    page.evaluate('(s)=>localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(s))',saved);page.reload();page.wait_for_selector('.library[data-ready="true"]')
+    assert page.locator('.booth-image').first.evaluate('n=>n.complete&&n.naturalWidth===1192&&n.naturalHeight===1320')
+    page.locator('#bell').click()
     assert page.locator('#slip-popup').evaluate('n=>n.open&&!n.matches(":modal")')
     stage=page.locator('.booth-stage').bounding_box()
     assert abs(stage['width']/stage['height']-1192/1320)<.001
@@ -38,6 +42,8 @@ with sync_playwright() as p:
     page.locator('#stamp').click()
     page.wait_for_function('()=>PennyLibrary.getState().index===1 && PennyLibrary.getState().stage!=="served"')
     assert page.evaluate('PennyLibrary.totals().pennies')==1
+    assert not page.locator('#slip-popup').evaluate('n=>n.open')
+    page.locator('#bell').click()
     # Popup stays reachable when the browser becomes narrow.
     page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(100)
     r=page.locator('#slip-popup').bounding_box()
@@ -53,6 +59,7 @@ with sync_playwright() as p:
     page.locator('#decision-input').press('Enter')
     page.wait_for_function('()=>PennyLibrary.getState().index===2 && PennyLibrary.getState().stage!=="served"')
     assert page.evaluate('PennyLibrary.totals().pennies')==1
+    page.locator('#bell').click()
     # Approval still returns to the physical stamp without another Enter.
     page.locator('#close-slip').click();page.locator('#monitor-open').click()
     patron=page.evaluate('PennyLibrary.getState().deck[2]')
@@ -63,6 +70,7 @@ with sync_playwright() as p:
     page.locator('#stamp').click()
     page.wait_for_function('()=>PennyLibrary.getState().index===3 && PennyLibrary.getState().stage!=="served"')
     assert page.evaluate('PennyLibrary.totals().pennies')==2
+    page.locator('#bell').click()
     for width,height in [(320,740),(640,360),(1200,900)]:
         page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(60)
         r=page.locator('#slip-popup').bounding_box()

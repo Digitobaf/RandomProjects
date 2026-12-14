@@ -34,7 +34,7 @@ with sync_playwright() as p:
     page.evaluate('(s)=>{localStorage.setItem(PENNY_LIBRARY_CONFIG.storageKey,JSON.stringify(s));localStorage.setItem("other-program-retained","yes");}',fixture)
     page.reload();page.wait_for_selector('.library[data-ready="true"]')
     upgraded=page.evaluate('PennyLibrary.getState()')
-    assert upgraded['index']==1 and upgraded['draft']==fixture['draft'] and upgraded['results']==fixture['results']
+    assert upgraded['index']==1 and all(upgraded['draft'][k]==v for k,v in fixture['draft'].items()) and upgraded['results']==fixture['results']
     assert upgraded['deck'][0]['name']=='Historical visitor'
     assert upgraded['checks']==fixture['checks'] and page.locator('#card-input').input_value()=='001'
     assert len({p['patronId'] for p in upgraded['deck'][1:]})==9

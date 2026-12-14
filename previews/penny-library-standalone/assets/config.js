@@ -3,13 +3,15 @@
 window.PENNY_LIBRARY_CONFIG = {
   art: {
     booth: "assets/art/booth-original/tamp (4).png",
-    windowScene: "assets/art/outside/early-morning.png", // Fallback for a single fixed view.
-    // These progress with patrons served, not elapsed time. Keep this order.
+    radio: "assets/art/radio/radio.png",
+    windowScene: "assets/art/outside/evening.png", // Fallback for a single fixed view.
+    // These progress with approvals, not elapsed time. Keep this order.
+    // The legacy early-morning/evening filenames were inverted at import; source files stay unchanged.
     windowScenes: [
-      { name: "Early morning", src: "assets/art/outside/early-morning.png" },
+      { name: "Early morning", src: "assets/art/outside/evening.png" },
       { name: "Noon", src: "assets/art/outside/noon.png" },
       { name: "Late afternoon", src: "assets/art/outside/late-afternoon.png" },
-      { name: "Evening", src: "assets/art/outside/evening.png" }
+      { name: "Evening", src: "assets/art/outside/early-morning.png" }
     ],
     patrons: [
           "assets/art/patrons-original/Character Sprites/Abigail Lovell.png",
@@ -40,7 +42,7 @@ window.PENNY_LIBRARY_CONFIG = {
     ],
     counter: "assets/art/counter.svg",
     terminalFrame: "assets/art/terminal-frame.svg",
-    slipPaper: "assets/art/slip-original/card.png",
+    slipPaper: "assets/art/card-revised/card.png",
     stamp: "assets/art/stamp.svg",
     approvalInk: "assets/art/approval-original/Approved.png",
     penny: "assets/art/penny.svg",
@@ -404,8 +406,12 @@ window.PENNY_LIBRARY_CONFIG = {
   sounds: {
       "key": null,
       "stamp": "assets/sounds/deeper.mp3",
-      "penny": null,
       "bell": "assets/sounds/bell_short.mp3",
+      "renew": [
+                "assets/sounds/renew/renew 1.mp3",
+                "assets/sounds/renew/renew 2.mp3",
+                "assets/sounds/renew/renew 3.mp3"
+      ],
       "denied": [
           "assets/sounds/denied/ElevenLabs_2026-12-13T23_35_09_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
           "assets/sounds/denied/ElevenLabs_2026-12-13T23_35_38_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3",
@@ -415,8 +421,11 @@ window.PENNY_LIBRARY_CONFIG = {
           "assets/sounds/denied/ElevenLabs_2026-12-13T23_38_22_Amelia - Enthusiastic and Expressive_pvc_sp100_s50_sb4_se61_m2.mp3"
       ]
   },
+  // Skip only the quiet lead-in in the supplied stamp recording; the file stays unchanged.
+  soundOffsets: { stamp: 0.055 },
   volume: 0.45,
   approvalsPerDay: 10,
+  patronDistanceScale: 1.12,
   authorProbability: 0.5,
   handwritingFonts: ["PennyHand", "PennyCaveat", "PennyPatrick", "PennyHandlee", "PennyIndie", "PennyShadows"],
   storageKey: "thePennyLibrary.standalone.v1"

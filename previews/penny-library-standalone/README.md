@@ -10,12 +10,14 @@ The Cloud browser blocks file URLs by administrator policy, so the verified rout
 
 ## Play
 
-A patron brings a floating request card. Drag the paper itself to move it; close it with × or Escape. The brass bell rings and reopens the card. **Request slip** also reopens it. The paper is half its previous width and height and has no title bar.
+Ring the pictured brass bell to bring the next patron and a floating request card. After each fulfilled request the patron and card leave, and the window waits for the next bell. Drag the paper itself to move it; close it with × or Escape. During an active request, the bell reopens the same card without skipping the patron. **Request slip** also reopens it. The paper is half its previous width and height and has no title bar.
 
-Type the title exactly as written and press Enter. Type the card number, including leading zeroes, and press Enter. The terminal then accepts:
+Type the title exactly as written and press Enter. If it is **NOT IN CATALOG** or **CHECKED OUT**, the terminal skips the card check and goes straight to the register. Otherwise, type the card number, including leading zeroes, and press Enter. The terminal then accepts:
 
-- **APPROVED:** click the pictured brass stamp. The supplied blue approval seal lands at a random angle inside the card's stamp box, accompanied by `deeper.mp3`. A penny is collected.
+- **APPROVED:** click the pictured brass stamp. The larger supplied blue approval seal lands at a random angle and can overlap the printed stamp box, accompanied by `deeper.mp3`. A penny is collected with its animation and no extra plink.
 - **DENIED:** press Enter. The next supplied denial clip plays, the patron leaves, and a replacement joins the day's queue. The paper receives no denial stamp and no penny is collected.
+
+For an **EXPIRED** card, type **RENEW** and Enter, then type the patron’s exact full name and Enter. The next supplied renewal recording starts immediately after **RENEW + Enter**, while you type the name. Completing the correct full name makes the card **VALID**, without replaying the recording. Then type **APPROVED** and stamp as usual. Renewing alone does not add a loan, penny or approval. You can still decline before renewing.
 
 The day ends after **ten approvals**, including incorrect approvals. Denials do not consume the ten approval slots: two denials followed by ten approvals means twelve visitors. The summary shows actual visitors served, correct decisions and pennies collected. A wrong decision changes only the correctness count; there are no deadlines, punishment, upgrades or shop.
 
@@ -35,11 +37,11 @@ Each patron has a consistent handwriting profile based on their identity: one of
 
 ## Booth and portraits
 
-The supplied booth PNG is unchanged at `assets/art/booth-original/tamp (4).png`, with its original proportions and object placements. The four supplied outside views remain unchanged in `assets/art/outside/`. A fitted vector opening puts scenery and patrons behind the foreground monitor and bell.
+The supplied booth PNG is unchanged at `assets/art/booth-original/tamp (4).png`, with its original proportions and object placements. The four supplied outside views remain unchanged in `assets/art/outside/`. The original import had morning/evening filenames inverted; the config now assigns the daylight morning image first and the dark lamplit image last without renaming or editing any source image. A fitted vector opening puts scenery and patrons behind the foreground monitor and bell. The supplied wooden radio is a separate transparent image on the right ledge, behind the lamp and pull chain; a fitted foreground display clip preserves that depth without editing the booth PNG.
 
-The view progresses with approvals, not elapsed time: 0–2 approvals is early morning, 3–4 noon, 5–7 late afternoon, and 8–10 evening. Denials hold the current time of day. The next day starts in early morning. Views crossfade once loaded; reduced motion makes the change immediate.
+The view progresses with approvals, not elapsed time: 0–2 approvals is early morning, 3–4 noon, 5–7 late afternoon, and 8–10 evening. Denials hold the current time of day. The next day starts in early morning. Views blend over four seconds once loaded, with the outgoing scene kept opaque so the transition does not darken; reduced motion makes the change immediate.
 
-The first 25 original named customer PNGs are in `assets/art/patrons-original/Character Sprites/`. Names are paired with their portraits, with individual visible heights in `assets/config.js → patronLayout`. Transparent padding is accounted for, original aspect ratios remain, and visible lower edges meet the counter. Children have lower eye lines and adults vary too. `review/patron-height-review.html` compares all 25 in the same booth.
+The first 25 original named customer PNGs are in `assets/art/patrons-original/Character Sprites/`. Names are paired with their portraits, with individual visible heights in `assets/config.js → patronLayout`. Transparent padding is accounted for, original aspect ratios remain, and visible lower edges meet the counter. Patrons are framed 12% closer to the window while children retain lower eye lines and adults vary too. `review/patron-height-review.html` compares all 25 in the same booth.
 
 The roster is shuffled without repeats until everyone has been used. If many denials require more visitors than the roster contains, characters become available again. Future batches can be appended to the artwork and name lists. Existing drafts, completed decisions and totals survive the artwork upgrade.
 
@@ -47,16 +49,16 @@ Alex Foster's opaque RGB source uses a fitted SVG display clip; the original dra
 
 ## Artwork and audio settings
 
-All runtime image and audio filenames are in **assets/config.js**. `art.slipPaper` points to the original 1182 × 802 `card.png`; handwriting uses matching logical coordinates. `art.approvalInk` points to the supplied 1254 × 1254 `Approved.png`. Printed labels, borders, ornaments and the blue seal are the original artwork.
+All runtime image and audio filenames are in **assets/config.js**. `art.slipPaper` points to the revised 1536 × 1024 transparent loan card at `assets/art/card-revised/card.png`; its wood background is removed. The four handwriting fields match the new printed name, card, title and optional author lines. No signature is drawn. The older card remains in the assets folder. `art.approvalInk` points to the supplied 1254 × 1254 `Approved.png`. The card preserves its printed design and the blue approval seal remains the original supplied artwork. `art.radio` points to the transparent radio cutout; its position and foreground lamp clip are in the standalone HTML.
 
-The sound slots are `key`, `stamp`, `penny`, `bell`, and the ordered `denied` array. Typing and pennies use quiet synthesized sounds until files are supplied. The six original denial MP3s play in timestamp order, wrap to the first clip, and retain their place across reloads and new days. Muting stops active voices and does not queue them for later. The volume setting applies to all sound.
+The sound slots are `key`, `stamp`, `bell`, and the ordered `denied` and `renew` arrays. The bell, stamp and three renewal clips are decoded before play so their sounds start directly on the click or RENEW submission. The stamp has no animation pause before its sound or ink. `soundOffsets.stamp` skips the supplied recording’s 55 ms quiet lead-in without modifying the MP3. Typing uses a quiet synthesized key click until a file is supplied. The coin is silent. The three original renewal MP3s cycle independently, wrapping after the third, and retain their place across reloads and days. The six original denial MP3s play in timestamp order, wrap to the first clip, and retain their place across reloads and new days. Muting stops active voices and does not queue them for later. The volume setting applies to all sound.
 
 `approvalsPerDay` sets the approval target; `authorProbability` defaults to 0.5. Handwriting families are listed in `handwritingFonts`. Original placeholder files and inactive artwork slots are retained.
 
 ## Saving and verification
 
-Progress remains under `thePennyLibrary.standalone.v1`. Its data format is migrated in place for the approval target and replacement queue. Partly typed titles/cards, old completed days, recorded decisions, pennies and sound preferences are retained. Decisions and randomized stamp poses are saved before presentation; reloading during a stamp, voice or coin cannot record the same decision twice.
+Progress remains under `thePennyLibrary.standalone.v1`. Its data format is migrated in place for the approval target, bell queue and card renewals. Renewed card numbers remain valid across visits, reloads and new days. Partial renewal names and both sound cursors are saved; reloading during the renewal sound retains the typed-name step and does not replay the recording. The card becomes valid only after the full name is entered. Partly typed titles/cards, old completed days, recorded decisions, pennies and sound preferences are retained. Decisions and randomized stamp poses are saved before presentation; reloading during a stamp, voice or coin cannot record the same decision twice. It resumes at the empty window awaiting the bell.
 
-Run `python verify.py` with the standalone server on port 3000 for the full rules, media and layout checks. Additional checks are `verify-patrons.py`, `verify-booth.py`, and `verify-outside-views.py`. Reports are in `review/`; test browser contexts are separate from the user's browser data.
+Run `python verify.py` with the standalone server on port 3000 for the full rules, media and layout checks. Additional checks are `verify-patrons.py`, `verify-booth.py`, `verify-outside-views.py`, and `verify-audio-timing.py`. Reports are in `review/`; test browser contexts are separate from the user's browser data.
 
 Casey's main HTML, other programs, shared loader, desktop menus, server and storage have not been changed. Hooking this standalone program into Casey still requires the user's approval.

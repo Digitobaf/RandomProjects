@@ -1,13 +1,6 @@
 {
   "sourcePngBytesUnchanged": true,
-  "reloadKeepsPhase": true,
-  "summaryStaysEvening": true,
-  "newDayStartsMorning": true,
-  "decodeBeforeCrossfade": true,
-  "normalMotionCrossfadeSeconds": 1.2,
-  "reducedMotionImmediate": true,
-  "mobileHasNoHorizontalOverflow": true,
-  "pageErrors": [],
+  "morningAndEveningImageAssignmentsCorrected": true,
   "approvalPhases": [
     "Early morning",
     "Early morning",
@@ -20,5 +13,14 @@
     "Evening",
     "Evening"
   ],
-  "progressFollowsApprovalsNotElapsedTime": true
+  "progressFollowsApprovalsNotElapsedTime": true,
+  "reloadKeepsPhase": true,
+  "summaryStaysEvening": true,
+  "newDayStartsMorning": true,
+  "decodeBeforeCrossfade": true,
+  "outgoingImageStaysOpaqueDuringBlend": true,
+  "normalMotionCrossfadeSeconds": 4,
+  "reducedMotionImmediate": true,
+  "mobileHasNoHorizontalOverflow": true,
+  "pageErrors": []
 }
