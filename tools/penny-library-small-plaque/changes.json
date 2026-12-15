@@ -52,8 +52,8 @@
     {
       "target": "assets/apps/penny-library/assets/returns-station.js",
       "before": "view.append(image);",
-      "after": "view.append(image);\n const plaque=new Image();plaque.className='penny-small-plaque';plaque.alt='';plaque.src=new URL('art/returns-plaque/71e9cf2de5edef09c13b6f77.webp',script.src).href;view.append(plaque);\n const ns='http://www.w3.org/2000/svg',originalSign=document.createElementNS(ns,'svg');originalSign.id='penny-returns-original-sign';originalSign.setAttribute('viewBox','45 454 402 76');originalSign.setAttribute('preserveAspectRatio','none');originalSign.setAttribute('aria-hidden','true');originalSign.innerHTML='<defs><clipPath id=\"penny-original-sign-cutout\"><rect x=\"45\" y=\"454\" width=\"402\" height=\"76\" rx=\"38\"/></clipPath></defs><image width=\"1192\" height=\"1320\" clip-path=\"url(#penny-original-sign-cutout)\"/>';originalSign.querySelector('image').setAttribute('href',sceneUrl);view.append(originalSign);",
-      "finalAfter": "view.append(image);\n const plaque=new Image();plaque.className='penny-small-plaque';plaque.alt='';plaque.src=new URL('art/returns-plaque/71e9cf2de5edef09c13b6f77.webp',script.src).href;view.append(plaque);\n const ns='http://www.w3.org/2000/svg',originalSign=document.createElementNS(ns,'svg');originalSign.id='penny-returns-original-sign';originalSign.setAttribute('viewBox','45 454 402 76');originalSign.setAttribute('preserveAspectRatio','none');originalSign.setAttribute('aria-hidden','true');originalSign.innerHTML='<defs><clipPath id=\"penny-original-sign-cutout\"><rect x=\"45\" y=\"454\" width=\"402\" height=\"76\" rx=\"38\"/></clipPath></defs><image width=\"1192\" height=\"1320\" clip-path=\"url(#penny-original-sign-cutout)\"/>';originalSign.querySelector('image').setAttribute('href',sceneUrl);view.append(originalSign);"
+      "after": "view.append(image);\n const plaque=new Image();plaque.className='penny-small-plaque';plaque.alt='';plaque.src=new URL('art/returns-plaque/9c1dec8a3f09769bb598b77b.webp',script.src).href;view.append(plaque);\n const ns='http://www.w3.org/2000/svg',originalSign=document.createElementNS(ns,'svg');originalSign.id='penny-returns-original-sign';originalSign.setAttribute('viewBox','45 454 402 76');originalSign.setAttribute('preserveAspectRatio','none');originalSign.setAttribute('aria-hidden','true');originalSign.innerHTML='<defs><clipPath id=\"penny-original-sign-cutout\"><rect x=\"45\" y=\"454\" width=\"402\" height=\"76\" rx=\"38\"/></clipPath></defs><image width=\"1192\" height=\"1320\" clip-path=\"url(#penny-original-sign-cutout)\"/>';originalSign.querySelector('image').setAttribute('href',sceneUrl);view.append(originalSign);",
+      "finalAfter": "view.append(image);\n const plaque=new Image();plaque.className='penny-small-plaque';plaque.alt='';plaque.src=new URL('art/returns-plaque/9c1dec8a3f09769bb598b77b.webp',script.src).href;view.append(plaque);\n const ns='http://www.w3.org/2000/svg',originalSign=document.createElementNS(ns,'svg');originalSign.id='penny-returns-original-sign';originalSign.setAttribute('viewBox','45 454 402 76');originalSign.setAttribute('preserveAspectRatio','none');originalSign.setAttribute('aria-hidden','true');originalSign.innerHTML='<defs><clipPath id=\"penny-original-sign-cutout\"><rect x=\"45\" y=\"454\" width=\"402\" height=\"76\" rx=\"38\"/></clipPath></defs><image width=\"1192\" height=\"1320\" clip-path=\"url(#penny-original-sign-cutout)\"/>';originalSign.querySelector('image').setAttribute('href',sceneUrl);view.append(originalSign);"
     },
     {
       "target": "assets/apps/penny-library/assets/returns-station.js",
@@ -76,9 +76,9 @@
   ],
   "assets": [
     {
-      "path": "assets/apps/penny-library/assets/art/returns-plaque/71e9cf2de5edef09c13b6f77.webp",
-      "bytes": 480340,
-      "sha256": "71e9cf2de5edef09c13b6f77f40f40ecd3e62e592ad841fbeac095818a72f249",
+      "path": "assets/apps/penny-library/assets/art/returns-plaque/9c1dec8a3f09769bb598b77b.webp",
+      "bytes": 432078,
+      "sha256": "9c1dec8a3f09769bb598b77b4a01eaebdb5c392356f75bf610918a3ea41f7507",
       "mime": "image/webp"
     }
   ]

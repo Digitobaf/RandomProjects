@@ -31,7 +31,7 @@
       "path": "assets/apps/penny-library/assets/returns-station.js",
       "payload": "updates/penny-library-returns/returns-station.js",
       "bytes": 18942,
-      "sha256": "648c68beedc5cd53d6a9e13dc787077d06a3b040b4335991e3391bf2f26bb1e4",
+      "sha256": "837a8bfd4b053fe8e6a37daaa5168a0c14b8f63fdc0cdf6c3848369020ca9885",
       "mime": "application/javascript",
       "previousSha256s": [
         "f7077793a3ded6c9610f80b9b75f33d7172b21f89cc38584aef717fcd0e7cb5e",
@@ -75,9 +75,9 @@
       "mime": "audio/mpeg"
     },
     {
-      "path": "assets/apps/penny-library/assets/art/returns-plaque/71e9cf2de5edef09c13b6f77.webp",
-      "bytes": 480340,
-      "sha256": "71e9cf2de5edef09c13b6f77f40f40ecd3e62e592ad841fbeac095818a72f249",
+      "path": "assets/apps/penny-library/assets/art/returns-plaque/9c1dec8a3f09769bb598b77b.webp",
+      "bytes": 432078,
+      "sha256": "9c1dec8a3f09769bb598b77b4a01eaebdb5c392356f75bf610918a3ea41f7507",
       "mime": "image/webp"
     }
   ]
