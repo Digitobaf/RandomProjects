@@ -7,17 +7,19 @@ const kitRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..')
 const target='assets/apps/penny-library/assets/config.js';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 export function findCasey(start){for(let p=path.resolve(start),i=0;i<6;i++){if(fs.existsSync(path.join(p,target)))return p;const up=path.dirname(p);if(up===p)break;p=up;}const usual=path.join(os.homedir(),'Documents',"Casey's Room");if(fs.existsSync(path.join(usual,target)))return usual;throw Error("Extract into your existing Casey's Room folder. No files changed.");}
-export function install(root,{payloadRoot=kitRoot,failAfterWrites=Infinity}={}){
+export function install(root,{payloadRoot=kitRoot,failAfterWrites=Infinity,dryRun=false}={}){
  const spec=JSON.parse(fs.readFileSync(path.join(payloadRoot,'updates/penny-library-more-closing/manifest.json'),'utf8'));
- if(spec.version!==1||spec.target!==target||spec.assets?.length!==5)throw Error('Incomplete closing audio update. No files changed.');
+ if(spec.version!==2||spec.target!==target||spec.assets?.length!==5)throw Error('Incomplete closing audio update. No files changed.');
  const file=path.join(root,target),before=fs.readFileSync(file),text=before.toString('utf8');
  const matches=[...text.matchAll(/"closing"\s*:\s*\{[^{}]*?"variants"\s*:\s*(\[[\s\S]*?\])/g)];
  if(matches.length!==1)throw Error('Unrecognized closing sound configuration. No files changed.');
  const match=matches[0],array=match[1],existing=JSON.parse(array);
  if(!Array.isArray(existing)||!existing.length||existing.some(x=>typeof x!=='string'||!x))throw Error('Invalid closing variant list. No files changed.');
- const add=spec.assets.map(r=>r.path.replace('assets/apps/penny-library/','')).filter(p=>!existing.includes(p));
- const eol=text.includes('\r\n')?'\r\n':'\n',tail=array.match(/\s*\]$/)[0],head=array.slice(0,-tail.length);
- const updated=add.length?head+','+eol+add.map(p=>'          '+JSON.stringify(p)).join(','+eol)+tail:array;
+ const newest=spec.assets.map(r=>r.path.replace('assets/apps/penny-library/',''));
+ const add=newest.filter(p=>!existing.includes(p)),older=existing.filter(p=>!newest.includes(p)),ordered=[];
+ for(let i=0;i<Math.max(newest.length,older.length);i++){if(i<newest.length)ordered.push(newest[i]);if(i<older.length)ordered.push(older[i]);}
+ const eol=text.includes('\r\n')?'\r\n':'\n';
+ const updated=JSON.stringify(ordered)===JSON.stringify(existing)?array:'['+eol+ordered.map(p=>'          '+JSON.stringify(p)).join(','+eol)+eol+'        ]';
  const start=match.index+match[0].length-array.length,after=Buffer.from(text.slice(0,start)+updated+text.slice(start+array.length));
  const writes=[];
  function queue(relative,bytes){const f=path.join(root,relative),old=fs.existsSync(f)?fs.readFileSync(f):null;if(!old||!old.equals(bytes))writes.push({file:f,before:old,after:bytes});}
@@ -37,14 +39,26 @@ export function install(root,{payloadRoot=kitRoot,failAfterWrites=Infinity}={}){
   }
   if(changed)queue(manifestPath,Buffer.from(bom+JSON.stringify(manifest,null,2)+'\n'));
  }
+ if(dryRun)return{root,changed:writes.length,added:add.length,closingVariants:ordered.length,configSha256:sha(after),writes};
  const applied=[];try{for(const w of writes){fs.mkdirSync(path.dirname(w.file),{recursive:true});applied.push(w);fs.writeFileSync(w.file,w.after);if(!fs.readFileSync(w.file).equals(w.after))throw Error('Write verification failed.');if(applied.length>=failAfterWrites)throw Error('Simulated write failure.');}}
  catch(error){for(const w of applied.reverse()){if(w.before)fs.writeFileSync(w.file,w.before);else fs.rmSync(w.file,{force:true});}throw Error(error.message+' Previous files restored.');}
- return{root,changed:writes.length,added:add.length,closingVariants:existing.length+add.length,configSha256:sha(after)};
+ return{root,changed:writes.length,added:add.length,closingVariants:ordered.length,configSha256:sha(after)};
+}
+export async function verifyServed(root,{baseUrl='http://127.0.0.1:43187/',payloadRoot=kitRoot}={}){
+ const url=new URL(target,baseUrl);url.searchParams.set('closing-update-check',Date.now());
+ let response;try{response=await fetch(url,{signal:AbortSignal.timeout(2000)});}catch{return{serverReachable:false};}
+ if(!response.ok)throw Error('Casey did not serve the current config (HTTP '+response.status+'). Updated folder: '+root);
+ if(sha(Buffer.from(await response.arrayBuffer()))!==sha(fs.readFileSync(path.join(root,target))))throw Error('The running Casey serves a different folder. Run this update in the folder used by your existing launcher. Updated folder: '+root);
+ const spec=JSON.parse(fs.readFileSync(path.join(payloadRoot,'updates/penny-library-more-closing/manifest.json'),'utf8'));
+ for(const record of spec.assets){
+  const reply=await fetch(new URL(record.path,baseUrl),{signal:AbortSignal.timeout(5000)});
+  if(!reply.ok||sha(Buffer.from(await reply.arrayBuffer()))!==record.sha256)throw Error('Casey could not serve the new ending '+record.sourceName+'. Restart the existing Casey launcher and run this update again.');
+ }
+ return{serverReachable:true,newRecordingsServed:spec.assets.length};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- try{const result=install(findCasey(process.argv[2]||kitRoot));console.log(JSON.stringify(result));let active;
- try{const r=await fetch('http://127.0.0.1:43187/'+target+'?closing-update-check='+Date.now(),{signal:AbortSignal.timeout(2000)});if(r.ok)active=sha(Buffer.from(await r.arrayBuffer()));}catch{}
- if(active&&active!==result.configSha256)throw Error('The running Casey serves a different folder. Run this update in the folder used by your existing launcher. Updated folder: '+result.root);
- console.log('Done. Five closing recordings added to the final rotation. Press Ctrl+F5 on the whole Casey page.');
+ try{const result=install(findCasey(process.argv[2]||kitRoot));console.log(JSON.stringify(result));const served=await verifyServed(result.root);console.log(JSON.stringify(served));
+ if(!served.serverReachable)console.log('The Casey server was not reachable for the playback-file check. Start Casey with your existing launcher, then run this update again to verify it.');
+ console.log('Done. New and original final endings now alternate. Press Ctrl+F5 on the whole Casey page, then reopen Penny Library. A new final line is selected within two completed days.');
  }catch(error){console.error(error.message);process.exitCode=1;}
 }

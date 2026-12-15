@@ -1,7 +1,9 @@
-PENNY LIBRARY - FIVE MORE FINAL CLOSING RECORDINGS
+PENNY LIBRARY - FINAL CLOSING AUDIO ROTATION FIX
 
-Extract into your existing Casey's Room folder, keeping subfolders. Run Add Penny Library Closing Sounds.cmd. Wait for Done, then press Ctrl+F5 on the whole Casey page.
+Extract into your existing Casey's Room folder, keeping subfolders. Replace the included updater files when asked. Run Add Penny Library Closing Sounds.cmd. Wait for Done, then press Ctrl+F5 on the whole Casey page and reopen Penny Library.
 
-Adds NC 1 through NC 5 from More Closing.7z to the existing five final closing variants (ten total). The sequence remains close 1, close 2, then one rotating final recording. The original recordings stay in order, with these five appended. The existing saved cycle position and tea timing are retained.
+The earlier add-on put all five new lines after the original five, so the saved cycle could play old lines for several days. This repair alternates NC 1, original 1, NC 2, original 2, and so on. Both sets remain; a new line is selected within two completed days. Closing 1 and closing 2 still play first, and the saved game, cursor and tea timing stay intact.
 
-Only the closing variants array in your actual current config is extended. The five original MP3s are added under new checksum filenames and their manifest records are merged. All other config bytes, current checked-out audio, monitor/window cosmetics, resizing, dragging, game code, artwork, other programs and saved data are preserved. No replacement HTML or config is included, no backups are created, and no downloads are needed. Repeat runs add no duplicates. Keep your existing launcher and localhost address.
+Works with or without the earlier closing add-on. Includes the five original new MP3s and verifies installed bytes. If Casey is running, it also verifies that the server supplies the patched config and all five new MP3s. A different served folder or missing audio produces a specific error. If the server is unavailable, start Casey and rerun the updater for that check.
+
+Only the actual config's closing variants array and relevant manifest entries are updated. No replacement config, game page, game code, artwork, window/host code, resizing/dragging, main HTML, other program or browser save is included. Current monitor corrections and checked-out audio stay intact. No backups are made and no media download is needed. Repeat runs are safe.
