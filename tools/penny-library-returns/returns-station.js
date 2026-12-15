@@ -10,7 +10,8 @@
  #penny-returns-view>img{display:block;width:100%;height:100%;pointer-events:none;filter:saturate(.62) hue-rotate(-8deg) contrast(.9)}
  .penny-tea-put-away #end-of-day-tea{visibility:hidden!important}
  #penny-returns-view>img.penny-small-plaque{position:absolute;left:0;top:33.0303%;width:42.3658%;height:7.8788%;object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
- #penny-returns-sign{position:absolute;left:11.6%;top:34.9%;width:19%;height:4%;padding:0;border:0;background:transparent;outline:none;box-shadow:none;cursor:pointer}
+ #penny-returns-original-sign{position:absolute;left:12.2064%;top:35.8333%;width:16.8624%;height:2.8788%;pointer-events:none;filter:saturate(.62) hue-rotate(-8deg) contrast(.9) drop-shadow(0 1px 2px #20120880)}
+ #penny-returns-sign{position:absolute;left:11.8%;top:35.4%;width:18%;height:3.7%;padding:0;border:0;background:transparent;outline:none;box-shadow:none;cursor:pointer}
  .booth-stage.penny-returns-turning,.booth-stage.penny-at-returns{overflow:hidden}
  .penny-at-returns .penny-lending-view{transform:translateX(100%);pointer-events:none}
  .penny-at-returns #penny-returns-view{visibility:visible;transform:translateX(0)}
@@ -24,7 +25,8 @@
  const lending=document.createElement('div');lending.className='penny-lending-view';while(stage.firstChild)lending.append(stage.firstChild);stage.append(lending);
  const view=document.createElement('section');view.id='penny-returns-view';view.tabIndex=-1;view.setAttribute('aria-label','Returns station');view.setAttribute('aria-hidden','true');view.inert=true;
  const image=new Image();image.src=sceneUrl;image.alt='The returns station to the left, with a brass returns hatch, leather book basket, and Hartwell terminal.';view.append(image);
- const plaque=new Image();plaque.className='penny-small-plaque';plaque.alt='';plaque.src=new URL('art/returns-plaque/17c4b5c3d6aafdaa027db627.png',script.src).href;view.append(plaque);
+ const plaque=new Image();plaque.className='penny-small-plaque';plaque.alt='';plaque.src=new URL('art/returns-plaque/71e9cf2de5edef09c13b6f77.webp',script.src).href;view.append(plaque);
+ const ns='http://www.w3.org/2000/svg',originalSign=document.createElementNS(ns,'svg');originalSign.id='penny-returns-original-sign';originalSign.setAttribute('viewBox','45 454 402 76');originalSign.setAttribute('preserveAspectRatio','none');originalSign.setAttribute('aria-hidden','true');originalSign.innerHTML='<defs><clipPath id="penny-original-sign-cutout"><rect x="45" y="454" width="402" height="76" rx="38"/></clipPath></defs><image width="1192" height="1320" clip-path="url(#penny-original-sign-cutout)"/>';originalSign.querySelector('image').setAttribute('href',sceneUrl);view.append(originalSign);
  const back=document.createElement('button');back.id='penny-return-to-booth';back.type='button';back.setAttribute('aria-label','Turn right to the lending window');view.append(back);stage.append(view);
  const sign=document.createElement('button');sign.id='penny-returns-sign';sign.type='button';sign.setAttribute('aria-label','Return to the loans window and close up shop');view.append(sign);
  const trigger=document.createElement('button');trigger.id='penny-turn-to-returns';trigger.type='button';trigger.disabled=true;trigger.setAttribute('aria-label','Turn left to the returns station');tea.append(trigger);

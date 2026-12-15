@@ -1,6 +1,7 @@
 {
-  "originalAndRevisedReturnsInstallersSupported": true,
+  "originalAndRevisedReturnsSupported": true,
   "repeatInstallationNoWrites": true,
+  "originalSignImageRenderedBySvgAtHalfWidthAndHeight": true,
   "plaqueClickAndPersistedTeaClearingBrowserVerified": true,
   "focusOutlineAndWarmGradePreserved": true
 }
