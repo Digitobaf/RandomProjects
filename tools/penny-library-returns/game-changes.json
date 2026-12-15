@@ -22,5 +22,9 @@
   {
     "before": "$('.booth-stage').insertBefore(loanBook,$('.terminal-foreground'));",
     "after": "$('.terminal-foreground').parentNode.insertBefore(loanBook,$('.terminal-foreground'));"
+  },
+  {
+    "before": "if(slot==='checkedOut'){for(const k of coKeys){used.delete(k);used.served?.delete(k);}used.coRound=(used.coRound||1)+1;}\n  else{used.clear();used.served?.clear();used.cycle=(used.cycle||1)+1;used.coRound=1;}\n  options=pool();",
+    "after": "if(slot==='checkedOut'){options=catalog.filter(b=>coKeys.has(titleKey(b.title))&&!pending.has(titleKey(b.title)));}\n  else{used.clear();used.served?.clear();used.cycle=(used.cycle||1)+1;used.coRound=1;options=pool();}"
   }
 ]

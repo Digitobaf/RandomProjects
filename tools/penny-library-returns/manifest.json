@@ -24,14 +24,18 @@
     {
       "before": "$('.booth-stage').insertBefore(loanBook,$('.terminal-foreground'));",
       "after": "$('.terminal-foreground').parentNode.insertBefore(loanBook,$('.terminal-foreground'));"
+    },
+    {
+      "before": "if(slot==='checkedOut'){for(const k of coKeys){used.delete(k);used.served?.delete(k);}used.coRound=(used.coRound||1)+1;}\n  else{used.clear();used.served?.clear();used.cycle=(used.cycle||1)+1;used.coRound=1;}\n  options=pool();",
+      "after": "if(slot==='checkedOut'){options=catalog.filter(b=>coKeys.has(titleKey(b.title))&&!pending.has(titleKey(b.title)));}\n  else{used.clear();used.served?.clear();used.cycle=(used.cycle||1)+1;used.coRound=1;options=pool();}"
     }
   ],
   "assets": [
     {
       "path": "assets/apps/penny-library/assets/returns-station.js",
       "payload": "updates/penny-library-returns/returns-station.js",
-      "bytes": 18942,
-      "sha256": "837a8bfd4b053fe8e6a37daaa5168a0c14b8f63fdc0cdf6c3848369020ca9885",
+      "bytes": 19842,
+      "sha256": "fc9fe20c12a0ee36ed98eb1160da9244ab982af32f1fe31e10b303f1cd89e6ec",
       "mime": "application/javascript",
       "previousSha256s": [
         "f7077793a3ded6c9610f80b9b75f33d7172b21f89cc38584aef717fcd0e7cb5e",
