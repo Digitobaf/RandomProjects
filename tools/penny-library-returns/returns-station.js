@@ -9,7 +9,8 @@
  #penny-returns-view{position:absolute;inset:0;z-index:20;visibility:hidden;transform:translateX(-100%);transition:transform 700ms cubic-bezier(.22,.68,.19,1);outline:none}
  #penny-returns-view>img{display:block;width:100%;height:100%;pointer-events:none;filter:saturate(.62) hue-rotate(-8deg) contrast(.9)}
  .penny-tea-put-away #end-of-day-tea{visibility:hidden!important}
- #penny-returns-sign{position:absolute;left:3.9%;top:34.2%;width:34.3%;height:6%;padding:0;border:0;background:transparent;outline:none;box-shadow:none;cursor:pointer}
+ #penny-returns-view>img.penny-small-plaque{position:absolute;left:0;top:33.0303%;width:42.3658%;height:7.8788%;object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+ #penny-returns-sign{position:absolute;left:11.6%;top:34.9%;width:19%;height:4%;padding:0;border:0;background:transparent;outline:none;box-shadow:none;cursor:pointer}
  .booth-stage.penny-returns-turning,.booth-stage.penny-at-returns{overflow:hidden}
  .penny-at-returns .penny-lending-view{transform:translateX(100%);pointer-events:none}
  .penny-at-returns #penny-returns-view{visibility:visible;transform:translateX(0)}
@@ -23,6 +24,7 @@
  const lending=document.createElement('div');lending.className='penny-lending-view';while(stage.firstChild)lending.append(stage.firstChild);stage.append(lending);
  const view=document.createElement('section');view.id='penny-returns-view';view.tabIndex=-1;view.setAttribute('aria-label','Returns station');view.setAttribute('aria-hidden','true');view.inert=true;
  const image=new Image();image.src=sceneUrl;image.alt='The returns station to the left, with a brass returns hatch, leather book basket, and Hartwell terminal.';view.append(image);
+ const plaque=new Image();plaque.className='penny-small-plaque';plaque.alt='';plaque.src=new URL('art/returns-plaque/17c4b5c3d6aafdaa027db627.png',script.src).href;view.append(plaque);
  const back=document.createElement('button');back.id='penny-return-to-booth';back.type='button';back.setAttribute('aria-label','Turn right to the lending window');view.append(back);stage.append(view);
  const sign=document.createElement('button');sign.id='penny-returns-sign';sign.type='button';sign.setAttribute('aria-label','Return to the loans window and close up shop');view.append(sign);
  const trigger=document.createElement('button');trigger.id='penny-turn-to-returns';trigger.type='button';trigger.disabled=true;trigger.setAttribute('aria-label','Turn left to the returns station');tea.append(trigger);
@@ -76,7 +78,7 @@
  let active=false,turning=false,timer,stopped=false;
  const ready=()=>{const s=window.PennyLibrary?.getState();return Boolean(s?.completed&&(!s.sound||!s.closingAudio||['complete','muted','interrupted'].includes(s.closingAudio.status)));};
  function finishTurn(){stage.classList.remove('penny-returns-turning');turning=false;if(!active)view.style.visibility='';}
- function turn(toReturns){if(turning||toReturns===active||toReturns&&(!ready()||!image.complete||!image.naturalWidth))return;
+ function turn(toReturns){if(turning||toReturns===active||toReturns&&(!ready()||!image.complete||!image.naturalWidth||!plaque.complete||!plaque.naturalWidth))return;
   turning=true;clearTimeout(timer);stage.classList.add('penny-returns-turning');view.style.visibility='visible';active=toReturns;
   lending.inert=active;view.inert=!active;view.setAttribute('aria-hidden',String(!active));lending.setAttribute('aria-hidden',String(active));stage.classList.toggle('penny-at-returns',active);
   safe(()=>R.view(active?'returns':'loans'));if(active){view.focus({preventScroll:true});uiSignature='';refreshReturns();}else{hideReturnSlip(false);const target=R.snapshot().teaDismissedDay===window.PennyLibrary?.getState()?.day?document.getElementById('new-day'):trigger;target?.focus({preventScroll:true});}
@@ -86,6 +88,6 @@
  sign.addEventListener('click',()=>{if(turning)return;const s=window.PennyLibrary?.getState();if(!s||!safe(()=>{R.dismissTea(s.day);return true;}))return;stage.classList.add('penny-tea-put-away');trigger.disabled=true;turn(false);});
  addEventListener('keydown',event=>{if(!active)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();if(returnSlip.open){hideReturnSlip();status.textContent='Select a book from the stack.';}else turn(false);}else if(event.key==='ArrowRight'&&!event.target.matches('input')){event.preventDefault();event.stopImmediatePropagation();turn(false);}else if(event.key==='\\'||event.code==='ShiftRight'){event.preventDefault();event.stopImmediatePropagation();}},true);
  // Closing completion is internal to the existing game; read its public snapshot without changing it.
- function sync(){if(stopped)return;processDay();const s=window.PennyLibrary?.getState(),teaPutAway=Boolean(s?.completed&&R.snapshot().teaDismissedDay===s.day);stage.classList.toggle('penny-tea-put-away',teaPutAway);trigger.disabled=teaPutAway||!ready()||!image.complete||!image.naturalWidth;if(active&&!window.PennyLibrary?.getState()?.completed){turn(false);}if(!restoredView&&window.PennyLibrary&&image.complete){restoredView=true;if(R.snapshot().view==='returns'&&ready())turn(true);}setTimeout(sync,350);}
+ function sync(){if(stopped)return;processDay();const s=window.PennyLibrary?.getState(),teaPutAway=Boolean(s?.completed&&R.snapshot().teaDismissedDay===s.day);stage.classList.toggle('penny-tea-put-away',teaPutAway);trigger.disabled=teaPutAway||!ready()||!image.complete||!image.naturalWidth||!plaque.complete||!plaque.naturalWidth;if(active&&!window.PennyLibrary?.getState()?.completed){turn(false);}if(!restoredView&&window.PennyLibrary&&image.complete&&plaque.complete&&plaque.naturalWidth){restoredView=true;if(R.snapshot().view==='returns'&&ready())turn(true);}setTimeout(sync,350);}
  image.decode().catch(()=>{}).finally(sync);addEventListener('pagehide',()=>{stopped=true;clearTimeout(timer);});addEventListener('pageshow',()=>{if(stopped){stopped=false;sync();}});
 })();

@@ -5,7 +5,7 @@ const gamePath='assets/apps/penny-library/assets/game.js',ledgerPath='assets/app
 const hook='<script id="penny-returns-station-script" src="assets/returns-station.js?v=1"></script>';
 export function install(root,{payloadRoot=kitRoot,failAfterWrites=Infinity}={}){
  const spec=JSON.parse(fs.readFileSync(path.join(payloadRoot,'updates/penny-library-returns/manifest.json'),'utf8'));
- if(spec.version!==2||spec.assets?.length!==6||spec.gameChanges?.length!==6||spec.assets[0].path!==modulePath||spec.assets[1].path!==ledgerPath||spec.assets.some(r=>![modulePath,ledgerPath].includes(r.path)&&!/^assets\/apps\/penny-library\/assets\/(art\/(returns-station|return-slip)|sounds\/returns)\/[a-f0-9]{24}\.(png|mp3)$/.test(r.path)))throw Error('Incomplete returns station update. No files changed.');
+ if(spec.version!==2||spec.assets?.length!==7||spec.gameChanges?.length!==6||spec.assets[0].path!==modulePath||spec.assets[1].path!==ledgerPath||spec.assets.some(r=>![modulePath,ledgerPath].includes(r.path)&&!/^assets\/apps\/penny-library\/assets\/(art\/(returns-station|return-slip|returns-plaque)|sounds\/returns)\/[a-f0-9]{24}\.(png|mp3)$/.test(r.path)))throw Error('Incomplete returns station update. No files changed.');
  const before=fs.readFileSync(path.join(root,htmlPath));let html=before.toString('utf8');
  if(!html.includes('id="end-of-day-tea"')||!html.includes('class="booth-stage"')||html.split('</body>').length!==2)throw Error('Unrecognized Penny Library page. No files changed.');
  if(html.includes('id="penny-returns-station-script"')){if(html.split(hook).length!==2)throw Error('Different existing returns scene hook. No files changed.');}else html=html.replace('</body>',hook+(html.includes('\r\n')?'\r\n':'\n')+'</body>');
