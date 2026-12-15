@@ -30,16 +30,22 @@
     {
       "path": "assets/apps/penny-library/assets/returns-station.js",
       "payload": "updates/penny-library-returns/returns-station.js",
-      "bytes": 16382,
-      "sha256": "f7077793a3ded6c9610f80b9b75f33d7172b21f89cc38584aef717fcd0e7cb5e",
-      "mime": "application/javascript"
+      "bytes": 17493,
+      "sha256": "0dfd9528f258e32f488161a8bd1ed4be2e7b7b6ec69bedd66e76a8c41097487d",
+      "mime": "application/javascript",
+      "previousSha256s": [
+        "f7077793a3ded6c9610f80b9b75f33d7172b21f89cc38584aef717fcd0e7cb5e"
+      ]
     },
     {
       "path": "assets/apps/penny-library/assets/returns-ledger.js",
       "payload": "updates/penny-library-returns/returns-ledger.js",
-      "bytes": 5497,
-      "sha256": "c7598ea592664c39e86ba1f863584ca9cbbc9bcc1e47f83d7d8e7fc05aa3be43",
-      "mime": "application/javascript"
+      "bytes": 5588,
+      "sha256": "c9ef7ef768961cf110b8e3e0997267a71e8bb4f7b9b0e204d9a76375d081c6fa",
+      "mime": "application/javascript",
+      "previousSha256s": [
+        "c7598ea592664c39e86ba1f863584ca9cbbc9bcc1e47f83d7d8e7fc05aa3be43"
+      ]
     },
     {
       "path": "assets/apps/penny-library/assets/art/returns-station/41ca5dcd4cacf6899981dce5.png",

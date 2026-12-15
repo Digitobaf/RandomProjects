@@ -31,7 +31,8 @@
   draft(patch){return change(()=>{if(data.selection)Object.assign(data.selection,patch);});},
   closeSlip(){if(data.selection)change(()=>{data.selection=null;});},
   checkIn(id,title,name){return change(()=>{const q=data.queue.find(q=>q.id===id&&q.arrived&&q.onStack&&!q.done);if(!q)throw Error('This return has already been processed.');if(fold(title)!==fold(q.title))throw Error('Type the title shown on the return slip.');if(fold(name)!==fold(q.borrower))throw Error('Type the borrower’s name shown on the return slip.');const loan=data.inventory[fold(q.title)];if(!loan?.out||loan.loanId!==q.loanId)throw Error('This loan is no longer checked out.');loan.out=false;q.done=true;data.selection=null;return{title:q.title,borrower:q.borrower};});},
-  view(value){if(data.view!==value)change(()=>{data.view=value;});}
+  view(value){if(data.view!==value)change(()=>{data.view=value;});},
+  dismissTea(day){if(data.teaDismissedDay!==day)change(()=>{data.teaDismissedDay=day;});}
  };
  window.PennyLibraryReturns=Object.freeze(api);
  addEventListener('storage',e=>{if(e.key!==key||!e.newValue)return;try{const next=JSON.parse(e.newValue);if(next.version===1&&next.inventory&&Array.isArray(next.queue)){data=next;sync();}}catch{}});
